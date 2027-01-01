@@ -427,7 +427,8 @@ full('03521', {
   atkSeal: atk1((x, o) => { if (o) x.add([x.self], { ap: x.neutral(o) }); }),
   on_summon: x => x.status([x.self], '소울프레이', 2),
   turn_end: x => { x.self.leftLight = x.me.soul.a['빛'] || 0; },
-  statuses: { 소울프레이: { on: x => { const n = Math.min(3, (x.state.n > 1 ? x.self.leftLight : x.me.soul.a['빛']) || 0); if (n) x.add([x.self], AH(n)); } } },
+  statuses: { 소울프레이: { on: x => { // 소환한 순간은 (비용을 내기 전 빛소울 - 자신의 레벨)만큼이고 3까지라는 제한도 없음(원작)
+    const u = x.self, k = u.card.costOv || x.d(u).cost, n = x.state.n > 1 ? Math.min(3, u.leftLight || 0) : Math.max(0, (x.me.soul.a['빛'] || 0) + (k?.a?.['빛'] || 0) - u.lv); if (n) x.add([x.self], AH(n)); } } },
 });
 full('04199', { selfDie: x => { const n = x.mu(x.me), L = units(x.foe); if (n) x.status(L, '질식', n); } });
 full('05034', {

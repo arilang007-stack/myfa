@@ -166,7 +166,7 @@ const CARDS = {
     if (x.hand(x.me).some(d => d.n === '불사의주문')) { u.affOv = '네크로멘서'; x.status([u], '클랜', Infinity); } if (!k) x.kill([u]); },
   M02585: x => { const c = x.foe.field.find(Boolean); if (!c) return; const low4 = c.lv <= 4, P = low4 ? x.me : x.foe, e = x.handEmpty(P); if (!e) return;
     const id = idU(x, e <= 2 ? '아파스나토' : e <= 4 ? '마그마드래곤' : '레드드래곤'), d = x.S.cards[id];
-    if (low4) { for (let i = 0; i < 2; i++) x.addHand(P, x.cardAt(id, d.lv)); } else x.addHand(P, x.cardAt(id, d.lv, true)); },
+    if (low4) { for (let i = 0; i < 2; i++) x.addHand(P, x.cardAt(id, d.lv)); } else { const h = x.cardAt(id, d.lv, true); x.setHandUp(h, 0); x.addHand(P, h); } },
   M02590: x => { const d = x.discard(x.me, c => c.t === 'U' && (c.eq || []).includes('야수')); if (!d) return; const id = idU(x, '아니마토'), n = d.lv;
     x.addHand(x.me, { id, k: x.S.uid++, made: true, hm: [{ s: 'hp', set: n, perm: true }] }); setBase(born(x, id, 'empty'), { hp: n }); },
   M02596: x => { const n = x.back(x.me, '모래언덕') + x.A.filter(u => x.d(u).race === '미어캣').length; if (n) mod(x, x.B, { ap: -n });
@@ -620,7 +620,7 @@ const CARDS = {
   M03621: x => { const n = x.me.deck.length; if (n >= 40) magicAt(x, '풋풋한사랑', 'next'); else if (n >= 30) magicAt(x, '어버이은혜', 'next'); else if (n >= 20) bornN(x, '휴일의길단');
     else if (n >= 10) magicAt(x, '행복한기억', 'next'); else bornN(x, '살리만선생님'); },
   M03628: x => { if (x.attrKinds() > 1) return; const u = x.foe.field.find(Boolean); if (!u || !x.handEmpty(x.foe)) return; const lv = Math.min(10, u.lv + Math.max(0, x.me.lp)), magic = u.kind === 'M';
-    x.foe.field[u.slot] = null; if (u.item) x.foe.grave.push(u.item); x.addHand(x.foe, x.cardAt(u.card.id, lv)); resync(x);
+    x.foe.field[u.slot] = null; if (u.item) x.foe.grave.push(u.item); if (magic) x.addHand(x.foe, x.cardAt(u.card.id, lv)); else { const c = u.card, up = x.up(u) + lv - u.lv, k = { a: { ...x.colors(u) }, t: lv }; x.addHand(x.foe, c); c.costOv = k; c.lvOv = lv; c.lvPerm = true; x.setHandUp(c, up); } resync(x);
     if (magic) { const i = x.me.hand.findIndex(Boolean); if (i >= 0) x.setHand(x.me, i, newHandCard(x, '모래지옥', 'M')); } },
   M03630: x => { const lp = l => x.card(l).lp >= 1; x.dropLands(x.me, lp, 1); const L = x.foe.back.find(lp); if (!L) return; const n = x.len({ card: L }); x.dropLands(x.foe, lp, 1);
     for (let i = Math.ceil(x.B.length / 2); i > 0; i--) { const u = bornN(x, '데스클라우드'); if (u) setBase(u, { hp: Math.min(8, x.st(u, 'hp') + n) }); } },

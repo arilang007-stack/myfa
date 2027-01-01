@@ -11,7 +11,7 @@ import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym, symFirst, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { auraNow, runEffects, runSkills, midSkill, lateSeal, skillName, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, handUnitUpkeep, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync, resetTurn } from './effects.js';
+         giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, fieldSoulRaw, handUnitUpkeep, settleHandCard, setHandUp, handCarry, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync, resetTurn } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -235,13 +235,13 @@ function pay(P, cost) {          if (!cost) return; // 속성 구슬 = 속성 1 
 }
 
 function makeUnit(S, P, card, slot) {
-  const cd = C(S, card);
+  const cd = C(S, card); settleHandCard(S, card);
   const ctx = { B: P.back.length % 10, H: handCount(P), F: P.field.filter(Boolean).length + (P.field[slot] ? 0 : 1), T: S.turn };   // F(필드 카드 수)는 자신까지, B(백필드 지형 수)는 일의 자리라 10장이면 0(원작·카드 도움말)
   const { base, sym, coin } = unitStats(cd, ctx);
   const u = { kind: 'U', card, slot, base, sym, coin, mods: [], dmg: 0, acted: false,
            kills: 0, summonTurn: S.turn, owner: P.i, lv: card.lvOv ?? (cd.lv || 0), seq: S.uid++ };
   // 핸드에서 받은 변경(3-12, 12-10 확정): 필드에 올린 그 턴까지 유지(영구라고 적힌 것은 계속)
-  for (const m of card.hm || []) u.mods.push({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), until: m.perm ? 'perm' : 'turn', src: 'hand' });
+  for (const m of card.hm || []) u.mods.push({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), ...(m.sym && { sym: m.sym }), ...(m.syms && { syms: m.syms }), ...(m.force && { force: true }), until: m.perm ? 'perm' : 'turn', src: 'hand' });
   if (card.lvOv != null && !card.lvPerm) u.lvBack = cd.lv || 0;
   if (card.skillCard) u.skillCard = card.skillCard;              // 핸드에서 교환·복사한 특수능력
   if (card.gsk) u.gsk = { ...card.gsk };                            // 3-35: 핸드에서 받은 기술(튜터)
@@ -258,16 +258,40 @@ function makeUnit(S, P, card, slot) {
   if (card.hcoin) u.coin = { ...u.coin, ...card.hcoin };
   if (card.hset) Object.assign(u.base, card.hset);                 // 기본 능력치 교체(기호와 무관)
   for (const k in card.hadd || {}) u.base[k] = k === 'hp' ? Math.max(0, u.base[k] + card.hadd[k]) : u.base[k] + card.hadd[k];
-  if (card.hup) u.upd = card.hup;
+  if (card.hup) { u.upd = card.hup; if (u.lvBack != null && card.csSig) u.updBack = card.csBase || 0; }
   if (card.enh2) u.soulGen = { a: 1, t: 1 };                    // R1: 효과로 얻은 2차 강화
   if (card.blank) u.noAbility = true;                          // 능력이 제거된 카드(소울테이밍)
   if (card.plain) u.sealed = 'perm';                            // 특수기술이 일반공격으로 바뀐 카드
   if (card.hpT) u.base.hp = S.turn % 10;                        // 핸드에서 받은 HP 'T' 표기(소환 턴의 일의 자리)
-  if (card.noShadow) u.shGone = [0, 1, 2, 3];
+  if (card.noShadow) u.shGone = [0, 1, 2, 3]; else if (card.shGone) u.shGone = [...card.shGone];
   if (card.hkills) { u.kills = card.hkills; delete card.hkills; }     // 핸드에서 받은 킬수
-  for (const k of ['raceOv', 'affOv', 'atOv']) if (card[k]) u[k] = card[k];   // 핸드 카드의 바뀐 종족·소속·속성
+  for (const k of ['raceOv', 'affOv', 'atOv', 'nameOv']) if (card[k]) u[k] = card[k];   // 핸드 카드의 바뀐 종족·소속·속성
   return u;
 }
+// 필드의 유닛이 산 채로 핸드로 갈 때: 지금 능력치(그 턴만 바뀐 것은 다시 소환한 턴까지)·기호·코인·상태·아이템·레벨을 카드에 적어 둠(1-1 원작 확인)
+function carryToHand(S, u, was = {}) {
+  const c = u.card, late = (c.hm || []).filter(m => was.hm && !was.hm.has(m)), plus = Object.fromEntries(Object.entries(was.hadd !== c.hadd && c.hadd || {}).map(([k, v]) => [k, v - (was.hadd?.[k] || 0)]).filter(e => e[1]));   // late·plus = 옮겨 간 뒤에 효과가 더 바꾼 값
+  const changed = c.lvOv !== was.lvOv || c.costOv !== was.costOv, cd = C(S, c), P = S.players[u.owner], f = unitStats(cd, { B: 0, H: 0, F: 0, T: 0 }), eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  for (const k of ['hm', 'hadd', 'hset', 'hsym', 'hcoin', 'hkills']) delete c[k];
+  if (!eq(f.base, u.base)) c.hset = { ...u.base };
+  if (!eq(f.sym, u.sym)) c.hsym = { ...u.sym };
+  if (!eq(f.coin, u.coin)) c.hcoin = { ...u.coin };
+  const hm = u.mods.filter(m => m.until !== 'equip' && m.src !== 'syn' && m.src !== 'aura').map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), ...(m.sym && { sym: m.sym }), ...(m.syms && { syms: m.syms }), ...(m.force && { force: true }), ...(m.until === 'perm' && { perm: true }) }));
+  if (u.rate) hm.push({ s: 'rate', d: u.rate, perm: true });
+  if (u.dmg) hm.push({ s: 'hp', d: -u.dmg, force: true });
+  hm.push(...late, ...Object.entries(plus).map(([s, d]) => ({ s, d, perm: true })));
+  if (hm.length) c.hm = hm;
+  if (u.kills) c.hkills = u.kills;
+  const st = (u.st || []).filter(s => s.name !== '행동불능' && s.left > 0); if (st.length) c.hst = [...(c.hst || []), ...st.map(s => ({ name: s.name, turns: s.left, keep: { ...s } }))];
+  for (const k of ['raceOv', 'affOv', 'atOv', 'nameOv', 'skillCard']) if (u[k]) c[k] = u[k];
+  if (u.gsk && !u.gsk.syn) c.gsk = { ...u.gsk }; if (u.xsk?.length) c.xsk = u.xsk.map(s => ({ ...s }));
+  if (u.sealed === 'perm') c.plain = true; else if (u.sealed) c.sealHand = true;
+  if (u.noAbility) c.blank = true; if (u.shGone?.length) c.shGone = [...u.shGone];
+  if (u.item && !c.gear) { const it = u.item, G = S.players.map(Q => Q.grave).find(G => G.includes(it)); if (G) G.splice(G.indexOf(it), 1); if (!S.players.some(Q => Q.hand.includes(it) || Q.field.some(v => v?.item === it))) { c.gear = it.id; if (it.plus) c.gearPlus = it.plus; } }
+  const lv0 = c.lvOv ?? cd.lv ?? 0, up = upkeepOf(S, u);
+  if (!changed && (u.lv !== lv0 || up !== handUnitUpkeep(S, c) || u.soulOv)) { const k = fieldSoulRaw(S, u); c.costOv = { a: { ...k.a }, t: u.lv }; c.lvOv = u.lv; if (u.lvBack == null) c.lvPerm = true; else delete c.lvPerm; setHandUp(S, c, up); }
+}
+handCarry.run = carryToHand;
 // 핸드 카드에 저장한 아이템(gear)·상태(hst)를 필드에 나올 때 적용(3-90)
 function applyTurnGift(S, u, card) {
   if (card.turnGift) {                                             // 핸드 카드에 그 턴만 준 AP·기술(저격표식)
@@ -278,7 +302,7 @@ function applyTurnGift(S, u, card) {
 function handExtras(S, u, card) {
   applyTurnGift(S,u,card);
   if (card.gear) { const g = card.gear, plus = card.gearPlus; delete card.gear; delete card.gearPlus; fxEquip(S, u, g, { plus }); }
-  if (card.hst) { const L = card.hst; delete card.hst; for (const s of L) if (S.players[u.owner].field[u.slot] === u) { if (s.delay) (u.st = u.st || []).push({ name: s.name, left: s.turns, n: 0, total: s.turns }); else giveStatus(S, hooks(S), u, s.name, s.turns, s.src || null, null); } }
+  if (card.hst) { const L = card.hst; delete card.hst; for (const s of L) if (S.players[u.owner].field[u.slot] === u) { if (s.keep) (u.st = u.st || []).push({ ...s.keep }); else if (s.delay) (u.st = u.st || []).push({ name: s.name, left: s.turns, n: 0, total: s.turns }); else giveStatus(S, hooks(S), u, s.name, s.turns, s.src || null, null); } }
 }
 
 // 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(턴당 한 번 판정한 u.flips) → 전투 중 기술로 생긴 변화(post)

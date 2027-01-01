@@ -50,12 +50,11 @@ const bind3 = { on_summon: bindTop(3), on_status_start: rankBind };
 const bind1 = { on_summon: bindTop(1), turn_start: bindTop(1), on_status_start: rankBind };
 
 // ---------- 명예의부름 ----------
-const honor = to => x => {
+const honor = to => x => {                                    // 핸드 첫 유닛의 이름만 바꾸고(카드는 그대로), 그 이름의 핸드 유닛 전체 AP/HP +1(원작)
   if (x.stName !== '명예의부름') return false;
   if (x.d(x.self).n !== x.S.cards[x.state.src].n) return;
-  const h = handUnit(x), id = x.idOf(to, 'U');
-  if (h && id) { h.id = id; h.made = true; delete h.costOv; delete h.lvOv; }
-  for (const c of cardsOf(x.me)) if (x.card(c).t === 'U' && x.card(c).n === to) c.hm = [...(c.hm || []), ...STATS.map(s => ({ s, d: 1, perm: true }))];
+  const L = x.me.hand.filter(h => h && x.card(h).t === 'U'); if (L[0]) L[0].nameOv = to;
+  for (const c of L) if ((c.nameOv || x.card(c).n) === to) c.hm = [...(c.hm || []), ...['ap', 'hp'].map(s => ({ s, d: 1, perm: true }))];
 };
 const honorCard = (to, extra = {}) => ({ ...extra, on_status_start: honor(to) });
 
@@ -164,9 +163,8 @@ const shadowCopy = x => { for (const u of x.A) if (u !== x.self) x.cloneOn(u, x.
 // ---------- 소울체인지 ----------
 const soulSwap = x => {
   const u = x.B.find(v => v.lv >= 2); if (!u) return;
-  const k = soulOf(x, u), colored = sum(Object.values(k.a)), c = colored || (u.ncs ? k.t : 0), up = upkeep(x, u), at = attr(x, u), neutral = k.t - c;
-  const a = colored ? (up && at !== '없음' && at !== '무' ? { [at]: up } : {}) : {};
-  setSoul(u, { a, t: neutral + up }); u.lv = neutral + up; u.upd = (u.upd || 0) + c - up;
+  const up = upkeep(x, u), c = Math.max(0, u.lv - up), at = attr(x, u);   // 유지비가 아닌 소울은 NCS까지 모두 유소울로 셈. 무속성 유닛도 바뀌고 레벨은 그대로(원작)
+  setSoul(u, { a: up && at !== '없음' && at !== '무' ? { [at]: up } : {}, t: u.lv }); u.upd = (u.upd || 0) + c - up; u.upNcs = true;
 };
 const soulChange = { on_summon: soulSwap };
 // ---------- 차원성장 / 리턴 / 강림 / 죄의시계 ----------

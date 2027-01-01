@@ -354,7 +354,7 @@ Object.assign(P_, {
     x.foe.field[f.slot] = null; if (f.item) x.foe.grave.push(f.item); x.addHand(x.foe, card); put(x, { ...card, id, k: x.S.uid++, made: true }, 'last', true); },
   M01694: x => { const c = hcards(x.foe)[0]; if (c) turn(x, c, nid(x, '보물지도', 'I')); const a = x.handEmpty(x.me), b = x.handEmpty(x.foe); if (a <= b) regenHand(x, x.srcLv()); if (b <= a) regenHand(x, x.srcLv(), {}, x.foe); },
   M01696: x => { for (let i = x.A.filter(u => x.d(u).race === '스켈톤').length; i > 0; i--) give(x, '스켈톤'); },
-  M01708: x => { const id = nid(x, '리빙소드', 'U'); for (const c of hcards(x.me)) if (isT(x, c, 'I')) { const n = x.nlen(x.card(c)); turn(x, c, id, true); c.hm = [{ s: 'ap', set: n, perm: true }, { s: 'hp', set: n, perm: true }]; } },
+  M01708: x => { const id = nid(x, '리빙소드', 'U'); for (const c of hcards(x.me)) if (isT(x, c, 'I')) { const n = x.nlen(x.card(c)), k = c.costOv || x.card(c).cost || { a: {}, t: 0 }; turn(x, c, id, true); x.setHandUp(c, Math.max(0, k.t - Object.values(k.a || {}).reduce((p, q) => p + q, 0))); delete c.hm; c.hset = { ap: n, hp: n }; } },
   M01716: x => { const U = d => d.t === 'U', total_ = graveList(x, x.me, U).length; if (total_ < 5) return; const n = Math.floor(total_ / 2), [u] = born(x, '스피리츄얼'); if (!u) return; setBase(u, { ap: n, hp: n }); takeTop(x, x.me, U, 5); },
   M01718: x => { const c = hcards(x.me).find(c => isT(x, c, 'U') && x.card(c).aff === '위치'); if (!c) return; const u = put(x, c, 'last', false, x.foe.i); if (!u) return; x.me.hand[x.me.hand.indexOf(c)] = null;
     const k = x.kind(u); for (const t of x.foe.field.filter(t => t && t !== u && t.kind === 'U' && x.kind(t) !== k)) swapU(x, t, u.card.id); },

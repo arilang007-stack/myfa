@@ -81,7 +81,7 @@ export default {
   M02836: x => { const n = x.B.length + 1; x.add(x.A.filter(u => x.d(u).aff === '촉나라'), x.A.length >= 3 ? { ap: n, hp: n } : { hp: n }); },
   M02898: x => { x.addT(x.A.filter(u => x.d(u).race === '놀').slice(0, 2), { ap: 1, hp: 1 }, 'permanent'); const t = x.B.at(-1); if (t && x.A.length) x.status([t], '고갈', x.A.length); },
   M02905: x => { const v = u => (u.kills || 0) + 1; x.add(x.A.filter(u => x.d(u).at === '불'), { ap: v, hp: v }); x.add(x.B, { ap: u => -v(u), hp: u => -v(u) }); },
-  M02972: x => { const n = x.attrKinds(); x.add(x.A.filter(u => x.d(u).race === '아바타'), { ap: n, hp: n }); },
+  M02972: x => { const n = x.attrKinds(); x.add(x.A.filter(u => x.d(u).race === '아바타'), { ap: n, hp: n }); for (const h of x.hands(x.me)) if (x.hd(h).t === 'U' && x.hd(h).race === '아바타') h.hm = [...(h.hm || []), { s: 'ap', d: n }, { s: 'hp', d: n }]; },   // 핸드의 아바타도
   M02973: x => { const L = x.A.filter(u => x.d(u).race === '아바타'); x.grant(L, '밴딩어택'); x.addT(L, { hp: 1 }, 'permanent'); x.handMod(x.me, d => d.t === 'U' && d.race === '아바타', { hp: 1 }); },
   M03195: x => { const n = x.handEmpty(x.me) + x.handEmpty(x.foe); x.add(x.B.filter(u => ['마법', '야수', '만능'].some(e => x.eq(u, e))), { ap: -n, hp: -n }); },
 

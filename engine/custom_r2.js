@@ -862,7 +862,7 @@ M.M01466 = x => {
   for (const u of L.reverse()) {   // 뒤에서부터 핸드로(원작)
     const i = x.foe.grave.indexOf(u.card); if (x.live(u) || i < 0) continue;
     const c = x.foe.grave[i];
-    if (x.addHand(x.me, { ...c, costOv: { a: {}, t: x.d(u).cost?.t ?? u.lv } })) x.foe.grave.splice(i, 1);
+    const h = Object.assign(c, { costOv: { a: {}, t: x.d(u).cost?.t ?? u.lv } }); x.setHandUp(h, 0); if (x.addHand(x.me, h)) { x.foe.grave.splice(x.foe.grave.indexOf(h), 1); x.carry(u); }
   }
 };
 // 깜짝시험: 마법이 놓인 필드의 주인이 다음 턴 무소울 감소
@@ -949,10 +949,10 @@ M.M03158 = { skills: { 패황의발호: { on_attack: x => {
   const id = find(x, '스퀘어맨');
   for (const u of [x.B.find(u => !u.item), x.B.find(u => u.item)]) {
     if (!u || !id || !x.handEmpty(x.me)) continue;
-    const old = u.card;
+    const old = u.card, it = u.item;
     x.morphTo(u, id);
     const k = old.costOv || cd(x, old).cost || { a: {}, t: cd(x, old).lv || 0 };
-    x.addHand(x.me, { ...old, k: x.S.uid++, made: true, costOv: { a: {}, t: k.t } });
+    const up = x.handUp(old), h = { ...old, k: x.S.uid++, made: true, costOv: { a: {}, t: k.t } }; x.setHandUp(h, up); x.addHand(x.me, h); x.carryTo(u, h); x.ungear(h, 'keep'); if (it) for (const [s, d] of Object.entries(x.gearStats(it.id))) if (d) h.hm = [...(h.hm || []), { s, d }];   // 유소울만 NCS로, 유지비는 그대로(원작)
   }
   const L = x.A.filter(u => uname(x, u).includes('스퀘어'));
   const gift = { name: '패황의발호', from: 'M03158', turn: true };

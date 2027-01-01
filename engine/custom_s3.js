@@ -66,7 +66,7 @@ P.M01087 = {
   statuses: { 회피: { end: x => x.toDeck([x.self]) } },
 };
 // 명인의손길
-P.M01134 = x => { const id = x.idOf('글레디에이터', 'U'); if (!id) return; x.me.hand.forEach((c, i) => { if (c && x.card(c).t === 'I') x.setHand(x.me, i, newCard(x, id, { hadd: itemStats(x, c) })); }); };
+P.M01134 = x => { const id = x.idOf('글레디에이터', 'U'); if (!id) return; x.me.hand.forEach((c, i) => { if (c && x.card(c).t === 'I') { const set = {}; for (const r of x.S.effects?.[c.id] || []) if (r[0] === 'passive' && !r[1] && r[2] === 'equipped_unit') { if (/^(set|modify)_stats$/.test(r[3])) for (const m of String(r[4]).matchAll(r[3] === 'set_stats' ? /(ap|dp|hp)=([★▲▼]?)(\d+)/g : /(ap|dp|hp)=([★▲▼])(\d+)/g)) set[m[1]] = +m[3]; const q = r[3] === 'set_symbol' && String(r[4]).match(/filter=(AP|DP|HP);amount=(\d+)/); if (q) set[q[1].toLowerCase()] = +q[2]; } const add = itemStats(x, c); for (const k in set) add[k] = 0; x.setHand(x.me, i, newCard(x, id, { hadd: add, ...(Object.keys(set).length && { hset: set }) })); } }); };   // '=숫자' 아이템은 그 값으로
 // 블랙워터폴: 중독은 이번 턴에 발동하지 않고 다음 소울코스트부터
 P.M01141 = x => { const t = x.B[1]; if (!t) return; const T = x.B.slice(0, 3);   // 앞에서부터 유닛 3(사이에 마법이 있어도, 원작)
   x.hp([t], x.empty(x.me));
@@ -328,7 +328,7 @@ const relevel = (x, c, n) => { const d = n - lv(x, c), k = c.costOv || x.card(c)
   if (d > 0) { if (at && at !== '무' && at !== '없음') a[at] = (a[at] || 0) + d; t += d; } else for (let i = d; i < 0; i++) { if (t > sum(Object.values(a))) t--; else { const key = Object.keys(a).find(q => a[q] > 0); if (!key) break; a[key]--; t--; } }
   c.lvOv = n; c.lvPerm = true; c.costOv = { a, t }; };
 P.M02455 = {
-  activated: x => { for (const Q of [x.me, x.foe]) { const c = hc(Q)[0]; if (!c) continue; relevel(x, c, x.nlen(x.card(c))); if (Q === x.me && x.card(c).t === 'U') hst(c, 'M02455', '중급열사', 3); } },
+  activated: x => { for (const Q of [x.me, x.foe]) { const c = hc(Q)[0]; if (!c) continue; const m = x.nlen(x.card(c)), at = x.card(c).at; c.lvOv = m; c.lvPerm = true; c.costOv = { a: at && at !== '무' && at !== '없음' ? { [at]: m } : {}, t: m }; if (x.card(c).t === 'U') x.setHandUp(c, 0);   /* 모두 자기 속성 소울이 됨(원작) */ if (Q === x.me && x.card(c).t === 'U') hst(c, 'M02455', '중급열사', 3); } },
   statuses: { 중급열사: { on: x => summerMid(x) } },
 };
 // 중급열사: 유소울(없으면 무소울) 1 제거, 유지비 +1, DP -1

@@ -128,8 +128,8 @@ FIX.M03436 = x => { if (x.magics(x.me).length) return; const F = () => x.me.fiel
 FIX.M03438 = x => { const re = x.me.grave.filter(c => c !== x.src && x.card(c).n === '소울플레이팅').length; if (re >= 3) x.give(x.me, '리빙하트');
   const lv = c => c.lvOv ?? x.card(c).lv ?? 0, id = x.idOf('리빙소드', 'U');
   for (const c of x.me.hand.filter(c => c && x.card(c).t === 'I')) { const n = x.nlen(x.card(c)), heart = x.card(c).n === '리빙하트', h = x.cardAt(id, lv(c));
-    const u = { id, k: x.S.uid++, made: true, lvOv: h.lvOv ?? lv(c), lvPerm: true, costOv: h.costOv };
-    const add = (s, d) => (u.hm ||= []).push({ s, d, perm: true }); add('ap', n + (heart ? 2 : 0)); add('hp', n + (heart ? 2 : 0)); if (heart) add('dp', 1); x.me.hand[x.me.hand.indexOf(c)] = u; } };
+    const u = { id, k: x.S.uid++, made: true, lvOv: h.lvOv ?? lv(c), lvPerm: true, costOv: c.costOv || x.card(c).cost }, k = u.costOv; x.setHandUp(u, Math.max(0, k.t - Object.values(k.a || {}).reduce((p, q) => p + q, 0)));   // 소환 소울은 아이템 것 그대로, 공·체는 이름 수(원작)
+    u.hset = { ap: n + (heart ? 2 : 0), hp: n + (heart ? 2 : 0), ...(heart && { dp: 1 }) }; x.me.hand[x.me.hand.indexOf(c)] = u; } };
 // M03440: "파괴 후" — 파괴에 실패하면(★ 등) 장착하지 않음
 FIX.M03440 = x => { if (!x.A.length || ![...x.me.hand.filter(Boolean).map(c => x.card(c)), ...x.A.map(x.d)].every(d => ['브로커', '콜렉터'].includes(d.aff))) return;
   const t = x.B.slice().sort((p, q) => x.st(q, 'hp') - x.st(p, 'hp'))[0]; if (!t) return; const n = x.up(t); x.kill([t]); if (x.live(t)) return;

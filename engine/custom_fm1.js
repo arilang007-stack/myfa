@@ -17,7 +17,7 @@ export default {
   // 핸드 DP 감소에 '영구'가 없음 → 필드에 올린 턴까지
   M00287: x => { x.add(x.B, { dp: -x.A.length }); const n = hu(x, x.me).length; if (n) for (const c of hu(x, x.foe)) addHm(c, { s: 'dp', d: -n }); },
   // HP=1도 '영구'가 아님
-  M00309: x => { const u = x.B[0]; if (!u || x.handEmpty(x.foe) < 1) return; const c = u.card, id = x.idOf('퓨리울프', 'U'); x.morphTo(u, id); const n = x.foe.field[u.slot]; if (!n || n === u) return; n.acted = true; addHm(c, { s: 'hp', set: 1 }); x.addHand(x.foe, c); },
+  M00309: x => { const u = x.B[0]; if (!u || x.handEmpty(x.foe) < 1) return; const c = u.card, id = x.idOf('퓨리울프', 'U'); x.morphTo(u, id); const n = x.foe.field[u.slot]; if (!n || n === u) return; n.acted = true; if (x.addHand(x.foe, c)) addHm(c, { s: 'hp', set: 1 - (c.gear ? x.gearStats(c.gear).hp : 0) }); },
   // 아군1이 적 빈 필드로 실제 이동해야 함. 이동 못 하면 감소 없음
   M00313: x => { const a = x.A[0], j = x.foe.field.findIndex(v => !v); if (!a || j < 0) return; const n = x.st(a, 'ap'); x.me.field[a.slot] = null; x.foe.field[j] = a; a.owner = x.foe.i; a.slot = j; x.toHand([]); x.hp(x.B, Math.ceil(n / 2)); },
   // 핸드에 장착된 아이템(gear)을 가진 유닛도 모래언덕
@@ -33,7 +33,7 @@ export default {
   // 지형은 0레벨, 핸드의 일시 레벨 변경은 세지 않음(영구 레벨 기준)
   M00623: x => { let n = 0; x.me.hand.forEach((c, i) => { if (!c) return; const d = x.card(c), lv = d.t === 'L' ? 0 : c.lvPerm ? c.lvOv : (d.lv ?? 0); if (lv === i + 1) n++; }); if (x.attacking()) x.hp(x.B, Math.ceil(n * 1.5)); else if (x.pureSoul('암흑') && n) x.addT(x.A, { dp: n, hp: n }, 'n_turns:1'); },
   // 핸드 레벨 감소는 '영구'가 아님(lvPerm을 새로 붙이지 않음)
-  M00661: x => { const down = c => { const lv = c.lvOv ?? x.card(c).lv ?? 0; if (lv <= 0) return; const k = c.costOv || x.card(c).cost || { a: {}, t: lv }, a = { ...k.a }, key = Object.keys(a).find(n => a[n] > 0); if (key) a[key]--; c.costOv = { a, t: Math.max(0, k.t - 1) }; c.lvOv = lv - 1; };
+  M00661: x => { const down = c => { const lv = c.lvOv ?? x.card(c).lv ?? 0; if (lv <= 0) return; const k = c.costOv || x.card(c).cost || { a: {}, t: lv }, a = { ...k.a }, key = Object.keys(a).find(n => a[n] > 0); if (key) a[key]--; const un = x.card(c).t === 'U', up = un ? x.handUp(c) : 0, sm = Object.values(k.a || {}).reduce((p, q) => p + q, 0); c.costOv = { a, t: Math.max(0, k.t - 1) }; c.lvOv = lv - 1; if (un) x.setHandUp(c, sm > 0 || lv - up > 0 ? up : up - 1); };
     const green = x.pureSoul('숲'); for (const c of hc(x.me)) if (x.card(c).t !== 'L') down(c);
     const c = hc(x.me)[1]; if (green && c && x.card(c).t !== 'L' && x.card(c).at === '숲') { turnCard(c, x.src?.id); x.me.nextSoul.a.숲 = (x.me.nextSoul.a.숲 || 0) + 1; x.me.nextSoul.t += 1; } },
   // 핸드 AP=★0/HP=1은 필드에 올린 턴까지(engine.patch: handTurn)

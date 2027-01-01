@@ -38,12 +38,11 @@ const abilityShift = {
 };
 // 공격이용: 적 AP를 자신 AP 절반(올림)만큼 낮추고 실제 감소분만 흡수
 const absorbAp = x => { const o = x.other; if (x.ap < 1 || !o) return; const n = Math.ceil(x.st(x.self, 'ap') / 2), before = x.st(o, 'ap'); x.add([o], { ap: -n }); const d = before - x.st(o, 'ap'); if (d > 0) x.add([x.self], { ap: d }); };
-const honor = to => x => {
+const honor = to => x => {                                    // 핸드 첫 유닛의 이름만 바꾸고(카드는 그대로), 그 이름의 핸드 유닛 전체 AP/HP +1(원작)
   if (x.stName !== '명예의부름') return false;
   if (x.d(x.self).n !== x.S.cards[x.state.src].n) return;
-  const h = x.me.hand.find(h => h && x.card(h).t === 'U'), id = x.idOf(to, 'U');
-  if (h && id) { h.id = id; h.made = true; delete h.costOv; delete h.lvOv; }
-  for (const c of x.me.hand.filter(Boolean)) if (x.card(c).t === 'U' && x.card(c).n === to) c.hm = [...(c.hm || []), ...['ap', 'hp'].map(s => ({ s, d: 1, perm: true }))];
+  const L = x.me.hand.filter(h => h && x.card(h).t === 'U'); if (L[0]) L[0].nameOv = to;
+  for (const c of L) if ((c.nameOv || x.card(c).n) === to) c.hm = [...(c.hm || []), ...['ap', 'hp'].map(s => ({ s, d: 1, perm: true }))];
 };
 // 문명의발전(에피소드 4~6): 핸드의 EP4~6 카드만 레벨 감소 + 에피소드 오라(자신 제외, 1~4)
 const EP46 = [['I', 317, 477], ['M', 271, 629], ['U', 548, 1336], ['U', 5564, 5570]];

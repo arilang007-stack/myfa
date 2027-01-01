@@ -451,6 +451,39 @@ export function productionKinds(S, P) {
   return colors.size || Number(neutral);
 }
 
+// 핸드 유닛도 유지비 = 무소울: 소환 소울(costOv)이 바뀌면 유지비(hup)를 남은 무소울에 맞춘다(1-1 원작 확인). 효과가 hup을 직접 바꾼 경우는 그대로 둔다
+// 무속성이나 반반 구슬처럼 인쇄된 유지비가 '총 소울 - 유소울'과 다른 카드는 그 차이(NCS)를 유지하고, 유소울이 모두 NCS로 바뀌어도 유지비는 그대로
+export function settleHandCard(S, h) {
+  const d = h && S.cards[h.id]; if (d?.t !== 'U' || h.episodeBack) return;
+  const k = h.costOv, sg = k ? h.id + '/' + k.t + '/' + Object.entries(k.a || {}).map(e => e.join('')).sort().join() : '';
+  if (sg === (h.csSig || '')) { h.csSig !== undefined && (h.csHup = h.hup || 0); return; }
+  const sum = a => Object.values(a || {}).reduce((n, v) => n + v, 0), up0 = d.up || 0;
+  if ((h.hup || 0) === (h.csHup || 0)) {
+    if (!k) { if (h.csBase) h.hup = h.csBase; else delete h.hup; }
+    else {
+      h.csBase ??= h.hup || 0;
+      const t0 = d.cost?.t ?? d.lv ?? 0, c0 = sum(d.cost?.a), c = sum(k.a), off = up0 - (t0 - c0), ncs = c0 && !Object.keys(k.a || {}).length, up = c >= k.t ? 0 : Math.max(0, k.t - (ncs ? c0 : c) + (ncs || c0 === c || off < 0 ? off : 0));   // 빈 a = 유소울이 NCS로 바뀜, 0으로 남은 칸 = 유소울이 줄어듦
+      if (up !== up0) h.hup = up - up0; else delete h.hup;
+    }
+  }
+  h.csSig = sg; h.csHup = h.hup || 0;
+}
+// 효과가 유지비를 직접 정한 핸드 유닛(다음 맞춤에서 다시 계산하지 않게 표시)
+export function setHandUp(S, h, n) { const d = S.cards[h.id]; if (d?.t !== 'U') return; h.csBase ??= h.hup || 0; h.hup = n - (d.up || 0); const k = h.costOv; h.csSig = k ? h.id + '/' + k.t + '/' + Object.entries(k.a || {}).map(e => e.join('')).sort().join() : ''; h.csHup = h.hup; }
+const gearStats = (S, id) => { const o = { ap: 0, dp: 0, hp: 0 }; for (const r of S.effects?.[id] || []) if (r[0] === 'passive' && !r[1] && r[2] === 'equipped_unit' && r[3] === 'modify_stats') for (const m of String(r[4]).matchAll(/(ap|dp|hp)=([+-]\d+)/g)) o[m[1]] += +m[2]; return o; };
+// 필드에서 산 채로 핸드에 들어간 유닛은 그때의 능력치·아이템·상태를 그대로 지닌다(1-1 원작 확인: 유닛 객체가 통째로 옮겨 감). 실제 기록은 game.js의 carryToHand
+export const handCarry = { run: null };
+function carryHands(S, m) {
+  if (!m || !handCarry.run) return;
+  for (const [u] of m) {
+    if (u.dead || S.players.some(P => P.field.includes(u))) continue;
+    const Q = S.players.find(P => P.hand.includes(u.card)); if (!Q || m.zones?.some(z => z[0].some(o => o && o[0] === u.card))) continue;
+    carryOne(S, u);
+  }
+}
+export function carryOne(S, u) { if (!handCarry.run || u.carried || u.kind !== 'U') return; u.carried = true; handCarry.run(S, u, nowMark?.get(u)?.[4]); }
+const carryCard = (S, c) => { for (const [u] of nowMark || []) if (u.card === c && !u.dead && !S.players.some(P => P.field.includes(u))) return carryOne(S, u); };
+const settleHands = S => { for (const P of S.players) for (const h of P.hand) if (h && (h.costOv || h.csSig)) settleHandCard(S, h); };
 export const handUnitUpkeep = (S,h) => Math.max(0, (S.cards[h.id].up || 0) + (h.hup || 0) - (h.episodeBack ? h.episodeUp || 0 : 0));
 
 export function customApi(S, H, owner, dur, ctx = {}) {
@@ -557,16 +590,16 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 필드 카드를 뽑아 다른 편(또는 같은 편) 필드 at칸에 끼워 넣음. stun: true 행동불능 / false 행동가능 / 없으면 그대로
     moveTo: (u, P, at, stun) => { const Q = S.players[u.owner]; if (!live(u) || P !== Q && P.field.filter(Boolean).length >= P.field.length) return null; Q.field[u.slot] = null; compactSide(Q.field); const F = P.field; compactSide(F); const m = F.filter(Boolean).length, i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = u; u.slot = i; u.owner = P.i; if (stun != null) u.acted = stun; H.ev({ e: 'moved', p: P.i, slot: i, id: u.card.id }); synergy(S, null); return u; },
     // 필드 유닛을 어느 편 핸드로(빈칸 필요, 아이템은 소각장)
-    handTo: (u, P, front) => { if (!live(u) || handFull(P)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (S.casting) compactSide(Q.field); if (u.item) Q.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); synergy(S, null); return u.card; },
+    handTo: (u, P, front) => { if (!live(u) || handFull(P)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (S.casting) compactSide(Q.field); if (u.item) Q.grave.push(u.item); handAdd(P, u.card); carryOne(S, u); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); synergy(S, null); return u.card; },
     // 무속성 소울 수(무소울+NCS) = 레벨 - 유소울
     blank: u => Math.max(0, u.lv - soulsOf(c, u).a + dualBead(S, u)), colors: u => ({ ...fieldSoulBase(S, u).a }), colorsRaw: u => ({ ...fieldSoulRaw(S, u).a }),
     // 필드 유닛과 핸드 카드 맞바꾸기(제자리), 두 유닛의 자리 맞바꾸기
-    tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = u.card; const v = H.summon(Q, h.id, at, { card: h }); if (u.item) Q.grave.push(u.item); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
+    tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = u.card; const v = H.summon(Q, h.id, at, { card: h }); if (u.item) Q.grave.push(u.item); carryOne(S, u); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
     tradeField: (a, b) => { if (!live(a) || !live(b)) return; const [i, j, P, Q] = [a.slot, b.slot, a.owner, b.owner]; S.players[P].field[i] = b; S.players[Q].field[j] = a; a.slot = j; b.slot = i; a.owner = Q; b.owner = P; H.ev({ e: 'moved', p: P, slot: i, id: b.card.id }); synergy(S, null); },
     // 필드에서 뽑기(어디로 갈지는 부른 쪽이 정함)
     pull: u => { if (!live(u)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (u.item) Q.grave.push(u.item); compactSide(Q.field); synergy(S, null); return u.card; },
     // 핸드에서 꺼내기
-    takeHand: (P, h) => { handRemove(P, h); return h; }, hands: P => handCards(P), hd: h => cdOf({ S }, h),
+    takeHand: (P, h) => { handRemove(P, h); return h; }, setHandUp: (h, n) => setHandUp(S, h, n), hands: P => handCards(P), hd: h => cdOf({ S }, h),
     heroAll: n => heroPoint(S, H, owner, `hero=아군 보유한 모든 히어로 능력 카운터;count=+${n}`, ctx.src, ''),
     // 발동 중인 마법 자신도 '아군 필드 카드'로 셈(12-24 사용자): 필드에서 빠진 상태면 1
     selfOut: () => ctx.sourceCard && !me.field.some(v => v?.card === ctx.sourceCard) ? 1 : 0,
@@ -579,7 +612,11 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 레벨을 바꾼 카드(오르면 무소울 비용 증가, 내리면 무소울부터 감소). ncs = 속성 요구 없음
     cardAt: (id, lv, ncs) => { const cd = S.cards[id], c0 = cd.cost || { a: {}, t: cd.lv || 0 }, cost = ncs ? { a: {}, t: c0.t } : { a: { ...c0.a }, t: c0.t }; let d = lv - (cd.lv || 0); cost.t += Math.max(0, d); for (; d < 0; d++) { const n = Object.values(cost.a).reduce((x, y) => x + y, 0); if (cost.t > n) cost.t--; else { const k = Object.keys(cost.a).find(x => cost.a[x] > 0); if (!k) break; cost.a[k]--; cost.t--; } } const h = { id, k: S.uid++, made: true }; if (ncs || lv !== cd.lv) Object.assign(h, { lvOv: lv, lvPerm: true, costOv: cost }); return h; },
     setHand: (P, i, card) => { handNorm(P); P.hand[i] = card; H.ev({ e: 'toHand', p: P.i, id: card.id }); },
-    addHand: (P, card) => { if (handFull(P)) return false; handAdd(P, card); H.ev({ e: 'toHand', p: P.i, id: card.id }); return true; },
+    carry: u => carryOne(S, u), carryTo: (u, card) => { const c0 = u.card; u.card = card; u.carried = false; carryOne(S, u); u.card = c0; },
+    // 핸드로 온 유닛 카드의 아이템을 뺌. 'keep' = 아이템이 준 능력치는 남음, 그 밖은 그 턴만 바뀐 능력치까지 없어짐
+    ungear: (c, mode, P) => { const g = c.gear; if (g) { delete c.gear; delete c.gearPlus; P?.grave.push({ id: g, k: S.uid++ }); if (mode === 'keep') { const o = gearStats(S, g); c.hm = [...(c.hm || []), ...Object.keys(o).filter(k => o[k]).map(k => ({ s: k, d: o[k] }))]; } } if (mode !== 'keep' && c.hm) c.hm = c.hm.filter(m => m.perm); },
+    gearStats: id => gearStats(S, id),
+    addHand: (P, card) => { if (handFull(P)) return false; handAdd(P, card); carryCard(S, card); H.ev({ e: 'toHand', p: P.i, id: card.id }); return true; },
     graveN: (P, f) => P.grave.filter(c => f(S.cards[c.id], c)).length,
     burn: (P, f, n) => { let k = 0; const v = ctx.self, own = v?.card && v.owner === P.i && P.field[v.slot] !== v ? [v.card, v.fell] : [];   // 파괴되면서 쓰는 기술은 자신과 자기 아이템을 소각장 카드로 보지 않음(원작)
       for (let i = P.grave.length - 1; i >= 0 && k < n; i--) if (!own.includes(P.grave[i]) && f(S.cards[P.grave[i].id], P.grave[i])) { P.grave.splice(i, 1); k++; } return k; },   // 소각장에서 완전 제거
@@ -615,7 +652,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     grantOwn: (L, name, atk = true, left = 1) => { for (const u of L) if (live(u) && u.kind === 'U') { u.gsk = { name, rows: [], atk, left, src: null, from: ctx.src }; if (atk) u.sealed = false; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: left === Infinity ? -1 : left }); } },
     addOwn: (L, name) => { for (const u of L) if (live(u) && u.kind === 'U' && !u.xsk?.some(s => s.name === name && s.from === ctx.src)) { u.xsk = [...(u.xsk || []), { name, from: ctx.src }]; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: -1 }); } },
     stripItems: L => { for (const u of L) if (u.item && !handFull(foe)) { handAdd(foe, u.item); H.ev({ e: 'toHand', p: foe.i, id: u.item.id }); unwear(u); synergy(S, null); } },
-    toHand: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u) || handFull(P)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); } synergy(S, null); },
+    toHand: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u) || handFull(P)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); handAdd(P, u.card); carryOne(S, u); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); } synergy(S, null); },
     toDeck: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); P.deck.unshift(u.card); H.ev({ e: 'toDeck', p: P.i, id: u.card.id }); } synergy(S, null); },
     toBack: L => { for (const u of L) { const F = S.players[u.owner].field; if (!live(u)) continue; const last = F.findLastIndex(Boolean); if (u.slot === last) continue; F[u.slot] = null; if (last + 1 < F.length) { F[last + 1] = u; u.slot = last + 1; } else { for (let i = u.slot; i < F.length - 1; i++) { F[i] = F[i + 1]; if (F[i]) F[i].slot = i; } F[F.length - 1] = u; u.slot = F.length - 1; } } synergy(S, null); },
     afterAttack: fn => H.afterAttack ? H.afterAttack(fn) : fn(),
@@ -776,11 +813,12 @@ function itemSkills(S, me, rows) {
   }
   return { rows, list };
 }
-export function runEffects(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; try { return runEffects0(S, ...a); } finally { if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }
+export function runEffects(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; try { return runEffects0(S, ...a); } finally { if (!--S.fxDepth) { settleSwaps(S); carryHands(S, q); settleZones(S, q); settleUpkeep(S, q); settleHands(S); } } }
 // 원작에서는 유지비와 무소울(빈 구슬)이 같은 값 하나이고, 레벨 = 유소울 + 무소울(12-25 원작 확인).
 // 효과가 끝났을 때 유지비만 바뀌었으면 레벨도, 레벨만 바뀌었으면 유지비도 같이 바꾼다. NCS 유닛의 무소울은 유지비가 아님
 const paintOf = (S, u) => Object.values(fieldSoulRaw(S, u).a).reduce((a, b) => a + b, 0);
-function upkeepMark(S) { if (S.fxDepth) return null; const m = new Map(); for (const P of S.players) for (const u of P.field) if (u && u.kind === 'U') m.set(u, [upkeepOf(S, u), u.lv, paintOf(S, u), u.soulOv]); m.skills = /^[ME]/.test(S.castM?.card.id || '') && !SKILL_ADD.has(S.castM.card.id) ? skillMark(S.players.flatMap(P => P.field)) : null; m.zones = S.players.map(P => [P.hand, P.back].map(Z => [...Z].map(c => c && [c, c.id]))); return m; }
+let nowMark = null;
+function upkeepMark(S) { if (S.fxDepth) return null; const m = nowMark = new Map(); for (const P of S.players) for (const u of P.field) if (u && u.kind === 'U') { const c = u.card; delete u.carried; m.set(u, [upkeepOf(S, u), u.lv, paintOf(S, u), u.soulOv, { hm: new Set(c.hm || []), lvOv: c.lvOv, costOv: c.costOv, hadd: c.hadd }]); } m.skills = /^[ME]/.test(S.castM?.card.id || '') && !SKILL_ADD.has(S.castM.card.id) ? skillMark(S.players.flatMap(P => P.field)) : null; m.zones = S.players.map(P => [P.hand, P.back].map(Z => [...Z].map(c => c && [c, c.id]))); return m; }
 // 교체로 밀려난 핸드·지형 카드도 소각장으로 감(12-25 원작 확인): 같은 칸의 카드가 다른 카드로 바뀌었는데 원래 카드가 아무 데도 없으면 소각장에 넣음
 // '부여'는 두 기술 칸을 다 바꿈: 새로 받은 기술에 solo 표시(반대쪽 기술은 일반이 됨)
 const skillMark = L => new Map(L.filter(u => u?.kind === 'U').map(u => [u, [u.gsk, new Set(u.xsk || [])]]));
@@ -2382,7 +2420,7 @@ export function midSkill(S, H, me, foe, fx, hit) {
 }
 // me의 기술 중 phase에 해당하는 행 실행 (phase null = 전부, on_kill용). fx = 이번 한 번의 공격 정보
 const dyingFull = (S, P) => S.dying && S.players[S.dying.owner] === P && P.field.filter(u => u && u !== S.dying).length >= S.opt.slots - 1;
-export function runSkills(S, ...a) { const q = upkeepMark(S), m = S.effects && skillMark(S.players.flatMap(P => P.field)); S.fxDepth = (S.fxDepth || 0) + 1; const dy = S.dying; try { return runSkills0(S, ...a); } finally { S.dying = dy; if (!dy) delete S.dying; soloSkills(m); if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }
+export function runSkills(S, ...a) { const q = upkeepMark(S), m = S.effects && skillMark(S.players.flatMap(P => P.field)); S.fxDepth = (S.fxDepth || 0) + 1; const dy = S.dying; try { return runSkills0(S, ...a); } finally { S.dying = dy; if (!dy) delete S.dying; soloSkills(m); if (!--S.fxDepth) { settleSwaps(S); carryHands(S, q); settleZones(S, q); settleUpkeep(S, q); settleHands(S); } } }
 function runSkills0(S, H, me, foe, triggers, phase, fx) {
   if (fx?.slots) fx.foeSlot = me === fx.striker ? fx.slots.def : fx.slots.atk;   // '다음 적 유닛'은 맞선 상대 바로 뒤부터: 막는 쪽 기술이면 공격한 유닛의 뒤(원작)
   initCards(S.cards,S.effects);
@@ -3714,7 +3752,7 @@ export function shadowOpen(S, u, k) {
   return true;
 }
 // 섀도우 실행: 그 섀도우의 행만, 자신 = 섀도우를 가진 유닛
-export function useShadow(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; const sr = S.shadowRun; S.shadowRun = { u: a[1], slot: a[1].slot, made: 0 }; try { return useShadow0(S, ...a); } finally { S.shadowRun = sr; if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }   // 유지비·레벨, 교체된 카드 뒷정리(마법과 같음)
+export function useShadow(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; const sr = S.shadowRun; S.shadowRun = { u: a[1], slot: a[1].slot, made: 0 }; try { return useShadow0(S, ...a); } finally { S.shadowRun = sr; if (!--S.fxDepth) { settleSwaps(S); carryHands(S, q); settleZones(S, q); settleUpkeep(S, q); settleHands(S); } } }   // 유지비·레벨, 교체된 카드 뒷정리(마법과 같음)
 function useShadow0(S, H, u, k) {
   const sh = shadowsOf(S, u)[k];
   u.shUse = u.shUse || {}; u.shUse[k] = (u.shUse[k] || 0) + 1;
@@ -3762,7 +3800,7 @@ export function heroPoint(S, H, owner, value, cardId, cond) {
   h.c = Math.max(0, h.c + a.n);
   H.ev({ e: 'heroPoint', p: owner, name, c: h.c });
 }
-export function useHero(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; try { return useHero0(S, ...a); } finally { if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }   // 유지비·레벨, 교체된 카드 뒷정리(마법과 같음)
+export function useHero(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; try { return useHero0(S, ...a); } finally { if (!--S.fxDepth) { settleSwaps(S); carryHands(S, q); settleZones(S, q); settleUpkeep(S, q); settleHands(S); } } }   // 유지비·레벨, 교체된 카드 뒷정리(마법과 같음)
 function useHero0(S, H, owner, k) {
   const h = S.players[owner].hero[k];
   h.c = 0;                                                         // 쓰면 카운터 0(12-18 확정)
@@ -3872,7 +3910,7 @@ const upOf = (c, u) => upkeepOf(c.S,u);
 // 반반 구슬(한 칸에 두 속성)이 있는 유닛은 유소울 수가 구슬 수보다 하나 많음 → 무소울을 셀 때 되돌림(원작)
 function dualBead(S,u){const d=S.cards[u.card.id],k=d.cost;return !k||u.soulOv||u.ncs||u.card.costOv?0:Math.max(0,Object.values(k.a||{}).reduce((a,b)=>a+b,0)+(d.up||0)-(k.t||0));}
 // '없음' 칸 = 무속성 유닛에 붙은 NCS. 유지비를 맞출 때만 쓰고(raw), 카드 효과가 셀 때는 색 있는 소울이 아님
-const fieldSoulRaw=(S,u)=>{
+export const fieldSoulRaw=(S,u)=>{
   const d=S.cards[u.card.id],k=u.soulOv||(u.ncs?{a:{},t:d.cost?.t||0}:u.card.costOv||d.cost)||{a:{},t:0};
   return {a:{...k.a},t:k.t+(u.neutralAdd||0)};
 };
@@ -6413,7 +6451,7 @@ const HAND_DUR = /^(hand_then_1turn|instant|n_turns:\d+|permanent|persistent|thi
 const HAND_KILL = /^(|target=아군 핸드 아이템 카드1|count=1|count=1;target=아군 핸드 카드|target=아군 핸드 카드1|핸드 카드1 소각|적 핸드 카드 1 소각|아군 핸드 유닛1 파괴|소각|count=1;from=hand)$/;
 function lvArg(v) {
   let m;
-  if ((m = v.match(/^level=([+\-])(\d+)(?:;filter=무소울부터, 최소 (\d+)레벨)?$/))) return { d: (m[1] === '-' ? -1 : 1) * +m[2], min: m[3] != null ? +m[3] : 1 };
+  if ((m = v.match(/^level=([+\-])(\d+)(?:;filter=무소울부터, 최소 (\d+)레벨)?$/))) return { d: (m[1] === '-' ? -1 : 1) * +m[2], min: m[3] != null ? +m[3] : 1, attr: m[1] === '+' };   // 레벨 증가 = 자기 속성 유소울(1-1 원작 확인)
   if ((m = v.match(/^레벨-(\d+); 최소(\d+)$/))) return { d: -+m[1], min: +m[2] };
   if ((m = v.match(/^level=\+(\d+);soul_type=유소울$/))) return { d: +m[1], min: 1, attr: true };
   return null;
