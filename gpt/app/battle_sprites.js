@@ -24,6 +24,13 @@ export function validFrames(sheet){
   return (sheet.frames||[]).filter(f=>Array.isArray(f)&&f.length===6&&f.every(Number.isFinite)&&
     f[2]>=0&&f[3]>=0&&f[4]>f[2]&&f[5]>f[3]&&f[4]<=sheet.w&&f[5]<=sheet.h);
 }
+// The supplied destruction sheet starts with four card-back turning frames;
+ // the actual crack/explosion begins at the fifth. Do not draw the turning card
+ // over the live face (nor replay an extra shrink/turn).
+export function spriteFrames(name,sheet){
+  const frames=validFrames(sheet);
+  return name==='destroy'&&frames.length>=16?frames.slice(4):frames;
+}
 let atlas,readyAtlas;
 const images=new Map(),readyImages=new Map();
 function metadata(){
@@ -52,7 +59,8 @@ export async function playSprite(layer,frame,duration){
   if(!name||typeof Image==='undefined'||typeof requestAnimationFrame==='undefined'||
     globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
   const started=performance.now();
-  const impact=['hit','direct','spell-impact'].includes(frame.kind);
+  const destroying=frame.fx?.type==='destroy';
+  const impact=destroying||['hit','direct','spell-impact'].includes(frame.kind);
   let a,img;
   if(impact){
     // Contact is time-critical: never wait for a late network request. Use a
@@ -65,7 +73,7 @@ export async function playSprite(layer,frame,duration){
       if(!ready(name,img))return;
     }
   }else [a,img]=await Promise.all([metadata(),image(name)]);
-  const sheet=a?.[name],frames=validFrames(sheet);
+  const sheet=a?.[name],frames=spriteFrames(name,sheet);
   if(!img||!frames.length||!layer.isConnected||img.naturalWidth!==sheet.w||img.naturalHeight!==sheet.h)return;
   const canvas=document.createElement('canvas'),ctx=canvas.getContext?.('2d');
   if(!ctx)return;
@@ -82,7 +90,7 @@ export async function playSprite(layer,frame,duration){
     const [,,x,y,r,b]=f,w=r-x,h=b-y;
     ctx.clearRect(0,0,width,height);ctx.drawImage(img,x,y,w,h,(width-w)/2,(height-h)/2,w,h);
     if(!canvas.isConnected){layer.append(canvas);layer.dataset.spriteActive='1';
-      if(frame.kind==='spell-impact'&&canvas.animate)clock=canvas.animate([{opacity:1},{opacity:1}],{duration:life,fill:'both'});
+      if((destroying||frame.kind==='spell-impact')&&canvas.animate)clock=canvas.animate([{opacity:1},{opacity:1}],{duration:life,fill:'both'});
     }
     requestAnimationFrame(draw);
   }
