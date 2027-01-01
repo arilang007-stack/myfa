@@ -1,4 +1,4 @@
-import { describeState, statePopupPosition } from './state_info.js?v=20261231-statewords101';
+import { describeState, statePopupPosition } from './state_info.js?v=20270101-statusblink128';
 import { describeShadows, shadowCostLabel, shadowAvailability } from './shadow_info.js?v=20261231-shadowinfo104';
 import { blendSouls } from './soul_art.js?v=20270101-detail124';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
@@ -9,7 +9,7 @@ import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engin
 import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
-import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20261231-item107';
+import { unitDisplay, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-statusblink128';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-spellresult127';
 import { appActions, appAIAction } from './placement.js';
 import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270101-ux126';
@@ -133,9 +133,10 @@ archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
 }
-const localHands=new WeakMap(), replayViews=new WeakMap(), publicHandCounts=new WeakMap();
+const localHands=new WeakMap(), replayViews=new WeakMap(), replayStatusViews=new WeakMap(), publicHandCounts=new WeakMap();
 function rememberHand(board,hand){
   localHands.set(board,hand);
+  captureStatusViews(S,board,replayStatusViews);
   publicHandCounts.set(board,S.players[1].hand.filter(Boolean).length);
   for(const c of hand)if(c)replayViews.set(c,localHandUnitDisplay(S,c));
 }
@@ -371,6 +372,15 @@ function costFace(c,cls,marks=liveSoulMarks(S,c),note=''){
   if(note)put(frame,mk('span','unit-changes',note));
   return frame;
 }
+// Keep the same slow on/off phase when cards are re-rendered during combat.
+function markStatusExpiry(mark,states){
+  const last=states.some(s=>s.left===1);
+  mark.dataset.last=String(last);
+  if(last){
+    const now=globalThis.document?.timeline?.currentTime??globalThis.performance?.now?.()??0;
+    mark.style?.setProperty('--status-blink-delay',-(now%1400)+'ms');
+  }
+}
 function overlayFace(c,view,cls='art') {
   const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
   const art=img(view.artId||c.id,cls);
@@ -393,7 +403,7 @@ function overlayFace(c,view,cls='art') {
   for(const [i,state] of (view.statuses||[]).entries()){
     const b=mk('span','unit-badge state');
     const label=state.name+(state.left!=null?' · 남은 '+state.left+'턴':'');
-    b.dataset.stateIndex=String(i);b.dataset.last=String(state.left===1);
+    b.dataset.stateIndex=String(i);markStatusExpiry(b,[state]);
     b.setAttribute('title',label);b.setAttribute('aria-label',label);
     const icon=statusArt(state.name);
     if(icon){b.dataset.icon='true';put(b,icon);}
@@ -405,7 +415,9 @@ function overlayFace(c,view,cls='art') {
     const all=view.statuses||[];
     if(all.length>2&&(cls==='art'||cls==='replay-art')){
       // Keep the miniature card legible; the inspector lists every state.
-      badges.replaceChildren(...Array.from(badges.children).slice(0,1),mk('span','unit-badge state-more','외 '+(all.length-1)+'개'));
+      const more=mk('span','unit-badge state-more','외 '+(all.length-1)+'개');
+      more.dataset.stateIndex='-1';markStatusExpiry(more,all.slice(1));
+      badges.replaceChildren(...Array.from(badges.children).slice(0,1),more);
     }
     frame.dataset.stateCount=String(all.length);put(frame,badges);
   }
@@ -812,7 +824,7 @@ function simpleFace(c,view,marks,note='',replay=false){
         const more=all.length>5&&i===4;
         const icon=more?null:statusArt(st.name);
         const mark=mk('span','frame-state',more?'+'+(all.length-4):icon?undefined:Array.from(st.name).slice(0,2).join(''));
-        mark.dataset.stateIndex=String(more?-1:i);mark.dataset.last=String(more?all.slice(4).some(v=>v.left===1):st.left===1);
+        mark.dataset.stateIndex=String(more?-1:i);markStatusExpiry(mark,more?all.slice(4):[st]);
         mark.title=more?'상태 '+(all.length-4)+'개 더 보기':label;
         mark.setAttribute('aria-label',mark.title);
         if(icon){mark.dataset.icon='true';put(mark,icon);}
@@ -1560,7 +1572,8 @@ function showReplayBoard(board){
         tile.dataset.zone='field';tile.dataset.index=j;tile.dataset.player=P.p;
         if(u){
           tile.dataset.publicCard=u.id;tile.dataset.publicKey=String(u.key);tile.dataset.cardType=S.cards[u.id]?.t||'';tagUXCard(tile,P.p,{id:u.id,k:u.key},'field',j);
-          put(tile,cardPresentation==='simple'?simpleFace({id:u.id},u.view,u.view?.souls??u.souls,'',true):u.view?overlayFace({id:u.id},u.view):costFace({id:u.id},'art',u.souls));
+          const view=replayStatusViews.get(u.view)||u.view;
+          put(tile,cardPresentation==='simple'?simpleFace({id:u.id},view,view?.souls??u.souls,'',true):view?overlayFace({id:u.id},view):costFace({id:u.id},'art',u.souls));
           attachRareFoil(tile,u.id,u.key,{p:P.p,zone:'field',i:j});
         }else put(tile,mk('span','',j+1));
         put(cell,tile);
@@ -1636,7 +1649,7 @@ function replayCard(v,snapshot,marks){
   const card=mk('div','replay-card');card.dataset.player=v.p;card.dataset.action=v.action||'';
   put(card,mk('p','replay-seat',who(v.p)+(v.slot!=null?' · '+(v.slot+1)+'번':'')));
   if(v.id){
-    const view=snapshot||(v.stats?{stats:['ap','dp','hp'].map((key,i)=>{
+    const view=replayStatusViews.get(snapshot)||snapshot||(v.stats?{stats:['ap','dp','hp'].map((key,i)=>{
       const delta=v.previous?.[i]!=null?v.stats[i]-v.previous[i]:0;
       return {key,value:v.stats[i],tone:delta>0?'up':delta<0?'down':'same',delta};
     }),statuses:[]}:null);
