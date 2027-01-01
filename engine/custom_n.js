@@ -1,3 +1,4 @@
+import { defSk } from './custom_o2.js';
 import { ATK as SK_ATK, DEF as SK_DEF, MID as SK_MID } from './skills_o.js';
 import { temporaryHandLevelChange } from './hand.js';
 // N조 유닛 직접 구현. x = effects.js customApi 도우미 (x.self 자신, x.other 전투 상대, x.ap 전투 시작 AP, x.fx 이번 공격)
@@ -84,6 +85,7 @@ const soulExplo = x => x.grant([...x.A, ...x.B].filter(u => u !== x.self && u.lv
 const DEF = ['on_defend', 'on_damaged', 'on_destroy'], ATK = ['on_attack', 'on_kill'];
 const stealDefense = x => {
   const o = foeU(x); if (!o || o.sealed) return;
+  if (o.noDef || !defSk(x, o)) return;   // 방어기술이 없는 유닛
   const g = o.gsk, own = x.S.effects[o.card.id] || [];
   const rows = (g && (g.both || !g.atk) ? g.rows : own).filter(r => DEF.includes(r[0]) && !(r[7] || '').includes('G'));
   const name = g && !g.atk ? g.name : (x.card(o.card).sk || '일반공격'); if (name === '일반공격') return;   // 방어기술이 없는 유닛

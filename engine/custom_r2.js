@@ -794,7 +794,7 @@ M.I01170 = { on_hit: x => {
 // 심해의홀: 장착시 유지비를 모두 유소울로 / 워터스플래쉬 + 기선제압
 const uncost = x => {
   const u = x.self, up = x.up(u); if (!up) return;
-  const k = soulOf(x, u), at = x.d(u).at, a = { ...k.a }; if (colorAt(at)) a[at] = (a[at] || 0) + up;
+  const k = soulOf(x, u), at = x.d(u).at, a = { ...k.a }; { const c = colorAt(at) ? at : '없음'; a[c] = (a[c] || 0) + up; }   // 무속성이면 NCS로(레벨은 그대로)
   u.soulOv = { a, t: k.t + up }; u.upd = (u.upd || 0) - up;
 };
 M.I01360 = {

@@ -5896,7 +5896,9 @@ function magicRun(S, H, owner, row, c, ctx) {
     const at=u.slot+1,end=F.findIndex((x,i)=>i>=at&&!x);
     if(end<0)return no;
     for(let i=end;i>at;i--){F[i]=F[i-1];if(F[i])F[i].slot=i;}
-    F[at]=null;H.summon(me,u.card.id,at,{});
+    F[at]=null;const nu=H.summon(me,u.card.id,at,{});
+    const T=nu&&nu.kind==='U'?nu:F[at];
+    if(T&&T!==u&&T.kind==='U'&&T.card.id===u.card.id)for(const e of u.st||[])if(!(T.st||[]).some(q=>q.name===e.name)){T.st=[...(T.st||[]),{...e}];for(const m of u.mods)if(m.src==='st'&&(m.st===e.name||m.st==null))T.mods.push({...m});}   // 복사본은 걸려 있던 상태까지 그대로(원작)
     return {ok:true,n:1,killed:0};
   }
   if(doubleChain(row)){

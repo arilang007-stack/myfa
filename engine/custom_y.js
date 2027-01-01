@@ -1,3 +1,4 @@
+import { defSk } from './custom_o2.js';
 import { temporaryHandDiscount } from './hand.js';
 // Y조: 남은 유닛. 형식은 engine/custom_u.js 와 같음(x = effects.js unitCustom 도우미). import 없음.
 const P = {};
@@ -150,7 +151,7 @@ const linkDie = x => {
 };
 reg('07650 07652 07654 07656', {
   on_destroy: connect, on_defend: noop,
-  on_status_end: x => { if (x.stName !== '랜드커넥트') return false; x.addOwn(x.A.filter(u => u !== x.self && !hasDef(x, u)), '랜드커넥션'); },
+  on_status_end: x => { if (x.stName !== '랜드커넥트') return false; x.addOwn(x.A.filter(u => u !== x.self && (u.noDef || !defSk(x, u))), '랜드커넥션'); },
   skills: { 랜드커넥션: { on_defend: linkDef, on_destroy: linkDie } },
 });
 

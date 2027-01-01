@@ -535,7 +535,7 @@ ATK.환상봉인 = always(k => { if (k.foe.st?.length) { k.t.ap = ['=', 0]; k.t.
 ATK.쉐이킹 = always(k => { const e = 2 * k.x.S.opt.slots - [k.P, k.Q].reduce((n, P) => n + P.field.filter(Boolean).length, 0); for (const u of k.B) if (u !== k.foe) hurt(k, u, e, 'dp'); });
 ATK.환상훔치기 = always(k => { const s = k.foe.st?.[0]; if (!s) return; k.foe.st = k.foe.st.slice(1);
   k.x.S.log.push({ e: 'statusGone', p: k.foe.owner, slot: k.foe.slot, name: s.name, why: 'remove' });
-  const n = k.x.mu(k.P); if (n > 0) k.x.statusQuiet(k.me, s.name, n); });   // 훔친 상태는 그 자리에서 발동하지 않음
+  k.x.statusQuiet(k.me, s.name, k.x.mu(k.P)); });   // 훔친 상태는 그 자리에서 발동하지 않음
 DEF.U06637 = k => { const u = k.foe; if (u.heroDef) return; u.heroDef = true; k.x.heroAll(1); k.x.grant([u], '기선제압', 'permanent'); if (u.gsk) { u.gsk.add = true; u.gsk.fresh = k.x.S.fightNo ?? k.x.S.turn; } };   // 영웅적위업: 공격기술은 그대로
 SAME('06499', '환상제어');
 ATK.심판 = always(k => { const u = nx(k, free), n = k.foe.kills || 0; if (u && n) k.x.add([u], { ap: -n, dp: -n, hp: -n }); });   // 맨 앞에서부터 행동 가능한 유닛

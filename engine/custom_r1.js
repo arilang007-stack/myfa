@@ -1,3 +1,4 @@
+import { defSk } from './custom_o2.js';
 import { permanentHandSoulChange } from './hand.js';
 import { pumpCost } from './pump_cost.js';
 import { equipForTurn } from './shadow_helpers.js';
@@ -845,8 +846,8 @@ full('08565', {
   },
 });
 full('08602', {
-  atkSeal: x => { let n = 0; for (const u of units(x.foe)) if (hasDef(x, u)) { u.noDef = true; n++; } if (n) x.add([x.self], AH(n)); },
-  selfDie: x => { const n = units(x.foe).filter(u => !hasDef(x, u)).length; if (n) x.add(x.A.filter(u => u !== x.self), { hp: n }); },
+  atkSeal: x => { let n = 0; for (const u of units(x.foe)) if (!u.noDef && defSk(x, u)) { u.noDef = true; n++; } if (n) x.add([x.self], AH(n)); },
+  selfDie: x => { const n = units(x.foe).filter(u => u.noDef || !defSk(x, u)).length; if (n) x.add(x.A.filter(u => u !== x.self), { hp: n }); },
   shadow: [x => (x.A[0] ? x.add([x.A[0]], { ap: 1 }) : false), x => (x.A[0] ? x.add([x.A[0]], { ap: 4 }) : false)],
 });
 full('08608', {
