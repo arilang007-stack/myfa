@@ -505,7 +505,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
   const handNeutral = h => { const k = h.costOv || S.cards[h.id].cost || { a: {}, t: 0 }; return Math.max(0, k.t + (h.costAdd || 0) - handColored(h)); };   // 무소울 구슬 + NCS(원작: 유지비와 다름)
   // 필드 유닛의 비용은 현재 소울 구성. 인쇄 정보는 S.cards에 유지한다.
   const d = u => {
-    const base = cdOf(c, u);
+    let base = cdOf(c, u); if (u.dpOv != null) base = { ...base, dp: u.dpOv };   // 작위부여: 덱포인트를 묻는 모든 효과에 적용
     if (u.kind !== 'U' || !(u.soulOv || u.ncs || u.card.costOv || u.neutralAdd || u.lv !== base.lv)) return base;
     return { ...base, cost: { a: fieldSoulBase(S, u).a, t: u.lv ?? base.lv } };
   };
@@ -2321,7 +2321,7 @@ function ownSkill(S, u, side) {
 export function xSide(u, atk) {
   let hit = null;
   for (const g of u.xsk || []) { if (g.ik && g.ik !== u.item?.k) continue;
-    const K = Object.keys(CUSTOM[g.from]?.skills?.[g.name] || {}), a = K.length ? K.some(k => /^on_(attack|kill)/.test(k)) : g.name in ATK, d = K.length ? K.some(k => /^on_(defend|damaged|destroy)/.test(k)) : !a && (g.name in DEF || g.name in MID);
+    const K = Object.keys(grantedFx(g)), a = K.length ? K.some(k => /^on_(attack|kill)/.test(k)) : g.name in ATK, d = K.length ? K.some(k => /^on_(defend|damaged|destroy)/.test(k)) : !a && (g.name in DEF || g.name in MID);
     if (atk ? a : d) hit = { name: g.name, table: !K.length, solo: g.solo }; else if (g.solo && (a || d) && !(hit && hit.solo === g.solo)) hit = { name: atk ? '일반공격' : '일반방어', table: true }; }
   return hit;
 }
@@ -2468,7 +2468,7 @@ function runSkills0(S, H, me, foe, triggers, phase, fx) {
     unitCustom(S, H, sid, me.owner, cc[key], { self: me, killer: on === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: sid, sourceCard: me.card });
   }
   const g = me.gsk;                                               // 직접 코드로 부여받은 기술(x.grantOwn)
-  if (!me.sealed && !me.st?.some(s => s.name === '망각')) for (const g of [...(me.gsk?.from ? [me.gsk] : []), ...(me.xsk || []).filter(s => !s.ik || s.ik === me.item?.k)]) for (const [key, f] of Object.entries(CUSTOM[g.from]?.skills?.[g.name] || {})) {
+  if (!me.sealed && !me.st?.some(s => s.name === '망각')) for (const g of [...(me.gsk?.from ? [me.gsk] : []), ...(me.xsk || []).filter(s => !s.ik || s.ik === me.item?.k)]) for (const [key, f] of Object.entries(grantedFx(g))) {
     const t = key.replace(/_(post|seal)$/, ''), at = key.endsWith('_post') || t === 'on_damaged' ? 'post' : key.endsWith('_seal') ? 'seal' : 'pre';   // on_attack_post = 데미지를 준 뒤, _seal = 방어기술보다 먼저
     if (triggers.includes(t) && (t === 'on_kill' || t === 'on_destroy' ? phase === null : phase === at))
       unitCustom(S, H, g.from, me.owner, f, { self: me, killer: t === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: g.from });
@@ -3164,7 +3164,7 @@ const STATUS = {
   돌연변이: { fn: ({ s, add }) => { const n = Math.min(3, s.left + 1) * 2; add('ap', n); add('hp', n); }, end: 'mutant' },   // 유지턴×2만큼 공체 증가, 해제시 1턴간 AP-2/DP-2
   // 3-41: 카드 규칙설명·규칙_상태.csv에 적힌 상태 (지금까지 걸기만 하고 효과가 없었음)
   하급빙결: { d: { ap: -2, dp: 2, hp: -2 } }, 중급빙결: { d: { ap: -3, dp: 3, hp: -3 } }, 상급빙결: { d: { ap: -4, dp: 4, hp: -4 } },
-  하급석화: { set: { ap: 0 }, d: { dp: 1 } }, 프리즈: { set: { ap: 0, dp: 0 }, fn: ({ u }) => { for (const k of ['ap', 'dp']) if (!u.sym?.[k]) u.sym = { ...u.sym, [k]: '▼' }; } },
+  하급석화: { set: { ap: 0 }, d: { dp: 1 } }, 프리즈: { set: { ap: 0, dp: 0 }, fn: ({ u }) => { for (const k of ['ap', 'dp']) if (!symOf(u, k)) u.sym = { ...u.sym, [k]: '▼' }; } },
   만취: { d: { ap: -3, dp: -2, hp: 1 }, rate: 0.2 },
   중급스트랭스: { d: { ap: 2, hp: 2 } }, 상급스트랭스: { d: { ap: 3, hp: 3 } }, 중급스트렝스: { d: { ap: 2, hp: 2 } }, 상급스트렝스: { d: { ap: 3, hp: 3 } }, 하급스트렝스: { d: { ap: 1, hp: 1 } },
   감전: { skill: '일반공격', fn: ({ s, add }) => { const n = s.left === Infinity ? 4 : s.left + 1; add('dp', -n); add('hp', -n); } },
@@ -3226,6 +3226,14 @@ export function statusArg(value, dur) {
   return { name: ST(m[1]), turns };
 }
 // 상태 걸기 (src = 건 카드 ID, eid = 건 효과 ID)
+// 부여된 기술의 동작: 준 카드에 적혀 있으면 그것, 없고 공통 표에도 없으면 같은 이름의 기술을 가진 다른 카드의 것(예: M03124가 거는 약점노출)
+let SKBY = null;
+export function grantedFx(g) {
+  const k = CUSTOM[g.from]?.skills?.[g.name]; if (k) return k;
+  if (g.rows?.length || g.name in ATK || g.name in DEF || g.name in MID) return {};
+  if (!SKBY) { SKBY = {}; for (const c of Object.values(CUSTOM)) for (const [n, f] of Object.entries(c?.skills || {})) SKBY[n] ??= f; }
+  return SKBY[g.name] || {};
+}
 export function giveStatus(...a) { const S = a[0]; S.stTick = (S.stTick || 0) + 1; try { return giveStatus0(...a); } finally { S.stTick--; } }
 // 원작: '유닛 N장에게' 거는 마법은 더 높은 등급이 걸려 못 받는 유닛을 세지 않고 다음 유닛에게 넘어감. 카드 → [장수, 대상 조건]
 const PASSN = { M01274: [3], M01275: [3], M02231: [2], M02691: [2], M02692: [3], M03077: [2], M03087: [2, c => c.aff === '크룩스교국'], M03138: [3], M03164: [(S, o) => S.players[1 - o].field.filter(v => v?.kind === 'U').length + 1], M03308: [2, c => c.race === '비스트'], M03350: [3], M03375: [2, c => c.race === '슬라임'], M03305: [3, c => c.race === '머메이드'] };
@@ -3362,7 +3370,7 @@ function fireStatus(S, H, u, s) {
   else if (rows.length && !hook) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name, activeStatus:s });
   else if (STATUS[s.name]) {
     const D = STATUS[s.name], add = (k, v, set) => { const m = { s: k, until: 'turn', src: 'st' }; if (set) m.set = v; else m.d = v; if (set && k === 'hp') u.dmg = 0; u.mods.push(m); };
-    for (const k in D.set || {}) add(k, D.set[k], true);
+    for (const k in D.set || {}) if (!(s.name === '프리즈' && symOf(u, k) === '▲')) add(k, D.set[k], true);   // ▲ 수치는 프리즈로 내려가지 않음(원작)
     for (const k in D.d || {}) add(k, D.d[k]);
     if(D.dynamic){
       const P=S.players[u.owner],Q=S.players[1-u.owner],c={S},a=fieldU(P);

@@ -354,8 +354,7 @@ const CARDS = {
   M03375: x => { if (x.A.filter(u => x.d(u).race === '슬라임').length < 2) return; const e = hi(x.B, u => x.d(u).dp || 0); if (!e) return; e.raceOv = '슬라임';
     const u = born(x, e.card.id, 'last'); if (u) u.raceOv = '슬라임'; stN(x, x.A.filter(v => x.d(v).race === '슬라임'), 2, '하급저주', 2); },
   M03376: x => { const [a, b] = x.A; if (!a || !b) return;
-    if (x.d(a).n === x.d(b).n) { const item = b.item?.id, v = { ap: x.st(b, 'ap') + 1, hp: x.st(b, 'hp') + 1, dp: x.raw(b, 'dp') }; const u = born(x, b.card.id, 'last'); if (!u) return; if (item) x.equip(u, item);
-      keep(x, [u], { ap: v.ap - x.st(u, 'ap'), hp: v.hp - x.st(u, 'hp') }); return; }
+    if (x.d(a).n === x.d(b).n) { const u = x.clone(b, x.me, 9); if (!u) return; u.acted = false; x.addT([u], { ap: 1, hp: 1 }, 'permanent'); return; }   // 2번째를 상태·킬·아이템까지 복사(원작)
     const e = x.B[0], n = x.handEmpty(x.foe); if (e && n) x.set([e], { ap: x.part(e, 'ap', n, Math.floor), hp: Math.floor(x.st(e, 'hp') / n) }); },
   M03384: x => { const L = x.foe.back.at(-1); if (!L) return; const len = x.nlen(x.card(L)); for (const s of [len, 6 - len]) { const c = s > 0 && x.foe.hand[s - 1]; if (c) { x.foe.hand[s - 1] = null; x.foe.grave.push(c); } }
     L.id = x.idOf('균열의경계', 'L'); resync(x); },

@@ -391,8 +391,8 @@ export default {
     on_kill: x => {
       const id = x.self.card.id;
       if (x.me.soul.t <= x.foe.soul.t || x.A.some(u => u !== x.self && u.card.id === id)) return;
-      const u = born(x, x.card(x.self.card).n, 'last', true, x.me.i, id);
-      if (u) { u.raceOv = '에카마엘'; x.me.soul.t = 0; }
+      const u = x.clone(x.self, x.me, 9, { stun: true });   // 자신 복사: 장착 아이템·능력치까지(원작)
+      if (u) { u.kills = Math.max(0, (u.kills || 0) - 1); u.raceOv = '에카마엘'; x.me.soul.t = 0; }
     },
     on_summon: x => { x.status([x.self], '체인징컬러', 1); changingColor(x); },
     on_soul_cost: x => { if (x.has(x.self, '체인징컬러')) changingColor(x); },

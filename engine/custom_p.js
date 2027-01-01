@@ -319,7 +319,7 @@ const P = {
     on_kill: x => {
       const id = x.self.card.id;
       if (x.mu(x.me) <= x.mu(x.foe) || x.A.some(u => u !== x.self && u.card.id === id)) return;
-      const u = born(x, id, 'last', true); if (!u) return;
+      const u = x.clone(x.self, x.me, 9, { stun: true }); if (!u) return; u.kills = Math.max(0, (u.kills || 0) - 1);   // 킬은 이번 파괴 전 값
       u.raceOv = '에카마엘'; x.me.soul = { a: {}, t: 0 };
     },
   },
@@ -649,12 +649,11 @@ P.U03702 = {
   on_status_start: () => 'table',
 };
 
-// 고대의힘: 파괴한 유닛 레벨에 따른 고대시리즈 장착. 신발만 상성 보너스가 그 턴에는 아직 없음(원작 1-1)
+// 고대의힘: 파괴한 유닛 레벨에 따른 고대시리즈 장착.
 const ancientGear = x => {
   if (!x.other) return;
   const u = x.self, n = ['고대의반지', '고대의벨트', '고대의신발', '고대의검', '고대의갑옷', '고대의투구'][Math.min(6, Math.max(1, x.other.lv)) - 1], id = x.idOf(n, 'I');
-  if (!id) return; const had = u.item; x.equip(u, id);
-  if (n === '고대의신발') x.afterAttack(() => { if (x.live(u) && u.item && u.item !== had && u.item.id === id) x.add([u], { ap: -1, hp: -1 }); });
+  if (!id) return; x.equip(u, id);
 };
 export default P;
 

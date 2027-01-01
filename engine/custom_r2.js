@@ -165,7 +165,7 @@ M.M01281 = x => { for (const u of x.A.filter(v => v.item)) {
 M.M01291 = x => {
   const a = x.A.filter(u => x.eq(u, '야수')).sort((p, q) => p.lv - q.lv || p.slot - q.slot)[0];
   const b = x.B.filter(u => x.eq(u, '장비') || x.eq(u, '마법')).sort((p, q) => q.lv - p.lv || p.slot - q.slot)[0];
-  if (!a || !b) return; const slot = a.slot; x.morphTo(a, b.card.id); const n = x.me.field[slot]; if (n && n !== a) mutate(x, n, 2);
+  if (!a || !b) return; const n = x.cloneOn(a, b, false); if (n) mutate(x, n, 2);   // 상태·킬·아이템까지 그대로 옴(원작)
 };
 // 핸드 유닛과 필드 유닛의 공방체·특수능력 교환
 const swapHandField = (x, c, u) => {
