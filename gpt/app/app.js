@@ -12,7 +12,7 @@ import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
 import { cardNoteLines } from './card_notes.js?v=20270102-skillname';
 import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270102-detail-meta';
-import { detailMetadata, unitCoinFormulas } from './detail_metadata.js?v=20270102-detail-meta';
+import { detailMetadata, unitCoinFormulas } from './detail_metadata.js?v=20270102-unit-ability';
 import { renderNativeNonUnit, renderNativeUnitSurface } from './native_card_frame.js?v=20270102-inspector';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore, captureReplayCoinScopes } from './replay_frames.js?v=20270102-coin-scope';
 import { appActions, appAIAction } from './placement.js';
@@ -964,10 +964,13 @@ function openDetail(ref) {
   const body=$('detail-body');body.replaceChildren();
   $('detail').dataset.unit=d?.t==='U'?'yes':'no';
   const metadata=$('detail-metadata');metadata.replaceChildren();
-  const fields=detailMetadata(d);
+  const fields=detailMetadata(d,u||c);
   metadata.hidden=fields.length===0;
   for(const field of fields){
     const item=mk('span','detail-meta-field');item.dataset.key=field.key;
+    item.style?.setProperty('--meta-chars',String(Math.max(1,Array.from(field.value).length)));
+    item.style?.setProperty('--meta-label-chars',String(Math.max(1,Array.from(field.label).length)));
+    item.setAttribute('title',field.label+': '+field.value);
     put(item,mk('span','detail-meta-label',field.label),mk('strong','detail-meta-value',field.value));put(metadata,item);
   }
   if(c&&d){

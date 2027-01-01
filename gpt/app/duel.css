@@ -368,3 +368,26 @@
 #detail .detail-state-effect{font-size:.88em;color:#e2ebef;font-weight:650;line-height:1.4;margin:3px 0}
 #detail .detail-state-condition{font-size:.77em;color:#b6c7d4;line-height:1.4;margin:2px 0 0}
 @media(max-width:415px){#detail .detail-state-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Five equal public unit identity cells, in the approved order. Only the
+   individual long value scales; all cell boundaries and centers stay aligned. */
+#detail[data-unit=yes] #detail-metadata{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
+  flex:1 1 min(100%,290px);min-width:min(100%,280px);align-items:stretch;
+}
+#detail[data-unit=yes] #detail-metadata .detail-meta-field{
+  container-type:inline-size;min-width:0;max-width:100%;padding-inline:clamp(3px,.4vw,7px);
+  align-items:center;text-align:center;justify-content:center;border-left:1px solid #a98c5e70;
+}
+#detail[data-unit=yes] #detail-metadata .detail-meta-label{
+  max-width:100%;font-size:min(clamp(12px,1.25vw,19px),calc(100cqw / var(--meta-label-chars,1)));
+  white-space:nowrap;
+}
+#detail[data-unit=yes] #detail-metadata .detail-meta-value{
+  max-width:100%;font-size:min(clamp(15px,1.8vw,27px),calc(100cqw / var(--meta-chars,1)));
+  white-space:nowrap;line-height:1.15;
+}
+@media(max-width:639px){
+  #detail[data-unit=yes] #detail-metadata{flex-basis:100%;min-width:0}
+  #detail[data-unit=yes] #detail-metadata .detail-meta-field:first-child{border-left:none}
+}
