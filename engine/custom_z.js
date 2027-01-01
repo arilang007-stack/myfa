@@ -58,13 +58,13 @@ const turnLand = (at, atk, def) => land(x => {
   (attacking(x) ? atk : def)(x);
   if (x.me.back.length >= 7) lpPlain(x);
 });
-const darkCoin = (x, n, k) => { for (const u of ofAt(x, x.A, '암흑').slice(0, n)) if (u.coin[k]?.op === '-') coinMod(x, u, k, u.coin[k].n === 1 ? -2 : -1); };
+const darkCoin = (x, n, k) => { for (const u of ofAt(x, x.A, '암흑').slice(0, n)) if (u.coin[k]?.op === '-') coinMod(x, u, k, (u.coin[k].per ?? 1) === 1 ? -2 : -1); };   // '코인 수치가 1' = 코인 한 개의 값이 1(원작)
 Z.L00166 = turnLand('암흑', x => darkCoin(x, 1, 'ap'), x => darkCoin(x, 2, 'hp'));
 Z.L00167 = turnLand('불', x => x.add(ofAt(x, x.A, '불').slice(0, 2), { ap: 1 }), x => x.add(ofAt(x, x.A, '불').slice(0, 1), { dp: 1 }));
 Z.L00168 = turnLand('물', x => x.add(x.B.slice(0, 1), { dp: -1 }), x => x.add(x.B.slice(0, 2), { ap: -1 }));
 Z.L00169 = turnLand('숲', x => x.add(ofAt(x, x.A, '숲').slice(0, 1), { ap: 1 }), x => x.add(ofAt(x, x.A, '숲').slice(0, 2), { hp: 1 }));
 Z.L00170 = turnLand('금속', x => x.add(x.B.slice(0, 2), { dp: -1 }), x => x.add(x.B.slice(0, 1), { ap: -1 }));
-const desert = x => { const u = ofAt(x, x.A, '대지')[0]; if (u) for (const k of ['ap', 'hp']) if (u.coin[k]?.op === '+') coinMod(x, u, k, u.coin[k].n === 1 ? 2 : 1); };
+const desert = x => { const u = ofAt(x, x.A, '대지')[0]; if (u) for (const k of ['ap', 'hp']) if (u.coin[k]?.op === '+') coinMod(x, u, k, (u.coin[k].per ?? 1) === 1 ? 2 : 1); };
 Z.L00171 = turnLand('대지', desert, desert);
 // 히어로 포인트 랜드
 const heroLand = (at, name) => land(x => {

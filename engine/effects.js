@@ -2516,10 +2516,12 @@ function secondBoostRow(row){
   const [tr,cond,target,op,value,dur]=row;
   return tr==='on_soul_cost'&&!cond&&target==='own_player'&&op==='generate_soul'&&value==='자신 속성 유소울=+1;무소울=+1'&&dur==='instant';
 }
+const SECOND_MORE = new Set(['U02677', 'U06663', 'U06664', 'U06665', 'U06666', 'U06667', 'U06668']);
 export function secondBoost(S, P, H) {
   for (const u of P.field) {
     if (!u || u.kind !== 'U' || !S.effects || u.noAbility || u.card.noEnh) continue;   // 능력 제거된 유닛은 2차 강화 없음
     if (u.soulGen) { const at = S.cards[u.card.id].at; if (u.soulGen.a && at && at !== '무' && at !== '없음') P.nextSoul.a[at] = (P.nextSoul.a[at] || 0) + u.soulGen.a; P.nextSoul.t += u.soulGen.t; }   // 효과로 얻은 '소울코스트시 생성'
+    if (SECOND_MORE.has(u.card.id)) { const at = S.cards[u.card.id].at; if (at && at !== '무' && at !== '없음') P.nextSoul.a[at] = (P.nextSoul.a[at] || 0) + 1; P.nextSoul.t += 1; }   // 카드 글에 빠져 있지만 원작 자료에는 2차 강화가 있는 유닛
     for (const r of S.effects[u.card.id] || []) {
       const alternate=secondBoostRow(r);
       if (!alternate&&(r[0] !== 'turn_start' || !SECOND.test(r[1]))) continue;
