@@ -344,12 +344,7 @@ export default {
       x.make(x.card(x.self.card).n, 'last', 1, false, x.me.i, x.self.card.id);
     },
   },
-  U06485: {
-    on_defend: x => {
-      const n = x.B.length - 1; if (n <= 0) return;
-      for (const u of born(x, '슬라임', 'last')) { u.base = { ...u.base, ap: n, dp: n, hp: n }; u.lv = n; }
-    },
-  },
+  U06485: {},   // 서먼슬라임은 skills_o.js MID
   U06489: {
     on_attack: x => { if (gate(x)) x.fx.bonus += sevens(x.self); },
     on_kill: x => { if (x.live(x.self)) x.status([x.self], '세븐즈소울', Math.min(7, sevens(x.self) + 2)); },

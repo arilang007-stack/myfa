@@ -445,6 +445,13 @@ function destroy(S, P, u, why, by = null) {
   // 사용자 12-19: 마법·아이템 효과로 파괴되면 "자신 파괴시"(방어기술)는 발동하지 않음(전투·기술로 맞아 죽을 때만)
   // 원작의 파괴시 기술은 지금 공격받고 있는 유닛의 것만 나감: 기술에 휘말린 옆 유닛·상태로 쓰러진 유닛은 발동 안 함(1-1 원작 비교)
   if (u.kind === 'U' && (why !== 'effect' || u === S.target && S.hitter && !S.casting) && (!['skill', 'status'].includes(why) || u === S.target) && (S.depth || 0) < 10) {
+    if (S.laterDeath && S.laterDeath.u === u && !S.laterDeath.run) { S.laterDeath.run = () => deathSkill(S, P, u, why, by); return; }   // 공격한 유닛의 '적 파괴시'가 먼저(원작)
+    deathSkill(S, P, u, why, by);
+  }
+}
+function deathSkill(S, P, u, why, by) {
+  {
+    if (S.oblit === u) return;   // 오블리비언: 맞는 순간 방어기술을 잊음(원작)
     S.depth = (S.depth || 0) + 1;
     if (!by && u === S.target && S.hitter && alive(S, S.hitter)) by = S.hitter;   // 공격이 건 상태·추가 감소로 쓰러져도 '자신을 파괴한 유닛'은 공격한 유닛(원작)
     if (by && by === S.hitter && u === S.target) S.before = { u: by, sealed: by.sealed, gsk: by.gsk, xsk: by.xsk, st: [...(by.st || [])] };
@@ -974,14 +981,20 @@ function strike0(S, P, s, Q, t, kind) {
   const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, dpDmg: 0, through: false,
                lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), hp0: new Map([[s, stat(s, 'hp')], [t, stat(t, 'hp')]]), foeSlot: t.slot, striker: s, slots: { atk: s.slot, def: t.slot } };
   const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
+  S.oblit = S.effects && stat(s, 'ap') > 0 && skillName(S, s, true) === '오블리비언' ? t : null;
+  const LD0 = S.laterDeath, LD = S.laterDeath = t.card.id === 'U07301' ? null : { u: t }, lastSkill = () => { S.laterDeath = LD0; const f = LD?.run; if (f) { LD.run = null; f(); } };
   const equipment = attackEquipment(H), attackH = equipment.H;
   if (t.card.id === 'U06794' && !t.noAbility && !t.sealed && !t.st?.some(v => v.name === '망각')) s.sealed = s.sealed || 'turn';   // 균형의수호자: 어떤 공격특기(기술파괴 포함)보다 먼저 일반공격으로
   if (!s.sealed && !t.sealed && !t.noAbility) { const d = publicSkillNames(S, t)?.defense; if (d === '기술방어' && publicSkillNames(S, s)?.attack === '기술봉쇄') s.sealed = 'turn'; }   // 기술방어는 기술봉쇄보다 먼저(원작)
   runSkills(S, attackH, s, t, AT, 'seal', fx);
+  let mute = null;   // 상대 기술을 없애는 공격(원작): 본질의힘·기술무력화는 방어기술을 처음부터, 오블리비언·기계신의평정은 데미지 계산 뒤에 도는 방어기술만 막음
+  if (S.effects && alive(S, t)) { const an = publicSkillNames(S, s)?.attack;
+    if (an === '본질의힘' || an === '기술무력화' && stat(s, 'ap') > 0 || (S.oblit || an === '기계신의평정') && /^(방어자세|천상의지휘|근원의지혜|슬픈자의영광|신비의영단|힘의원천)$/.test(publicSkillNames(S, t)?.defense || '')) mute = t; }
+  if (mute) S.oblit = t;
   if (S.effects && skillName(S, t, false) === '켄드헬스다운' && stat(s, 'hp') > 0) fx.hpLag = 1;   // 방어기술이 깎은 HP 1은 공격기술의 계산에는 안 들어감(원작)
   const late = lateSeal(S, t); let was;   // 기술제거·전략예측: 공격 쪽 기술이 다 발동한 뒤, 데미지가 들어가기 직전에 걸림(원작 0x4ca530·0x4cff82)
-  if (alive(S, t) && !late) runSkills(S, H, t, s, DT, 'seal', fx);
-  if (alive(S, t) && !late) {
+  if (alive(S, t) && !late && !mute) runSkills(S, H, t, s, DT, 'seal', fx);
+  if (alive(S, t) && !late && !mute) {
     const r0 = fx.reduce; runSkills(S, H, t, s, DT, 'pre', fx);
     const cut = fx.reduce - r0;      // 방어기술의 '데미지 감소'는 공격기술이 데미지를 셈하기 전에 들어감(원작 0x4d5952 앞) → 흡혈·조롱·혼란 등이 줄어든 데미지로 계산
     if (cut) { fx.reduce = r0; fx.cut = cut; if (cut >= 999) { const o = fx.o ||= { mul: 1, div: 1 }; o.mul = 0; o.DP = Math.max(0, o.DP ?? stat(t, 'dp')); } else fx.bonus -= cut; }
@@ -1003,7 +1016,7 @@ function strike0(S, P, s, Q, t, kind) {
     if (frail(t)) hp *= 2;                                       // 3-48: 허약
     if (t.st?.some(x => x.name === '아이컨택')) hp *= 2;         // 아이컨택: 받는 HP 데미지 두 배
     const h0 = stat(t, 'hp'), e0 = K?.t.hp, safe = hpProt(t), lost = safe ? 0 : e0 && e0[0] === '=' ? Math.max(0, h0 - e0[1]) : Math.min(hp, Math.max(0, h0));
-    const M = midSkill(S, attackH, t, s, fx, { lost, dead: !safe && (e0 && e0[0] === '=' ? e0[1] <= 0 : hp > 0 && hp >= h0) });   // 방어기술: 데미지가 들어가기 직전
+    const M = S.oblit === t ? null : midSkill(S, attackH, t, s, fx, { lost, dead: !safe && (e0 && e0[0] === '=' ? e0[1] <= 0 : hp > 0 && hp >= h0) });   // 방어기술: 데미지가 들어가기 직전
     if (K) { for (const k of ['ap', 'dp', 'hp']) { const r = K.t[k]; if (!r || k === 'hp' && r[0] === '-') continue; if (r[0] === '=') K.x.set([t], { [k]: r[1] }); else K.x.add([t], { [k]: r[0] === '-' ? -r[1] : r[1] }); } }
     if (M?.after) M.x.set([t], M.after);
     fx.overkill = Math.max(0, hp - Math.max(0, stat(t, 'hp')));
@@ -1011,16 +1024,16 @@ function strike0(S, P, s, Q, t, kind) {
     ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, source: combatView(s), target: combatView(t), ...(fx.reduce || fx.cut ? { reduce: fx.reduce + (fx.cut || 0) } : {}) },before);
     if (K?.end) K.end();
     runSkills(S, attackH, s, t, AT, 'post', fx);
-    if (late) { was = { sealed: s.sealed, gsk: s.gsk }; for (const f of ['seal', 'pre']) runSkills(S, H, t, s, DT, f, fx); }
-    if (alive(S, t)) runSkills(S, H, t, s, DT, 'post', fx);
+    if (late && S.oblit !== t) { was = { sealed: s.sealed, gsk: s.gsk }; for (const f of ['seal', 'pre']) runSkills(S, H, t, s, DT, f, fx); }
+    if (alive(S, t) && S.oblit !== t) runSkills(S, H, t, s, DT, 'post', fx);
   }
   let gone = !alive(S, t);
   if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter', s); gone = true; }
-  delete t.midDone;
   if (gone && t.dead && !fx.removed && S.noKill !== t) { s.kills++; if (alive(S, s)) { const z = { sealed: s.sealed, gsk: s.gsk, xsk: s.xsk }, b = S.before?.u === s ? S.before : null, zs = s.st; if (b && !was) { was = { sealed: b.sealed, gsk: b.gsk, xsk: b.xsk }; }
     const forgot = b && zs?.some(x => x.name === '망각' || x.name.endsWith('망각')) && !b.st.some(x => x.name.endsWith('망각')), tmp = forgot ? b.st.slice() : null; if (tmp) s.st = tmp;   // 상대의 '자신 파괴시'가 건 망각·봉쇄는 이번 '적 파괴시' 기술을 막지 못함(원작)
     if (was) Object.assign(s, was); runSkills(S, H, s, t, ['on_kill'], null, fx); if (was) for (const k in was) if (s[k] === was[k]) s[k] = z[k];
     if (tmp) { const add = (s.st || []).filter(x => !b.st.includes(x)); s.st = [...(zs || []), ...add]; } } delete S.before; }
+  lastSkill(); delete t.midDone; S.oblit = null;
   if (s.copyTo) { const h = s.copyTo; delete s.copyTo; if (alive(S, s) && S.players.some(Q => Q.hand.includes(h))) copyToHand(S, h, s); }   /* 방금 걸린 봉쇄는 이번 '적 파괴시' 기술을 막지 못함 */
   if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
   const equipped = equipment.finish();

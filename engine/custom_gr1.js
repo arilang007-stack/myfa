@@ -422,7 +422,8 @@ reg('08561', {
 // 데우스마키나: 기계신의평정 · 기계신의힘 · 섀도우쉬프트
 reg('08395', {
   drop: ['on_attack'],                                              // 방어기술까지 없애므로 다른 기술 봉쇄처럼 방어기술보다 먼저
-  atkSeal: x => {
+  on_attack: x => {   // 데미지 감소 같은 앞 단계 방어기술은 그대로 나가고, 그 뒤 방어기술만 사라짐(원작)
+    if (x.other) x.S.oblit = x.other;
     for (const u of x.B) { u.sealed = 'perm'; u.gsk = null; u.xsk = []; }
     x.grantOwn([x.self], '기술파괴', true, Infinity); if (x.self.gsk) x.self.gsk.add = true; for (const s of x.self.xsk || []) if (s.name === '기술파괴') s.add = true;   // 방어기술은 그대로
   },

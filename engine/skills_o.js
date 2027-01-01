@@ -325,7 +325,8 @@ ATK.U08623 = k => {
 };
 ATK.U08640 = k => {
   let a = 0; if (!k.x.attacking()) { const u = nx(k, free); if (u) k.x.set([u], { ap: half(k.x.raw(u, 'ap')) }); }
-  else { const v = k.AP - 2; k.x.symOp([k.foe], 'set_symbol', 'ap=▼2'); if (v > 0) a = half(v); }
+  else { const v = k.AP - 2, up = ['★', '▲'].includes(k.sym('ap')); if (up) unsym(k.foe, 'ap'); k.x.symOp([k.foe], 'set_symbol', up ? 'ap=▼' + k.AP : 'ap=▼2');   /* ▲·★였던 AP는 숫자는 그대로 ▼만 됨(원작) */
+    if (v > 0) a = half(v); }
   k.hit(k.n(a));
 };
 ATK.U08642 = k => { if (k.HP + k.DP + k.AP >= 18) k.x.set([k.foe], { ap: half(k.AP), dp: half(k.DP), hp: half(k.HP) }); k.hit(k.n()); };
@@ -479,6 +480,8 @@ ATK['#414'] = k => {
 MID['#17'] = die(k => { const G = k.Q.grave, n = G.filter(c => k.x.card(c).t === 'U').length; if (!n) return; k.Q.grave = G.filter(c => k.x.card(c).t !== 'U'); k.Q.nextSoul.t += n; });
 MID['#18'] = die(k => born(k, 300007));
 MID['#19'] = die(k => { const u = k.A.find(u => u.slot > k.me.slot); if (u) u.acted = true; });
+DEF.서먼슬라임 = k => { k.fx.slime = k.B.length - 1; };
+MID.서먼슬라임 = k => { const n = k.fx.slime || 0; if (n <= 0 || room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.Q.field.filter(Boolean).length, k.x.idOf('슬라임', 'U')); if (u) { u.base = { ...u.base, ap: n, dp: n, hp: n }; u.lv = n; } };   // 수는 공격 전에 세고, 공격기술 계산 뒤에 나와서 그 공격의 광역 효과는 안 받음(원작)
 MID.코인플레어 = k => { const n = k.x.coins(k.me); for (const u of k.A) if (u !== k.me) hurt(k, u, Math.min(n, Math.max(0, k.x.raw(u, 'hp')))); };
 MID.파워트렌스 = die(k => { const u = k.B.find(u => u !== k.foe && attr(k, u) === '금속' && bare(u) && free(u)); if (u) give(k, u, 200924); });
 MID['#371'] = die(k => { const u = k.B.find(u => u !== k.foe && bare(u) && free(u)); if (u) give(k, u, 201712); });
