@@ -80,12 +80,37 @@ export function replayActorBefore(v,board){
   const {shown}=replayActorAt(v,board);
   return {...v,stats:shown?.view?.stats?.map(s=>s.value)??v.previous,previous:undefined};
 }
+// Compare only already public unit instances. Never inspect hidden card IDs or live game state.
+function publicStatChanged(before,after){
+  return [0,1].some(p=>(after?.[p]?.field||[]).some(u=>{
+    if(u?.kind!=='U'||u.key==null||!u.view?.stats)return false;
+    const old=before?.[p]?.field?.find(v=>v?.kind==='U'&&v.key===u.key&&v.id===u.id);
+    return old?.view?.stats?.some((stat,i)=>stat.value!==u.view.stats[i]?.value);
+  })||['life','lp','soul'].some(k=>Number.isFinite(before?.[p]?.metrics?.[k])&&Number.isFinite(after?.[p]?.metrics?.[k])&&before[p].metrics[k]!==after[p].metrics[k]));
+}
+// A visible casting spell remains in the engine snapshot until its effect returns.
+// Keep the source slot vacant during intermediate replay frames, without guessing
+// the identity of a hidden or replaced spell.
+function castingSource(cast,board){
+  if(cast?.e!=='magic')return null;
+  const old=cast.board?.[cast.p]?.field?.find(u=>u?.engineSlot===cast.slot);
+  if(old?.kind==='M'&&old.key!=null&&old.id===cast.id){
+    const u=board?.[cast.p]?.field?.find(u=>u?.kind==='M'&&u.key===old.key&&u.id===old.id);
+    return u?{p:cast.p,slot:u.engineSlot,id:u.id,key:u.key}:null;
+  }
+  if(old?.kind==='hidden'&&!cast.sourceChanged&&board?.[cast.p]?.field?.some(u=>u?.kind==='hidden'&&u.engineSlot===cast.slot))
+    return {p:cast.p,slot:cast.slot,id:null};
+  return null;
+}
 export function replayFrames(events,definitions,localHands) {
-  const output=[],notices=handChanges(events,definitions,localHands);let previousPair=[];
+  const output=[],notices=handChanges(events,definitions,localHands);let previousPair=[],activeSpell=null;
   const boardIndices=new Map(events.map((e,i)=>[e.board,i]));
   for(const [eventIndex,e] of events.entries()){
     // Stop at the end of combat; maintenance, refill and next-turn effects remain in the normal board/history.
     if(e.e==='phase'&&['battleEnd','soulCost'].includes(e.phase)||e.e==='turn'||e.e==='end')break;
+    if(['magic','enchant'].includes(e.e))activeSpell={...e};
+    else if(['phase','coin','hit','direct','enchantEnd','magicEnd'].includes(e.e))activeSpell=null;
+    else if(activeSpell?.e==='magic'&&e.p===activeSpell.p&&['destroy','magicGone','transform','summon','magicMade','magicMoved'].includes(e.e))activeSpell.sourceChanged=true;
     // Cost-only effects often have no named handFx event.
     const notice=notices.get(e);
     notices.delete(e);
@@ -183,6 +208,10 @@ export function replayFrames(events,definitions,localHands) {
         info=e.e==='handFx'?(definitions[e.id]?.n||'핸드 카드')+' · 소울 '+e.fromCost+' → '+e.toCost:
           e.reason==='ap'?'AP 1 미만':e.reason==='empty'?'지형 외 카드 없음':'최소 2소울 제한';
         cards=livePair(previousPair,e.board);ms=650;break;
+      case 'effect':
+        if(!activeSpell||activeSpell.id!==e.id||!publicStatChanged(output.at(-1)?.board,e.board))continue;
+        kind='spell-result';title=activeSpell.e==='enchant'?'인챈트 결과':'마법 결과';
+        cards=previousPair=livePair(previousPair,e.board);ms=700;break;
       case 'status':
         title='상태 부여';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name+(e.turns>0?' ('+e.turns+'턴)':'');ms=560;fx={type:'status',target:e.p};break;
       case 'statusGone':
@@ -196,7 +225,8 @@ export function replayFrames(events,definitions,localHands) {
     const last=output.at(-1)?.board,lastIndex=boardIndices.get(last);
     const beforeBoard=staged&&(lastIndex>=e.beforeIndex&&lastIndex<eventIndex?last:e.beforeBoard||last);
     const spellTargets=['magic','enchant'].includes(kind)?spellImpactTargets(events,eventIndex):[];
-    output.push({title,info,cards,ms,kind,board:e.board,...(spellTargets.length&&{spellTargets}),...(beforeBoard&&{beforeBoard}),...(slotCast&&{slotCast}),...(duelSide!=null&&{duelSide}),...(fx&&{fx})});
+    const spellSource=kind!=='magic'&&castingSource(activeSpell,e.board);
+    output.push({title,info,cards,ms,kind,board:e.board,...(spellSource&&{spellSource}),...(spellTargets.length&&{spellTargets}),...(beforeBoard&&{beforeBoard}),...(slotCast&&{slotCast}),...(duelSide!=null&&{duelSide}),...(fx&&{fx})});
     if(notice&&!detailed&&staged)output.push({...notice,cards:livePair(previousPair,e.board)});
   }
   // Local hand changes after combat belong to the same board. Group one
