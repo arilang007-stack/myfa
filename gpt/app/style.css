@@ -427,12 +427,13 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* The opposite face is decorative; the engine-supplied result is always the final front face. */
 .replay-coins{gap:5px;min-height:26px;perspective:500px}
 .replay-coins .coin{width:clamp(21px,4.3vw,34px);height:clamp(21px,4.3vw,34px);border:0;background:none;display:block;perspective:300px;color:inherit}
+.coin-mover{display:block;position:relative;width:100%;height:100%;perspective:300px}
 .coin-disc{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d}
 /* Fresh coins are hidden until the cards finish their entrance animation. */
 #combat-replay[data-coin-phase="arrival"] .replay-coins.rolling .coin{visibility:hidden}
 /* Lift and rotation are independent: a single decelerating turn, with all coins
    landing together on the result cue. Alternating directions add variation. */
-#combat-replay[data-coin-phase="toss"] .replay-coins.rolling .coin{animation:arena-coin-lift calc(2s * var(--anim-fast)) both}
+#combat-replay[data-coin-phase="toss"] .replay-coins.rolling .coin-mover{animation:arena-coin-lift calc(2s * var(--anim-fast)) both}
 #combat-replay[data-coin-phase="toss"] .replay-coins.rolling .coin-disc{animation:arena-coin calc(2s * var(--anim-fast)) cubic-bezier(.18,.64,.32,1) both}
 .replay-coins .coin:nth-child(even){--coin-start:-90deg;--coin-end:-1440deg}
 .replay-coins .coin:nth-child(3n){--coin-end:1800deg}
@@ -1298,15 +1299,17 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
    divider texture, ornate corners, rank, race, icons and illustration stay intact. */
 .framed-face .frame-name{background:none}
 .framed-face .frame-skill{
-  /* Modern native lower panel interior: x=21..235 of the 285px frame.
-     Match the lower overlay edges and sample only the flat divider texture. */
+  /* Same native lower-panel texture as the AP/DP/HP area; no separate ribbon
+     or stretched atlas swatch. Keep the approved card geometry and artwork. */
   left:7.3684%;right:17.5439%;top:66.9%;height:8.1%;
-  box-sizing:border-box;background-image:url("../../assets/ui/Global/094_2850x405.webp");
-  background-size:1357.1429% 3681.8182%;
-  background-position:var(--frame-strip-x,76%) 64.4670%;
-  background-repeat:no-repeat;background-origin:border-box;border:0;border-bottom:max(.5px,.35cqw) solid #211a24aa;padding:0 .65cqw;
-  font-size:var(--skill-fit,8.4cqw);line-height:1;font-weight:800;
-  text-shadow:0 1px 1px #000,0 0 2px #000
+  box-sizing:border-box;background:none;border:0;padding:0 2.1cqw;
+  font-size:var(--skill-fit,7.6cqw);line-height:1;font-weight:750;
+  color:#f5f1e6;text-shadow:0 1px 1px #0c0a0a99
+}
+.framed-face .frame-skill::after{
+  content:"";position:absolute;left:2.1cqw;right:2.1cqw;bottom:0;
+  height:max(.35px,.2cqw);pointer-events:none;
+  background:linear-gradient(90deg,transparent,#d5cdb455,transparent)
 }
 /* The unit body and skill band use precisely the same inner edge. Outside
    that edge the source's metal ornament, side rails and icon remain visible. */
@@ -1321,7 +1324,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* Classic unit race/affiliation band sits slightly lower than the modern one. */
 /* Classic source cards have a wider left soul rail. Do not cover it. */
 .framed-face[data-frame=old][data-type=U] .frame-lower{clip-path:inset(68% 17.8947% 1% 11.9298%)}
-.framed-face[data-frame=old] .frame-skill{left:11.9298%;right:17.8947%;top:68%;height:7.5%;background-image:url("../../assets/ui/Global/031_1000x284.webp");background-size:1449.2754% 7100%;background-position:var(--frame-strip-old-x,76%) 83.5714%}
+.framed-face[data-frame=old] .frame-skill{left:11.9298%;right:17.8947%;top:68%;height:7.5%;background:none}
 .framed-face[data-frame=old] .frame-coins{left:13.2%}
 .framed-face[data-frame=old][data-frame-tone="7"] :is(.frame-name,.frame-skill,.frame-coins,.frame-stats,.frame-kill){color:#2d1c07;text-shadow:0 0 1px #fdf2ad;font-weight:900}
 .framed-face[data-frame=old][data-frame-tone="7"] .frame-stat[data-tone=up]{color:#125e2a}
@@ -1839,3 +1842,23 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 
 /* Native glyph-only clarity patch: original race/affiliation band, no new labels. */
 .framed-face[data-type=U] .frame-identity-band{position:absolute;left:0;right:0;top:var(--identity-top,0%);height:var(--identity-height,0%);background-image:var(--native-identity,none);background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;z-index:1}
+
+/* Approved minimal coin scopes: gold/blue/green type only, not a box.
+   Reserve a little space under the coin row without shifting the cards.
+   The labels remain fixed while the coin-mover and disc animate. */
+.replay-coins:has(.coin-scope){align-items:flex-start;padding-bottom:clamp(10px,2.2svh,20px)}
+.replay-coins .coin{position:relative;container-type:inline-size}
+.replay-coins .coin-scope{
+  position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);
+  display:flex;justify-content:center;gap:.09em;white-space:nowrap;pointer-events:none;
+  font-size:min(28cqw,14px);font-weight:600;line-height:1.14;
+  padding-top:2px;text-shadow:0 1px 2px #05080e;
+}
+.replay-coins .coin-scope::before{
+  content:"";position:absolute;top:0;left:50%;width:48%;height:1px;
+  transform:translateX(-50%);background:#d8c89c64
+}
+.replay-coins .coin.tails .coin-scope::before{background:#a0b5c562}
+.coin-scope-stat[data-stat=ap]{color:#eac08d}
+.coin-scope-stat[data-stat=dp]{color:#a9d5ee}
+.coin-scope-stat[data-stat=hp]{color:#a8e3b5}

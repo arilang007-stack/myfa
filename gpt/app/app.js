@@ -12,7 +12,7 @@ import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
 import { cardNoteLines } from './card_notes.js?v=20270102-skillname';
 import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-attribute134';
-import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270102-coin';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore, captureReplayCoinScopes } from './replay_frames.js?v=20270102-coin-scope';
 import { appActions, appAIAction } from './placement.js';
 import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270102-placement-sfx';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
@@ -145,6 +145,7 @@ function rememberHand(board,hand){
   replayHeroes.set(board,heroSnapshot(S.players));
   localHands.set(board,hand);
   captureStatusViews(S,board,replayStatusViews);
+  captureReplayCoinScopes(S,board);
   publicHandCounts.set(board,S.players[1].hand.filter(Boolean).length);
   for(const c of hand)if(c)replayViews.set(c,attributeView(localHandUnitDisplay(S,c),S,c));
 }
@@ -455,9 +456,6 @@ const frameToneCache=new Map();
 // rarity/attribute. Match their own printed title/divider hue, not their card ID.
 function applyFramePalette(face,idx){
   face.style?.setProperty('--frame-position',(idx/9*100)+'%');
-  // The skill strip samples only clean interior texture, not the atlas edge or icon notch.
-  face.style?.setProperty('--frame-strip-x',((idx+23/285)/(10-210/285)*100)+'%');
-  face.style?.setProperty('--frame-strip-old-x',((idx+.12)/(10-.69)*100)+'%');
   face.dataset.frameTone=String(idx);
 }
 function sourceFrameTone(face,picture,id,fallback,old){
@@ -806,7 +804,7 @@ function simpleFace(c,view,marks,note='',replay=false){
     const skills=view?.skills||publicSkillNames(S,{kind:'U',card:{id:c.id}});
     const skillText=(skills?.attack||'일반공격')+' / '+(skills?.defense||'일반방어');
     const skill=mk('span','frame-skill');
-    fitSkillLabel(skill,skillText);put(face,skill,coinRows(d,view));
+    fitSkillLabel(skill,skillText,7.6,65);put(face,skill,coinRows(d,view));
     put(face,mk('span','frame-stat-bg'));
     put(face,statRows(d,view));
     // Only positive kills are displayed, using the live/replay engine value.
@@ -1737,12 +1735,21 @@ function replayCard(v,snapshot,marks){
     if(!v.f.length)put(coins,mk('span','muted','코인 없음'));
     v.f.slice(0,5).forEach((n,i)=>{
       const c=mk('span','coin '+(n?'heads':'tails'));c.dataset.result=n?'heads':'tails';
-      c.setAttribute('aria-label',(i+1)+'번 코인 '+(n?'앞면':'뒷면'));
-      c.title=n?'앞면':'뒷면';
-      const disc=mk('span','coin-disc');
+      const scope=v.coinScopes?.[i], longName={ap:'공격력',dp:'방어력',hp:'체력'}, shortName={ap:'공',dp:'방',hp:'체'};
+      const scopeText=scope?.map(k=>longName[k]).join('·');
+      c.setAttribute('aria-label',(i+1)+'번 코인 '+(n?'앞면':'뒷면')+(scope?(' · '+(scopeText||'영향 없음')):''));
+      c.title=(n?'앞면':'뒷면')+(scope?(' · '+(scopeText||'영향 없음')):'');
+      // Separate moving disc from fixed, approved minimalist scope text.
+      const mover=mk('span','coin-mover'),disc=mk('span','coin-disc');
       put(disc,mk('span','coin-face coin-result '+(n?'heads':'tails'),n?'앞':'뒤'),
         mk('span','coin-face coin-reverse '+(n?'tails':'heads'),n?'뒤':'앞'));
-      put(c,disc);put(coins,c);
+      put(mover,disc);put(c,mover);
+      if(scope){
+        const label=mk('span','coin-scope');label.setAttribute('aria-hidden','true');
+        for(const k of scope){const sign=mk('span','coin-scope-stat',shortName[k]);sign.dataset.stat=k;put(label,sign);}
+        if(scope.length)put(c,label);
+      }
+      put(coins,c);
     });
     if(v.f.length>5){
       const rest=v.f.slice(5), heads=rest.filter(Boolean).length;
