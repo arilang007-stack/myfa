@@ -245,11 +245,11 @@ const unsym = (u, s) => u.mods.push({ s: 'symrm:' + s, syms: ['★', '▲', '▼
 const swordless = (k, u) => { for (const s of ['ap', 'dp', 'hp']) if (['★', '▲'].includes(k.x.symOf(u, s))) { unsym(u, s); k.x.symbol([u], s + '=▼'); } };
 const landCount = (P, ...ids) => P.back.filter(c => ids.includes(c.id)).length;
 ATK.어둠의계승 = onWin(k => {
-  if (k.LV % 2 === 0) { const v = Math.min(4, (k.me.kills || 0) + 2); k.self({ ap: ['+', v], hp: ['+', v] }); return; }
+  if (k.LV % 2 === 0) { const v = Math.min(4, (k.me.kills || 0) + 2); k.self({ ap: ['+', v], hp: ['+', v] }); k.x.grantOwn([k.me], '어둠의부름'); k.me.darkSkip = true; return; }
   const h = k.P.hand[0]; if (!h) return; if (h.id === 'U06367') gainHand(h, { ap: 1, hp: 1 }); else k.P.hand[0] = { id: 'U06367', k: k.x.S.uid++, made: true };
 });
 ATK.매혹의화염 = onWin(k => {
-  if (k.x.attacking()) { const u = k.B.find(u => (u === k.foe || free(u)) && u.lv < k.x.blank(k.me)); if (u && u !== k.foe) morph(k, u, 'U00658'); return; }
+  if (k.x.attacking()) { const u = k.B.find(u => u !== k.foe && free(u) && u.lv < k.x.blank(k.me)); if (u) morph(k, u, 'U00658'); return; }
   if (room(k, k.P)) k.x.putAt(k.P, k.P.field.filter(Boolean).length, k.P.grave.filter(c => c.id === 'M03372' || c.id === 'M01599').length < 2 ? 'M01277' : 'M01599');
 });
 ATK.자연의분노 = k => {
@@ -347,7 +347,7 @@ DEF.생명흡수 = k => { if (k.lv < k.LV) k.x.addT([k.foe], { hp: 1 }, 'permane
 MID.생명흡수 = k => { if (permOf(k.me, 'hp') - (k.me.dmg || 0) > 1) k.x.drain(k.me, 'hp'); if (k.lv < k.LV && k.fx.res?.t.hp?.[0] === '=') k.fx.res.t.hp = ['=', k.fx.res.t.hp[1] - 1]; };   // 공격기술이 HP를 숫자로 정하면 그 숫자가 됨(영구 +1은 다음 턴부터 보임)
 // 데미지 직전에 늘어나는 내 능력치: 공격기술이 그 능력치를 어떤 값으로 '정하는' 중이면 그 값에 더함(원작)
 const onTop = (k, m) => { const t = k.fx.res?.t, add = {}; for (const s in m) if (t?.[s]?.[0] === '=') t[s] = ['=', t[s][1] + m[s]]; else add[s] = m[s]; if (Object.keys(add).length) k.x.add([k.foe], add); };
-const own = k => k.B.filter(u => u !== k.foe), die = f => k => { if (k.dead) f(k); };
+const own = k => k.B.filter(u => u !== k.foe), die = f => Object.assign(k => { if (k.dead) f(k); }, { die: true });
 const equipAs = (k, u, id, d) => k.x.afterAttack(() => { if (!k.x.live(u)) return; const S = ['ap', 'dp', 'hp'], a = S.map(s => k.x.raw(u, s)); k.x.equip(u, id); const m = {}; S.forEach((s, i) => { const v = a[i] + d[i] - k.x.raw(u, s); if (v) m[s] = v; }); if (Object.keys(m).length) k.x.add([u], m); });
 const born = (k, n, end) => put(k, n, end ? k.Q.field.filter(Boolean).length : k.foe.slot + 1, k.Q);
 const COLORS = ['암흑', '불', '물', '숲', '금속', '대지', '빛'];
@@ -408,7 +408,7 @@ DEF.절대의지배자 = k => { if (k.lv >= k.LV) return; k.x.set([k.me], { ap: 
 // ---------- 카드마다 다른 기술(이름은 같아도 원작 번호가 다름) ----------
 // 방어강탈: 데미지는 보통 공격과 같고, 상대의 방어기술을 가져옴(상대는 일반방어)
 const ability = (k, u, d) => k.x.addT([u], d, 'permanent');
-ATK.U08341 = k => { if (k.ap < 1) return; const u = mate(k, free); if (u) ability(k, u, { ap: 1, hp: 1 }); k.x.grant([k.me], '강철화'); if (k.DP < k.ap) k.hit(k.n()); };
+ATK.U08341 = k => { if (k.ap < 1) return; const u = mate(k, free); if (u) ability(k, u, { ap: 1, hp: 1 }); k.x.grant([k.me], '강철화'); if (k.me.gsk) k.me.gsk.add = true; if (k.DP < k.ap) k.hit(k.n()); };
 ATK.U08504 = onWin(k => { const B = k.P.back; for (let i = B.length - 1; i >= 0; i--) if (k.x.card(B[i]).at) { const p = k.x.prod(B[i]); if (p.t === 1) { k.P.grave.push(B[i]); B[i] = { id: 'L00083', k: k.x.S.uid++, made: true }; k.x.grant([k.me], '솔생성'); if (k.me.gsk) k.me.gsk.add = true; break; } } });
 ATK.U08315 = always(k => { const u = k.B.slice().sort((p, q) => p.lv - q.lv)[0]; if (u) k.x.status([u], '스턴', 1); });   // 적 최저레벨 유닛
 ATK.U08619 = k => {
@@ -526,6 +526,7 @@ MID.마스터콜링 = die(k => {   // 무작위가 아니라 자신 속성과 �
 });
 MID.데스미로잉 = die(k => { if (k.me.lv < k.foe.lv && room(k, k.Q) > 0) { const n = k.x.putAt(k.Q, k.foe.slot + 1, k.me.card.id); if (n) k.x.cloneOn(n, k.me, false, true); } });   // 능력치·상태·아이템·코인까지 그대로 복사(원작)
 MID.영혼의사슬 = die(k => { for (let n = 0; n < 2; n++) { const G = k.Q.grave, i = G.findLastIndex(c => k.x.card(c).t === 'U'), e = k.Q.hand.findIndex(h => !h); if (i < 0 || e < 0) return; k.x.setHand(k.Q, e, G.splice(i, 1)[0]); } });   // 자신은 아직 소각장에 없음
+MID.영혼의사슬.now = true;   // 이 기술만 '적 파괴시'보다 먼저(원작)
 MID.리플렉션실드 = k => { if (k.dead) return; const n = k.Q.hand.filter(h => h && k.x.hd(h).t === 'M').length; if (n) onTop(k, { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); if (k.foe.gsk) k.foe.gsk.solo = true; };   // 핸드 마법 수. 이 공격으로 파괴될 때는 못 막음
 const toRegen = k => { k.x.grant([k.foe], '재생능력'); if (k.foe.gsk?.name === '재생능력') k.foe.gsk.solo = true; };   // 방어기술은 없어지고 재생능력만 남음
 MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { toRegen(k); return; } onTop(k, { ap: n, hp: n }); toRegen(k); };   // 이 공격으로 파괴될 때는 못 막음

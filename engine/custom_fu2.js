@@ -85,7 +85,7 @@ put('U07041', { on_kill: x => {
   const T = lv <= 2 ? { 암흑: '스컬다이노', 불: '마그마드래곤', 물: '판타즈믹켈피', 숲: '레전드비스트', 금속: '메탈브레이커', 대지: '가루다', 빛: '선더유니콘', 무: '소울비스트' }
     : { 암흑: '타무흐라트', 불: '크롬크루아흐', 물: '흐레스벨그', 숲: '아르케이어스', 금속: '다이에나', 대지: '도스마누스', 빛: '엘리자벳골드', 무: '황혼의관찰자' };
   const id = x.idOf(T[d.at] || T.무, 'U'); if (!id) return;
-  const c = x.cardAt(id, lv); delete c.lvPerm; x.me.grave.push(h); x.setHand(x.me, 0, c);
+  const c = x.cardAt(id, lv); delete c.lvPerm; const k0 = h.costOv || d.cost || { a: {}, t: lv }; c.costOv = { a: { ...k0.a }, t: k0.t }; x.setHandUp(c, Math.max(0, k0.t - Object.values(k0.a || {}).reduce((a, b) => a + b, 0))); x.me.grave.push(h); x.setHand(x.me, 0, c);
 } });
 put('U07048', { on_attack: x => { if (x.ap < 1) return; const n = x.A.filter(u => u !== x.self && !u.noAbility && !u.sealed && x.skill(u).split('/').includes('연합방어')).length; if (n) x.add([x.self], { hp: n }); } });
 // 공격흡수: 상대 AP 감소는 AP 1 이상 공격일 때만(기본룰 ③)

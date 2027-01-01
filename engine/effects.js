@@ -2374,7 +2374,7 @@ export function publicSkillNames(S,u) {
   const get=atk=>{
     const side=atk?'atk':'def', plain=atk?'일반공격':'일반방어', T=ITEM_SIDE[side];
     if(u.sealed||u.st?.some(s=>s.name==='망각'))return '봉쇄';
-    if(!atk&&u.noDef)return '없음';
+    if(!atk&&(u.noDef||u.defOff===S.turn))return '없음';
     const part=n=>{const a=String(n||'').split('/').map(x=>x.trim());return a.length===2?a[atk?0:1]:a[0];};
     const g=u.gsk;
     if(g&&(g.both||!!g.atk===atk)&&!(g.name==='일반방어'&&g.src&&g.src!==u.item?.id))return clean(part(g.name)||plain);
@@ -2408,7 +2408,11 @@ export function publicSkillNames(S,u) {
     }
     return named(u.skillCard||u.card.id);
   };
-  return {attack:get(true),defense:get(false)};
+  const r={attack:get(true),defense:get(false)}, it=u.item&&!(u.gsk?.atk)&&r.attack!=='봉쇄'?u.item.id:'';
+  // 아이템이 끼워진 채로 자기 기술 코드가 이름을 대신하는 두 카드(원작 이름)
+  if(it==='I00767'&&/^U075(14|16|18|20)$/.test(u.card.id))r.attack='기술봉쇄';
+  if(it==='I00576'&&u.card.id==='U07353'){r.attack='기호제거';r.defense='기선제압';}
+  return r;
 }
 // 카드 번호로 적은 식(같은 이름의 다른 기술)이 먼저
 // 장착 카르마어택은 실제 처치가 확정된 뒤 아이템 on_kill에서 카르마와 상성 키스멧을 함께 적용한다.
@@ -2425,7 +2429,7 @@ function skillFn(S, u, atk, T = atk ? ATK : DEF) {
 function originalSkill(S, H, me, foe, atk, phase, fx) {
   if (!foe || !S.effects) return false;
   const f = skillFn(S, me, atk); if (!f && (atk || !skillFn(S, me, atk, MID))) return false;
-  if (!atk && (me.noDef || me.noAbility)) return false;
+  if (!atk && (me.noDef || me.defOff === S.turn || me.noAbility)) return false;
   if (phase !== 'pre' || !f) return true;
   const id = me.skillCard || me.card.id;
   unitCustom(S, H, id, me.owner, x => { const k = mkK(x, fx, atk); f(k); if (atk) fx.res = k; else if (k.dp0 != null) fx.o.DP = k.dp0; }, { self: me, other: foe, fx, ap: H.stat(me, 'ap'), src: id, sourceCard: me.card });
@@ -2433,8 +2437,9 @@ function originalSkill(S, H, me, foe, atk, phase, fx) {
 }
 // 방어기술의 두 번째 단계: 데미지가 정해졌고 아직 들어가기 전. hit = { lost, dead }
 export function midSkill(S, H, me, foe, fx, hit) {
-  if (!S.effects || !foe || me.noDef || me.noAbility) return null;
-  const f = skillFn(S, me, false, MID); if (!f) return null;
+  if (!S.effects || !foe || me.noDef || me.defOff === S.turn || me.noAbility) return null;
+  const f = skillFn(S, me, false, MID); if (!f || hit.late && !f.die) return null;
+  if (f.die && !f.now && hit.dead && !hit.late && S.midHit) { me.midDone = true; S.midHit.defer = true; return null; }   // '파괴될 때' 방어기술은 공격한 쪽의 '적 파괴시' 뒤에(원작)
   const id = me.skillCard || me.card.id; let k;
   unitCustom(S, H, id, me.owner, x => { k = Object.assign(mkK(x, fx, false), hit); f(k); }, { self: me, other: foe, fx, src: id, sourceCard: me.card });
   me.midDone = true; return k;
@@ -2448,7 +2453,7 @@ function runSkills0(S, H, me, foe, triggers, phase, fx) {
   if (triggers.includes('on_attack') || triggers.includes('on_defend')) { const r = originalSkill(S, H, me, foe, triggers.includes('on_attack'), phase, fx); if (r) return; }
   if (triggers.includes('on_destroy') && me.midDone) return;
   if (triggers.includes('on_kill') && S.effects) { const f = skillFn(S, me, true); if (f && !KILL.has(f)) return; }
-  if (me.noDef && triggers.some(t => t === 'on_defend' || t === 'on_damaged' || t === 'on_destroy')) return;          // R1: 방어기술만 제거된 유닛
+  if ((me.noDef || me.defOff === S.turn) && triggers.some(t => t === 'on_defend' || t === 'on_damaged' || t === 'on_destroy')) return;          // R1: 방어기술만 제거된 유닛
   const pre = phase === 'seal' && triggers.includes('on_attack') && !me.sealed && !me.noAbility && CUSTOM[me.card.id]?.preAttack;   // R1: 공격 직전에 기술을 바꾸는 카드
   if (pre) unitCustom(S, H, me.card.id, me.owner, pre, { self: me, other: foe, fx, src: me.card.id });
   const c = { S, me, foe, fx, ap0: u => (fx.ap0.has(u) ? fx.ap0.get(u) : H.stat(u, 'ap')), stat: H.stat };

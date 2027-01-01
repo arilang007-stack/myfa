@@ -176,7 +176,7 @@ const firstUnit = (x, f) => x.me.hand.find(h => h && x.card(h).t === 'U' && f(x.
 P.U06425 = { on_kill: x => { if (x.other) magicLast(x, x.other.lv <= x.self.lv ? '파이어볼' : '파이어링'); }, shadowCost: pumpCost, shadow: [tierPump] };
 const magicLast = (x, name) => { const F = x.me.field, i = F.findLastIndex(Boolean) + 1, id = x.idOf(name, 'M'); if (id && i < F.length) F[i] = { kind: 'M', card: { id, k: x.S.uid++, made: true }, owner: x.me.i, slot: i, lv: x.S.cards[id].lv || 0, acted: true, placedTurn: x.turn }; };
 reg('06426 06428 06429 06430', { shadowCost: pumpCost, shadow: [tierPump] });
-P.U06427 = { on_kill: x => { const h = firstUnit(x, d => d.lv <= x.self.lv); if (h) x.summonAt(h.id, 'last'); }, shadowCost: pumpCost, shadow: [tierPump] };
+P.U06427 = { on_kill: x => { const h = firstUnit(x, d => d.lv <= (x.other?.lv ?? 0)); if (h) x.summonAt(h.id, 'last'); }, shadowCost: pumpCost, shadow: [tierPump] };
 P.U06439 = { on_kill: x => { const i = x.foe.hand.findIndex(h => h && x.card(h).t === 'U'); if (i >= 0) { x.foe.grave.push(x.foe.hand[i]); x.foe.hand[i] = null; } }, shadow: [x => x.add([x.self], { ap: 2, hp: 2 })] };
 P.U06471 = { shadow: [x => x.add([x.self], { ap: 2 })] };
 
@@ -371,7 +371,7 @@ const symNow = (u, k) => [...u.mods].reverse().find(m => m.s === 'sym:' + k)?.sy
 const setSym = (x, u, k, sym, v) => { const val = v ?? x.raw(u, k); u.sym = { ...u.sym, [k]: '' }; u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym, v: val, until: 'perm' }); };
 P.U08394 = {
   on_attack: x => { if (x.ap < 1 || !x.me.hand[0]) return; const t = x.card(x.me.hand[0]).t; if (t === 'L') return; const G = x.foe.grave; for (let i = G.length - 1; i >= 0; i--) if (x.card(G[i]).t === t) { const n = G[i].lvOv ?? x.card(G[i]).lv ?? 0; G.splice(i, 1); if (n) x.add([x.self], { ap: n }); return; } },
-  on_destroy: x => { if (!x.me.hand.some(h => !h)) return; const colored = c => Object.values((c.costOv || x.card(c).cost)?.a || {}).reduce((a, v) => a + v, 0); let best = null; for (const c of x.foe.grave) if (colored(c) > 0 && (!best || colored(c) >= colored(best))) best = c; if (!best) return; x.foe.grave.splice(x.foe.grave.indexOf(best), 1); x.addHand(x.me, x.cardAt(best.id, best.lvOv ?? x.card(best).lv, true)); },
+  on_destroy: x => { if (!x.me.hand.some(h => !h)) return; const colored = c => Object.values((c.costOv || x.card(c).cost)?.a || {}).reduce((a, v) => a + v, 0); let best = null; for (const c of x.foe.grave) if (colored(c) > 0 && (!best || colored(c) >= colored(best))) best = c; if (!best) return; x.foe.grave.splice(x.foe.grave.indexOf(best), 1); const c = x.cardAt(best.id, best.lvOv ?? x.card(best).lv, true); if (x.card(best).t === 'U') x.setHandUp(c, x.card(best).up || 0); x.addHand(x.me, c); },
   shadow: [copyKin],
 };
 reg('08403 08404 08405 08406 08407 08408 08409', {

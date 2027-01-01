@@ -161,7 +161,7 @@ M.U03328 = { drop: ['on_kill'], atkKill: x => {
 const borrow = (x, name) => { if (name && name !== '일반공격' && x.skillEntry(name)?.atk) { x.grant([x.self], name); return true; } return false; };
 const handSkill = x => { for (const [h] of handUnits(x, x.me)) for (const s of String(cd(x, h).sk || '').split('/')) if (borrow(x, s)) return; };
 // 그 전투 동안 c(카드나 유닛)의 공격기술 칸을 그대로 씀. 이름만으로 못 옮기는 기술(카드별 코드)도 되도록 기술 카드를 바꿈
-const useCard = (x, id) => { const u = x.self; u.skillBack ||= { gsk: u.gsk ? { ...u.gsk } : null, skillCard: u.skillCard }; u.gsk = null; u.skillCard = id; };
+const useCard = (x, id) => { const u = x.self; u.skillBack ||= { gsk: u.gsk ? { ...u.gsk } : null, skillCard: u.skillCard }; u.gsk = null; u.skillCard = id; u.defOff = x.S.turn; };   // 그 턴에는 방어기술이 없음(원작)
 M.U03334 = { drop: ['on_attack'], atkSeal: x => { const o = x.other; if (x.ap < 1 || !o) return;
   if (x.skill(o).split('/')[0] === '기술봉쇄') { borrow(x, '기술봉쇄'); if (o.sealed !== 'perm') o.sealed = 'turn'; return; }
   if (!atkSk(x, o)) { x.self.gsk = { name: '일반공격', rows: [], atk: true, left: 1, src: null, used: true }; return; }

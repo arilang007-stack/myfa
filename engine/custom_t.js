@@ -157,7 +157,7 @@ reg('08340 08341 08343', { on_summon: FU2.U08337.on_summon, selfDie: childOfFate
 const nextAlly = x => x.A.find(u => u !== x.self && !u.acted && u.slot > x.self.slot);
 reg('08338', { statuses: S3.M02928.statuses, skills: S3.M02928.skills,
   on_attack: x => { if (x.ap < 1 || !x.other) return; const n = x.B.find(u => u !== x.other && !u.acted && u.slot > x.other.slot); x.status([x.other, ...(n ? [n] : [])], '약점부여', 2); } });
-reg('08341', { on_attack: x => { if (x.ap < 1) return; const t = nextAlly(x); if (t) perm(x, [t], AH(1)); x.grant([x.self], '강철화'); if (x.self.gsk?.name === '강철화') x.self.gsk.left = Infinity; } });
+reg('08341', { on_attack: x => { if (x.ap < 1) return; const t = nextAlly(x); if (t) perm(x, [t], AH(1)); x.grant([x.self], '강철화'); if (x.self.gsk?.name === '강철화') { x.self.gsk.left = Infinity; x.self.gsk.add = true; } } });
 reg('08343', { on_attack: x => { if (x.ap < 1) return; const n = x.A.length, u = x.self, v = x.st(u, 'dp'); x.set([u], { dp: n }); const h = handUnit(x); if (h) h.hset = { ...h.hset, dp: n }; } });
 reg('08340', { on_attack: x => { if (x.ap < 1) return; const i = x.foe.hand.findIndex(c => c && x.card(c).n === '피닉스스톰');
   if (i >= 0) { x.foe.grave.push(x.foe.hand[i]); x.foe.hand[i] = null; } else if (x.other) x.set([x.other], { ap: 2, dp: 1, hp: 2 }); } });
