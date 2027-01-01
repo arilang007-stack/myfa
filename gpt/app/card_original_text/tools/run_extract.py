@@ -155,12 +155,21 @@ def main():
   if len(sys.argv)>1:pending=pending[:int(sys.argv[1])]
   start=time.monotonic();count=err=0
   print(f'Start {len(done)}/{len(rows)}, this run {len(pending)}, saved manifest={m["ocr_card_count"]}',flush=True)
-  with open(ROOT/'ocr_results.jsonl','a',encoding='utf-8',buffering=1) as f:
-   with mp.get_context('spawn').Pool(int(os.getenv('OCR_WORKERS','6')),initializer=init,maxtasksperchild=500) as pool:
+  if not pending:
+   print(f'FINISHED {len(done)}/{len(rows)} rows errors=0',flush=True);return
+  pool=mp.get_context('spawn').Pool(int(os.getenv('OCR_WORKERS','6')),initializer=init,maxtasksperchild=500)
+  try:
+   with open(ROOT/'ocr_results.jsonl','a',encoding='utf-8',buffering=1) as f:
     for v in pool.imap_unordered(process,pending,chunksize=1):
      f.write(json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n');count+=1
      if v['review_status']=='processing_error':err+=1
      if count%25==0:
       f.flush();os.fsync(f.fileno());print(f'{len(done)+count-err}/{len(rows)} rows | errors={err} | elapsed={time.monotonic()-start:.1f}s',flush=True)
+    f.flush();os.fsync(f.fileno())
+   print(f'CHECKPOINT {len(done)+count-err}/{len(rows)} rows saved locally errors={err}',flush=True)
+   # Close normally rather than sending SIGTERM to Paddle workers at the end.
+   pool.close();pool.join()
+  except BaseException:
+   pool.terminate();pool.join();raise
   print(f'FINISHED {len(done)+count-err}/{len(rows)} rows errors={err}',flush=True)
 if __name__=='__main__':main()
