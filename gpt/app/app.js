@@ -13,7 +13,7 @@ import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-statusblink128';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-spellresult127';
 import { appActions, appAIAction } from './placement.js';
-import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270101-ux126';
+import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270101-clashstats131';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
 // Optional decoration must never be required to load the battle engine.
@@ -732,6 +732,7 @@ function statRows(d,view){
     const live=view?.stats?.find(x=>x.key===row.key);if(Number.isFinite(live?.value))cell.dataset.uxValue=String(live.value);
     cell.setAttribute('aria-label',row.key.toUpperCase()+' '+row.label);
     const symbol=mk('span','frame-stat-symbol',row.symbol),value=mk('span','frame-stat-number',row.number);
+    if(!live?.symbol&&Number.isFinite(live?.value)&&live.value<0)symbol.dataset.sign='minus';
     symbol.setAttribute('aria-hidden','true');value.setAttribute('aria-hidden','true');
     put(cell,symbol,value);put(stats,cell);
   }
@@ -1623,14 +1624,6 @@ function replayCard(v,snapshot,marks){
     const art=cardPresentation==='simple'?simpleFace({id:v.id},view,view?.souls??marks,'',true):view?overlayFace({id:v.id},view,'replay-art'):costFace({id:v.id},'replay-art',marks);
     put(card,art,mk('strong','',name(v.id)));
   }else if(v.hidden)put(card,mk('span','replay-hidden back','◆'));
-  if(v.stats){
-    const row=mk('span','replay-stats');
-    for(const [i,key] of ['ap','dp','hp'].entries()){
-      if(i)put(row,mk('span','',' / '));put(row,mk('span','',key.toUpperCase()+' '));
-      const n=mk('span','ux-readout',v.stats[i]);n.dataset.uxStat=key;n.dataset.uxValue=String(v.stats[i]);n.dataset.uxPart='readout';put(row,n);
-    }
-    put(card,row);
-  }
   if(v.f){
     const coins=mk('div','replay-coins'+(v.rolled===false?' retained':' rolling'));
     if(!v.f.length)put(coins,mk('span','muted','코인 없음'));
@@ -1777,7 +1770,7 @@ async function playReplay(events,id){
         const el=mk('div','replay-actor');el.dataset.player=v.p;
         const visual=deferred?replayActorBefore(v,board):v;
         const face=replayCard(striking||casting?{...visual,action:''}:visual,shown?.view,marks);
-        if(!deferred&&previousBoard&&v.action!=='destroy')flashActorStats(face,replayActorAt(v,previousBoard).shown?.view?.stats,performance.now(),1000/frameSpeed);
+        if(!deferred&&previousBoard&&v.action!=='destroy')flashActorStats(face,replayActorAt(v,previousBoard).shown?.view?.stats,performance.now(),500/frameSpeed);
         if(previous.has(key)&&!v.action&&face.style)face.style.animation='none';
         put(el,face);vacateReplaySource(dim);
         syncActorShadow(el,v,board);
@@ -1804,7 +1797,7 @@ async function playReplay(events,id){
           const coins=face.querySelector('.replay-coins');
           const children=Array.from(next.children).filter(el=>!el.classList.contains('replay-coins'));
           face.replaceChildren(...children,...(coins?[coins]:[]));
-          flashActorStats(face,replayActorAt(v,initialBoard).shown?.view?.stats,performance.now(),1000/frameSpeed);
+          flashActorStats(face,replayActorAt(v,initialBoard).shown?.view?.stats,performance.now(),500/frameSpeed);
           const {dim}=replaySource(v);vacateReplaySource(dim);syncActorShadow(el,v,f.board);
         }
         if(eventIndex!=null)replayLogLimit=logStart+eventIndex+1;
