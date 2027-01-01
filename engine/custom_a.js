@@ -551,7 +551,7 @@ Object.assign(P_, {
   M02426: x => { const n = Math.floor(takeTop(x, x.me, () => true, x.empty(x.me) * 2).length / 2); if (n) born(x, '라이프드레인', 'next', n); },
   M02436: x => { const d = x.turn % 10, t = Math.floor(x.turn / 10) % 10, [u] = born(x, '레이지고르곤'); if (!u) return; setBase(u, { ap: d, hp: t * 3 }); setLv(u, t + 1); u.card.lvOv = t + 1; u.card.lvPerm = true; u.card.costOv = { a: { 숲: t + 1 }, t: t + 1 }; x.status([u], '데스', 2); },
   M02439: x => { let k = 0; for (const c of hcards(x.me).slice(0, x.empty(x.me))) if (toss(x, x.me, c)) k++; const L = hcards(x.foe).slice(0, k).map(c => { const lv = lvOf(x, c); return x.card(c).t === 'L' ? mk(x, c.id) : mk(x, c.id, { lv, cost: { a: { 금속: lv }, t: lv } }); }); x.me.deck.unshift(...L); x.me.lp += 1; },
-  M02441: x => { const c = hcards(x.me).find(c => isT(x, c, 'U')), n = c ? costOf(x, c).a.대지 || 0 : 0; if (!n) return; for (const m of born(x, '대지의기운', 'next', n)) { const t = costOf(x, m.card).t; m.card.costOv = { a: {}, t }; }
+  M02441: x => { const c = hcards(x.me).find(c => isT(x, c, 'U')), n = c ? costOf(x, c).a.대지 || 0 : 0; if (!n) return; for (const m of born(x, '대지의기운', 'next', n)) { const t = costOf(x, m.card).t; m.card.costOv = { a: {}, t }; } { const t = costOf(x, c).t; c.costOv = { a: {}, t }; x.setHandUp(c, t); }
     if (!x.me.hand[0] && killLand(x, x.me, () => true)) regenHand(x, x.srcLv() + 1); },
   M02444: x => { const a = x.A.find(u => x.d(u).at === '빛'), m = x.magics(x.foe)[0]; if (!a) return; x.status([a], '행동불능', 1); if (m) put(x, { ...m.card, k: x.S.uid++, made: true }); },
   M02446: x => { const lv = x.srcLv(); if (x.A.length + x.B.length <= lv) x.add(x.A, { ap: lv, hp: lv }); else regenHand(x, lv + 1, { attr: '빛' }); },

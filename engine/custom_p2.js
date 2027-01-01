@@ -255,6 +255,8 @@ M.U06849.selfDie = x => { const n = Math.ceil(x.me.back.filter(L => { const a = 
 M.U06850.selfDie = x => { if (x.killer) x.status([x.killer], '상급중독', 2); };
 for (const n of [6848, 6849, 6850]) M['U0' + n].drop = ['on_destroy', 'on_kill'];
 M.U06845.drop = M.U06846.drop = ['on_kill'];
+// 아쿠아비홀더: 자신을 파괴시킨 유닛이 자신 레벨 이하면 내 필드 맨 뒤에 그대로 복사(변이 1턴, 행동불능)
+M.U06846.selfDie = x => { const k = x.killer; if (!k || k.lv > x.self.lv) return; const n = x.clone(k, x.me, 99, { stun: true }); if (n && !n.st?.some(s => s.name === '변이')) (n.st ??= []).push({ name: '변이', left: 1, n: 0, total: 1 }); };
 M.U07279 = { drop: ['on_kill'],
   atkKill: x => { const n = x.me.back.filter(L => x.card(L).n === '묘지').length; if (!n) return; const b = x.base(x.S.cards.U06612); const h = nk(x, 'U06612'); push(h, { ap: n - b.ap, hp: n - b.hp }); x.addHand(x.me, h); },
   statuses: { 부활의그림자: { on: x => { if (!x.A.some(u => u.card.id === 'U07279')) x.morphTo(x.self, 'U07279'); } } },
