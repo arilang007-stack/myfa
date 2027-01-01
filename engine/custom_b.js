@@ -331,7 +331,7 @@ const CARDS = {
     if (gap <= 2) x.give(x.me, '가을의물든숲'); },
   M03309: x => { const f = x.foe.hand.filter(c => c && x.card(c).t === 'U').at(-1), m = x.me.hand.find(c => c && x.card(c).t === 'U');
     if (!x.only(d => d.aff === '가드') || !f || !m) { x.me.nextSoul.a.빛 = (x.me.nextSoul.a.빛 || 0) + 1; x.me.nextSoul.t += 1; return; }
-    const i = x.me.hand.indexOf(m), j = x.foe.hand.indexOf(f), conv = c => ({ ...x.cardAt(c.id, c.lvOv ?? x.card(c).lv, true), affOv: '가드' }), mine = conv(f), theirs = conv(m); const n = x.nlen(x.card(f));
+    const i = x.me.hand.indexOf(m), j = x.foe.hand.indexOf(f), mine = { ...f, affOv: '가드' }, theirs = m, up = x.handUp(f); mine.costOv = { a: {}, t: f.lvOv ?? x.card(f).lv }; x.setHandUp(mine, up); const n = x.nlen(x.card(f));
     x.setHand(x.me, i, mine); x.setHand(x.foe, j, theirs); if (n) mod(x, x.A.filter(u => x.d(u).aff === '가드').slice(0, 2), { ap: n, hp: n }); },
   M03318: x => { const e = x.B[2], few = x.B.length <= 2; if (e) x.morph([e], '데스애쉬'); if (few) { const u = born(x, idU(x, '뱀파이어헌터'), 'last'); if (u) x.equip(u, x.idOf('저주의검', 'I')); } },
   M03328: x => { if (x.back(x.me, '동물의휴식처') < 2) return; const L = x.B.slice(0, 3), lv = x.srcLv(); if (!L.length) return; x.hp(L, lv + 1); if (L.every(x.live)) magicAt(x, '괴롭힘', 'last', { lv, stun: true }); },

@@ -107,7 +107,7 @@ P.U03519 = {
   drop: ['on_attack', 'on_kill', 'on_destroy'],
   passive: a => a.rate(-0.05),   // 카드 행의 코인 확률 +5%는 울티밋매터(아이템) 쪽 효과라 상쇄
   atkKill: x => {
-    const id = x.idOf('울티밋매터', 'I'); if (!id) return;
+    const id = x.idOf('울티밋매터', 'I'); if (!id || x.self.item) return;   // 이미 아이템이 있으면 핸드에도 안 줌(원작)
     const c = hu(x, x.me).find(c => !c.gear); if (c) c.gear = id;
     if (x.live(x.self)) x.equip(x.self, id);
   },

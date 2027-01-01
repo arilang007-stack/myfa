@@ -723,7 +723,7 @@ P.M03860 = x => { for (let i = 1; i >= 0; i--) { const h = x.me.hand[i], t = x.f
 
 P.M03845 = x => { const f = d => d.aff === '아르슬만', n = sum([...x.me.field.filter(Boolean)].filter(c => f(x.card(c.card))), c => c.lv || 0) + sum(x.hands(x.me).filter(h => f(cd(x, h))), h => lvH(x, h)); if (n <= 0) return; const G = x.foe.grave, L = [...G].reverse().filter(c => cd(x, c).t === 'U' && lvH(x, c) <= n), c = top(L, v => lvH(x, v)); if (!c) return; G.splice(G.indexOf(c), 1); const k = sum(Object.values((c.costOv || cd(x, c).cost || {}).a || {}), v => v); if (room(x, x.me)) x.putAt(x.me, end(x.me), c); if (k) x.add(x.me.field.filter(u => u?.kind === 'U'), { ap: k, hp: k }); };
 
-export { sum, room, end, top, lowU, minH, handU, cd, lvH, setH, gainH, lessH, newCard, takeOut, gone, toss, self, die, stop, turnGain, addSoul, permM, stLater, symOf, atkSk, defSk, handBase, plain, topSwap, lvDown, paintDown, DH, alive2, ncs };
+export { reduceHandUp, sum, room, end, top, lowU, minH, handU, cd, lvH, setH, gainH, lessH, newCard, takeOut, gone, toss, self, die, stop, turnGain, addSoul, permM, stLater, symOf, atkSk, defSk, handBase, plain, topSwap, lvDown, paintDown, DH, alive2, ncs };
 P.M00063 = x => { for (const u of x.A) { const P = x.me, i = u.slot, c = u.card; if (u.item) P.grave.push(u.item); P.field[i] = null; P.grave.push(c); x.putAt(P, i, 'U00005'); } };
 P.M00116 = x => { const e = x.B[0]; if (!e) return; const n = x.raw(e, 'ap'); if (n) x.add([...x.B, ...x.A], { hp: -n }); };
 P.M00149 = x => x.set(x.A, { dp: 2 });

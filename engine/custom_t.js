@@ -75,7 +75,7 @@ reg('06958 06959 06960 06961 06962 06963 06964', {
 });
 
 // ---------- 차원의틈 · 차원봉쇄(홀) ----------
-const rift = x => { const k = x.killer; if (!k || !x.live(k) || k.lv > x.self.lv + 2 || !x.handEmpty(x.S.players[k.owner])) return; k.card = { id: k.card.id, k: k.card.k }; x.toHand([k]); };
+const rift = x => { const k = x.killer; if (!k || !x.live(k) || k.lv > x.self.lv + 2 || !x.handEmpty(x.S.players[k.owner])) return; x.toHand([k]); x.noTemp(k.card); };   // 그 턴만 바뀐 능력치는 빼고 돌아감(원작)
 const blockOdd = x => {
   if (x.attrKinds() >= 2 || !x.handEmpty(x.foe)) return;
   const m = x.foe.field.find(u => u && u.kind === 'M' && u.lv % 2 === 1); if (!m) return;

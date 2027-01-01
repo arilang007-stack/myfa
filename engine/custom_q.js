@@ -72,7 +72,7 @@ P.U05290 = { shadow: [shiftUpkeep, discardByLevel('글래스소드', '트윙클�
 
 // ---------- 할로윈 ----------
 // 매혹능력(방어기술): 자신 파괴시 파괴시킨 유닛으로 자신 핸드 유닛1 교체(소울은 원래 핸드 카드 것)
-const charm = x => { const k = x.killer; if (!k) return; const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const d = x.card(h); if (h.id === id) x.me.grave.push({ id, k: x.S.uid++, made: true }); h.costOv = h.costOv || d.cost; h.lvOv = h.lvOv ?? d.lv; h.lvPerm = true; h.id = k.card.id; h.made = true; };
+const charm = x => { const k = x.killer; if (!k) return; const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const d = x.card(h); if (h.id === id) x.me.grave.push({ id, k: x.S.uid++, made: true }); h.costOv = h.costOv || d.cost; h.lvOv = h.lvOv ?? d.lv; h.lvPerm = true; h.id = k.card.id; h.made = true; for (const key of ['hm', 'gsk', 'gear', 'hst', 'hadd', 'hset', 'hsym', 'hcoin']) delete h[key]; x.carryTo(k, h); x.ungear(h, 'keep'); };
 P.U05321 = { shadow: [x => x.grantOwn([x.self], '매혹능력', false)], skills: { 매혹능력: { on_destroy: charm } } };
 // 밴딩어택: AP1 이상 공격시 자신과 종족이 같은 아군 핸드·필드 유닛(자신 제외) AP/HP+1
 const banding = x => { if (x.ap < 1) return; const r = x.d(x.self).race; if (!r || r === '없음') return; x.add(others(x).filter(u => x.d(u).race === r), { ap: 1, hp: 1 }); x.handMod(x.me, d => d.t === 'U' && d.race === r, { ap: 1, hp: 1 }); };
@@ -263,7 +263,7 @@ const soulingCost = x => { const u = x.self, odd = (x.me.deck.length % 10) % 2 =
 reg('07361 07362 07363 07364 07365 07366 07367', { on_soul_cost: soulingCost, shadow: [x => { if (upkeepOfU(x, x.self) > 1) x.self.upd = (x.self.upd || 0) - 1; }, x => { const u = x.B.find(u => u.st?.length); if (u) clearStatus(u); }] });
 
 // ---------- 섀도우오라(투지) ----------
-const fight = x => { const u = others(x).find(u => !u.acted && !x.stun(u)); if (u && (x.d(u).dp || 0) < 60) x.add([u], (x.d(u).dp || 0) < 40 ? { ap: 1, hp: 2 } : { ap: 2, hp: 1 }); };
+const fight = x => { const u = others(x).find(u => !u.acted && !x.stun(u) && (x.d(u).dp || 0) < 60); if (u) x.add([u], (x.d(u).dp || 0) < 40 ? { ap: 1, hp: 2 } : { ap: 2, hp: 1 }); };
 reg('07368 07370 07371 07372 07374', { shadow: [fight] });
 P.U07373 = { on_damaged: x => { const n = x.fx?.hpDmg || 0; if (n) x.add([x.self], { ap: n }); }, shadow: [fight] };
 

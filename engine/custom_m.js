@@ -118,7 +118,7 @@ export default {
   } },
   U02839: { on_kill: x => {
     const i = x.foe.hand.findIndex(h => h && x.card(h).t === 'M'), h = hand(x.me)[0];
-    if (i >= 0 && h) x.setHand(x.foe, i, { ...h, k: x.S.uid++, made: true });
+    if (i >= 0 && h) { const c = { ...h, k: x.S.uid++, made: true }; if (x.card(h).t === 'U') { const n = h.lvOv ?? x.card(h).lv; c.costOv = { a: {}, t: n }; c.lvOv = n; c.lvPerm = true; x.setHandUp(c, n); } x.setHand(x.foe, i, c); }   // 복사본의 소울은 모두 무소울(원작)
   } },
   U03192: {
     on_attack: x => { if (x.ap >= 1) x.fx.bonus += hand(x.me).filter(h => ['I', 'M'].includes(x.card(h).t)).length; },
@@ -340,7 +340,7 @@ export default {
   U07867: { on_attack: randomAtk },
   U07871: { on_attack: randomAtk },
   U07875: { on_attack: randomAtk },
-  U07945: { on_destroy: x => { const k = x.killer; if (k && x.live(k) && k.lv <= x.self.lv + 2) x.toHand([k]); } },
+  U07945: { on_destroy: x => { const k = x.killer; if (k && x.live(k) && k.lv <= x.self.lv + 2) { x.toHand([k]); x.noTemp(k.card); } } },
   U07949: { on_soul_cost: () => {} },   // 성장은 '그로잉' 상태가 처리(effects.js STATUS) — 행은 그 상태의 설명
   U08030: {
     on_attack: x => { if (!x.foe.grave.some(c => x.card(c).t === 'I')) x.fx.bonus += 2; },

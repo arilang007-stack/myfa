@@ -273,7 +273,7 @@ force('07428', 'M01369', 1, '빛', {
   selfDie: x => {
     const i = x.me.hand.findIndex(Boolean); if (i < 0) return;
     x.me.grave.push(x.me.hand[i]);
-    const c = x.cardAt('U00492', 4); delete c.lvPerm; const a = colored(c.costOv); c.costOv = { a: a ? { 빛: a } : {}, t: c.costOv.t }; c.atOv = '빛';
+    const c = x.cardAt('U00492', 4); delete c.lvPerm; c.costOv = { a: { 빛: 4 }, t: 4 }; x.setHandUp(c, 0); c.atOv = '빛';   // 4레벨이 모두 빛 유소울(원작)
     x.setHand(x.me, i, c);
   },
 });
@@ -571,14 +571,14 @@ full('06901', {
   shadow: [x => {
     const i = firstHand(x, x.me); if (i < 0) return false;
     const k = Math.ceil(x.me.back.filter(L => x.card(L).n.includes('숲')).length / 2) || 1;
-    x.setHand(x.me, i, made(x, 'U00413', { gear: 'I00137', gearPlus: AH(k) }));
+    x.setHand(x.me, i, made(x, 'U00413', { gear: 'I00137', hset: { ap: k, hp: k } }));
     x.toColor(x.self);   // 유지비 1 → 유소울 1 (유지비 감소 포함)
   }],
 });
 full('06902', {
   passive: a => { for (const t of a.field()) if (t.kind !== 'M' && (t.atOv || a.card(t).at) === '금속') a.add({ ap: 2, hp: 2 }, t); },   // 황제의위엄(자신 포함)
   atkSeal: atk1(x => { x.fx.bonus += handOf(x, x.me, d => d.t === 'U' && d.at === '금속').length; }),
-  shadow: [x => { const i = firstHand(x, x.me); if (i < 0) return false; x.setHand(x.me, i, x.cardAt('U03960', Math.max(1, lvOf(x, x.me.hand[i])))); }],
+  shadow: [x => { const i = firstHand(x, x.me); if (i < 0) return false; const h = x.me.hand[i], d = x.card(h), lv = Math.max(1, lvOf(x, h)), k = h.costOv || d.cost || { a: {}, t: lv }, up = d.t === 'U' ? x.handUp(h) : Math.max(0, k.t - Object.values(k.a || {}).reduce((p, q) => p + q, 0)), c = x.cardAt('U03960', lv); Object.assign(c, { lvOv: lv, lvPerm: true, costOv: { a: { ...k.a }, t: k.t } }); x.setHandUp(c, d.t === 'L' ? 0 : up); x.setHand(x.me, i, c); }],   // 레벨과 소환 소울은 원래 카드 것 그대로(원작)
 });
 full('06903', {
   atkSeal: atk1((x, o) => { if (o) x.add([x.self], { hp: x.st(o, 'dp') }); }),

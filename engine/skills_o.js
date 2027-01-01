@@ -168,7 +168,7 @@ ATK.길티컨션스 = always(k => { const v = (k.foe.kills || 0) + 1; if (v % 2 
 ATK.랭크제압 = k => { if (k.ap < 1) return; const n = k.n(); if (!['N', undefined].includes(k.x.d(k.foe).rk) && k.HP - n > 0) { k.t = { ap: ['=', 0], dp: ['=', 0], hp: ['=', 1] }; } else k.hit(n); };
 ATK.야수매료 = k => {
   if (k.ap < 1) return; const n = k.n(); k.hit(n); if (hc(k.P) >= k.P.hand.length || k.x.kind(k.me) !== '장비' || k.x.kind(k.foe) !== '야수' || k.HP <= n) return;
-  k.end = () => { const c = k.foe.card, a = affOf(k, k.me); if (k.x.live(k.foe) && k.x.handTo(k.foe, k.P)) c.affOv = a; };
+  k.end = () => { const c = k.foe.card, a = affOf(k, k.me); const lv = k.foe.lv; if (k.x.live(k.foe) && k.x.handTo(k.foe, k.P)) { c.affOv = a; c.costOv = { a: {}, t: lv }; c.lvOv = lv; c.lvPerm = true; k.x.setHandUp(c, 0); } };   // NCS 소울로 이동
 };
 ATK.미지의검술 = k => { if (k.ap < 1) return; const n = k.n(); k.hit(n); if (win(k, n) && !k.P.hand[0]) k.x.setHand(k.P, 0, { id: ID([, 201052, 201269, 201051, 201054, 201053, 201055][Math.min(k.LV, 7)] || 201056), k: k.x.S.uid++, made: true }); };
 // 선물: 무작위가 아니라 (내 필드×3 + 적 필드 빈칸×2 + 2 + 내 지형 + 내 소각장×3 + 턴×2)를 5로 나눈 나머지로 정해짐(원작)

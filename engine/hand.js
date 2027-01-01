@@ -22,14 +22,14 @@ export function temporaryHandDiscount(card, def, min=1) {
   if(!Number.isInteger(lv)||lv<=min)return false;
   const cost={a:{...(base.a||{})},t:base.t+(card.costAdd||0)};
   if(cost.t<=0)return false;
-  const colored=()=>Object.values(cost.a).reduce((n,v)=>n+v,0);
-  if(cost.t<=colored()){
+  const colored=()=>Object.values(cost.a).reduce((n,v)=>n+v,0),neutral=cost.t>colored();
+  if(!neutral){
     const k=Object.keys(cost.a).find(k=>cost.a[k]>0);if(!k)return false;cost.a[k]--;
   }
   cost.t--;
   if(!card.episodeBack)card.episodeBack={lv:card.lvOv,perm:card.lvPerm,cost:card.costOv,add:card.costAdd};
   const upkeep=Math.max(0,(def.up||0)+(card.hup||0)-(card.episodeUp||0));
-  const cut=Math.max(0,upkeep-Math.max(0,cost.t-colored()));
+  const cut=Math.max(neutral?Math.min(1,upkeep):0,upkeep-Math.max(0,cost.t-colored()));   // 무소울부터: NCS가 있어도 유지비가 먼저 줄어듦
   if(cut)card.episodeUp=(card.episodeUp||0)+cut;
   card.lvOv=lv-1;card.costOv=cost;delete card.costAdd;delete card.lvPerm;
   return true;

@@ -456,13 +456,14 @@ export function productionKinds(S, P) {
 export function settleHandCard(S, h) {
   const d = h && S.cards[h.id]; if (d?.t !== 'U' || h.episodeBack) return;
   const k = h.costOv, sg = k ? h.id + '/' + k.t + '/' + Object.entries(k.a || {}).map(e => e.join('')).sort().join() : '';
-  if (sg === (h.csSig || '')) { h.csSig !== undefined && (h.csHup = h.hup || 0); return; }
+  if (sg === (h.csSig || '')) { h.csSig ??= ''; h.csHup = h.hup || 0; return; }
+  const born = h.made && h.csSig === undefined && !Object.keys(k?.a || {}).length;   // NCS 소울로 새로 만든 카드: 유지비 0
   const sum = a => Object.values(a || {}).reduce((n, v) => n + v, 0), up0 = d.up || 0;
   if ((h.hup || 0) === (h.csHup || 0)) {
     if (!k) { if (h.csBase) h.hup = h.csBase; else delete h.hup; }
     else {
       h.csBase ??= h.hup || 0;
-      const t0 = d.cost?.t ?? d.lv ?? 0, c0 = sum(d.cost?.a), c = sum(k.a), off = up0 - (t0 - c0), ncs = c0 && !Object.keys(k.a || {}).length, up = c >= k.t ? 0 : Math.max(0, k.t - (ncs ? c0 : c) + (ncs || c0 === c || off < 0 ? off : 0));   // 빈 a = 유소울이 NCS로 바뀜, 0으로 남은 칸 = 유소울이 줄어듦
+      const t0 = d.cost?.t ?? d.lv ?? 0, c0 = sum(d.cost?.a), c = sum(k.a), off = up0 - (t0 - c0), ncs = c0 && !Object.keys(k.a || {}).length, split = Object.keys(d.cost?.a || {}).length > 1 && off > 0, up = born || c >= k.t && !(split && Object.values(k.a).filter(v => v).length > 1) ? 0 : Math.max(0, k.t - (ncs ? c0 : c) + (ncs || c0 === c || off < 0 || split ? off : 0));   // 빈 a = 유소울이 NCS로 바뀜, 0으로 남은 칸 = 유소울이 줄어듦
       if (up !== up0) h.hup = up - up0; else delete h.hup;
     }
   }
@@ -483,7 +484,7 @@ function carryHands(S, m) {
 }
 export function carryOne(S, u) { if (!handCarry.run || u.carried || u.kind !== 'U') return; u.carried = true; handCarry.run(S, u, nowMark?.get(u)?.[4]); }
 const carryCard = (S, c) => { for (const [u] of nowMark || []) if (u.card === c && !u.dead && !S.players.some(P => P.field.includes(u))) return carryOne(S, u); };
-const settleHands = S => { for (const P of S.players) for (const h of P.hand) if (h && (h.costOv || h.csSig)) settleHandCard(S, h); };
+const settleHands = S => { for (const P of S.players) for (const h of P.hand) if (h && (h.costOv || h.csSig || h.csSig === undefined)) settleHandCard(S, h); };
 export const handUnitUpkeep = (S,h) => Math.max(0, (S.cards[h.id].up || 0) + (h.hup || 0) - (h.episodeBack ? h.episodeUp || 0 : 0));
 
 export function customApi(S, H, owner, dur, ctx = {}) {
@@ -615,7 +616,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     carry: u => carryOne(S, u), carryTo: (u, card) => { const c0 = u.card; u.card = card; u.carried = false; carryOne(S, u); u.card = c0; },
     // 핸드로 온 유닛 카드의 아이템을 뺌. 'keep' = 아이템이 준 능력치는 남음, 그 밖은 그 턴만 바뀐 능력치까지 없어짐
     ungear: (c, mode, P) => { const g = c.gear; if (g) { delete c.gear; delete c.gearPlus; P?.grave.push({ id: g, k: S.uid++ }); if (mode === 'keep') { const o = gearStats(S, g); c.hm = [...(c.hm || []), ...Object.keys(o).filter(k => o[k]).map(k => ({ s: k, d: o[k] }))]; } } if (mode !== 'keep' && c.hm) c.hm = c.hm.filter(m => m.perm); },
-    gearStats: id => gearStats(S, id),
+    noTemp: c => { if (c.hm) { c.hm = c.hm.filter(m => m.perm); if (!c.hm.length) delete c.hm; } }, gearStats: id => gearStats(S, id),
     addHand: (P, card) => { if (handFull(P)) return false; handAdd(P, card); carryCard(S, card); H.ev({ e: 'toHand', p: P.i, id: card.id }); return true; },
     graveN: (P, f) => P.grave.filter(c => f(S.cards[c.id], c)).length,
     burn: (P, f, n) => { let k = 0; const v = ctx.self, own = v?.card && v.owner === P.i && P.field[v.slot] !== v ? [v.card, v.fell] : [];   // 파괴되면서 쓰는 기술은 자신과 자기 아이템을 소각장 카드로 보지 않음(원작)
@@ -1562,7 +1563,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     return { phase: 'post', retarget: 'opponent', run: (c, u, H) => {
       const Q = c.S.players[u.owner]; if (handFull(Q) || Q.field[u.slot] !== u) return;
       Q.field[u.slot] = null; if (u.item) { Q.grave.push(u.item); H.ev({ e: 'itemGone', p: Q.i, id: u.item.id }); }
-      handAdd(Q, { id: u.card.id, k: c.S.uid++ }); H.ev({ e: 'bounce', p: Q.i, id: u.card.id });
+      handAdd(Q, u.card); carryOne(c.S, u); if (u.card.hm) u.card.hm = u.card.hm.filter(m => m.perm); H.ev({ e: 'bounce', p: Q.i, id: u.card.id });
     } };
   if (op === 'modify_lp' && target === 'opponent' && /^LP=-\d+$/i.test(value))   // 3-19: 나를 파괴한 상대 쪽 플레이어 LP 감소
     return { phase: 'post', retarget: 'opponent', run: (c, u, H) => { const Q = c.S.players[u.owner]; Q.lp = Math.max(0, Q.lp + +value.split('=')[1]); H.ev({ e: 'lp', p: Q.i, lp: Q.lp }); } };
@@ -2105,7 +2106,7 @@ function buildRule(row) {
       const size=u=>Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length;
       const u=fieldU(Q).find(x=>x!==c.foe&&size(x)===size(me));if(!u)return 0;
       Q.field[u.slot]=null;if(u.item){Q.grave.push(u.item);H.ev({e:'itemGone',p:Q.i,id:u.item.id});}
-      handAdd(Q,{id:u.card.id,k:c.S.uid++});synergy(c.S,null);H.ev({e:'bounce',p:Q.i,id:u.card.id});return 1;
+      const g=u.item;handAdd(Q,u.card);carryOne(c.S,u);if(u.card.gear){delete u.card.gear;delete u.card.gearPlus;if(g&&!Q.grave.includes(g))Q.grave.push(g);}if(u.card.hm)u.card.hm=u.card.hm.filter(m=>m.perm);synergy(c.S,null);H.ev({e:'bounce',p:Q.i,id:u.card.id});return 1;
     };
     return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
   }
@@ -2165,7 +2166,8 @@ function buildRule(row) {
       const old=c.S.cards[h.id],k=h.costOv||old.cost||{a:{},t:old.lv||0};
       const cost={a:{...k.a},t:k.t+(h.costAdd||0)},lv=h.lvOv??old.lv??cost.t;
       h.id=id;h.costOv=cost;h.lvOv=lv;h.lvPerm=true;
-      delete h.hm;delete h.affOv;delete h.costAdd;
+      for(const q of ['hm','affOv','costAdd','gsk','gear','hst','hadd','hset','hsym','hcoin'])delete h[q];
+      if(c.foe.kind==='U'){const b=c.foe.card;c.foe.card=h;c.foe.carried=false;carryOne(c.S,c.foe);c.foe.card=b;if(h.gear){const o=gearStats(c.S,h.gear);h.hm=[...(h.hm||[]),...Object.keys(o).filter(q=>o[q]).map(q=>({s:q,d:o[q]}))];delete h.gear;delete h.gearPlus;}}   // 파괴시킨 유닛의 지금 능력치 그대로(원작)
       H.ev({e:'handFx',p:me.owner,id,op});return 1;
     };
     return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
@@ -2176,6 +2178,7 @@ function buildRule(row) {
       let n=0;
       for(const h of handCards(c.S.players[me.owner])){
         const cd=c.S.cards[h.id];
+        if(cd.t==='U'&&cd.at==='없음'){const up=handUnitUpkeep(c.S,h);if(up>0)setHandUp(c.S,h,up-1);continue;}   // 무속성은 무소울이 NCS로(원작)
         if(cd.t!=='U'||!['불','물','숲','금속','대지','빛','암흑'].includes(cd.at))continue;
         const base=h.costOv||cd.cost;if(!base)continue;
         const a={...base.a},total=base.t+(h.costAdd||0),colored=Object.values(a).reduce((sum,v)=>sum+v,0);

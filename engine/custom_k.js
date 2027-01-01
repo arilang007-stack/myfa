@@ -42,11 +42,12 @@ const heads = u => (u?.flips || []).filter(Boolean).length;
 // 지금 능력치 변화를 핸드 카드로 옮김(영구는 계속, 그 턴 변화는 다시 올린 턴까지만)
 const carry = u => u.mods.filter(m => ['ap', 'dp', 'hp'].includes(m.s) && !['st', 'syn', 'aura'].includes(m.src) && m.until !== 'equip' && !(u.item && m.src === u.item.id))
   .map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), perm: m.until === 'perm' }));
-const reborn = (x, cost, upd) => {
+const reborn = (x, cost, upd, temp) => {
   const u = x.self, c = u.card, G = x.me.grave, i = G.indexOf(c);
   if (i >= 0) G.splice(i, 1);
-  Object.assign(c, { costOv: cost, reviveUpd: upd, hm: carry(u) });
-  x.addHand(x.me, c);
+  Object.assign(c, { costOv: cost, reviveUpd: upd, hm: carry(u).filter(m => temp || m.perm) });   // 그 턴만 바뀐 능력치는 빠짐(원작). 피닉스대학생만 그대로
+  if (temp && u.item) { const j = G.indexOf(u.item); if (j >= 0) G.splice(j, 1); c.gear = u.item.id; }
+  x.setHandUp(c, Math.max(0, (x.card(c).up || 0) + upd)); x.addHand(x.me, c);
 };
 const revive = x => {
   const u = x.self;
@@ -61,7 +62,7 @@ const revived = x => { const c = x.self.card; if (c.reviveUpd != null) x.self.up
 const reviveFull = x => {
   const u = x.self, c = u.card, item = u.item, st = (u.st || []).map(s => [s.name, s.left]);
   if (!revive(x)) return;
-  if (item) { const i = x.me.grave.indexOf(item); if (i >= 0) x.me.grave.splice(i, 1); c.gear = item.id; } else delete c.gear;
+  delete c.gear;   // 아이템은 소각장으로(원작)
   c.reviveSt = st;
 };
 const revivedFull = x => { revived(x); const c = x.self.card; for (const [n, left] of c.reviveSt || []) x.status([x.self], n, Math.max(1, left)); delete c.reviveSt; delete c.gear; };
@@ -287,7 +288,7 @@ export default {
     on_destroy: x => {
       const u = x.self, k = soulOf(x, u);
       if (x.why === 'status' || k.t - colored(k) < 1 || x.handEmpty(x.me) < 1) return;
-      reborn(x, k, (u.upd || 0) + 1);
+      reborn(x, k, (u.upd || 0) + 1, true);
     },
     on_summon: revived,
     turn_start: () => {},   // 그 턴 변화의 초기화는 핸드로 옮길 때 '그 턴만'으로 표시해 둠

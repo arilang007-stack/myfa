@@ -1,5 +1,5 @@
 // 12-25 원작 클라이언트와 자동 대조해서 다르게 나온 인첸트를 원작대로 고친 것. x.me = 인첸트가 놓인 필드의 주인
-import { cardNum, sum, room, end, top, lowU, minH, handU, cd, lvH, setH, gainH, lessH, newCard, takeOut, gone, toss, self, die, stop, turnGain, addSoul, permM, stLater, symOf, atkSk, defSk, handBase, plain, topSwap, lvDown, paintDown, DH, alive2, ncs } from './custom_o2.js';
+import { reduceHandUp, cardNum, sum, room, end, top, lowU, minH, handU, cd, lvH, setH, gainH, lessH, newCard, takeOut, gone, toss, self, die, stop, turnGain, addSoul, permM, stLater, symOf, atkSk, defSk, handBase, plain, topSwap, lvDown, paintDown, DH, alive2, ncs } from './custom_o2.js';
 import { gradeOf } from './custom_gr2.js';
 import { mostOf } from './most.js';
 const E = {}, AFTER = {};
@@ -26,7 +26,7 @@ const tag = (u, name) => (u.st || []).some(s => s.name === name);
 
 E.E00012 = x => { const u = x.su; if (!u || u.item) return; const L = [...all(x.me).map(c => c.card), ...all(x.foe).map(c => c.card), ...x.hands(x.me), ...x.hands(x.foe)]; let n = sum(L, c => NUM(x, c)) % 924; if (!n || n === 788 || n === 912) n = 924; const id = 'I' + String(n).padStart(5, '0'); if (x.S.cards[id]) x.equip(u, id); };
 E.E00013 = x => { const u = x.su; if (!u) return; const lv = u.lv; for (const e of x.B.filter(v => v.lv <= lv).slice(0, 3)) if (lv > e.lv) x.add([e], { ap: -(lv - e.lv) }); };
-E.E00027 = x => { const c = sc(x); if (!c || c.kind === 'X') return; const t = x.card(c.card).t, n = c.lv; for (const h of x.hands(x.foe)) if (cd(x, h).t === t) for (let i = 0; i < n && lvH(x, h) > 1; i++) lessH(x, h); };
+E.E00027 = x => { const c = sc(x); if (!c || c.kind === 'X') return; const t = x.card(c.card).t, n = c.lv; for (const h of x.hands(x.foe)) if (cd(x, h).t === t) for (let i = t === 'U' ? reduceHandUp(x, h, n) : 0; i < n && lvH(x, h) > 1; i++) lessH(x, h); };   // 유닛은 무소울부터
 const IRE = ids('U', '3423 3157 2500 2456 2455 2453 1631 1605');
 E.E00059 = x => { const u = x.su; if (u) x.morphTo(u, IRE[(NUM(x, u.card) + x.hands(x.foe).length) % 8]); };
 E.E00066 = x => { const u = x.su; if (!u || !room(x, x.me)) return; const n = u.lv, v = x.putAt(x.me, x.slot, 'U01274'); if (v) { base(v, { ap: n, hp: n }); cost(x, v, {}, n); } };
@@ -99,7 +99,7 @@ E.E00697 = x => { const u = x.su; if (!u) return; if ((x.d(u).eq || [])[0] === '
 E.E00714 = x => { const u = x.su; if (!u) return; if (u.card.id === 'U00142') { const n = Math.min(3, 10 - u.lv); if (n > 0) cost(x, u, x.colors(u), x.up(u) + n); } else if (!x.up(u) || !x.own(u) || !sum(Object.values(x.colors(u)), v => v)) x.morphTo(u, 'U00142'); };
 E.E00726 = x => { const u = x.su; if (!u) return; const i = x.me.back.findIndex(L => (x.card(L).prod?.t || 0) > 0); if (i >= 0) landTo(x, x.me, i, 'L00072'); const f = x.d(u).race === '프로그', s = u.slot, P = x.me; x.morphTo(u, 'U00411'); const v = P.field[s]; if (f && v?.kind === 'U') { if (v.item) x.breakItem(v); x.equip(v, 'I00183'); } };
 AFTER.E00737 = (x, old) => { const u = x.su, n = [x.me, x.foe].map(P => P.grave.length); old(x); for (const P of [x.me, x.foe]) { const i = P.grave.findLastIndex(c => c.id === 'I00001' && c.made); if (P.grave.length > n[P === x.me ? 0 : 1] && i >= 0) P.grave.splice(i, 1); } };
-E.E00741 = x => { const u = x.su; if (!u) return; const P = u.lv % 2 ? x.me : x.foe; if (!x.handEmpty(P)) { x.vanish([u]); return; } const n = u.lv, h = x.handTo(u, P); if (h && !(n % 2)) ncs(x, h); };
+E.E00741 = x => { const u = x.su; if (!u) return; const P = u.lv % 2 ? x.me : x.foe; if (!x.handEmpty(P)) { x.vanish([u]); return; } const n = u.lv, h = x.handTo(u, P); if (h && !(n % 2)) { ncs(x, h); x.setHandUp(h, 0); } };
 E.E00742 = x => { const u = x.su, i = x.me.back.findIndex(L => L.id === 'L00127'); if (!u || i < 0 || u.lv < 2) return; landTo(x, x.me, i, 'L00074'); x.morphTo(u, 'U01914'); };
 E.E00752 = x => { const u = x.su, n = keep(x); if (u) x.add([u], { ap: -n, hp: -n }); const i = x.foe.back.findIndex(L => L.id === 'L00092'); if (i < 0) return; landTo(x, x.foe, i, 'L00140'); if (room(x, x.foe)) x.putAt(x.foe, end(x.foe), 'U06506', { stun: true }); burn(x); };
 E.E00758 = x => { const u = x.su, B = x.me.back; if (u) { if (x.d(u).race === '미어캣') { permM(x, u, { ap: 1, hp: 1 }); if (!B.some(L => L.id === 'L00025')) { const i = B.findIndex(L => L.id === 'L00074'); if (i >= 0) landTo(x, x.me, i, 'L00025'); } } else x.add([u], { ap: 1, hp: 1 }); } if (keep(x) !== 1) return; const i = B.findIndex(L => L.id === 'L00025'); if (i < 0) return; x.me.grave.push(...B.splice(i, 1)); if (room(x, x.me)) x.putAt(x.me, end(x.me), 'U06111', { stun: true }); };

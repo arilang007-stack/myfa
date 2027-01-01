@@ -35,6 +35,7 @@ const charm = x => {
   const k = x.killer; if (!k) return; const h = handUnit(x); if (!h) return; const d = x.card(h);
   h.costOv = h.costOv || d.cost; h.lvOv = h.lvOv ?? d.lv; h.lvPerm = true; h.id = k.card.id; h.made = true;
   for (const key of ['hm', 'gsk', 'gear', 'hst', 'hadd', 'hset', 'hsym', 'hcoin']) delete h[key];
+  x.carryTo(k, h); x.ungear(h, 'keep');   // 파괴시킨 유닛의 지금 능력치 그대로, 아이템은 빠짐(원작)
 };
 put(range('U', 8260, 8266), { skills: { 매혹능력: { on_destroy: charm } } });
 

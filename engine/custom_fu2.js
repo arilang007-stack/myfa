@@ -62,7 +62,7 @@ for (const n of [929, 930, 931, 932, 933, 934, 935]) put('U06' + n, { on_attack:
 // 핀테일: 처치 시 탈렌티움 장착·일반공격 변경이 동작하지 않았음
 put('U06957', { on_kill: x => { const u = x.self, id = x.idOf('탈렌티움', 'I'); if (!x.live(u)) return; if (!u.item) x.equip(u, id); x.grant([u], '일반공격', 'persistent'); } });
 // 차원의틈: '상대'는 자신을 파괴한 유닛(적 1번 유닛이 아님)
-const rift = x => { const k = x.killer; if (!k || !x.live(k) || k.lv > x.self.lv + 2 || !x.handEmpty(x.S.players[k.owner])) return; k.card = { id: k.card.id, k: k.card.k }; x.toHand([k]); };
+const rift = x => { const k = x.killer; if (!k || !x.live(k) || k.lv > x.self.lv + 2 || !x.handEmpty(x.S.players[k.owner])) return; x.toHand([k]); x.noTemp(k.card); };
 for (const id of ['U06990', 'U06992', 'U06994', 'U06996', 'U06998', 'U07000', 'U07002']) put(id, { on_destroy: rift });
 // 카드 글의 아이템 설명(+N)이 유닛 상시 행으로도 들어가 아이템 수치가 두 번 더해짐: 유닛 쪽 상시 행을 건너뜀(engine.patch 필요)
 const itemDesc = r => r[0] === 'passive' && /장착/.test(r[1]) && /^modify_(stats|coin)$/.test(r[3]);
@@ -424,5 +424,5 @@ put('U06654', { selfDie: x => {
 put('U03376', { on_destroy: x => {
   const P = x.foe, len = c => x.nlen(x.card(c)), t = P.field.find(c => c && c.kind !== 'X' && c !== x.killer && len(c.card) === len(x.self.card));
   if (!t || !P.hand.some(h => !h)) return;
-  if (t.kind === 'U') x.toHand([t]); else { P.field[t.slot] = null; x.addHand(P, t.card); }
+  if (t.kind === 'U') { x.toHand([t]); x.ungear(t.card, 'reset', P); } else { P.field[t.slot] = null; x.addHand(P, t.card); }
 } });
