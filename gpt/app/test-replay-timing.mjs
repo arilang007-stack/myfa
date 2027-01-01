@@ -103,9 +103,9 @@ const runLoop=async(speed,skipKind=null,fixture=null,spellFX=false)=>{
       }));$(P.p?'enemy':'mine').replaceChildren(field);
     }timeline.push({type:'board',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,board:b});},
     mk:(_,cls)=>node(cls),put:(el,...children)=>{el.children.push(...children);for(const c of children)c.parentElement=el;if(children.some(c=>c.dataset.slotEffect==='1'))timeline.push({type:'slot-fx',field:el.dataset.field,slot:el.dataset.slot});},
-    replayCard(v,view){const c=node('replay-card');c.dataset.action=v.action||'';const stats=node('replay-stats');
+    replayCard(v,view){const c=node('replay-card');c.dataset.action=v.action||'';const stats=node('frame-stats');
       stats.textContent=(v.stats||[]).join('/');assert.deepEqual(v.stats,view?.stats?.map(s=>s.value)??v.stats);
-      c.children=[stats,...(v.f?[node('replay-coins')]:[])];return c;},
+      const art=node('card-face');art.replaceChildren(stats);c.replaceChildren(art,...(v.f?[node('replay-coins')]:[]));return c;},
     battleEffect(f){if(!f.fx)return null;const e=node('battle-fx');e.children=[node('fx-damage')];return e;},
     optionalSprites:async()=>spellFX?{
       hasSpellImpact:()=>true,
@@ -131,7 +131,7 @@ const runLoop=async(speed,skipKind=null,fixture=null,spellFX=false)=>{
     timeline.push({type:'wait',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,ms,board,vacant,
       info:$('replay-info').textContent,actions:$('replay-cards').children.map(a=>a.children[0].dataset.action),
       centralFX:$('replay-effects').children.length,players:$('replay-cards').children.map(a=>Number(a.dataset.player)),
-      stats:$('replay-cards').children.map(a=>a.children[0].querySelector('.replay-stats')?.textContent)});
+      stats:$('replay-cards').children.map(a=>a.children[0].querySelector('.card-face')?.querySelector('.frame-stats')?.textContent)});
       clock+=ms;if(skipKind===stage.dataset.kind&&(skipKind!=='coin'||stage.dataset.coinPhase==='toss'))stop();},
     // Variables that the replay function mutates are supplied in its own closure below.
   };
@@ -144,18 +144,23 @@ const runLoop=async(speed,skipKind=null,fixture=null,spellFX=false)=>{
   const roll=timeline.find(x=>x.type==='wait'&&x.phase==='toss');
   const result=timeline.find(x=>x.type==='wait'&&x.phase==='result');
   assert.equal(roll.board,firstCoin.beforeBoard);
+  const internalNumbers=(frame,board)=>frame.cards.slice().sort((a,b)=>a.p-b.p).map(v=>(stats(board,v)||[]).join('/'));
+  assert.deepEqual(roll.stats,internalNumbers(firstCoin,firstCoin.beforeBoard),'card numbers stay unchanged during toss');
   assert.ok(timeline.some(x=>x.type==='sound'&&x.kind==='coin'&&x.phase==='toss'&&x.cue==='coin'));
   assert.equal(timeline.some(x=>x.type==='sound'&&x.kind==='coin'&&x.phase==='result'&&x.cue==='coin2'),skipKind!=='coin');
   assert.ok(timeline.every(x=>x.type!=='sound'||x.kind!=='coin'||x.cue==='mov'||x.phase==='toss'&&x.cue==='coin'||x.phase==='result'&&x.cue==='coin2'),'retained coins must be silent');assert.equal(roll.ms,(COIN_TIMING.spin+COIN_TIMING.stagger)/speed);
   if(skipKind==='coin'){assert.equal(result,undefined);return;}
   assert.equal(result.board,firstCoin.board);
+  assert.deepEqual(result.stats,internalNumbers(firstCoin,firstCoin.board),'internal card numbers update when results appear');
   const firstHit=frames.find(f=>f.kind==='hit');
   const wind=timeline.find(x=>x.type==='wait'&&x.kind==='hit'&&x.actions.includes('strike'));
   assert.equal(wind.board,firstHit.beforeBoard);assert.equal(wind.info,'');
+  assert.deepEqual(wind.stats,internalNumbers(firstHit,firstHit.beforeBoard),'internal HP is not changed before contact');
   assert.equal(wind.ms,IMPACT_TIMING.contact/speed);
   const impact=timeline.find(x=>x.type==='wait'&&x.kind==='hit'&&x.info===firstHit.info);
   if(skipKind==='hit'){assert.equal(impact,undefined);return;}
   assert.equal(impact.board,firstHit.board);assert.equal(impact.clock-wind.clock,IMPACT_TIMING.contact/speed);
+  assert.deepEqual(impact.stats,internalNumbers(firstHit,firstHit.board),'internal HP changes at contact');
   assert.equal(wind.centralFX,0,'impact visuals must not start before contact');
   assert.equal(impact.centralFX,1,'impact visuals start with contact sound');
   const sound=timeline.find(x=>x.type==='sound'&&x.kind==='hit'&&x.cue!=='mov');

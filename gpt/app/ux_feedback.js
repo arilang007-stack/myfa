@@ -21,9 +21,9 @@ function highlight(el,delta,at,now,duration=1000){
   el.dataset.uxAt=String(at);el.dataset.uxDelta=String(delta);
   el.classList?.remove('ux-up','ux-down');void el.offsetWidth;el.classList?.add(delta>0?'ux-up':'ux-down');
   el.style?.setProperty('--ux-delay',-(now-at)+'ms');el.style?.setProperty('--ux-duration',duration+'ms');
-  // The card pixels remain unobscured. Only resource and central readouts use
-  // a tiny signed delta beside the already changed number.
-  if(el.dataset.uxPart==='resource'||el.dataset.uxPart==='readout'){
+  // Only public resource readouts use an additional signed delta.
+  // Card stats glow in place, without adding any text or new elements.
+  if(el.dataset.uxPart==='resource'){
     el.querySelector?.('.ux-number-delta')?.remove();
     const d=el.ownerDocument?.createElement('span');
     if(d){d.className='ux-number-delta';d.setAttribute('aria-hidden','true');d.textContent=(delta>0?'+':'−')+Math.abs(delta);el.append(d);}
@@ -38,7 +38,7 @@ export function applyFeedback(root,before,now=performance.now(),duration=1000){
     else if(prev.delta)highlight(el,prev.delta,prev.at,now,duration);
   }
 }
-export function flashActorStats(root,prior,now=performance.now(),duration=1000){
+export function flashActorStats(root,prior,now=performance.now(),duration=500){
   if(!prior)return;
   for(const el of values(root)){
     const id=el.dataset.uxStat;
