@@ -1,0 +1,5179 @@
+{
+ "M01583": {
+  "name": "숲의보호",
+  "image_blob_sha": "4430d28bdafddda1c9ffb79896abbef5d277d77e",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군필드 유닛이 모두 숲속\n성 유닛이면 아군필드 유닛\n전체에게 숲의보호 기술 부\n여한후 AP/DP/P +1, \n[숲에서 그들과 싸운다는\n것은 자살행위라네.나무들\n부터 모조리 베어내겠지그",
+  "original_text_candidate": "숲에서 그들과 싸운다는\n것은 자살행위라네.나무들\n부터 모조리 베어내겠지그",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9271,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.973,
+   0.9475,
+   0.9904,
+   0.8524,
+   0.9164,
+   0.9053,
+   0.9048,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 4,
+    "text": "여한후AP/DP/HP+1",
+    "confidence": 0.9778,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[숲에서 그들과 싸운다는",
+    "confidence": 0.961,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "것은 자살행위라네.나무를",
+    "confidence": 0.8697,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "부터 모조리 베어내겠지",
+    "confidence": 0.9611,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "숲에서 그들과 싸운다는\n것은 자살행위라네.나무를\n부터 모조리 베어내겠지"
+ },
+ "M01585": {
+  "name": "적진교란",
+  "image_blob_sha": "12e73178bece554fc6093b2c4dda138865313967",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적 필드의 배치를 좌우대\n칭으로 바꾼다. 행동상태\n[좌측!적의 좌측 날개를\n공격하세요 좌측 달개만 \n꺾으면 적은 자멸할 것입 \n니다!] ",
+  "original_text_candidate": "좌측!적의 좌측 날개를\n공격하세요 좌측 달개만 \n꺾으면 적은 자멸할 것입 \n니다!",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9233,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9715,
+   0.9117,
+   0.9454,
+   0.9004,
+   0.9239,
+   0.8869,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "창으로 비포다 행통상태",
+    "confidence": 0.7945,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "공격하세요 좌목 달개만",
+    "confidence": 0.8679,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "나대 ",
+    "confidence": 0.5012,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "좌측!적의 좌측 날개를\n공격하세요 좌목 달개만\n꺾으면 적은 자멸할 것입 \n나대"
+ },
+ "M01584": {
+  "name": "소울스트링",
+  "image_blob_sha": "d04d7258f47069ed02e787542cab8c039056624d",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적 필드 유닛 각각 자신의 \n유소울과 무소울의 차이만\n큼 공방체 각각 감소\n[소울로 이루어진 트랩입\n니다 비톡 큰 효과는 없 \n을지 모르지만 나름대로\n일차 방비는 될 겁니다]",
+  "original_text_candidate": "소울로 이루어진 트랩입\n니다 비톡 큰 효과는 없 \n을지 모르지만 나름대로\n일차 방비는 될 겁니다",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.924,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9008,
+   0.9671,
+   0.972,
+   0.9294,
+   0.8367,
+   0.9029,
+   0.9589,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "적 필드 유닛 각각 자신의",
+    "confidence": 0.8869,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "니다 비록 큰 효과는 없 ",
+    "confidence": 0.8595,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "을지 모르지만 나름대로 ",
+    "confidence": 0.9044,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "소울로 이루어진 트랩입\n니다 비록 큰 효과는 없 \n을지 모르지만 나름대로 \n일차 방비는 될 겁니다"
+ },
+ "M01586": {
+  "name": "청혼계획",
+  "image_blob_sha": "6d33713d6d5b72734094c817297f4756949ff8c6",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 유닛1과 코인수\n와 등력이 같은 적 필드 \n유닛1을 서로 교환행동\n상태는 그대로 유지\n[\"리사,이 한발의 화살이\n를 투렵게 하는구려“\n“그 멘트가 먹히겠냐?”\n00",
+  "original_text_candidate": "\"리사,이 한발의 화살이\n를 투렵게 하는구려“\n“그 멘트가 먹히겠냐?”",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8981,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.951,
+   0.8582,
+   0.9073,
+   0.927,
+   0.9288,
+   0.7929,
+   0.9215,
+   0.4691
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "와능력이 같은 적 필트",
+    "confidence": 0.8011,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "유엇을 서로 교환 행통",
+    "confidence": 0.7848,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "틀누럽게 하는 구려",
+    "confidence": 0.6826,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "\"리사,이 한발의 화살이\n틀누럽게 하는 구려\n“그 멘트가 먹히겠냐?”\n00"
+ },
+ "M01587": {
+  "name": "남는장사",
+  "image_blob_sha": "ae98b5a0b4a0b8387d3812597d5eabfc67491848",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 척군 필드 유닛1의스\n코인주를 빅교학여 아군이\n많으면 그 차이만큼 아군\n유닛 전제 A증가 적군인\n많으면 그 차인만큼적 전\n[절대 손해는 아니라오.J\n5",
+  "original_text_candidate": "절대 손해는 아니라오.J",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8522,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8143,
+   0.8487,
+   0.8701,
+   0.8371,
+   0.8371,
+   0.9057,
+   0.4325
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "가군 적군 필트유넷1의",
+    "confidence": 0.5929,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "교인수을비교하연 아군이",
+    "confidence": 0.7109,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "맞으면 그 자이만큼 아운",
+    "confidence": 0.7714,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "유닛 전제 사 증가 석군이",
+    "confidence": 0.6396,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "많으면 그 자이만큼적 전",
+    "confidence": 0.7631,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "[정대 손해는 아니라오지",
+    "confidence": 0.8383,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "정대 손해는 아니라오지\n5"
+ },
+ "M01589": {
+  "name": "드워프의노래",
+  "image_blob_sha": "240e73dbcd88f2b1d45d86ff0f46a089ec89cbb1",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 유닛 AP±1 적 \n필드 유닛 전체에게 하급\n분노상태 2털간 부여\n[퍼브의 다른 손님들께 피\n해가 됩니다가급적이면\n노래는자제를 해주시는\n것이.1 By-여우 \nS",
+  "original_text_candidate": "퍼브의 다른 손님들께 피\n해가 됩니다가급적이면\n노래는자제를 해주시는\n것이.1 By-여우",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9307,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8788,
+   0.9671,
+   0.9214,
+   0.9499,
+   0.9903,
+   0.9921,
+   0.8151,
+   0.2331
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "아군 필드 유닛 AP+1 적",
+    "confidence": 0.913,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "것이 By-여우  ",
+    "confidence": 0.8955,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "퍼브의 다른 손님들께 피\n해가 됩니다가급적이면\n노래는자제를 해주시는\n것이 By-여우  \nS"
+ },
+ "M01588": {
+  "name": "대지의공명",
+  "image_blob_sha": "00ccaf243b7bcd47fe1914e75fd6bc77e560c787",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 백필드 지형이 모두\n대자속성이면,5번,10번\n지형은 영구히 무소울1을\n추가로 생성한다 (최대9)\n[확실한 원인은 밝혀지지\n않았으나 간혹 소울의 공\n명이 발견되기도 합니다]",
+  "original_text_candidate": "확실한 원인은 밝혀지지\n않았으나 간혹 소울의 공\n명이 발견되기도 합니다",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9443,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9573,
+   0.9427,
+   0.9576,
+   0.9723,
+   0.9364,
+   0.924,
+   0.9195,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 7,
+    "text": "명이 발견되기도 합니다]",
+    "confidence": 0.99,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "확실한 원인은 밝혀지지\n않았으나 간혹 소울의 공\n명이 발견되기도 합니다"
+ },
+ "M01590": {
+  "name": "사막의생태",
+  "image_blob_sha": "1dcd68cbdd96a7a7e76140c21bb5e48bd7c646b9",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 유닛 능력수가\n2이상일 때 필드 유닛과 \n능력이 다른 핸드 유닛 1\n아군 필드 맨 뒤에 소환.\n[일견 삭막해 보이는 사막\n이지만나름 여러 생명이\n부대까며 살아간답니다.]",
+  "original_text_candidate": "일견 삭막해 보이는 사막\n이지만나름 여러 생명이\n부대까며 살아간답니다.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9626,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.965,
+   0.9326,
+   0.9531,
+   0.9715,
+   0.9793,
+   0.9922,
+   0.9444,
+   0
+  ],
+  "alternate_original_text_candidate": "일견 삭막해 보이는 사막\n이지만나름 여러 생명이\n부대까며 살아간답니다."
+ },
+ "M01593": {
+  "name": "매지컬아트",
+  "image_blob_sha": "c5c370e475517e5f92736bbb1e728fc41f80977d",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "지형을 제외한 적 행요카\n드는 무소울이 보루 해당\n카드 속성의 유소울로 변\n경된다 \n[비록 일시적이나마 소을\n의 흐름까지 속일 수 있는\n미술가지요.]",
+  "original_text_candidate": "비록 일시적이나마 소을\n의 흐름까지 속일 수 있는\n미술가지요.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8689,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8652,
+   0.8033,
+   0.9283,
+   0.8035,
+   0.9083,
+   0.8974,
+   0.8765,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "지형을 제외한 적 행으카",
+    "confidence": 0.8853,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "드는무소울이 모부해당",
+    "confidence": 0.8629,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "경된디   ",
+    "confidence": 0.7717,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[비록 일시적이나마 소울",
+    "confidence": 0.9099,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "의 후름까지 속일 수 있는",
+    "confidence": 0.9126,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "미술가지요]",
+    "confidence": 0.9613,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "비록 일시적이나마 소울\n의 후름까지 속일 수 있는\n미술가지요"
+ },
+ "M01591": {
+  "name": "스파클링볼",
+  "image_blob_sha": "526a8c2c0da1dfe7ec1467081e5eff3e1bcc6b6d",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 유닛수와 적군\n필도 유닛수의 최조값만큼\n이름수 합의 차이를 비교하\n여 적 1부터 HP단계 데미지\n[각각의 이름에는 그 존재\n의 신령이 함께한다네.바\n로 이런 것들이지.]",
+  "original_text_candidate": "각각의 이름에는 그 존재\n의 신령이 함께한다네.바\n로 이런 것들이지.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9381,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9808,
+   0.9547,
+   0.8401,
+   0.9734,
+   0.9196,
+   0.9599,
+   0.9385,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "이름수 합원 차이를 비교회",
+    "confidence": 0.9037,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[각강의 이름에는 그 존재",
+    "confidence": 0.9205,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "각강의 이름에는 그 존재\n의 신령이 함께한다네.바\n로 이런 것들이지."
+ },
+ "M01592": {
+  "name": "오해와편견",
+  "image_blob_sha": "a90e0cec0b7d19b90a4e27643b75cb9c5cc2b6d2",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적 필드 유닛 12용 종 통 \n일한 특수능력을가한 유\n닛이 2이상이면 AP=0이\n되고,DP/HP에기호를\n부여한타\n[간악한 것! 드디어 본색\n을 드러냈구나!!]",
+  "original_text_candidate": "간악한 것! 드디어 본색\n을 드러냈구나!!",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8845,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8147,
+   0.9016,
+   0.8335,
+   0.9156,
+   0.8404,
+   0.9886,
+   0.8968,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "적 필드 유닛 123종 통 ",
+    "confidence": 0.8359,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "일한 특수능력을 기진 유",
+    "confidence": 0.8547,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "닛이 2이상이 AP=0이",
+    "confidence": 0.8605,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "되고 DR/HP에 기호를",
+    "confidence": 0.8278,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "부여한다",
+    "confidence": 0.9592,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "을 드러냈구나!]",
+    "confidence": 0.8942,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "간악한 것! 드디어 본색\n을 드러냈구나!"
+ },
+ "M01596": {
+  "name": "어둠의그림자",
+  "image_blob_sha": "d03ed37ec273d3b51dc5f970f480b88907729949",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필트 암흑유닛 1,2의 \nAP.DP는 0HP는 1까지 감\n소하고 감소된 수차만큼 \n마주보는 적 필드 유닛 각 \n각 공방체 단계별 데미지\n[어떤 피해를 감수하더라\n도 꼭 잡아와라  ",
+  "original_text_candidate": "어떤 피해를 감수하더라\n도 꼭 잡아와라",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9046,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8575,
+   0.8973,
+   0.9413,
+   0.9262,
+   0.9398,
+   0.9819,
+   0.7879,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "아군 필트 암흑유닛 1,2의",
+    "confidence": 0.8978,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "AP.DP는 O.HP는 1까지 감",
+    "confidence": 0.8435,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "도 꼭 잡아와라 ",
+    "confidence": 0.9226,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "어떤 피해를 감수하더라\n도 꼭 잡아와라"
+ },
+ "M01594": {
+  "name": "마법물약제작",
+  "image_blob_sha": "72c458b2af876c18740a57c83bd0efbd1458d4ba",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "마법카드의 유소울 수만큼\n의 적 필드 유닛에게 마법\n카드의 레벨만콤 물리데미\n지를 준다\n[생명의 근원을 마법 소울\n로 변환하였지요 ",
+  "original_text_candidate": "생명의 근원을 마법 소울\n로 변환하였지요",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9172,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.95,
+   0.9243,
+   0.9655,
+   0.8939,
+   0.9467,
+   0.8227,
+   0,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 4,
+    "text": "지를준다",
+    "confidence": 0.9816,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "로 변환하였지요 ",
+    "confidence": 0.9628,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "생명의 근원을 마법 소울\n로 변환하였지요"
+ },
+ "M01595": {
+  "name": "정보거래",
+  "image_blob_sha": "1932233221fe8f96fa3152e38e0967c1316c3501",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 핸드 카드수만큼 아\n군 백필드 지형 파괴 후 아\n군 핸드 카드와 파괴된 백\n필드 지형수의 함으로 적 \n필드 유닛 약각 HP데미지\n[솔깃한 정보가 있는데  어!\n때? 값 좀 쳐줄 테야기 ",
+  "original_text_candidate": "솔깃한 정보가 있는데  어!\n때? 값 좀 쳐줄 테야기",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.895,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.895,
+   0.8968,
+   0.8786,
+   0.9128,
+   0.9039,
+   0.8952,
+   0.8824,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "아군 핸드 카드 수만클 아",
+    "confidence": 0.9197,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "군 백필드 지형 파과 후 아",
+    "confidence": 0.8895,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "군 핸드 카드와 파괴된 백",
+    "confidence": 0.8213,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "필드 지형수의 함으로 적",
+    "confidence": 0.8818,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "필드 유닛 각각 HP데미지",
+    "confidence": 0.9392,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "[솔깃한 정보가 있는데 어]",
+    "confidence": 0.9181,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "때?값 좀 쳐줄 테야기 ",
+    "confidence": 0.8654,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "솔깃한 정보가 있는데 어"
+ },
+ "M01597": {
+  "name": "수상한움직임",
+  "image_blob_sha": "758907e1d5d5397d10ee17e4c8e4a26050373f09",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적 필드 유닛 AP합만큼 아\n군 필드 유닛 앞에서부터 \n방체 단계별 데미지를 받\n고 적 필드 유닛 AP O  \n아군 필드 유닛 1필요 \n[이건 유용할 것 같은데 \n시궁창도 이젠 안녕이다인",
+  "original_text_candidate": "이건 유용할 것 같은데 \n시궁창도 이젠 안녕이다인",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8797,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8919,
+   0.8999,
+   0.8902,
+   0.8028,
+   0.852,
+   0.9272,
+   0.8939,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "적 필드 유넷 AP합만큼 아",
+    "confidence": 0.9421,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "군 필드 유닛 앞에서부터",
+    "confidence": 0.9424,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "방체 단계별 데미지를 발",
+    "confidence": 0.9002,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "고적 필드 유닛 AP O ",
+    "confidence": 0.9023,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "아군 필트 유닛1필요 ",
+    "confidence": 0.9339,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "시궁창도 이젠 안녕이다1",
+    "confidence": 0.9305,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "이건 유용할 것 같은데 \n시궁창도 이젠 안녕이다1"
+ },
+ "M01599": {
+  "name": "헬크로스",
+  "image_blob_sha": "8be7217f231980116156872d972d90c96368b8af",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 소각장 헬크로스수만\n큼의 적 필드 유닛에게 아\n군 소각장 헬크로스수±2\n만큼 물리데미지 (최대5)\n/ 아군 필드 메사,메이,메\n사의수호병,메이의수호병\n존재시 마법 대상±1\n이0",
+  "original_text_candidate": null,
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9475,
+  "review_status": "unsegmented_review",
+  "line_confidences": [
+   0.9847,
+   0.9124,
+   0.9596,
+   0.9537,
+   0.9399,
+   0.9894,
+   0.8929,
+   0.3116
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "큼의 적 필드 유닛에게 아",
+    "confidence": 0.9414,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "존재시마법 대상+]",
+    "confidence": 0.9404,
+    "method": "local_contrast"
+   }
+  ]
+ },
+ "M01598": {
+  "name": "우연한만남",
+  "image_blob_sha": "e63cec5eb38e15026f12173044de65ec94cdf696",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 최고레벨 불속성\n유닛1과 무소울수가 통일한\n적 필드유닛 존재하면 해당\n무소울수로 적 필드유닛 전\n체 방체 단계별 데미지.아\n군 필드 카룸무,젊은조언자\n존재시 데미지 수차 2증가,\n0",
+  "original_text_candidate": null,
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9512,
+  "review_status": "unsegmented_review",
+  "line_confidences": [
+   0.9886,
+   0.9575,
+   0.9569,
+   0.9288,
+   0.9328,
+   0.9609,
+   0.9328,
+   0.3199
+  ]
+ },
+ "M01600": {
+  "name": "세련된교섭",
+  "image_blob_sha": "892b19d4ecb6a315e906e53fbb822ac4f4745261",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 핵드 장거리공격 유\n닛수로 적필드유닛 마감소\n아군 필드 장거리공격 유\n닛수로 적필드유닛 HP감소\n[좋아요. 그 계집의 목을\n취할 때까지 우리 자매가\n당신의 힘이 되겠어요.]",
+  "original_text_candidate": "좋아요. 그 계집의 목을\n취할 때까지 우리 자매가\n당신의 힘이 되겠어요.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9588,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9266,
+   0.932,
+   0.9922,
+   0.965,
+   0.9474,
+   0.9746,
+   0.9737,
+   0
+  ],
+  "alternate_original_text_candidate": "좋아요. 그 계집의 목을\n취할 때까지 우리 자매가\n당신의 힘이 되겠어요."
+ },
+ "I01523": {
+  "name": "건상력주",
+  "image_blob_sha": "020194a0de438806232573d3301538f826bb887e",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+1/+1/0C+1 \n※ 오나라 소속 유닛이 장착시 하\n향, 고정 기호를 영구히 제거한\n후 클랜 상태를 3턴간 부여한다.\n[박식하고 견문이 넓은 감택이 쓴\n저서로, 달력과 계절을 일치시켰\n다. 손권은 건상력주를 오의 역으\n로 채택하였다.]",
+  "original_text_candidate": "박식하고 견문이 넓은 감택이 쓴\n저서로, 달력과 계절을 일치시켰\n다. 손권은 건상력주를 오의 역으\n로 채택하였다.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9671,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9137,
+   0.9528,
+   0.9521,
+   0.9881,
+   0.9927,
+   0.9759,
+   0.9717,
+   0.99
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+17+1/0 C+1",
+    "confidence": 0.9265,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "박식하고 견문이 넓은 감택이 쓴\n저서로, 달력과 계절을 일치시켰\n다. 손권은 건상력주를 오의 역으\n로 채택하였다."
+ },
+ "M01601": {
+  "name": "바다의시련",
+  "image_blob_sha": "dcc8c63a4601bbf00abfc769724f7708d97ce2e6",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 백필드 바닷속풍경\n2장랑(내림) 아군 필드 맨 \n뒤에 폭풍우 카드를 소환\n소환수만큼 백필드 바닷족\n풍경을 파도지대로 교체\n[이 바다를 건널 자격이 \n있는가긴] By-mrlie3 ",
+  "original_text_candidate": "이 바다를 건널 자격이 \n있는가긴",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9191,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9514,
+   0.8989,
+   0.9534,
+   0.9626,
+   0.9027,
+   0.9175,
+   0.8469,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "2장랑(내림)아문 필드 맨",
+    "confidence": 0.9118,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "풍경을 파도지대로 교체",
+    "confidence": 0.9516,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "[이 바다를 건널 자격이 ",
+    "confidence": 0.9144,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "있는가?1]By-mrlte3 ",
+    "confidence": 0.8787,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "이 바다를 건널 자격이 \n있는가?1"
+ },
+ "M01602": {
+  "name": "디플렉션매직",
+  "image_blob_sha": "615ef74e9d91960bcbd606f7a4617e06e0ccdc88",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적 필드 최고레벨 유닛을\n적 필드 마법1로 교체 \n[알수 없는 힘이로군요 ※\n하지만 이런 미숙한 솜짜스\n로 설불리 환상을 다루다 시\n간 자칫 환상에 먹현버털 \n수 있으니 조상하세요그 ",
+  "original_text_candidate": "알수 없는 힘이로군요 ※\n하지만 이런 미숙한 솜짜스\n로 설불리 환상을 다루다 시\n간 자칫 환상에 먹현버털 \n수 있으니 조상하세요그",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8634,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9679,
+   0.8537,
+   0.8529,
+   0.8649,
+   0.8883,
+   0.8652,
+   0.7507,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "적 필드 마법1로 교체 ",
+    "confidence": 0.9328,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "[알 수 없는 힘이로군요 ",
+    "confidence": 0.9495,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "하지만 이런 미숙한 솜씨",
+    "confidence": 0.9092,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "로 설불리 환상을 다투다",
+    "confidence": 0.8987,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "간 자칫 환상에 먹혀버털",
+    "confidence": 0.871,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "수 있으니 조심하세요] ",
+    "confidence": 0.9052,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "알 수 없는 힘이로군요 \n하지만 이런 미숙한 솜씨\n로 설불리 환상을 다투다\n간 자칫 환상에 먹혀버털\n수 있으니 조심하세요"
+ },
+ "I01520": {
+  "name": "병법이십사편",
+  "image_blob_sha": "00bb75a65106229c33a39de630bff6d06232f647",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/+1/+2+5%~\n※ 촉나라 소속 유닛미 장찰시 하\n향, 고청 기호를 영구히 제거한 ‘\n후 클랜 상태흘 3턴간 부여한다.\n[제칼량의 사후, 청사 삼국치를\n기록하였던 친수가 제갈량미 쓴\n병법들을 주집하며 274년에 편찬\n한 책미다.1- ’ '  - “ --\n—-·−·−–",
+  "original_text_candidate": "제칼량의 사후, 청사 삼국치를\n기록하였던 친수가 제갈량미 쓴\n병법들을 주집하며 274년에 편찬\n한 책미다.1- ’ '  - “ --",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8713,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9251,
+   0.9498,
+   0.838,
+   0.8419,
+   0.9062,
+   0.9293,
+   0.9359,
+   0.6443,
+   0.4659
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "향.고정기호를영구히제거한",
+    "confidence": 0.907,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "후클랜상태를3턴간부여한다.",
+    "confidence": 0.9622,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[제갈량의사후,정사 삼국지를",
+    "confidence": 0.9338,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "한책이다]-'--",
+    "confidence": 0.6944,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "제갈량의사후,정사 삼국지를\n기록하였던 친수가 제갈량미 쓴\n병법들을 주집하며 274년에 편찬\n한책이다"
+ },
+ "I01524": {
+  "name": "서촉지형도",
+  "image_blob_sha": "7f6eb9b8cba0f4ddf21d5448d90130fe2241604b",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "-2/-1/-1 \n일반공격기술\n[장송이 은밀하게 그린 서촉의 5\n군,41현이 기록된 지도로, 장송\n이 사신으로 손권에게 박대당하\n고 조조에게 고민하다가 유비의\n환대에 유비에게 진상하였다.이\n는 유비의 발판이 되었다.]",
+  "original_text_candidate": "장송이 은밀하게 그린 서촉의 5\n군,41현이 기록된 지도로, 장송\n이 사신으로 손권에게 박대당하\n고 조조에게 고민하다가 유비의\n환대에 유비에게 진상하였다.이\n는 유비의 발판이 되었다.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9687,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8754,
+   0.9998,
+   0.9856,
+   0.9778,
+   0.9877,
+   0.97,
+   0.9714,
+   0.9817
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "-2/-1/-1 0",
+    "confidence": 0.8332,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "장송이 은밀하게 그린 서촉의 5\n군,41현이 기록된 지도로, 장송\n이 사신으로 손권에게 박대당하\n고 조조에게 고민하다가 유비의\n환대에 유비에게 진상하였다.이\n는 유비의 발판이 되었다."
+ },
+ "I01525": {
+  "name": "진화석",
+  "image_blob_sha": "4ac3e0c19874b5f5138d9c4805142acbbbed900a",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+3/41/=7 \n[새로운 세계로 나아간다는 것은\n처절한 고통을 수반한다. 아무나\n새롭게 태머난 자가 될 수 없으며\n누구나 세계의 비밀을 알 수는 없\n기에 거대한 힘은 그 존재를 여전\n히 세계의 비밀에 감추고 있다.]",
+  "original_text_candidate": "새로운 세계로 나아간다는 것은\n처절한 고통을 수반한다. 아무나\n새롭게 태머난 자가 될 수 없으며\n누구나 세계의 비밀을 알 수는 없\n기에 거대한 힘은 그 존재를 여전\n히 세계의 비밀에 감추고 있다.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9381,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.7917,
+   0.9627,
+   0.9393,
+   0.9706,
+   0.9724,
+   0.9934,
+   0.9367
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+3/71/=7",
+    "confidence": 0.8454,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "새로운 세계로 나아간다는 것은\n처절한 고통을 수반한다. 아무나\n새롭게 태머난 자가 될 수 없으며\n누구나 세계의 비밀을 알 수는 없\n기에 거대한 힘은 그 존재를 여전\n히 세계의 비밀에 감추고 있다."
+ },
+ "I01526": {
+  "name": "노무",
+  "image_blob_sha": "268ff2a03db3831f1923e0578d51180cce7c3d2c",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1 \n삼십만SP\n밖나는 새벽의 달, 일년을 시작\n하는 달, 독색의 작은 달로 시작\n근원 미른 새벽을 상징한다 도\n무의 이름에는 언제나 처음과 같\n기를 바라는 찾은 마음들이 담계\n있다1‘‘- ‘- -- ’",
+  "original_text_candidate": null,
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8562,
+  "review_status": "unsegmented_review",
+  "line_confidences": [
+   0.8573,
+   0.9329,
+   0.9264,
+   0.8618,
+   0.8596,
+   0.9571,
+   0.9246,
+   0.5302
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+12",
+    "confidence": 0.8334,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "하는달 녹색의 작은달로시작",
+    "confidence": 0.9063,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "근원이른새벽을'상징한다.노",
+    "confidence": 0.9126,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "있다]---",
+    "confidence": 0.6878,
+    "method": "local_contrast"
+   }
+  ]
+ },
+ "I01521": {
+  "name": "자웅일대검",
+  "image_blob_sha": "086899bd24503fa84f8aa84b988509a49a713478",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+2/0/+3→V\n※ 촉나라 소속 유닛이 장찰시 하\n향, 고청 기호홀 영구히 제거한\n후 클랜 상태를 3턴간 부여한다.\n[자움짱고검이라고토 불리며,유\n비가여포와 싸울 때 사용했다고\n한다. 거병할 때마을의 대장간에\n서 만들었다1“ '-'“--”\n— ·--··–",
+  "original_text_candidate": "자움짱고검이라고토 불리며,유\n비가여포와 싸울 때 사용했다고\n한다. 거병할 때마을의 대장간에\n서 만들었다1“ '-'“--”\n— ·--··–",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8449,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8683,
+   0.895,
+   0.8697,
+   0.8906,
+   0.9118,
+   0.9836,
+   0.9296,
+   0.6831,
+   0.5722
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+2/0/+30",
+    "confidence": 0.8535,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "※.촉나라소속유닛미 장착시하",
+    "confidence": 0.9203,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "향고정기호를영구히제거한",
+    "confidence": 0.9683,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "후'클랜상태를3턴간부여한다.",
+    "confidence": 0.9077,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[자웅쌍고검이라고도 불리며1유",
+    "confidence": 0.903,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "서만들었다]“''니\"",
+    "confidence": 0.7845,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "1--",
+    "confidence": 0.6834,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "자웅쌍고검이라고도 불리며1유\n비가여포와 싸울 때 사용했다고\n한다. 거병할 때마을의 대장간에\n서만들었다"
+ },
+ "I01529": {
+  "name": "허젠",
+  "image_blob_sha": "cd6f1da2732ea2212ed16558a8003c952770db63",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1 \n삼백만SP\n[반역의 달,역발상의 달. 허젠은\n유일하게 동쪽에서 서쪽으로 뜨는\n달이며, 포가의 밝은 빛을 가려 다\n세계를 어둠에 물들게 함다. 허젠\n의 이름은 암군, 폭군, 그리고 그\n들을 위협하는 역신을 상징한다]",
+  "original_text_candidate": "반역의 달,역발상의 달. 허젠은\n유일하게 동쪽에서 서쪽으로 뜨는\n달이며, 포가의 밝은 빛을 가려 다\n세계를 어둠에 물들게 함다. 허젠\n의 이름은 암군, 폭군, 그리고 그\n들을 위협하는 역신을 상징한다",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9409,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.84,
+   0.9895,
+   0.978,
+   0.9883,
+   0.8944,
+   0.8894,
+   0.9588,
+   0.9889
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+1",
+    "confidence": 0.8752,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "달미며포가의밝은빛을가려",
+    "confidence": 0.9585,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "세계를어둠에물들게함다.허젠",
+    "confidence": 0.9256,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "반역의 달,역발상의 달. 허젠은\n유일하게 동쪽에서 서쪽으로 뜨는\n달미며포가의밝은빛을가려\n세계를어둠에물들게함다.허젠\n의 이름은 암군, 폭군, 그리고 그\n들을 위협하는 역신을 상징한다"
+ },
+ "I01530": {
+  "name": "사호무",
+  "image_blob_sha": "f12dc34884e524bcb281e94d18e961846e4b56b4",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1\n오백만SP\n[파괴와 창조의 달, 멸망과 재생\n의 달.두 달은 엘 수 없는 관계\n이며,영원히 함께할 파트너를 상\n징한다. 사호무의 이름은 모든 쌍\n과 이면을 상징하며, 가장 진리에\n근접한 달이라고 알려져 있다.]",
+  "original_text_candidate": "파괴와 창조의 달, 멸망과 재생\n의 달.두 달은 엘 수 없는 관계\n이며,영원히 함께할 파트너를 상\n징한다. 사호무의 이름은 모든 쌍\n과 이면을 상징하며, 가장 진리에\n근접한 달이라고 알려져 있다.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9486,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8848,
+   0.9947,
+   0.9658,
+   0.9328,
+   0.9899,
+   0.929,
+   0.9433,
+   0.9483
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+12",
+    "confidence": 0.7474,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "파괴와 창조의 달, 멸망과 재생\n의 달.두 달은 엘 수 없는 관계\n이며,영원히 함께할 파트너를 상\n징한다. 사호무의 이름은 모든 쌍\n과 이면을 상징하며, 가장 진리에\n근접한 달이라고 알려져 있다."
+ },
+ "I01527": {
+  "name": "페너메",
+  "image_blob_sha": "c76d9b1c028b277c49fb67226d11859510ac6a67",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1 2\n오십만SP\n[진리를 영보는 달, 왕의 권위를\n위협하는‘달 밝게 봤나는 초승달\n로 도무가내뿜는’빌을‘가리며 촌’\n재를 위협한다 페너메의 미름흔\n왕의 권위를 위협하는 효움의 패\n기를 담고 있다¶ ‘-    ’\n—·--····––",
+  "original_text_candidate": "진리를 영보는 달, 왕의 권위를\n위협하는‘달 밝게 봤나는 초승달\n로 도무가내뿜는’빌을‘가리며 촌’\n재를 위협한다 페너메의 미름흔\n왕의 권위를 위협하는 효움의 패\n기를 담고 있다¶ ‘-    ’",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8499,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.7946,
+   0.9816,
+   0.9124,
+   0.8306,
+   0.8142,
+   0.8887,
+   0.8955,
+   0.6819,
+   0.4448
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+12",
+    "confidence": 0.8188,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "[진리를엿보는 달,왕의 권위를",
+    "confidence": 0.8907,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "위협하는'달 밝게빚나는초승달",
+    "confidence": 0.8931,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "로도무가내뿜는빚을'가리며촌",
+    "confidence": 0.9335,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "재를위협한다.페너메의미름은",
+    "confidence": 0.9322,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "왕의권위를위협하는'효웅의패",
+    "confidence": 0.9522,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "기를담고있다]",
+    "confidence": 0.9796,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "진리를엿보는 달,왕의 권위를\n위협하는'달 밝게빚나는초승달\n로도무가내뿜는빚을'가리며촌\n재를위협한다.페너메의미름은\n왕의권위를위협하는'효웅의패\n기를담고있다"
+ },
+ "I01532": {
+  "name": "기노",
+  "image_blob_sha": "3ac29e5d8eeb72912dd9bfa99f73adcb95d10642",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1 2\n일천만SP\n[잠과 휴식의 달,오해와 착각의\n꿈. 일년 중 밤이 가장 길때 뜨는\n달이며 기노가 뜨면 비가 오지 않\n는다. 이때는 놓부들이 비가 오기\n를 원하기에 기노의 이름은 채울\n수 없는 갈망을 상징한다.]",
+  "original_text_candidate": "잠과 휴식의 달,오해와 착각의\n꿈. 일년 중 밤이 가장 길때 뜨는\n달이며 기노가 뜨면 비가 오지 않\n는다. 이때는 놓부들이 비가 오기\n를 원하기에 기노의 이름은 채울\n수 없는 갈망을 상징한다.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9415,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8141,
+   0.9957,
+   0.9779,
+   0.9432,
+   0.9501,
+   0.914,
+   0.9589,
+   0.9784
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+12",
+    "confidence": 0.8738,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "는다.이때는농부들이비가오기",
+    "confidence": 0.8948,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "잠과 휴식의 달,오해와 착각의\n꿈. 일년 중 밤이 가장 길때 뜨는\n달이며 기노가 뜨면 비가 오지 않\n는다.이때는농부들이비가오기\n를 원하기에 기노의 이름은 채울\n수 없는 갈망을 상징한다."
+ },
+ "I01522": {
+  "name": "참사검",
+  "image_blob_sha": "93512eebfeb42a676372d625294e7645e1ed86e2",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+1/+1/+1+10%07\n※ 군웅 소속 유닛미 장착시 하\n향 고청 기호플 영구히 제거한\n후 클랜 상태를 3턴간 부여한다.\n[옥재화 함께계승되는’ 정통 제\n위의 상징으로 조전의 국황들도\n제장들에게 사인참사검등을내린\n일미있다’ -- ‘--- “-\n—-·…··−’",
+  "original_text_candidate": "옥재화 함께계승되는’ 정통 제\n위의 상징으로 조전의 국황들도\n제장들에게 사인참사검등을내린\n일미있다’ -- ‘--- “-\n—-·…··−’",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.826,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8113,
+   0.8846,
+   0.8924,
+   0.9024,
+   0.8974,
+   0.924,
+   0.9548,
+   0.6292,
+   0.5379
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "8+1/+1/+1+10%5N420",
+    "confidence": 0.7434,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "※군웅소속 유닛미 장착시하",
+    "confidence": 0.8885,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "향.고정기호를영구히제거한",
+    "confidence": 0.9427,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "후클랜상태를3턴간부며한다.",
+    "confidence": 0.9401,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[옥재와함께계승되는'정통제",
+    "confidence": 0.9344,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "일이있다]'-모--",
+    "confidence": 0.676,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "-",
+    "confidence": 0.7202,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "옥재와함께계승되는'정통제\n위의 상징으로 조전의 국황들도\n제장들에게 사인참사검등을내린\n일이있다"
+ },
+ "I01528": {
+  "name": "포가",
+  "image_blob_sha": "709ade34c26e763ebb4df93adb25cb92ff284061",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+12\n일백만SP\n이상을 꿈꾸는 달, 현자의 지혜\n를 설파하는 탈, 가장 크고 밝은\n포가는 페너메의 욕망과 질투를\n감싸안는다, 포가의 이름은 왕을\n밖나게 하는 현자의 지혜를 상징\n한다1 --  \n—-··–",
+  "original_text_candidate": null,
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8943,
+  "review_status": "unsegmented_review",
+  "line_confidences": [
+   0.8937,
+   0.9883,
+   0.9455,
+   0.8876,
+   0.9516,
+   0.8767,
+   0.8947,
+   0.7164,
+   0.3874
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+12",
+    "confidence": 0.8882,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "를 설파하는 달 가장크고밝은'",
+    "confidence": 0.8741,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "감싸안는다포가의이름흔왕을",
+    "confidence": 0.9267,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "빚나게하는현자의지혜를상징",
+    "confidence": 0.9758,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "하다]--",
+    "confidence": 0.7383,
+    "method": "local_contrast"
+   }
+  ]
+ },
+ "I01536": {
+  "name": "펜터론",
+  "image_blob_sha": "45cceee6c386e2e7dd87ff19018497edd11a6710",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1 2\n일억SP\n[미래가 비치는 달, 과거와 현재\n의 연장선.이름난 점술가들은 펜\n터론의 달 아래에서 운명을 건 점\n을 치며, 펜터론의 점쾌는 바꿀수\n있는 미래를 보여준다. 펜터론은\n은 인과율과 미래를 상징한다.]",
+  "original_text_candidate": "미래가 비치는 달, 과거와 현재\n의 연장선.이름난 점술가들은 펜\n터론의 달 아래에서 운명을 건 점\n을 치며, 펜터론의 점쾌는 바꿀수\n있는 미래를 보여준다. 펜터론은\n은 인과율과 미래를 상징한다.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9463,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8279,
+   0.9969,
+   0.9759,
+   0.9313,
+   0.9686,
+   0.9273,
+   0.9681,
+   0.9743
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+12",
+    "confidence": 0.8167,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "미래가 비치는 달, 과거와 현재\n의 연장선.이름난 점술가들은 펜\n터론의 달 아래에서 운명을 건 점\n을 치며, 펜터론의 점쾌는 바꿀수\n있는 미래를 보여준다. 펜터론은\n은 인과율과 미래를 상징한다."
+ },
+ "I01531": {
+  "name": "카올",
+  "image_blob_sha": "737354eb28d5e2861ed828232749561bb48aae07",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+127\n칠백만SP\n[물과 생명의 달,바다와 환상을\n담은 달 푸른 빚이 물에 일령이\n면 평조보다더 많은 물의 정령이\n물가를 찾는다고 한다. 조석간만\n의 차가가장 커지기 때문에,어\n선의품요를 상징한다’ “   ’\n1 -· --- - -··  –",
+  "original_text_candidate": "물과 생명의 달,바다와 환상을\n담은 달 푸른 빚이 물에 일령이\n면 평조보다더 많은 물의 정령이\n물가를 찾는다고 한다. 조석간만\n의 차가가장 커지기 때문에,어\n선의품요를 상징한다’ “   ’\n1 -· --- - -··  –",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8668,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8305,
+   0.9761,
+   0.9622,
+   0.8331,
+   0.9444,
+   0.899,
+   0.8868,
+   0.7612,
+   0.7078
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+127",
+    "confidence": 0.8288,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "담은달푸른빚이물에일렁이",
+    "confidence": 0.879,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "물가를찾는다고한다.조석간만",
+    "confidence": 0.9762,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "의차가가장커지기때문에,어",
+    "confidence": 0.9016,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "선의풍요를상징한다]\"",
+    "confidence": 0.8431,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "1----------",
+    "confidence": 0.6978,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "물과 생명의 달,바다와 환상을\n담은달푸른빚이물에일렁이\n면 평조보다더 많은 물의 정령이\n물가를찾는다고한다.조석간만\n의차가가장커지기때문에,어\n선의풍요를상징한다"
+ },
+ "I01533": {
+  "name": "조가무",
+  "image_blob_sha": "f2f70ecd69ea4862e10081c52d6cc666ba32384c",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+12\n삼천만SP\n붉나는 밤과 열정의 달 기노가\n차고 비가내리면마을에는 축제\n가 열린다. 모두가 반기지만 한편\n으로 위험할 수 있는 조가무의 이\n름은 뜨거훈 축제와 열정, 그리고\n광기를 상징한다 1- 부 \n√ -·-−--·−  –",
+  "original_text_candidate": null,
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8637,
+  "review_status": "unsegmented_review",
+  "line_confidences": [
+   0.8743,
+   0.9848,
+   0.9057,
+   0.9163,
+   0.9273,
+   0.9266,
+   0.9285,
+   0.7159,
+   0.5936
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+1220",
+    "confidence": 0.8178,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "[빛나는밤과열정의 달기노가",
+    "confidence": 0.936,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "자고비가내리면마을에는출제",
+    "confidence": 0.9429,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "광기를상징한다]-",
+    "confidence": 0.9128,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "1----- ",
+    "confidence": 0.7364,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "빛나는밤과열정의 달기노가\n자고비가내리면마을에는출제\n가 열린다. 모두가 반기지만 한편\n으로 위험할 수 있는 조가무의 이\n름은 뜨거훈 축제와 열정, 그리고\n광기를상징한다"
+ },
+ "I01534": {
+  "name": "올쉬너",
+  "image_blob_sha": "6aa4da7efb5d714a6a006f098510f9383dafa136",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1 \n오천만SP\n[흐르는 시간의 달,마필한 변화\n의 달 올쉬너의 탈 마래에서는\n인간미 되지 못한자들과 인간이그\n변한 자들이 번성하게 되며,이\n때문에 홀쉬너의 이름은 다가오는\n위협,강렬한 변화홀상징한다1–\n—  ·-· - -- - ·- - - - ·· –",
+  "original_text_candidate": "흐르는 시간의 달,마필한 변화\n의 달 올쉬너의 탈 마래에서는\n인간미 되지 못한자들과 인간이그\n변한 자들이 번성하게 되며,이\n때문에 홀쉬너의 이름은 다가오는\n위협,강렬한 변화홀상징한다1–\n—  ·-· - -- - ·- - - - ·· –",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8743,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8398,
+   0.9894,
+   0.8464,
+   0.9321,
+   0.8379,
+   0.92,
+   0.9276,
+   0.8593,
+   0.7164
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+12",
+    "confidence": 0.826,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "[흐르는시간의 달,마찔한변화",
+    "confidence": 0.9057,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "인간미되지못한자들과인간미'",
+    "confidence": 0.9335,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "위협강렬한변화를상징한다]",
+    "confidence": 0.9596,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "1-- ------- -- ",
+    "confidence": 0.8186,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "흐르는시간의 달,마찔한변화\n의 달 올쉬너의 탈 마래에서는\n인간미되지못한자들과인간미'\n변한 자들이 번성하게 되며,이\n때문에 홀쉬너의 이름은 다가오는\n위협강렬한변화를상징한다"
+ },
+ "I01537": {
+  "name": "허가무",
+  "image_blob_sha": "7443d04b3920ae1f2a3e13628bbcfae8f9fc6ae8",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+12\n이억SP\n[승자의 역사가 보이는 달, 과거\n에대한 미련이 보이는 달 허가\n무는 찰못된 과거를 상징하며,증\n자가 왜꼭시켜버린 잘못된 역사를\n상징한다, 이때문에 허가무의 이\n름흔 거짓과 왜곡을 상징한다기\n—-- ······- ---·· –",
+  "original_text_candidate": "승자의 역사가 보이는 달, 과거\n에대한 미련이 보이는 달 허가\n무는 찰못된 과거를 상징하며,증\n자가 왜꼭시켜버린 잘못된 역사를\n상징한다, 이때문에 허가무의 이\n름흔 거짓과 왜곡을 상징한다기\n—-- ······- ---·· –",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8645,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8852,
+   0.9599,
+   0.8919,
+   0.8352,
+   0.8573,
+   0.9268,
+   0.9073,
+   0.7898,
+   0.7269
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+12",
+    "confidence": 0.8383,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "[승자의역사가 보이는달,과거",
+    "confidence": 0.9506,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "에대한미련미보이는달허가",
+    "confidence": 0.9503,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "무는'잘못된과거를'상징하며승",
+    "confidence": 0.9396,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "상징한다이때문에허가무의이",
+    "confidence": 0.9501,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "틈은거짓과왜곡을상징한다.]",
+    "confidence": 0.8638,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "1--------",
+    "confidence": 0.7476,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "승자의역사가 보이는달,과거\n에대한미련미보이는달허가\n무는'잘못된과거를'상징하며승\n자가 왜꼭시켜버린 잘못된 역사를\n상징한다이때문에허가무의이\n틈은거짓과왜곡을상징한다."
+ },
+ "I01535": {
+  "name": "포노펜",
+  "image_blob_sha": "0ac036f4bf35bdadf0eb86ed08b12e8aef2b287a",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+12\n칠천만SP\n가려진 욕망의 달, 숨겨진 결말\n의 달 포노펜이 뜬 밤은 가장 어\n두후며,욕망에 물튼 자들이 밤거\n리를 배회한다. 위험한 포노펜의\n이름은 욕망의 끝’가려진 위험,\n그리고 절망을 상징한다그 ‘-\n√· -- - - -- ·· –",
+  "original_text_candidate": null,
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8751,
+  "review_status": "unsegmented_review",
+  "line_confidences": [
+   0.8905,
+   0.9855,
+   0.934,
+   0.8693,
+   0.8706,
+   0.8885,
+   0.862,
+   0.8645,
+   0.7111
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+1",
+    "confidence": 0.9089,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "의달포노펜이뜬밤은가장머",
+    "confidence": 0.9181,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "두우며욕망에물든자들이밤거",
+    "confidence": 0.9694,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "리를배회한다위험한포노펜의",
+    "confidence": 0.98,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "이름은욕망의끝가려진 위험",
+    "confidence": 0.94,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "그리고절망을상징한다]'",
+    "confidence": 0.8852,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": " ------",
+    "confidence": 0.7813,
+    "method": "local_contrast"
+   }
+  ]
+ },
+ "I01539": {
+  "name": "은조각상",
+  "image_blob_sha": "47d1261e81c8e9e6fc3e89e3e64ed52bffda8dc2",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1 \n[은을 마법불에 녹여 신성한 힘을\n가지게 된 초각상입니타신전에\n서만 만들기 때문에 구하는데 정\n말 힘들죠, 또 왕족들이 이 초각ㅣ\n장흘 원하기 때문에 마무나 가질\n주토 없습니다 청말 부자거나는\n끈기가 있는 자만 가능하죠“\n—-····-·- ·- ·· –",
+  "original_text_candidate": "은을 마법불에 녹여 신성한 힘을\n가지게 된 초각상입니타신전에\n서만 만들기 때문에 구하는데 정\n말 힘들죠, 또 왕족들이 이 초각ㅣ\n장흘 원하기 때문에 마무나 가질\n주토 없습니다 청말 부자거나는\n끈기가 있는 자만 가능하죠“\n—-····-·- ·- ·· –",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8831,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8685,
+   0.9398,
+   0.8924,
+   0.9166,
+   0.8068,
+   0.9174,
+   0.9272,
+   0.9492,
+   0.7298
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+1",
+    "confidence": 0.9174,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "가지게된조각상입니타신전에",
+    "confidence": 0.9582,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "서만만들기때문에구하는데정",
+    "confidence": 0.9715,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "말힘틀죠,또왕족들이미조각",
+    "confidence": 0.8598,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "상을원하기때문에마무나가질",
+    "confidence": 0.947,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "----",
+    "confidence": 0.8807,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "은을 마법불에 녹여 신성한 힘을\n가지게된조각상입니타신전에\n서만만들기때문에구하는데정\n말힘틀죠,또왕족들이미조각\n상을원하기때문에마무나가질\n주토 없습니다 청말 부자거나는\n끈기가 있는 자만 가능하죠“\n----"
+ },
+ "U01619": {
+  "name": "플레임서커",
+  "image_blob_sha": "d6a8992d6103d9ec1aeae2aca82c6c719a65e420",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+2C3/=C1×+C1\n흡혈공격기술\n[융카라 화산 근처에서 생\n인 돌연변이론서, 피뿐만이\n아니라 불을 들이킬 수 있\n어서 천적이 다가오면 그\n불을 내뿜는 겁니다.]",
+  "original_text_candidate": "융카라 화산 근처에서 생\n인 돌연변이론서, 피뿐만이\n아니라 불을 들이킬 수 있\n어서 천적이 다가오면 그\n불을 내뿜는 겁니다.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9596,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9543,
+   0.9952,
+   0.9731,
+   0.8795,
+   0.9459,
+   0.9955,
+   0.9736,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 4,
+    "text": "긴 돌연변이로서,피뿐만이",
+    "confidence": 0.9889,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "융카라 화산 근처에서 생\n긴 돌연변이로서,피뿐만이\n아니라 불을 들이킬 수 있\n어서 천적이 다가오면 그\n불을 내뿜는 겁니다."
+ },
+ "U01618": {
+  "name": "듀라한나이트",
+  "image_blob_sha": "3b327253206b21b2a2256159d807684732b1eae5",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+3C1X+C1/O\n용맹공격기술 \n[이제 하찮은 죽음을 알려\n줘 웃음거려가 되는 일은 \n질렸소이다,마스터 이제\n저는 살아있는 자들의 파 \n멸 그 자체가 되겠습니다]",
+  "original_text_candidate": "이제 하찮은 죽음을 알려\n줘 웃음거려가 되는 일은 \n질렸소이다,마스터 이제\n저는 살아있는 자들의 파 \n멸 그 자체가 되겠습니다",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8907,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8347,
+   0.8908,
+   0.9594,
+   0.8798,
+   0.8779,
+   0.9058,
+   0.8866,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+3C1/+C1/0 ",
+    "confidence": 0.8963,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 2,
+    "text": "용맹공격기술 ",
+    "confidence": 0.9709,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 4,
+    "text": "줘 웃음거리가 되는 일은 ",
+    "confidence": 0.9236,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 5,
+    "text": "질렸소이다,마스터.이제",
+    "confidence": 0.9223,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "저는 살아있는 자들의 파",
+    "confidence": 0.9574,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 7,
+    "text": "멸 그 자체가 되겠습니다]",
+    "confidence": 0.9125,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "이제 하찮은 죽음을 알려\n줘 웃음거리가 되는 일은 \n질렸소이다,마스터.이제\n저는 살아있는 자들의 파\n멸 그 자체가 되겠습니다"
+ },
+ "U01620": {
+  "name": "허밍세이렌",
+  "image_blob_sha": "61bfab67a29459ba7def88102550373cd9712bf3",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+3C1/+2C1/0 \n[지상에서 볼 수 없는 아름\n다운 모습이고 천상에서도\n들을 수 없는아름다운 음\n악이지만 목숨이 아깝다면\n더 다가가지는 마시오J \n2",
+  "original_text_candidate": "지상에서 볼 수 없는 아름\n다운 모습이고 천상에서도\n들을 수 없는아름다운 음\n악이지만 목숨이 아깝다면\n더 다가가지는 마시오J",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.924,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9223,
+   0.9546,
+   0.9307,
+   0.9148,
+   0.9526,
+   0.8689,
+   0,
+   0.379
+  ],
+  "alternate_ocr": [
+   {
+    "line": 4,
+    "text": "들을 수 없는 아름다운 음",
+    "confidence": 0.9344,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "더 다가가지는 마시오]",
+    "confidence": 0.9011,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "지상에서 볼 수 없는 아름\n다운 모습이고 천상에서도\n들을 수 없는 아름다운 음\n악이지만 목숨이 아깝다면\n더 다가가지는 마시오"
+ },
+ "I01538": {
+  "name": "황동조각상",
+  "image_blob_sha": "51cb8ce823d773254f2e3ac502472f1231f938bd",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1\n[당대 최고의 예술가가 만들머낸\n황동으로 만들어진 초각장입니다.\n우리같은 맞둔에게야 그 조각상이\n그 초강장처럼 보이지만, 높으진금\n분들이나 예줄가분들이 보기에는\n다른가봅니다. 뭐 우리야 비싸게\n팔면 그만미니    ‘”\n√---···– –",
+  "original_text_candidate": "당대 최고의 예술가가 만들머낸\n황동으로 만들어진 초각장입니다.\n우리같은 맞둔에게야 그 조각상이\n그 초강장처럼 보이지만, 높으진금\n분들이나 예줄가분들이 보기에는\n다른가봅니다. 뭐 우리야 비싸게\n팔면 그만미니    ‘”\n√---···– –",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8346,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8324,
+   0.9723,
+   0.944,
+   0.9017,
+   0.8372,
+   0.9478,
+   0.8674,
+   0.6768,
+   0.5316
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+1",
+    "confidence": 0.8978,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "우리같은 말둔에게야 그조각상이",
+    "confidence": 0.9095,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "그조각상처럼보이지만,높으지",
+    "confidence": 0.8971,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "다튼가봅니다뭐우리야비싸게",
+    "confidence": 0.967,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "팔면그만미니",
+    "confidence": 0.8577,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "---",
+    "confidence": 0.7043,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "당대 최고의 예술가가 만들머낸\n황동으로 만들어진 초각장입니다.\n우리같은 말둔에게야 그조각상이\n그조각상처럼보이지만,높으지\n분들이나 예줄가분들이 보기에는\n다튼가봅니다뭐우리야비싸게\n팔면그만미니\n---"
+ },
+ "U01621": {
+  "name": "트롤리더",
+  "image_blob_sha": "b23ad63d02be71ebf06e609b8db9db2c8a175407",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+2C170/+C1\n[허! 죽을 자리를 찾지 못\n한 녀석들어 개떼처럼 몰려\n오는군 그렇다면,이 숲 한\n귀튬이를 너희의 왓자리로\n말들어주겠다.어 머리가\n빈 해골 같은 녀석들아!",
+  "original_text_candidate": "허! 죽을 자리를 찾지 못\n한 녀석들어 개떼처럼 몰려\n오는군 그렇다면,이 숲 한\n귀튬이를 너희의 왓자리로\n말들어주겠다.어 머리가\n빈 해골 같은 녀석들아!",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9261,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9492,
+   0.953,
+   0.9435,
+   0.9434,
+   0.9012,
+   0.895,
+   0.8975,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 5,
+    "text": "귀툼이를 너희의 뒷자리로",
+    "confidence": 0.9259,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "만들어주겠다.이 머리가",
+    "confidence": 0.93,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 7,
+    "text": "빈 해골 같은 녀석들아!]",
+    "confidence": 0.9109,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "허! 죽을 자리를 찾지 못\n한 녀석들어 개떼처럼 몰려\n오는군 그렇다면,이 숲 한\n귀툼이를 너희의 뒷자리로\n만들어주겠다.이 머리가\n빈 해골 같은 녀석들아!"
+ },
+ "U01625": {
+  "name": "킹데스렛",
+  "image_blob_sha": "7af22e1c1cce0aceaec1da5ce0062609e77588dd",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+2C3/0X-C3\n[이것이 내가 내리는 첫번\n째 칙령이다 두려원하지\n말고 저 요새에 사는 자의 \n양식을 한톨도 남기지 말고\n먹어치워라",
+  "original_text_candidate": "이것이 내가 내리는 첫번\n째 칙령이다 두려원하지\n말고 저 요새에 사는 자의 \n양식을 한톨도 남기지 말고\n먹어치워라",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8857,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8411,
+   0.9158,
+   0.8092,
+   0.9374,
+   0.9153,
+   0.8955,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+2C3/0/-C3",
+    "confidence": 0.9843,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 2,
+    "text": "[이것이 내가 내리는 첫번",
+    "confidence": 0.9661,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 3,
+    "text": "째 칙령이다투려워하지",
+    "confidence": 0.8741,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 5,
+    "text": "양식을 한톨도 남기지 말고",
+    "confidence": 0.9481,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "먹어치원라!] ",
+    "confidence": 0.9565,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "이것이 내가 내리는 첫번\n째 칙령이다투려워하지\n말고 저 요새에 사는 자의 \n양식을 한톨도 남기지 말고\n먹어치원라!"
+ },
+ "U01623": {
+  "name": "버서크놀",
+  "image_blob_sha": "a610bc812f7c86c86100d800a3d1bc4eb9c00199",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+C1/0/+2C1 \n광분공격기술 \n[그것은 마법이 아니라,놀\n촉에게만 걸리는 병입니다.\n그 병에 걸린 놀은 짧은 수\n명 대산 강력한 광기의 힘\n을 소유한다고 합니타]",
+  "original_text_candidate": "그것은 마법이 아니라,놀\n촉에게만 걸리는 병입니다.\n그 병에 걸린 놀은 짧은 수\n명 대산 강력한 광기의 힘\n을 소유한다고 합니타",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9206,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8945,
+   0.9715,
+   0.9022,
+   0.96,
+   0.911,
+   0.9293,
+   0.8754,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+C170/+2C1",
+    "confidence": 0.973,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 3,
+    "text": "[그것은 마법이 아니라,놀",
+    "confidence": 0.9565,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 5,
+    "text": "그병에 걸린 놀은 짧은 수",
+    "confidence": 0.9096,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 7,
+    "text": "을 소유한다고 합니다]",
+    "confidence": 0.987,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "그것은 마법이 아니라,놀\n촉에게만 걸리는 병입니다.\n그병에 걸린 놀은 짧은 수\n명 대산 강력한 광기의 힘\n을 소유한다고 합니다"
+ },
+ "U01624": {
+  "name": "템플그리핀",
+  "image_blob_sha": "f6756107aa836644324a626e6211bdbb968d905f",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+2C470/0\n[저들이 전하는 신의 소식\n을 듣지 못합지 벌써 20년\n이 넘었자만 빛나는 후광\n의 그리편올이 할클로의 악\n의 무리를 응징했었다는 전\n설은 여전하군요.]\n0",
+  "original_text_candidate": "저들이 전하는 신의 소식\n을 듣지 못합지 벌써 20년\n이 넘었자만 빛나는 후광\n의 그리편올이 할클로의 악\n의 무리를 응징했었다는 전\n설은 여전하군요.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9069,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.918,
+   0.888,
+   0.8188,
+   0.9124,
+   0.877,
+   0.9637,
+   0.9702,
+   0.4251
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+2C47070",
+    "confidence": 0.9744,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 2,
+    "text": "[저들이 전하는 신의 소식",
+    "confidence": 0.9651,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 3,
+    "text": "을 들지 못한자 벌써 20년",
+    "confidence": 0.8417,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 4,
+    "text": "이 넘었지만 빛나는 후광",
+    "confidence": 0.9411,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 5,
+    "text": "의 그리핀들이 할클로의 악",
+    "confidence": 0.9552,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "저들이 전하는 신의 소식\n을 들지 못한자 벌써 20년\n이 넘었지만 빛나는 후광\n의 그리핀들이 할클로의 악\n의 무리를 응징했었다는 전\n설은 여전하군요."
+ },
+ "U01622": {
+  "name": "워락커맨더",
+  "image_blob_sha": "bdab5f11b4770becd6bac35f2bce2e7d2aaa49b2",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+2C1/0/0\n방어무시기술 \n[의지 없는 나약한 신념을\n가진 자여. 강력한 적에게\n자비로운 자여,이제 나약\n함을 부끄러워하지 말고 \n자신의 가치를 믿어라!! \n2",
+  "original_text_candidate": "의지 없는 나약한 신념을\n가진 자여. 강력한 적에게\n자비로운 자여,이제 나약\n함을 부끄러워하지 말고 \n자신의 가치를 믿어라!!",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9294,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9851,
+   0.8821,
+   0.9867,
+   0.9003,
+   0.9577,
+   0.9155,
+   0.8781,
+   0.4592
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "방어무시기술 ",
+    "confidence": 0.9917,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 4,
+    "text": "가진 자여강력한 적에게",
+    "confidence": 0.9623,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "함을 부끄러워하지 말고",
+    "confidence": 0.9342,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 7,
+    "text": "자신의 가치를 믿어라!] ",
+    "confidence": 0.8955,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "의지 없는 나약한 신념을\n가진 자여강력한 적에게\n자비로운 자여,이제 나약\n함을 부끄러워하지 말고\n자신의 가치를 믿어라!"
+ },
+ "U01626": {
+  "name": "메리어플로",
+  "image_blob_sha": "bc5d990f21cf6e43ed290210b2be7baf4dffef90",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "Oy0XC2\n[저 비명소리에는 관심을\n갖지 않는 것이 좋네.저건\n유령이 자신을 대신해 출\n자를 찾지 못해 자르는 비\n명이니합\nBy- G3하이델룬P2",
+  "original_text_candidate": "저 비명소리에는 관심을\n갖지 않는 것이 좋네.저건\n유령이 자신을 대신해 출\n자를 찾지 못해 자르는 비\n명이니합\nBy- G3하이델룬P2",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8631,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.6856,
+   0.9591,
+   0.9396,
+   0.9423,
+   0.9276,
+   0.8374,
+   0.7504,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0X0/ -C2  ",
+    "confidence": 0.7331,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "명이니깐  ",
+    "confidence": 0.9022,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 7,
+    "text": "By - G3하이델P2 ",
+    "confidence": 0.7995,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "저 비명소리에는 관심을\n갖지 않는 것이 좋네.저건\n유령이 자신을 대신해 출\n자를 찾지 못해 자르는 비\n명이니깐  \nBy - G3하이델P2"
+ },
+ "U01627": {
+  "name": "거울의악령",
+  "image_blob_sha": "fd68156c9f6b7bc76af7f58f3f0b7623f116d22d",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "=C2/+C1/-C2\n공격복제기술 \n[영혼의 어룸,그 마지막 \n함 조각마저도 빨아돌이는\n거울입니다 당신에게는 과\n연 그 앞에 정면으로 설 용\n기가 있습니까기 ",
+  "original_text_candidate": "영혼의 어룸,그 마지막 \n함 조각마저도 빨아돌이는\n거울입니다 당신에게는 과\n연 그 앞에 정면으로 설 용\n기가 있습니까기",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.91,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9458,
+   0.8815,
+   0.8759,
+   0.9416,
+   0.9227,
+   0.9741,
+   0.8285,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "공격복제기술 ",
+    "confidence": 0.9861,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 3,
+    "text": "[영혼의 어룸,그 마지막 ",
+    "confidence": 0.918,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 7,
+    "text": "기가 있습니까? ",
+    "confidence": 0.968,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "영혼의 어룸,그 마지막 \n함 조각마저도 빨아돌이는\n거울입니다 당신에게는 과\n연 그 앞에 정면으로 설 용\n기가 있습니까?"
+ },
+ "U01630": {
+  "name": "아스모데우스",
+  "image_blob_sha": "8ca16c43fb4f146feff50e90cb8dbc5a76706e77",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+C1/0/-C2\n[검황이라고 불리우는 악\n마이며 마신입니다 동시에\n그 자신이 경이가도 하지요\n천상의 문도 한 번에 가르\n고 들어갔다고 하더군요]",
+  "original_text_candidate": "검황이라고 불리우는 악\n마이며 마신입니다 동시에\n그 자신이 경이가도 하지요\n천상의 문도 한 번에 가르\n고 들어갔다고 하더군요",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9049,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8001,
+   0.9668,
+   0.9195,
+   0.8887,
+   0.951,
+   0.9031,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+C1/0/ -C2  ",
+    "confidence": 0.8923,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 3,
+    "text": "마이며 마신입니다.통시에",
+    "confidence": 0.9313,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 4,
+    "text": "그 자신이 검이기도 하지요",
+    "confidence": 0.945,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "고 를어갔다고 하더군요]",
+    "confidence": 0.917,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "검황이라고 불리우는 악\n마이며 마신입니다.통시에\n그 자신이 검이기도 하지요\n천상의 문도 한 번에 가르\n고 를어갔다고 하더군요"
+ },
+ "U01629": {
+  "name": "본후커",
+  "image_blob_sha": "81b67a544b757aa43d58445a7aa766f808938311",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+C3/+C2/-C1\n[보고에 의하면 뼈만 남은\n짐승이 병사의 등에 발톨을\n박고능 매달렸는데,억지로\n떼어내자 등의 실점이 통째\n로떨어졌다고 함니다]\nBy - 재니아",
+  "original_text_candidate": "보고에 의하면 뼈만 남은\n짐승이 병사의 등에 발톨을\n박고능 매달렸는데,억지로\n떼어내자 등의 실점이 통째\n로떨어졌다고 함니다",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8977,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9303,
+   0.9705,
+   0.974,
+   0.8868,
+   0.9151,
+   0.9144,
+   0.6927,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 4,
+    "text": "박고는 매달렸는데, 억지로",
+    "confidence": 0.9092,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 5,
+    "text": "떼어내자 흥의 살점이 통째",
+    "confidence": 0.9227,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "로 떨어졌다고 합니다]",
+    "confidence": 0.9534,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 7,
+    "text": "By-재니아 ",
+    "confidence": 0.9708,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "보고에 의하면 뼈만 남은\n짐승이 병사의 등에 발톨을\n박고는 매달렸는데, 억지로\n떼어내자 흥의 살점이 통째\n로 떨어졌다고 합니다"
+ },
+ "U01628": {
+  "name": "다크비숍",
+  "image_blob_sha": "31bd259fbcc04ff78c683b5df249f98ab0e39062",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+2C1/+C1/-2C1 \n저주공격기술 \n[오외 오셨습니까? 당신\n같이 어둠속을 걸는 자는 \n언제나 환영입니다 자,안\n으로 들어오시죠 우리들의!\n추가 가다리고 계십니다",
+  "original_text_candidate": "오외 오셨습니까? 당신\n같이 어둠속을 걸는 자는 \n언제나 환영입니다 자,안\n으로 들어오시죠 우리들의!\n추가 가다리고 계십니다",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9137,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9175,
+   0.8616,
+   0.9431,
+   0.9265,
+   0.8961,
+   0.9154,
+   0.9356,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+2C1/+C1/ -2C1",
+    "confidence": 0.8796,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 2,
+    "text": "저주공격기술 ",
+    "confidence": 0.9764,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 5,
+    "text": "언제나 환영입니다.자.안",
+    "confidence": 0.9528,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "으로 들어오시죠 우리들의",
+    "confidence": 0.9406,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 7,
+    "text": "추가 기다리고 계십니다",
+    "confidence": 0.97,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "오외 오셨습니까? 당신\n같이 어둠속을 걸는 자는 \n언제나 환영입니다.자.안\n으로 들어오시죠 우리들의\n추가 기다리고 계십니다"
+ },
+ "U01632": {
+  "name": "레드토처리",
+  "image_blob_sha": "ed41eeba1c76a4cb1ece1d80cab6a076d8ed77c5",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+C3/0/0\n기술봉쇄공격\n[오래 기다렸습니다! 그럼\n이제 시작할까요? 당신처\n럼 입이 무거우신 분께는\n이 집게가 아주 효과적이죠\n믿으셨도 좋습니다]\n2H",
+  "original_text_candidate": "오래 기다렸습니다! 그럼\n이제 시작할까요? 당신처\n럼 입이 무거우신 분께는\n이 집게가 아주 효과적이죠\n믿으셨도 좋습니다",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9714,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9524,
+   0.9933,
+   0.9797,
+   0.9883,
+   0.9951,
+   0.9826,
+   0.9087,
+   0.3723
+  ],
+  "alternate_ocr": [
+   {
+    "line": 7,
+    "text": "믿으셔도 좋습니다]",
+    "confidence": 0.9645,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "오래 기다렸습니다! 그럼\n이제 시작할까요? 당신처\n럼 입이 무거우신 분께는\n이 집게가 아주 효과적이죠\n믿으셔도 좋습니다"
+ },
+ "U01631": {
+  "name": "레드범핑",
+  "image_blob_sha": "e0bab677f8cc62c57d54a59e8c3975d7a5229fde",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "=C3/0/=2C3\n자폭공격기술\n[임무는 아주 간단하다.알\n겠냐? 적진 깊숙히 들어가\n네가 원하는대로 폭발의 욕\n망을 마음껏 발산하면 되는\n거다. 네 불꽃을 기대하마]",
+  "original_text_candidate": "임무는 아주 간단하다.알\n겠냐? 적진 깊숙히 들어가\n네가 원하는대로 폭발의 욕\n망을 마음껏 발산하면 되는\n거다. 네 불꽃을 기대하마",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9519,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9629,
+   0.9987,
+   0.9391,
+   0.9169,
+   0.965,
+   0.9984,
+   0.8825,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 4,
+    "text": "겠냐? 적진 깊숙히 들어가",
+    "confidence": 0.9527,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 7,
+    "text": "거다.네 불꽃을 기대하마]",
+    "confidence": 0.9695,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "임무는 아주 간단하다.알\n겠냐? 적진 깊숙히 들어가\n네가 원하는대로 폭발의 욕\n망을 마음껏 발산하면 되는\n거다.네 불꽃을 기대하마"
+ },
+ "U01633": {
+  "name": "렉토어",
+  "image_blob_sha": "14c08850584bef1a1d76ad98d0d984a3cbdb3cab",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+C2/-C2/0\n[저 뱀이 토해내는 열기로\n이 호수가 온천으로 바꼈다\n는군 여기서 먹감을 생각\n일랑 하지도 말게니",
+  "original_text_candidate": "저 뱀이 토해내는 열기로\n이 호수가 온천으로 바꼈다\n는군 여기서 먹감을 생각\n일랑 하지도 말게니",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9274,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9725,
+   0.9309,
+   0.9603,
+   0.9412,
+   0.832,
+   0,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 5,
+    "text": "일랑하지도 말게",
+    "confidence": 0.9538,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "저 뱀이 토해내는 열기로\n이 호수가 온천으로 바꼈다\n는군 여기서 먹감을 생각\n일랑하지도 말게"
+ },
+ "M01603": {
+  "name": "리자드라이더",
+  "image_blob_sha": "5876e453a4c45ddad3ca4bb86c3e99b68243bf1d",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "P=O이 아닌 아군 백필드\n물속성 지형 1,2와 물속성 ×\n아아닌 적 백필드 저형 \n1,2를 서로 교환 실패시시\n아군 다음턴 물소울+2,시\n[여기까지 온느라 고생이\n많았나 보군] ",
+  "original_text_candidate": "여기까지 온느라 고생이\n많았나 보군",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8556,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9689,
+   0.897,
+   0.8473,
+   0.7881,
+   0.8675,
+   0.9215,
+   0.6989,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "물속성 지형 12와 물속성",
+    "confidence": 0.9108,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "이 아닌 적 백필드 지형 ",
+    "confidence": 0.8572,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "1,2를 서로 교환 실패시 ",
+    "confidence": 0.8829,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "아군 다음털 물소울+2. ",
+    "confidence": 0.8791,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "많았나 보군 ] ",
+    "confidence": 0.8222,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "여기까지 온느라 고생이\n많았나 보군"
+ },
+ "M01604": {
+  "name": "폐허의흔적",
+  "image_blob_sha": "59aa67019048efb0a69fd20e8d5c8a48c3385026",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 소각장 유닛 전체 소\n각 후 소각된 유닛 5장당\n1장씩 적 소각장 맨위 마\n법카드 아군필드다음 워\n치에 소환 \n[무엇이 그를 움직이게 만\n들었는가?]",
+  "original_text_candidate": "무엇이 그를 움직이게 만\n들었는가?",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9222,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9479,
+   0.9695,
+   0.9266,
+   0.8828,
+   0.8103,
+   0.965,
+   0.9534,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 4,
+    "text": "법카드 아군 필드 다음 위",
+    "confidence": 0.8668,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "치에 소환 ",
+    "confidence": 0.8621,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "무엇이 그를 움직이게 만\n들었는가?"
+ },
+ "U01635": {
+  "name": "인페르노가드",
+  "image_blob_sha": "addac93a6269110bd842e2066f85f8a0c34ac395",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+C3/-C2/0\n[눈이 있는 자는 고개를 들\n어 저 문자를 읽어보라. 읽\n지 못하면 내가 가르쳐 주\n마, 그대 여기서 모든 희망\n을 버럴지어다!!]",
+  "original_text_candidate": "눈이 있는 자는 고개를 들\n어 저 문자를 읽어보라. 읽\n지 못하면 내가 가르쳐 주\n마, 그대 여기서 모든 희망\n을 버럴지어다!!",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9224,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9625,
+   0.9097,
+   0.9206,
+   0.9213,
+   0.9386,
+   0.8819,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "[눈이 있는 자는 고개를 를",
+    "confidence": 0.9359,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "을 버털지어다!]",
+    "confidence": 0.9169,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "눈이 있는 자는 고개를 를\n어 저 문자를 읽어보라. 읽\n지 못하면 내가 가르쳐 주\n마, 그대 여기서 모든 희망\n을 버털지어다!"
+ },
+ "U01634": {
+  "name": "인퍼널",
+  "image_blob_sha": "ff22b5f7eb1917ccc4c491b92698eae6b2d7715f",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+2C1/-C1X0\n[화염인들 저 타오르는 눈\n동자만 하겠소? 잊어버란\n기억이 그 정신을 좀 먹는\n한 저 눈은 절대 감기지 않\n을 것이요.]\nBy-minirang",
+  "original_text_candidate": "화염인들 저 타오르는 눈\n동자만 하겠소? 잊어버란\n기억이 그 정신을 좀 먹는\n한 저 눈은 절대 감기지 않\n을 것이요.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9553,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9183,
+   0.9545,
+   0.9758,
+   0.9739,
+   0.9876,
+   0.8983,
+   0.9784,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+2C1/-C1/0",
+    "confidence": 0.9447,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "을것이요]",
+    "confidence": 0.9886,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "화염인들 저 타오르는 눈\n동자만 하겠소? 잊어버란\n기억이 그 정신을 좀 먹는\n한 저 눈은 절대 감기지 않\n을것이요"
+ },
+ "U01637": {
+  "name": "아이스와쳐",
+  "image_blob_sha": "219fb8892d4dd26b5f9464ddf6529a4a87653640",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "+C2/0/8C4 \n[아직 북방의 사악한 자들\n아어곳에 발을 들여 놓지\n는 않았지만 방심할 수는\n없지요 더욱 철저히 경계\n하겠습니다1 \n2328882",
+  "original_text_candidate": "아직 북방의 사악한 자들\n아어곳에 발을 들여 놓지\n는 않았지만 방심할 수는\n없지요 더욱 철저히 경계\n하겠습니다1",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.893,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9062,
+   0.9398,
+   0.94,
+   0.9431,
+   0.9107,
+   0.7179,
+   0,
+   0.4595
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+C2/0/8C4   ",
+    "confidence": 0.8716,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 5,
+    "text": "없지요. 더욱 철저히 경계",
+    "confidence": 0.9043,
+    "method": "native_blank_subtraction"
+   },
+   {
+    "line": 6,
+    "text": "하겠습니다] ",
+    "confidence": 0.9149,
+    "method": "native_blank_subtraction"
+   }
+  ],
+  "alternate_original_text_candidate": "아직 북방의 사악한 자들\n아어곳에 발을 들여 놓지\n는 않았지만 방심할 수는\n없지요. 더욱 철저히 경계\n하겠습니다"
+ },
+ "U01636": {
+  "name": "크림즈너",
+  "image_blob_sha": "d430f859c8946c1aea2b3b2a6d24e4c543ae268e",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+202/-C1/-02\n방어이용기줄\n나북방에서 내려온 불은 머\n리에 붉은 망토를 루흡 자\n년앱협타사하추공에이\n가등폰용요흡닉유폭엠인\n플려 오게 된 깃입니다니\nBy - minirang\n2252208",
+  "original_text_candidate": null,
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.7925,
+  "review_status": "unsegmented_review",
+  "line_confidences": [
+   0.7743,
+   0.9075,
+   0.9449,
+   0.7313,
+   0.5266,
+   0.4327,
+   0.7685,
+   0.8947,
+   0.4091
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+202/-01/-02",
+    "confidence": 0.8323,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "1방어이용기줄",
+    "confidence": 0.8819,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "리에붉은 망토특두트자",
+    "confidence": 0.8141,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "끌려오게된깃입니나",
+    "confidence": 0.8787,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "By - minirang",
+    "confidence": 0.8804,
+    "method": "local_contrast"
+   }
+  ]
+ },
+ "M01605": {
+  "name": "만남의약속",
+  "image_blob_sha": "e7c68a31a077195046698783dcb1aaca138895b9",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 숲족성 유닛1의\nHP가 적 필드 유닛 1.2.3\n의 공체가 된다.\n[황야의 바람이 들풀을 맞\n이한다고전하라.장소는\n그레미어가 좋겠군 ",
+  "original_text_candidate": "황야의 바람이 들풀을 맞\n이한다고전하라.장소는\n그레미어가 좋겠군",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9426,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9311,
+   0.9195,
+   0.9886,
+   0.9599,
+   0.9425,
+   0.9142,
+   0,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "HP가 적 필드 유닛 1.2.3",
+    "confidence": 0.9125,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "그레미어가 좋겠군] ",
+    "confidence": 0.9507,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "황야의 바람이 들풀을 맞\n이한다고전하라.장소는\n그레미어가 좋겠군"
+ },
+ "M01606": {
+  "name": "결심",
+  "image_blob_sha": "03ea91282f6e24c2a61d393fa0d0d8fa416e1994",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 유닛수만큼 적 \n필 드 유닛 AP 증가 후 HP\n감소  \n[만남에 응해줘서 고마원\n요 들풀이 당신에게 원하\n는 것은 단 한 가지뿐입니\nC] ",
+  "original_text_candidate": "만남에 응해줘서 고마원\n요 들풀이 당신에게 원하\n는 것은 단 한 가지뿐입니",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9216,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.917,
+   0.938,
+   0.8342,
+   0.9702,
+   0.9555,
+   0.915,
+   0.4474,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "아군 필드 유닛수만큼 적",
+    "confidence": 0.9695,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "감소",
+    "confidence": 0.9812,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "는 것은 단 한 가지뿐입니",
+    "confidence": 0.9069,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "만남에 응해줘서 고마원\n요 들풀이 당신에게 원하\n는 것은 단 한 가지뿐입니\nC"
+ },
+ "M01607": {
+  "name": "지휘관의독단",
+  "image_blob_sha": "f165755e6aa6b718f98f3355dc7ff9de7287f037",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아국 필등 유닛주만큼의 \n적필드 유닛에게 고갈상태\n를 2턴간 부역 후상택 \n부영된 주만큼의 적 핸드\n진형은 모조난검으로 교제\n하였다. 전군 우회한다.",
+  "original_text_candidate": null,
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.824,
+  "review_status": "unsegmented_review",
+  "line_confidences": [
+   0.7735,
+   0.9048,
+   0.6817,
+   0.8183,
+   0.8653,
+   0.9005,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "아국 일 프 유닛수만음의",
+    "confidence": 0.6699,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "적필트 유닷에게 교갈장태",
+    "confidence": 0.7533,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "를2년간 투여 후 상태 ",
+    "confidence": 0.6163,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "부여된 주만름의 적 한트",
+    "confidence": 0.7072,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "지형은 보조만검으로 교체",
+    "confidence": 0.8552,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "한영환 선국 우화한다기 ",
+    "confidence": 0.7018,
+    "method": "local_contrast"
+   }
+  ]
+ },
+ "M01609": {
+  "name": "전장의휴식",
+  "image_blob_sha": "618d739cfd912bc852ede9353fac4375f7c8d8f8",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 유닛 각각 자신\n의 DP수치만큼 AP/HP가 층\n가하고 DP=O.(-수치 제외)\n[모두 부엇을 위한 전쟁일\n괴라면 그들과 별반 다를\n것도 없는 게 아닐까..",
+  "original_text_candidate": "모두 부엇을 위한 전쟁일\n괴라면 그들과 별반 다를\n것도 없는 게 아닐까..",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9326,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9675,
+   0.9122,
+   0.8974,
+   0.9508,
+   0.9619,
+   0.9059,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "의 DP수지만큼 사PAHP가 증",
+    "confidence": 0.6815,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "강하고DP-O수지 제외",
+    "confidence": 0.6999,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "것도 없는 게 아닐까 ",
+    "confidence": 0.8304,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "모두 부엇을 위한 전쟁일\n괴라면 그들과 별반 다를\n것도 없는 게 아닐까"
+ },
+ "M01608": {
+  "name": "땅굴발견",
+  "image_blob_sha": "ad8d2c81f9936f19ec01d26e1a499afd0dc811cf",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적 백필등지형1의 의름\n주로적필드유닛1 적 백\n필드 지형 2의 이름수로 \n적필드유닛2AP감소\n[인건 아무래도강너\n머엑서부터 시작된 통로 \n같군·측각 보고하라!ㅣ ",
+  "original_text_candidate": "인건 아무래도강너\n머엑서부터 시작된 통로 \n같군·측각 보고하라!ㅣ",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8768,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8797,
+   0.8822,
+   0.8311,
+   0.867,
+   0.8983,
+   0.8823,
+   0.8971,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "첫 백필트 지형1의 이름",
+    "confidence": 0.719,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "주로 정필트유닛의 적 백",
+    "confidence": 0.6472,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "필 지형 2의 이루수로",
+    "confidence": 0.7912,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "적필트유닛으A감소 ",
+    "confidence": 0.6278,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "이건 아부래도강더 ",
+    "confidence": 0.833,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "머에서루터 시 작된 등로",
+    "confidence": 0.7671,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "같우 즐각 보고하라일 ",
+    "confidence": 0.6913,
+    "method": "local_contrast"
+   }
+  ]
+ },
+ "M01610": {
+  "name": "선택의시간",
+  "image_blob_sha": "0ce097b65fa1c6ab737b0437808ccf0c4c156776",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 유닛 1과 적군 \n필드 유닛1,2에게 속박상태\n3턴간 부여,(아군적군 필\n드 유닛 1이상 필요 \n[나 테미람은나의 길올\n후회하지 않는다오 이것\n이 나의 선택이오.\n3",
+  "original_text_candidate": "나 테미람은나의 길올\n후회하지 않는다오 이것\n이 나의 선택이오.",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8997,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8901,
+   0.9759,
+   0.9297,
+   0.7764,
+   0.9177,
+   0.8966,
+   0.9114,
+   0.2035
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "아군 필드 유닛1과 적군",
+    "confidence": 0.961,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "드 유닛1이상 필요) ",
+    "confidence": 0.8486,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[나 테미란은나의 길을",
+    "confidence": 0.9264,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "후화하지 않는다오 이것",
+    "confidence": 0.9601,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "이나의 선택이오]",
+    "confidence": 0.9154,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "나 테미란은나의 길을\n후화하지 않는다오 이것\n이나의 선택이오"
+ },
+ "M01612": {
+  "name": "각자의목적",
+  "image_blob_sha": "ed80f89e5bff4b05a097fb3f4c2713a427063ca5",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 적군 필드 빈공간 수\n차이만큼(절대값) 적 필드\n유닛 전체 AP감소 후 아군\n필드 유닛에게 기선제압기\n술 부여\n[좋소. 당신의 의견을 받\n아들이리다",
+  "original_text_candidate": "좋소. 당신의 의견을 받\n아들이리다",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9606,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.967,
+   0.9884,
+   0.9708,
+   0.9892,
+   0.9281,
+   0.9034,
+   0.9776,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 6,
+    "text": "[좋소 당신의 의견을 받",
+    "confidence": 0.9834,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "좋소 당신의 의견을 받\n아들이리다"
+ },
+ "M01611": {
+  "name": "추방결정",
+  "image_blob_sha": "874497fc31eb07ccbf702e49f7fe24cb7858893f",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "유소울수보다 무소울수가\n많은 적 필드 유닛 1은 적\n핸드 빈공간으로 이롱.\n[더이상 모래와 바위는 너\n의 의견을 받아출 수가 없\n구나.크만 떠나거라]",
+  "original_text_candidate": "더이상 모래와 바위는 너\n의 의견을 받아출 수가 없\n구나.크만 떠나거라",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9198,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9783,
+   0.9191,
+   0.8931,
+   0.9468,
+   0.9331,
+   0.8485,
+   0,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 2,
+    "text": "많은 적 필드유닛1은 적",
+    "confidence": 0.9552,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "핸드 빈공간으로 이동,",
+    "confidence": 0.9033,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "구나크만 떠나거라]",
+    "confidence": 0.9146,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "더이상 모래와 바위는 너\n의 의견을 받아출 수가 없\n구나크만 떠나거라"
+ },
+ "M01616": {
+  "name": "사랑의묘약",
+  "image_blob_sha": "397cc76a6cb8bd1ed3e45a113953041098a24172",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "정해진 유닛 충 랜덤한 한\n유닛을 필드 다음 위치에\n소환  \n[이거라명 그의 마음을 얻\n는 것도 식음축먹기! 으랫\n차차! 나와라! 마법의 묘\n양!앗기]",
+  "original_text_candidate": "이거라명 그의 마음을 얻\n는 것도 식음축먹기! 으랫\n차차! 나와라! 마법의 묘\n양!앗기",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8736,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9566,
+   0.9589,
+   0.6727,
+   0.976,
+   0.8319,
+   0.9421,
+   0.777
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "소환 ",
+    "confidence": 0.8879,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "는 것도 식은축먹기! 으랫",
+    "confidence": 0.8752,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "양!앗?!]",
+    "confidence": 0.8089,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "이거라명 그의 마음을 얻\n는 것도 식은축먹기! 으랫\n차차! 나와라! 마법의 묘\n양!앗?!"
+ },
+ "M01613": {
+  "name": "이차평화선언",
+  "image_blob_sha": "55cb4ddcc853a4ff8513d65b529f5ccd0b762fa9",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적필드유닛 각각 운 소울수\n만큼 AP감소 후 A에 부\n여. 아군필드유닛 각각 유\n소울수만큼 AP증가 후 AP\n에 스부여(변동 수치없은\n면 기호 부여하지 않음.)\n[작은 시작이었다.]",
+  "original_text_candidate": "작은 시작이었다.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8936,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.855,
+   0.8872,
+   0.8812,
+   0.9052,
+   0.807,
+   0.9597,
+   0.9602,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "적필드유닛 각각 문  울수",
+    "confidence": 0.8817,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "만큼 AP감소 후 AP에 부",
+    "confidence": 0.8509,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "여.아군필드유닛 각각 유",
+    "confidence": 0.8842,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "소울수만큼 AP증가 후 AP",
+    "confidence": 0.8692,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "에 스부여(변동 수치없으",
+    "confidence": 0.8932,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "작은 시작이었다."
+ },
+ "M01615": {
+  "name": "약속과믿음",
+  "image_blob_sha": "269b2cc91428ac0c88f34d487eb4ef43a0962816",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적 남은 무소울수막을 아\n군 핸드 빈공감에 불자개\n발산 카드 생성  \n[외유를 마치고 돌아가게\n되면.그때는 대주교님\n께 축복을 부탁합시다]",
+  "original_text_candidate": "외유를 마치고 돌아가게\n되면.그때는 대주교님\n께 축복을 부탁합시다",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8889,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8921,
+   0.8146,
+   0.848,
+   0.929,
+   0.9338,
+   0.9161,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "적 남은 무소울수만을 아",
+    "confidence": 0.9076,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "군 핸드 빈공강에자개",
+    "confidence": 0.9043,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "발산 카드 생성 ",
+    "confidence": 0.9384,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "께 축복을 부탁합시다]",
+    "confidence": 0.9282,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "외유를 마치고 돌아가게\n되면.그때는 대주교님\n께 축복을 부탁합시다"
+ },
+ "M01617": {
+  "name": "젊음의비약",
+  "image_blob_sha": "ca935560b67010e1657c5b3447d97b1b4a3d9a08",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적 필드 유닛 전체에게 적 \n핸드 마법카드 수만큼 유 \n지털을 지니는 데스상태를\n부여학다 \n[여가에 이걸 성으면 효과\n가 더 좋을 것 같아! 뭐  \n몸에는 좀 안 좋겠지만]  ",
+  "original_text_candidate": "여가에 이걸 성으면 효과\n가 더 좋을 것 같아! 뭐  \n몸에는 좀 안 좋겠지만",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8665,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8931,
+   0.9128,
+   0.899,
+   0.7246,
+   0.9287,
+   0.8136,
+   0.8935,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "적 필드 유닛 전체에게 적",
+    "confidence": 0.9115,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "핸드 마법카드 수만큼 유 ",
+    "confidence": 0.9249,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "지턴을 지니는 데스상태를",
+    "confidence": 0.9443,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "부여한다.",
+    "confidence": 0.9128,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "가 더 좋을 것 같아!뭐",
+    "confidence": 0.9,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "몸에는 좀 안 좋겠지만  ",
+    "confidence": 0.8813,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "여가에 이걸 성으면 효과\n가 더 좋을 것 같아!뭐\n몸에는 좀 안 좋겠지만"
+ },
+ "M01614": {
+  "name": "주점의소문",
+  "image_blob_sha": "f40f5ff5d923809cb41d708ed89649e7b520bd05",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적 소각장 맨 위 칼통와  \n레벨이 동일한 적 필드카\n도1 소멸 \n[언제였던가 표한 예언을\n들은 절이 있지.그래 고\n대의 왕이 부활한다든가\n하는 예언 말이야.]",
+  "original_text_candidate": "언제였던가 표한 예언을\n들은 절이 있지.그래 고\n대의 왕이 부활한다든가\n하는 예언 말이야.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8637,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8462,
+   0.838,
+   0.7694,
+   0.8648,
+   0.7818,
+   0.9885,
+   0.9573,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "적 소각장 맨 위 카후와  ",
+    "confidence": 0.8044,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "레벨이 동일한 적 필트카",
+    "confidence": 0.8866,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "드 1 소멸  ",
+    "confidence": 0.8069,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "[언제였던 가 표한 예언을",
+    "confidence": 0.9213,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "들은 절이 있지.그래.고",
+    "confidence": 0.8204,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "언제였던 가 표한 예언을\n들은 절이 있지.그래.고\n대의 왕이 부활한다든가\n하는 예언 말이야."
+ },
+ "M01618": {
+  "name": "사망의전조",
+  "image_blob_sha": "597c2e5b3d9d1301f99ff10c9096fbf6c7909851",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "적 필드 유닛수만큼 아군 \n필드 유닛에게 데스상태1\n털간 부여  데스상태 부여 \n된 수/2만큼(올림) 적 행 \n드 카드 앞에서부터 소각\n[자네 아무래도 내일 \n해를 못 볼 것 같구면]  ",
+  "original_text_candidate": "자네 아무래도 내일 \n해를 못 볼 것 같구면",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9092,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9131,
+   0.9863,
+   0.8329,
+   0.8785,
+   0.9683,
+   0.9171,
+   0.8679,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "적 필드 유닛수만큼 아군",
+    "confidence": 0.9318,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "털간 부여 데스상태 부여",
+    "confidence": 0.8913,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "된 수/2만큼(올림) 적 핸 ",
+    "confidence": 0.8652,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "[자네아무래도 내일",
+    "confidence": 0.9659,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "해를 못 볼 것 같구먼] ",
+    "confidence": 0.8237,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "자네아무래도 내일\n해를 못 볼 것 같구먼"
+ },
+ "M01620": {
+  "name": "여왕의조언",
+  "image_blob_sha": "766edda3e0a83408d9ff465b721eb163a024c0c5",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 핸드 불속성 마법 카\n드 1과 유소울이나 무소울\n이 통일한 아군 필드 행동\n가능 유닛 1은 서로 위치를\n바꾼다(방어턴마법 제외)\n[마지막 시련은 당신의 시\n작이자 끝이 될 거에요.]\n0",
+  "original_text_candidate": "마지막 시련은 당신의 시\n작이자 끝이 될 거에요.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9312,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8884,
+   0.9184,
+   0.9636,
+   0.8954,
+   0.9882,
+   0.9582,
+   0.9063,
+   0.1281
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "아군 핸드 불속성 마법 카",
+    "confidence": 0.9385,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "드 1과 유소울이나 무소울",
+    "confidence": 0.9335,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "가능 유닛 1은 서로 위치를",
+    "confidence": 0.9239,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "작이자 끝이 될 거에요.]",
+    "confidence": 0.9376,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "마지막 시련은 당신의 시\n작이자 끝이 될 거에요."
+ },
+ "M01619": {
+  "name": "컬랩시드스컬",
+  "image_blob_sha": "1106990a6ee8df25cde6bd113a6ebe7180e6fc0b",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 유닛 1파과 파 \n괴된 유닛의 DP수치로 적 \n전체 방체 단계별 데미지\n[왜 해골을 하늘까지 쌓아\n두었느냐고? 첫째, 적에게\n공포심을 주기 위해서, 들\n째는 직접 당해보라고] ",
+  "original_text_candidate": "왜 해골을 하늘까지 쌓아\n두었느냐고? 첫째, 적에게\n공포심을 주기 위해서, 들\n째는 직접 당해보라고",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9059,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.874,
+   0.8966,
+   0.9632,
+   0.9746,
+   0.9106,
+   0.8292,
+   0.8932,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "아군 필트 유닛 1파괴 파",
+    "confidence": 0.8525,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "괴된 유닛의 DP수치로 적",
+    "confidence": 0.9238,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "두었느냐고? 첫째,적에게",
+    "confidence": 0.9041,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "공포심을 주기 위해서 들",
+    "confidence": 0.8857,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "째는 직접 당해보라고니",
+    "confidence": 0.9456,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "왜 해골을 하늘까지 쌓아\n두었느냐고? 첫째,적에게\n공포심을 주기 위해서 들\n째는 직접 당해보라고니"
+ },
+ "M01621": {
+  "name": "금지된의식",
+  "image_blob_sha": "39f6acc8a1b25f1d47d63830805c18d266bcad3a",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 필드 유닛 1 파괴 후\n파괴된 유닛의 AP와 레벨\n이 같은 아군 소각장 유닛\n1 필드 다음 위치에 소환.\n[맹랑한 계집· 고작 죽음\n따위로 내게서 달아날 수\n있을 줄 알았더냐?",
+  "original_text_candidate": "맹랑한 계집· 고작 죽음\n따위로 내게서 달아날 수\n있을 줄 알았더냐?",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9638,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9488,
+   0.9905,
+   0.9951,
+   0.9573,
+   0.8767,
+   0.9826,
+   0.9953,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 5,
+    "text": "[맹랑한 계집 고작 죽음",
+    "confidence": 0.9115,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "맹랑한 계집 고작 죽음\n따위로 내게서 달아날 수\n있을 줄 알았더냐?"
+ },
+ "M01622": {
+  "name": "타오르는불꽃",
+  "image_blob_sha": "ecdd3e2839af0da8dd88deb21a7f528c6d0c764b",
+  "source_template": "classic",
+  "crop_xyxy": [
+   32,
+   270,
+   235,
+   394
+  ],
+  "raw_body_ocr": "아군 소각장 지형수만큼\n아군 필드 유닛 1 AP와 HP\n증가.\n[크하하한! 더 크게! 불꽃\n올 더욱 높이 올려라! 버\n러지 같은 녀석들을 다 태\n원 버럴 수 있도록!]",
+  "original_text_candidate": "크하하한! 더 크게! 불꽃\n올 더욱 높이 올려라! 버\n러지 같은 녀석들을 다 태\n원 버럴 수 있도록!",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9395,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9891,
+   0.9797,
+   0.8476,
+   0.9421,
+   0.9602,
+   0.9771,
+   0.8806,
+   0
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "증가",
+    "confidence": 0.9908,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "원버털 수 있도록!]",
+    "confidence": 0.885,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "크하하한! 더 크게! 불꽃\n올 더욱 높이 올려라! 버\n러지 같은 녀석들을 다 태\n원버털 수 있도록!"
+ },
+ "I01542": {
+  "name": "스톰볼",
+  "image_blob_sha": "882cf933b9dba1a0dc98f1c9b0f97bfd0bf743ec",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+1/+1/0\n※ 아이템 빌드업(하급 연합상태)\n장착시,장착한 유닛에게 하급 연\n합 상태를 2턴간 부여한다,‘- -\n[환상과변화 중 변화의 힘을 담이\n낸 수정구입니다깨트리면거대\n한 폭품이 힐어나니 반드시 주의\n하여취급하세요1’- ‘  \n—··’·−’·−–",
+  "original_text_candidate": "환상과변화 중 변화의 힘을 담이\n낸 수정구입니다깨트리면거대\n한 폭품이 힐어나니 반드시 주의\n하여취급하세요1’- ‘",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8815,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9084,
+   0.9334,
+   0.9057,
+   0.8414,
+   0.9473,
+   0.9543,
+   0.8287,
+   0.7328,
+   0.4232
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+17+1/00",
+    "confidence": 0.7602,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "장착시장착한유닛에게하급연",
+    "confidence": 0.9622,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "합 상태를2턴간부며한다'--",
+    "confidence": 0.8434,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "한 폭풍이일머나니반드시주의",
+    "confidence": 0.9121,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "하며취급하세요]-'",
+    "confidence": 0.8488,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "환상과변화 중 변화의 힘을 담이\n낸 수정구입니다깨트리면거대\n한 폭풍이일머나니반드시주의\n하며취급하세요"
+ },
+ "I01545": {
+  "name": "나무삽",
+  "image_blob_sha": "6cde1e25a5016cf12ac9e9481d92148471189f68",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/+1/0+10%.2\n※·아이템 빌드업(하급 연합상태)\n장착시,장착한 유닛에게 하급 연\n합 상태를 2턴간 부여한다.\n[인생 별거 있냐. 그만 잡담하고\n땅이나 파자고, 다행히 이곳의 땅\n은 기름지고 물러서 나무잡으로\n도 파진다는거!]",
+  "original_text_candidate": "인생 별거 있냐. 그만 잡담하고\n땅이나 파자고, 다행히 이곳의 땅\n은 기름지고 물러서 나무잡으로\n도 파진다는거!",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9495,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8238,
+   0.968,
+   0.9572,
+   0.9825,
+   0.9631,
+   0.9351,
+   0.9711,
+   0.9954
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "80/+1/0+10%",
+    "confidence": 0.8541,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "인생 별거 있냐. 그만 잡담하고\n땅이나 파자고, 다행히 이곳의 땅\n은 기름지고 물러서 나무잡으로\n도 파진다는거!"
+ },
+ "I01546": {
+  "name": "고관의가마",
+  "image_blob_sha": "bcdaa7cb58dce64cc5987023806bf0af2df20a53",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+3/0/0+5%\n※ 아이템 빌드업(하급 연합상태)\n장착시,창착한 유닛에게 하급 연\n합 상태를 2턴간 부여한다 ‘–→\n[이게 바로 통대륙의 백작부인인\n후의 비 이상만 탈수 있다는 가마\n입니다.건창한 사내들이 를고 다\n디죠]-“-",
+  "original_text_candidate": "이게 바로 통대륙의 백작부인인\n후의 비 이상만 탈수 있다는 가마\n입니다.건창한 사내들이 를고 다",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9235,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9836,
+   0.9727,
+   0.8842,
+   0.8648,
+   0.9504,
+   0.9199,
+   0.8891,
+   0.3276
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "장착시장착한유닛에게하급 면",
+    "confidence": 0.9196,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "합상태를2턴간부며한다'",
+    "confidence": 0.9082,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "후의비 미상만탈수 있다는 가마",
+    "confidence": 0.917,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "입니다.건장한사내들이를고다",
+    "confidence": 0.9312,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "이게 바로 통대륙의 백작부인인\n후의비 미상만탈수 있다는 가마\n입니다.건장한사내들이를고다\n디죠"
+ },
+ "I01541": {
+  "name": "불타는돌",
+  "image_blob_sha": "60186afc4946f9f5f364acb47eb7da3a24d2648c",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+1/0/+1DC-1\n※ 아이템 빌드업(하급 연합상태)\n장착시,창착한 휴닛에게 하급 연\n합 상태를 2턴간 부여한다 ‘– –\n비줄로희 야수들이 성장하는 가\n창 빠른 방법은 불의 청기를 흡수\n하는 것입니다. 그리고이 롤튼 불\n의 정기를 담은 귀한 물건이죠]-\n√ ·- ·--- ·-- - · ·−",
+  "original_text_candidate": null,
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8956,
+  "review_status": "unsegmented_review",
+  "line_confidences": [
+   0.9668,
+   0.9555,
+   0.9007,
+   0.7866,
+   0.918,
+   0.9835,
+   0.849,
+   0.9363,
+   0.7638
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "장착시장착한유닛에게하급면",
+    "confidence": 0.9401,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "합상태를2턴간부며한다'-",
+    "confidence": 0.8828,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[비술로의야수들이 성장하는가",
+    "confidence": 0.9024,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "하는'것입니다그리고미돌튼불",
+    "confidence": 0.9064,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "S------:----",
+    "confidence": 0.7648,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "비술로의야수들이 성장하는가\n창 빠른 방법은 불의 청기를 흡수\n하는'것입니다그리고미돌튼불\n의 정기를 담은 귀한 물건이죠"
+ },
+ "I01543": {
+  "name": "솔방울",
+  "image_blob_sha": "ef8ba396b2ce6c00215f90a8569ea750f528f2f3",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+1/0/+2-\n※아이템 빌드업(하급 연합상태)\n장착시,창착한 유닛에게 하급 연\n합 상태를 2턴간부여한다,‘--\n[명원의숲 족에서 흔히 볼 수 있\n다해도 졸방울은 항장 조심해야\n하네, 그 족에 야생희 솔방물 총족\n이 숨머있기도 하거튼고-- -’\n—·-····-·–",
+  "original_text_candidate": "명원의숲 족에서 흔히 볼 수 있\n다해도 졸방울은 항장 조심해야\n하네, 그 족에 야생희 솔방물 총족\n이 숨머있기도 하거튼고-- -’\n—·-····-·–",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8658,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8853,
+   0.9756,
+   0.917,
+   0.9007,
+   0.9547,
+   0.9554,
+   0.7764,
+   0.7684,
+   0.659
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+1/0/+2-.22.2",
+    "confidence": 0.7531,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "장착시장착한유닛에게하급면",
+    "confidence": 0.9464,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "합상태를2턴간부며한다'대",
+    "confidence": 0.9232,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "하네그족에야생의솔방물종족",
+    "confidence": 0.9221,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "이숨머있기도하거튼]-느",
+    "confidence": 0.814,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "---",
+    "confidence": 0.4312,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "명원의숲 족에서 흔히 볼 수 있\n다해도 졸방울은 항장 조심해야\n하네그족에야생의솔방물종족\n이숨머있기도하거튼"
+ },
+ "I01549": {
+  "name": "초대장",
+  "image_blob_sha": "a593548727793ef0145744224b8b7c17bcc9b313",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1\n[특별한 자격을 가진 자만 초대장\n을 받을 수 있습니다. 이 초대장\n을 가진 자만이 아무에게나 개방\n되지 않는 신비한 공간을 열 수\n있는 자격을 얻게 됩니다.]",
+  "original_text_candidate": "특별한 자격을 가진 자만 초대장\n을 받을 수 있습니다. 이 초대장\n을 가진 자만이 아무에게나 개방\n되지 않는 신비한 공간을 열 수\n있는 자격을 얻게 됩니다.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9496,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8861,
+   0.9896,
+   0.9414,
+   0.9369,
+   0.9838,
+   0.9599
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+1",
+    "confidence": 0.8363,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "특별한 자격을 가진 자만 초대장\n을 받을 수 있습니다. 이 초대장\n을 가진 자만이 아무에게나 개방\n되지 않는 신비한 공간을 열 수\n있는 자격을 얻게 됩니다."
+ },
+ "I01548": {
+  "name": "트윈완드",
+  "image_blob_sha": "1b2d4c2de07e2e1a328dd45332046e79526b9b46",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1 \n화염공결기술/워터프리즈\n[미궁에서 발견된 불과 물의 힘을\n다룰 수 있는 환트, 이성를 빼핫고\n긴채 불완전하게 부활한체페란트\n의 힘을 강화시켜출 주있을 것이\n다.이건 지테사에게 가져다 줘야\n겠다’–““ ‘“",
+  "original_text_candidate": "미궁에서 발견된 불과 물의 힘을\n다룰 수 있는 환트, 이성를 빼핫고\n긴채 불완전하게 부활한체페란트\n의 힘을 강화시켜출 주있을 것이\n다.이건 지테사에게 가져다 줘야\n겠다’–““ ‘“",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8688,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8476,
+   0.9872,
+   0.9457,
+   0.8142,
+   0.9523,
+   0.9648,
+   0.9403,
+   0.498
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+1",
+    "confidence": 0.94,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "다출수있는완트이성를빼앗",
+    "confidence": 0.8746,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "미궁에서 발견된 불과 물의 힘을\n다출수있는완트이성를빼앗\n긴채 불완전하게 부활한체페란트\n의 힘을 강화시켜출 주있을 것이\n다.이건 지테사에게 가져다 줘야\n겠다’–““ ‘“"
+ },
+ "I01540": {
+  "name": "펌프킹분장",
+  "image_blob_sha": "4daf10a66e1f1c41627025f5e9f1395f389528ce",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+3/-1/+1 -5%\n※·아이템 빌드업(하급 연합상태)\n장착시,창착한 유닛에게 하급 연\n합 상태를 2턴간 부여한다,‘- -\n[인간의 몸흘 빼앗은 펌프킹이 착\n용하는 옷과 모자로,아무리 봐도\n상당히 더원보이는 복창이다 이\n런컬 찰도 입고 다니는‘\n√----· ·-·",
+  "original_text_candidate": "인간의 몸흘 빼앗은 펌프킹이 착\n용하는 옷과 모자로,아무리 봐도\n상당히 더원보이는 복창이다 이\n런컬 찰도 입고 다니는‘\n√----· ·-·",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8752,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9345,
+   0.9366,
+   0.9105,
+   0.8319,
+   0.8692,
+   0.949,
+   0.9191,
+   0.8155,
+   0.7105
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "장착시장착한유닛에게하급면",
+    "confidence": 0.9425,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "합상태를2턴간부며한다'-",
+    "confidence": 0.9177,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[인간의몸을빼앗은퍽프킹이착",
+    "confidence": 0.9194,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "상당히더워보이는복장미다이",
+    "confidence": 0.8525,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "런걸찾도입고다니는]",
+    "confidence": 0.8699,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "1----:-- ",
+    "confidence": 0.7473,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "인간의몸을빼앗은퍽프킹이착\n용하는 옷과 모자로,아무리 봐도\n상당히더워보이는복장미다이\n런걸찾도입고다니는"
+ },
+ "I01544": {
+  "name": "톱니바퀴",
+  "image_blob_sha": "a42d81498a1daff35741f3796e5f06d2738d781b",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+3/+1/-1\n※ 아이템 빌드업(하급 연합상태)\n장착시,창착한 유닛에게 하급 연\n합 상태를 2턴간 부여한다,‘미→\n[인간미만들어 낸,역사흘 바꾼\n가장 위대한 물건 중 하나입니다.\n작은 톱니들이 인간의 기술을 이\n끌어내었습니다1''\n—-··-’·–",
+  "original_text_candidate": "인간미만들어 낸,역사흘 바꾼\n가장 위대한 물건 중 하나입니다.\n작은 톱니들이 인간의 기술을 이\n끌어내었습니다1''",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8901,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9494,
+   0.9349,
+   0.9307,
+   0.7972,
+   0.8695,
+   0.9507,
+   0.921,
+   0.767,
+   0.4395
+  ],
+  "alternate_ocr": [
+   {
+    "line": 4,
+    "text": "합상태를2턴간부며한다니",
+    "confidence": 0.888,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[인간이만들어낸역사를 바꾼",
+    "confidence": 0.9065,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "끌머내었습니다]'",
+    "confidence": 0.9311,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "인간이만들어낸역사를 바꾼\n가장 위대한 물건 중 하나입니다.\n작은 톱니들이 인간의 기술을 이\n끌머내었습니다"
+ },
+ "I01547": {
+  "name": "고대의서",
+  "image_blob_sha": "2af0d5cdba358ccf52dbd0af2a77d57f84e2425f",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+1 \n솔리스톨\n미궁 깊숙한 곳에서 발견한 고대\n의 서에는 일홉 비밀흘 마든 자\n가 누구인지 구 계증자의 계보가\n적혀있었다 나는\"그계보를 보고\n는 깜짝 놀랐다 전혀 의외의 인\n물들미 쓰며져 있었으니까그–\n—--·······–",
+  "original_text_candidate": null,
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8635,
+  "review_status": "unsegmented_review",
+  "line_confidences": [
+   0.867,
+   0.9035,
+   0.9447,
+   0.9093,
+   0.8822,
+   0.929,
+   0.9335,
+   0.8027,
+   0.5992
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+1",
+    "confidence": 0.9342,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "솔리스톨",
+    "confidence": 0.885,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "의서에는일곱비밀흘마든 자",
+    "confidence": 0.9147,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "가누구인지그계증자의계보가",
+    "confidence": 0.9712,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "물들미쓰며져있었으니까]",
+    "confidence": 0.9276,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "--",
+    "confidence": 0.4078,
+    "method": "local_contrast"
+   }
+  ]
+ },
+ "I01551": {
+  "name": "환상기제작",
+  "image_blob_sha": "ced1b3c5188e1eec194a4402029b18334a165db7",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+2 \n환상제머기술\n[환상을 직접 움직일 수 있는 기\n계라오 일총의 유희를 위해 만들\n어진 사치품이지요, 가지고 싶어\n하든 귀족들미 출을 서있다호, 하\n지만 가격이 정말로 비싸지, 정말\n로그·-—",
+  "original_text_candidate": "환상을 직접 움직일 수 있는 기\n계라오 일총의 유희를 위해 만들\n어진 사치품이지요, 가지고 싶어\n하든 귀족들미 출을 서있다호, 하\n지만 가격이 정말로 비싸지, 정말",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9161,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.859,
+   0.9342,
+   0.9774,
+   0.9518,
+   0.916,
+   0.8649,
+   0.9096,
+   0.3656
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+2",
+    "confidence": 0.9135,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "어진사치품이지요 가지고싶어",
+    "confidence": 0.909,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "하든귀족들이출을 서있다오하",
+    "confidence": 0.8973,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "지만가격이 정말로비싸지.정말",
+    "confidence": 0.9043,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "환상을 직접 움직일 수 있는 기\n계라오 일총의 유희를 위해 만들\n어진사치품이지요 가지고싶어\n하든귀족들이출을 서있다오하\n지만가격이 정말로비싸지.정말\n로그·-—"
+ },
+ "I01552": {
+  "name": "기억장치",
+  "image_blob_sha": "190ba0543beea8413ee672175bb63b9c188923c7",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+2\n치료능력\n[무엇이는 기록할 수 있는 마법진\n입니다,미리 기록해투면,자신미\n잊머버렸던 기억까지도다시 찾마\n낼 수 있다고 합니다 하지만 일\n청량 이상을 기록할 수 없으니 관\n리를 자추 해줘야하죠    -\n– ·-··  · ···    –",
+  "original_text_candidate": "무엇이는 기록할 수 있는 마법진\n입니다,미리 기록해투면,자신미\n잊머버렸던 기억까지도다시 찾마\n낼 수 있다고 합니다 하지만 일\n청량 이상을 기록할 수 없으니 관\n리를 자추 해줘야하죠    -\n– ·-··  · ···    –",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8714,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9753,
+   0.9978,
+   0.9063,
+   0.8533,
+   0.8777,
+   0.9446,
+   0.9244,
+   0.8157,
+   0.5472
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "[무었이든 기록할 수 있는마법진",
+    "confidence": 0.8839,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "입니다미리기록해두면,자시미",
+    "confidence": 0.8844,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "잊머버렸던기억까지도다시찾아",
+    "confidence": 0.9446,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "리를자추해줘야하죠]",
+    "confidence": 0.9443,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "-",
+    "confidence": 0.5838,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "무었이든 기록할 수 있는마법진\n입니다미리기록해두면,자시미\n잊머버렸던기억까지도다시찾아\n낼 수 있다고 합니다 하지만 일\n청량 이상을 기록할 수 없으니 관\n리를자추해줘야하죠"
+ },
+ "I01550": {
+  "name": "선셋플라워",
+  "image_blob_sha": "e9006e0bffbd80e6212ce8e6eef676bb314c01cc",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+1/0/+2 \n※ 마이템 빌드업(듀얼오라)\n장착시 창찰시킨‘유닛에게 즐시\n발동하는 류얼 호라 능력을 부며.\n[저무는 석양은 온갖밖깔의 색채\n가 머우러져 화려하다그리고 해\n질널에만 피머나는 이 신비스러운\n남색 꽃은 흔히 볼 수 없다] ‘-\n—-···- - ·-· ··  –",
+  "original_text_candidate": "저무는 석양은 온갖밖깔의 색채\n가 머우러져 화려하다그리고 해\n질널에만 피머나는 이 신비스러운\n남색 꽃은 흔히 볼 수 없다",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.8695,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.8991,
+   0.9676,
+   0.8535,
+   0.8785,
+   0.913,
+   0.9405,
+   0.9027,
+   0.8116,
+   0.6587
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+1/0/+2",
+    "confidence": 0.9502,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "장착시장착시킨유닛에게즉시",
+    "confidence": 0.986,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "발동하는듀얼'오라능력을부며",
+    "confidence": 0.9326,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "[저무는석양은온갖빚깔의색채",
+    "confidence": 0.9519,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "질녁에만피머나는미신비스러운",
+    "confidence": 0.9695,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "남색쫓은흔히볼수없다]",
+    "confidence": 0.9239,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "I-.---.",
+    "confidence": 0.6454,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "저무는석양은온갖빚깔의색채\n가 머우러져 화려하다그리고 해\n질녁에만피머나는미신비스러운\n남색쫓은흔히볼수없다"
+ },
+ "I01555": {
+  "name": "용의보주",
+  "image_blob_sha": "28890d6e44c8172428de2e393bb462355ea2ace7",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+1/+11+1+C1~×\n[동방의 용은 자신의 힘이 깃톤\n구슬을 가지고 있다 하지? 그후\n의 말로 여의주라 한다더군, 세계\n의 법칙을 취락펴락 할 수있는\n난 트디어 통방의 청룡왕과거래\n할 수 있는 보추를 찾아내었다네.\n계획이가까워지는군1 “‘”\n– −····’·--−–",
+  "original_text_candidate": "동방의 용은 자신의 힘이 깃톤\n구슬을 가지고 있다 하지? 그후\n의 말로 여의주라 한다더군, 세계\n의 법칙을 취락펴락 할 수있는\n난 트디어 통방의 청룡왕과거래\n할 수 있는 보추를 찾아내었다네.\n계획이가까워지는군1 “‘”\n– −····’·--−–",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8592,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.8294,
+   0.9322,
+   0.9109,
+   0.9498,
+   0.9646,
+   0.9286,
+   0.9354,
+   0.7842,
+   0.4978
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "+1/+1/+1+C1",
+    "confidence": 0.9161,
+    "method": "local_contrast"
+   },
+   {
+    "line": 3,
+    "text": "구슬을 가지고 있다 하지?그곳",
+    "confidence": 0.9408,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "계획이가까워지는군]",
+    "confidence": 0.9011,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "동방의 용은 자신의 힘이 깃톤\n구슬을 가지고 있다 하지?그곳\n의 말로 여의주라 한다더군, 세계\n의 법칙을 취락펴락 할 수있는\n난 트디어 통방의 청룡왕과거래\n할 수 있는 보추를 찾아내었다네.\n계획이가까워지는군"
+ },
+ "I01556": {
+  "name": "다크소드",
+  "image_blob_sha": "87e0e4b3b0db510050fdc853db3cab08dabb8027",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+2/-1/+3-10%\n※·아이템 빌드업(검의부름 상태)\n장착시 창착한 유닛이 덱포인트'\n5이하 에피조드 유닛이면 검의\n부름 상태를‘2턴간 부여한다,'\n[마지막까지 살아남은 부정함, 그\n것으로 적과 함께 쩍어들어가는\n검을 만들었소, 검은 남겠지1-\n—-------··",
+  "original_text_candidate": "마지막까지 살아남은 부정함, 그\n것으로 적과 함께 쩍어들어가는\n검을 만들었소, 검은 남겠지1-\n—-------··",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9159,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9797,
+   0.9482,
+   0.8841,
+   0.8842,
+   0.8955,
+   0.9444,
+   0.9328,
+   0.923,
+   0.8511
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "장착시장착한유닛이덱포인트",
+    "confidence": 0.9625,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "25미하에피소드유닛이면검의",
+    "confidence": 0.9179,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "부름'상태를2턴간'부며한다'",
+    "confidence": 0.9027,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "1-------- -",
+    "confidence": 0.7726,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "마지막까지 살아남은 부정함, 그\n것으로 적과 함께 쩍어들어가는\n검을 만들었소, 검은 남겠지1-\n1-------- -"
+ },
+ "I01559": {
+  "name": "에메랄드소드",
+  "image_blob_sha": "0ce23f5c73876fced6e21c18e74e3030ec1b5f83",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+2/+1/+1+10%.\n※ 아이템 빌드업(검의부름 상태)\n장착시, 장착한 유닛이 덱포인트\n25 이하 에피소드 유닛이면 검의\n부름 상태를 2턴간 부여한다.\n[나는 생명력을 담을 수 있는 수정\n을 찾아내었다. 이제 쥐는 자도,버\n는 자도 모두 죽이지 않으리라.]",
+  "original_text_candidate": "나는 생명력을 담을 수 있는 수정\n을 찾아내었다. 이제 쥐는 자도,버\n는 자도 모두 죽이지 않으리라.",
+  "complete_brackets": true,
+  "mean_ocr_confidence": 0.9609,
+  "review_status": "ocr_review",
+  "line_confidences": [
+   0.9309,
+   0.9663,
+   0.9349,
+   0.9522,
+   0.983,
+   0.9962,
+   0.9296,
+   0.9945
+  ],
+  "alternate_original_text_candidate": "나는 생명력을 담을 수 있는 수정\n을 찾아내었다. 이제 쥐는 자도,버\n는 자도 모두 죽이지 않으리라."
+ },
+ "I01553": {
+  "name": "정령의잔",
+  "image_blob_sha": "8d3802ae827ede1eb944b0ac3df57cad84903970",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+2 \n솔생성'\n[정령이 축복을 내린 컵입니다.\n따뜻함도, 차가움도 원하는 대로\n유지할 수 있죠,꽤나튼튼한 재 ㅣ\n효로 만들어져 있어서 내구정도\n뛰어납니다 깃들어 있는 정령이\n기훈흘 북돌아 춥니다. --\n–  ·-- ·− ·- · ··   ",
+  "original_text_candidate": "정령이 축복을 내린 컵입니다.\n따뜻함도, 차가움도 원하는 대로\n유지할 수 있죠,꽤나튼튼한 재 ㅣ\n효로 만들어져 있어서 내구정도\n뛰어납니다 깃들어 있는 정령이\n기훈흘 북돌아 춥니다. --\n–  ·-- ·− ·- · ··",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8503,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9062,
+   0.8764,
+   0.9719,
+   0.9283,
+   0.8732,
+   0.907,
+   0.851,
+   0.7609,
+   0.5779
+  ],
+  "alternate_ocr": [
+   {
+    "line": 1,
+    "text": "0/0/+2",
+    "confidence": 0.9323,
+    "method": "local_contrast"
+   },
+   {
+    "line": 2,
+    "text": "솔샘성",
+    "confidence": 0.8213,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "유지할'수있죠꽤나튼튼한재",
+    "confidence": 0.9507,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "효로만들어져있어서내구성도",
+    "confidence": 0.9268,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "뛰머납니다'깃들머있는정령이",
+    "confidence": 0.921,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "기운를북돌마춥니다]",
+    "confidence": 0.9011,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "----- ",
+    "confidence": 0.7636,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "정령이 축복을 내린 컵입니다.\n따뜻함도, 차가움도 원하는 대로\n유지할'수있죠꽤나튼튼한재\n효로만들어져있어서내구성도\n뛰머납니다'깃들머있는정령이\n기운를북돌마춥니다"
+ },
+ "I01554": {
+  "name": "마법의트럼프",
+  "image_blob_sha": "7f676b9044b9c4b68599498c77ac01ee52bb88ac",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "0/0/+2\n카드배리머\n[당신에게 여러가지를 제공해 줄\n추있는 마법이 걸린 트럼프입나\n다 친구들과 내기를 하기에토 유\n용하고, 여러가지를 자를 수도 있\n초, 쐐나 튼튼하게 만들머져 있으\n니 파손될 결정도 없습니다↑“\n√ ··-- ·- −-· ·· –",
+  "original_text_candidate": "당신에게 여러가지를 제공해 줄\n추있는 마법이 걸린 트럼프입나\n다 친구들과 내기를 하기에토 유\n용하고, 여러가지를 자를 수도 있\n초, 쐐나 튼튼하게 만들머져 있으\n니 파손될 결정도 없습니다↑“\n√ ··-- ·- −-· ·· –",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.8871,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9457,
+   0.9887,
+   0.9641,
+   0.919,
+   0.9372,
+   0.9399,
+   0.8214,
+   0.8298,
+   0.6379
+  ],
+  "alternate_ocr": [
+   {
+    "line": 4,
+    "text": "수있는마법미걸린트럼프입니",
+    "confidence": 0.9478,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "죠꽤나튼튼하게만들어져있으",
+    "confidence": 0.9409,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "니파손될걸정도없습니다]",
+    "confidence": 0.9488,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "Y-----·· ",
+    "confidence": 0.673,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "당신에게 여러가지를 제공해 줄\n수있는마법미걸린트럼프입니\n다 친구들과 내기를 하기에토 유\n용하고, 여러가지를 자를 수도 있\n죠꽤나튼튼하게만들어져있으\n니파손될걸정도없습니다"
+ },
+ "I01557": {
+  "name": "파이어소드",
+  "image_blob_sha": "929c1e168187af526f2040d6227100784791cedd",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "=8/+1/0\n※ 아이템 빌드업(검의부름 상태)\n장착시 창착한 휴닛이 덱포인트’\n5이하 에피조드 유닛이면 검의\n부름 상태를‘2턴간 부여한다'\n[성화로 유성을 제련하였다.이을\n고불이 타호르고 후리는 검을 잡\n을 주 없게 되었다1 ‘- -- -\n…−·…−··−×−",
+  "original_text_candidate": "성화로 유성을 제련하였다.이을\n고불이 타호르고 후리는 검을 잡\n을 주 없게 되었다1 ‘- -- -",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.9006,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9782,
+   0.9561,
+   0.8736,
+   0.9115,
+   0.8883,
+   0.898,
+   0.8323,
+   0.8666,
+   0.4359
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "장착시장착한유닛이덱포인트",
+    "confidence": 0.9481,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "25이하 에피소드 유닛이면 검의",
+    "confidence": 0.8723,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "부름'상태를 2턴간부여한다",
+    "confidence": 0.9171,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "[성화로 유성을제련하였다,이을",
+    "confidence": 0.894,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "고불미타오르고후리는검을잡",
+    "confidence": 0.9161,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "을주없게되었다]--드-",
+    "confidence": 0.762,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "성화로 유성을제련하였다,이을\n고불미타오르고후리는검을잡\n을주없게되었다"
+ },
+ "I01558": {
+  "name": "파이레트소드",
+  "image_blob_sha": "b90ec6bb6b926da0862efde659c59f1d613bb6ba",
+  "source_template": "modern",
+  "crop_xyxy": [
+   18,
+   268,
+   237,
+   395
+  ],
+  "raw_body_ocr": "+3/+1/0DC+1\n※ 아이템 빌드업(검의부름 상태)\n장착시,창착한 유닛이 덱포인트’\n25 이하 에피조드 유닛이면 검의\n부름 상태를‘2턴간 부여한다\n[만년를 견뎌낸 뼈니까,강철보다\n단단하다고, 호랜 시간동한흡수'\n한기훈도 쓸수있지1-- -\n—-·--·····–",
+  "original_text_candidate": "만년를 견뎌낸 뼈니까,강철보다\n단단하다고, 호랜 시간동한흡수'\n한기훈도 쓸수있지1-- -\n—-·--·····–",
+  "complete_brackets": false,
+  "mean_ocr_confidence": 0.876,
+  "review_status": "missing_delimiter_review",
+  "line_confidences": [
+   0.9618,
+   0.9428,
+   0.8843,
+   0.8713,
+   0.8863,
+   0.8817,
+   0.8874,
+   0.8165,
+   0.7516
+  ],
+  "alternate_ocr": [
+   {
+    "line": 3,
+    "text": "장착시장착한유닛이덱포인트",
+    "confidence": 0.9444,
+    "method": "local_contrast"
+   },
+   {
+    "line": 4,
+    "text": "25이하에피소드유닛이면검의",
+    "confidence": 0.8953,
+    "method": "local_contrast"
+   },
+   {
+    "line": 5,
+    "text": "부름'상태를2턴간부며한다",
+    "confidence": 0.9557,
+    "method": "local_contrast"
+   },
+   {
+    "line": 6,
+    "text": "[만년를견더낸뼈니까.강철보다",
+    "confidence": 0.8947,
+    "method": "local_contrast"
+   },
+   {
+    "line": 7,
+    "text": "단단하다고오랜시간동한흡수'",
+    "confidence": 0.9654,
+    "method": "local_contrast"
+   },
+   {
+    "line": 8,
+    "text": "한기운도쓸수있지]---",
+    "confidence": 0.7833,
+    "method": "local_contrast"
+   },
+   {
+    "line": 9,
+    "text": "- ---. ",
+    "confidence": 0.6855,
+    "method": "local_contrast"
+   }
+  ],
+  "alternate_original_text_candidate": "만년를견더낸뼈니까.강철보다\n단단하다고오랜시간동한흡수'\n한기운도쓸수있지"
+ }
+}

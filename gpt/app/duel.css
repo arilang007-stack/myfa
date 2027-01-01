@@ -343,9 +343,15 @@
   position:relative;display:grid;place-items:center;width:100%;min-width:0;
   font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap;
 }
+/* Center only the number; anchor the sign to its own left edge instead of
+   the far edge of the entire stat cell. All digits remain on the same axis. */
+#detail .ux-stat-value .ux-stat-aligned{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  font-size:inherit;color:inherit;line-height:inherit;white-space:nowrap;
+}
 #detail .ux-stat-value .ux-stat-prefix{
-  position:absolute;left:0;top:50%;transform:translateY(-50%);
-  font-size:.58em;line-height:1;color:inherit;
+  position:absolute;right:calc(100% + .12em);top:50%;transform:translateY(-50%);
+  font-size:.72em;line-height:1;color:inherit;
 }
 #detail .ux-stat-value .ux-stat-number{font-size:inherit;color:inherit}
 #detail .ux-stat-value[data-tone=up]{color:#9cf4a9}
@@ -368,3 +374,26 @@
 #detail .detail-state-effect{font-size:.88em;color:#e2ebef;font-weight:650;line-height:1.4;margin:3px 0}
 #detail .detail-state-condition{font-size:.77em;color:#b6c7d4;line-height:1.4;margin:2px 0 0}
 @media(max-width:415px){#detail .detail-state-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Five equal public unit identity cells, in the approved order. Only the
+   individual long value scales; all cell boundaries and centers stay aligned. */
+#detail[data-unit=yes] #detail-metadata{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
+  flex:1 1 min(100%,290px);min-width:min(100%,280px);align-items:stretch;
+}
+#detail[data-unit=yes] #detail-metadata .detail-meta-field{
+  container-type:inline-size;min-width:0;max-width:100%;padding-inline:clamp(3px,.4vw,7px);
+  align-items:center;text-align:center;justify-content:center;border-left:1px solid #a98c5e70;
+}
+#detail[data-unit=yes] #detail-metadata .detail-meta-label{
+  max-width:100%;font-size:min(clamp(12px,1.25vw,19px),calc(100cqw / var(--meta-label-chars,1)));
+  white-space:nowrap;
+}
+#detail[data-unit=yes] #detail-metadata .detail-meta-value{
+  max-width:100%;font-size:min(clamp(15px,1.8vw,27px),calc(100cqw / var(--meta-chars,1)));
+  white-space:nowrap;line-height:1.15;
+}
+@media(max-width:639px){
+  #detail[data-unit=yes] #detail-metadata{flex-basis:100%;min-width:0}
+  #detail[data-unit=yes] #detail-metadata .detail-meta-field:first-child{border-left:none}
+}

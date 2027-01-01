@@ -2,8 +2,23 @@
 // fields are omitted, and a private card must supply no definition at all.
 const typeNames={M:'마법',L:'지형',I:'아이템',E:'인챈트'};
 const present=v=>v!=null&&String(v).trim()!==''&&String(v).trim()!=='없음';
-export function detailMetadata(d){
+export function detailMetadata(d,instance=null){
   if(!d)return [];
+  if(d.t==='U'){
+    // The engine may change race, affiliation or unit ability during a match.
+    // Use its public current instance overrides, never infer an ability from art.
+    const c=instance?.card||instance;
+    const abilities=instance?.eqOv??c?.eqOv??d.eq;
+    const ability=Array.isArray(abilities)?[...new Set(abilities.filter(present))].join('·'):abilities;
+    const value=x=>x==null||String(x).trim()===''?'—':String(x);
+    return [
+      {key:'race',label:'종족',value:value(instance?.raceOv??c?.raceOv??d.race)},
+      {key:'aff',label:'소속',value:value(instance?.affOv??c?.affOv??d.aff)},
+      {key:'ability',label:'능력',value:value(ability)},
+      {key:'rk',label:'랭크',value:value(d.rk)},
+      {key:'dp',label:'덱포인트',value:value(d.dp)}
+    ];
+  }
   const fields=[];
   if(typeNames[d.t])fields.push({key:'type',label:'종류',value:typeNames[d.t]});
   for(const [key,label] of [['race','종족'],['aff','소속'],['dp','덱포인트'],['rk','랭크']]){

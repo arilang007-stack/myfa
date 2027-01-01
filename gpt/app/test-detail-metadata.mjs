@@ -8,7 +8,11 @@ import {detailMetadata,unitCoinFormulas} from './detail_metadata.js';
 const read=p=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
 const cards=JSON.parse(read('../../engine/data/cards.json'));
 const metadata=id=>detailMetadata(cards[id]).map(({label,value})=>[label,value]);
-assert.deepEqual(metadata('U08513'),[['종족','엔젤'],['소속','마르힐라'],['덱포인트','50'],['랭크','N']]);
+assert.deepEqual(metadata('U08513'),[['종족','엔젤'],['소속','마르힐라'],['능력','장비'],['랭크','N'],['덱포인트','50']]);
+assert.deepEqual(metadata('U06974'),[['종족','라이칸스롭'],['소속','클레제스츄악'],['능력','야수'],['랭크','N'],['덱포인트','20']]);
+assert.deepEqual(detailMetadata(cards.U08513,{raceOv:'라이칸스롭',affOv:'빛바람용병단',eqOv:['장비','마법']}).map(({value})=>value),['라이칸스롭','빛바람용병단','장비·마법','N','50']);
+assert.deepEqual(detailMetadata(cards.U08513,{card:{affOv:'빛바람용병단'}})[1].value,'빛바람용병단');
+
 assert.deepEqual(metadata('M00169'),[['종류','마법'],['덱포인트','40']]);
 assert.deepEqual(metadata('L00080'),[['종류','지형'],['덱포인트','3']]);
 assert.deepEqual(metadata('I01520'),[['종류','아이템'],['소속','촉나라'],['덱포인트','15']]);
@@ -16,10 +20,17 @@ assert.deepEqual(metadata('E00575'),[['종류','인챈트'],['덱포인트','5']
 assert.deepEqual(detailMetadata(null),[]);
 let count=0;
 for(const d of Object.values(cards)){
- const fields=detailMetadata(d);assert.ok(fields.every(f=>f.value!=='없음'&&f.value!==''));
+ const fields=detailMetadata(d);assert.ok(fields.every(f=>f.value!==''));
  assert.equal(fields.find(f=>f.key==='dp')?.value,String(d.dp));
- assert.equal(fields.some(f=>f.key==='rk'),Boolean(d.rk));
- if(d.t!=='U')assert.ok(fields.some(f=>f.key==='type'));
+ if(d.t==='U'){
+   assert.deepEqual(fields.map(f=>f.key),['race','aff','ability','rk','dp']);
+   assert.equal(fields[2].value,d.eq.join('·'));
+   assert.equal(fields[3].value,d.rk||'—');
+ }else{
+   assert.ok(fields.every(f=>f.value!=='없음'));
+   assert.equal(fields.some(f=>f.key==='rk'),Boolean(d.rk));
+   assert.ok(fields.some(f=>f.key==='type'));
+ }
  count++;
 }
 assert.deepEqual(detailMetadata({t:'M',dp:0}),[{key:'type',label:'종류',value:'마법'},{key:'dp',label:'덱포인트',value:'0'}]);
@@ -57,7 +68,14 @@ const vars={S,detailMetadata,unitCoinFormulas,describeState,statusArt:n=>statusI
 const open=new Function(...Object.keys(vars),'let detailRef,detailKey;'+app.slice(app.indexOf('function openDetail('),app.indexOf('function dropTarget('))+';return openDetail')(...Object.values(vars));
 const all=e=>[e,...e.children.flatMap(all)];
 open({zone:'field',p:0,i:0});
-assert.ok($('detail-metadata').children.length);
+assert.equal($('detail-metadata').children.length,5);
+assert.deepEqual($('detail-metadata').children.map(n=>n.dataset.key),['race','aff','ability','rk','dp']);
+u.eqOv=['장비','마법'];u.affOv='클레제스츄악';
+open({zone:'field',p:0,i:0});
+assert.equal($('detail-metadata').children[2].children[1].text,'장비·마법');
+assert.equal($('detail-metadata').children[1].children[1].text,'클레제스츄악');
+delete u.eqOv;delete u.affOv;
+open({zone:'field',p:0,i:0});
 let tree=all($('detail-body'));
 assert.deepEqual(tree.filter(x=>x.cls==='ux-coin-formula').map(x=>x.text),['−2C3','×C2']);
 assert.equal(tree.filter(x=>x.cls==='ux-stat-value').length,4);
@@ -75,6 +93,7 @@ assert.equal(tree.filter(x=>x.cls==='detail-state-entry').length,5);
 assert.ok(tree.filter(x=>x.cls==='detail-state-effect').every(x=>x.text));
 assert.equal(tree.filter(x=>x.cls==='ux-stat-value').at(-1).text,2);
 assert.equal(tree.filter(x=>x.cls==='ux-stat-prefix')[1].text,'−');
+assert.deepEqual(tree.filter(x=>x.cls==='ux-stat-aligned')[1].children.map(x=>x.cls),['ux-stat-prefix','ux-stat-number']);
 assert.equal(tree.filter(x=>x.cls==='ux-stat-number')[1].text,String(Math.abs(unitDisplay(u,S).stats[1].value)));
 assert.deepEqual(S.players,snapshot);
 u.st=[];u.noAbility=false;u.sealed=false;u.kills=0;
@@ -85,6 +104,11 @@ assert.equal($('detail-title').textContent,'비공개 인챈트');
 assert.equal($('detail-metadata').hidden,true);assert.deepEqual($('detail-metadata').children,[]);
 assert.match(html,/id="detail-metadata"[^>]*hidden/);
 assert.match(css,/\.ux-stat-value\{font-size:clamp\(18px,2\.1vw,30px\)/);
+assert.match(css,/\.ux-stat-aligned\{[^}]*position:relative;display:inline-flex/);
+assert.match(css,/\.ux-stat-prefix\{[^}]*right:calc\(100% \+ \.12em\)/);
 assert.match(css,/\.ux-coin-formula\{[^}]*color:#e0c492/);
 assert.match(css,/\.detail-meta-field\{[^}]*flex:1 1 auto/);
+assert.match(css,/#detail\[data-unit=yes\] #detail-metadata\{\s*display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+assert.match(css,/calc\(100cqw \/ var\(--meta-chars,1\)\)/);
+
 console.log('PASS detail metadata for '+count+' cards, actual engine coin changes (including hand), grouped formulas, hidden enchant, production inspector DOM and responsive CSS');
