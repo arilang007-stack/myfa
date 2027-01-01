@@ -1862,3 +1862,61 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .coin-scope-stat[data-stat=ap]{color:#eac08d}
 .coin-scope-stat[data-stat=dp]{color:#a9d5ee}
 .coin-scope-stat[data-stat=hp]{color:#a8e3b5}
+
+/* Non-unit native cards: the actual matching full-size blank DB frame supplies
+   the paper. No horizontally/vertically stretched texture and no foreign unit
+   atlas. The source artwork, rarity, rail and right-hand icons stay visible. */
+.framed-face[data-native-surface]::before,
+.framed-face[data-native-surface] .frame-lower{display:none}
+.framed-face[data-native-surface]:not([data-native-surface=ready]) :is(.frame-name,.frame-effect,.frame-terrain){visibility:hidden}
+.framed-face[data-native-surface=ready] .frame-name{
+  left:var(--card-title-left);right:var(--card-title-right);
+  top:var(--card-title-top);bottom:var(--card-title-bottom);height:auto;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 1.1cqw;background:var(--card-title-texture) center/100% 100% no-repeat;
+  font-size:var(--fit,7cqw);font-weight:750;letter-spacing:-.02em;
+  color:#f8f3e7;text-shadow:0 1px 1px #151311a0;
+}
+.framed-face[data-native-surface=ready][data-native-frame=classic] .frame-name{justify-content:flex-start;text-align:left}
+.framed-face[data-native-surface=ready][data-ink=dark] .frame-name{color:#352e28;text-shadow:0 0 1px #fff5d75c}
+.framed-face[data-native-surface=ready] :is(.frame-effect,.frame-terrain){
+  position:absolute;left:var(--card-body-left);right:var(--card-body-right);
+  top:var(--card-body-top);bottom:var(--card-body-bottom);width:auto;height:auto;
+  clip-path:none;box-sizing:border-box;
+  padding:1.6cqw 1.8cqw;overflow:hidden;
+  background:var(--card-body-texture) center/100% 100% no-repeat;
+  text-align:left;white-space:pre-line;overflow-wrap:anywhere;word-break:normal;
+  font-size:var(--effect-fit,6.4cqw);line-height:1.18;font-weight:650;letter-spacing:-.018em;
+  color:#fbf7eb;text-shadow:0 1px 1px #0a1012b0;
+}
+.framed-face[data-native-surface=ready] .frame-terrain{font-size:var(--terrain-fit,6.3cqw);line-height:1.26;font-weight:650}
+.framed-face[data-native-surface=ready][data-body-ink=dark] :is(.frame-effect,.frame-terrain){color:#31291f;text-shadow:0 0 1px #fff6e16a}
+.framed-face[data-native-surface=ready][data-type=I] .frame-item-effect{
+  left:var(--card-body-left);right:var(--card-body-right);
+  top:var(--card-body-top);bottom:var(--card-body-bottom);
+  display:flex;flex-direction:column;gap:.6cqw;padding:1.1cqw 1.6cqw;overflow:visible;
+  background:var(--card-body-texture) center/100% 100% no-repeat;
+}
+.framed-face[data-native-surface=ready][data-type=I] .frame-item-stats{
+  display:flex;align-items:center;min-height:6.8cqw;height:6.8cqw;flex:none;padding:0;
+  background:none;color:inherit;text-shadow:inherit;font-size:min(var(--fit,7cqw),6.8cqw);
+  font-weight:750;letter-spacing:.015em;white-space:nowrap;
+}
+.framed-face[data-native-surface=ready][data-type=I][data-native-frame=classic] .frame-item-stats{
+  border-bottom:max(.4px,.18cqw) solid currentColor;
+}
+.framed-face[data-native-surface=ready][data-type=I][data-native-frame=modern] .frame-item-stats{
+  position:absolute;left:0;right:0;bottom:100%;height:6.3158cqw;min-height:0;
+  padding:0 1.8cqw;background:var(--card-stats-texture) center/100% 100% no-repeat;
+  color:#f8f3e7;text-shadow:0 1px 1px #14141499;
+  font-size:min(var(--fit,6.7cqw),6.4cqw);
+}
+.framed-face[data-native-surface=ready][data-type=I][data-stats-ink=dark] .frame-item-stats{color:#352e28;text-shadow:0 0 1px #fff5d75c}
+.framed-face[data-native-surface=ready][data-type=I] .frame-item-extra{
+  padding:.6cqw 0 0;min-height:0;line-height:1.18;letter-spacing:-.018em;
+  font-size:var(--effect-fit,6.4cqw);font-weight:650;overflow:hidden;white-space:pre-line;
+}
+.framed-face[data-native-surface=ready][data-type=I] .frame-item-effect[data-no-stats=true]{top:var(--card-body-top)}
+.framed-face[data-native-surface=ready][data-type=I] .frame-name{font-weight:750}
+.framed-face[data-native-surface=ready][data-type=I][data-native-frame=classic] .frame-name{justify-content:flex-start}
+.framed-face[data-native-surface=ready][data-type=I] .frame-item-effect[data-no-db-effect=true]{visibility:hidden}
