@@ -1,3 +1,4 @@
+import {DRAW_CUE_START,DRAW_CUE_INTERVAL} from './battle_audio.js?v=20270102-placement-sfx';
 // Presentation-only feedback from already displayed numeric values and public
 // card instances. Never reads card rules, private opponent cards, or game RNG.
 export const reducedMotion=()=>!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
@@ -77,13 +78,13 @@ function transform(from,to){
 export function animateMoves(root,before,options){
   if(!before||reducedMotion())return 0;
   const plan=movementPlan(before,captureMoves(root),options);
-  let longest=0;
+  let longest=0,drawIndex=0;
   for(const m of plan){
     if(!m.el?.animate)continue;
     try{
-      const ms=m.type==='draw'?360:300;
-      m.el.animate([{transform:transform(m.from,m.to),opacity:.82},{transform:'none',opacity:1}],{duration:ms,easing:'cubic-bezier(.2,.8,.25,1)'});
-      longest=Math.max(longest,ms);
+      const ms=m.type==='draw'?360:300,delay=m.type==='draw'?DRAW_CUE_START+drawIndex++*DRAW_CUE_INTERVAL:0;
+      m.el.animate([{transform:transform(m.from,m.to),opacity:.82},{transform:'none',opacity:1}],{duration:ms,delay,fill:'backwards',easing:'cubic-bezier(.2,.8,.25,1)'});
+      longest=Math.max(longest,ms+delay);
     }catch{/* Optional animation. */}
   }
   return longest;

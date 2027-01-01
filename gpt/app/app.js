@@ -12,9 +12,9 @@ import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-attribute134';
-import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-destroy132';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270102-coin';
 import { appActions, appAIAction } from './placement.js';
-import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270101-clashstats131';
+import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270102-placement-sfx';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 import { attributePalette, changedAttribute, tintAttributePixels, decorateAttributeFrame } from './attribute_frame.js?v=20270101-attribute134';
 import { strengthenUnitIdentity, strengthenTitleInk } from './unit_identity.js?v=20270101-identity136';
@@ -1975,10 +1975,10 @@ async function playReplay(events,id){
         if(arrivalMs)await pauseReplay((arrivalMs+COIN_TIMING.settle)/frameSpeed);
         if(id!==gameId||skipReplay)break;
         stage.dataset.coinPhase='toss';
-        window.battleMedia?.effect(f);
+        window.battleMedia?.effect(f,frameSpeed);
         await pauseReplay((COIN_TIMING.spin+COIN_TIMING.stagger)/frameSpeed);
         if(id!==gameId||skipReplay)break;
-        stage.dataset.coinPhase='result';reveal();window.battleMedia?.effect({...f,coinStage:'result'});
+        stage.dataset.coinPhase='result';reveal();window.battleMedia?.effect({...f,coinStage:'result'},frameSpeed);
         await pauseReplay(COIN_TIMING.hold/frameSpeed);
       }else if(casting){
         // Move the spell into the clash before starting its cast visuals and sound.
@@ -2002,7 +2002,7 @@ async function playReplay(events,id){
         playEffect(Math.max(0,duration-contact));window.battleMedia?.effect(f,frameSpeed);
         await pauseReplay(Math.max(0,duration-contact)/frameSpeed);
       }else if(f.kind==='enchant')await playSpellSequence();
-      else await pauseReplay((freshCoinRoll(f)?COIN_TIMING.static:duration)/frameSpeed);
+      else await pauseReplay((freshCoinRoll(f)?COIN_TIMING.hold:duration)/frameSpeed);
       if(id===gameId&&!skipReplay)await returnPair(actors,frames[index+1]??{board:f.board,cards:[]});
     }
   }finally{spellVisual?.remove();if(id===gameId){hideReplay();replaying=false;}}

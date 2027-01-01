@@ -430,14 +430,22 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .coin-disc{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d}
 /* Fresh coins are hidden until the cards finish their entrance animation. */
 #combat-replay[data-coin-phase="arrival"] .replay-coins.rolling .coin{visibility:hidden}
-#combat-replay[data-coin-phase="toss"] .replay-coins.rolling .coin-disc{animation:arena-coin calc(1.6s * var(--anim-fast)) cubic-bezier(.35,.12,.45,1) both}
+/* Lift and rotation are independent: a single decelerating turn, with all coins
+   landing together on the result cue. Alternating directions add variation. */
+#combat-replay[data-coin-phase="toss"] .replay-coins.rolling .coin{animation:arena-coin-lift calc(2s * var(--anim-fast)) both}
+#combat-replay[data-coin-phase="toss"] .replay-coins.rolling .coin-disc{animation:arena-coin calc(2s * var(--anim-fast)) cubic-bezier(.18,.64,.32,1) both}
+.replay-coins .coin:nth-child(even){--coin-start:-90deg;--coin-end:-1440deg}
+.replay-coins .coin:nth-child(3n){--coin-end:1800deg}
 .coin-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;border:1px solid #e9c572;font-weight:800;font-size:11px;backface-visibility:hidden;box-shadow:0 0 8px #cda75b66,inset 0 0 0 2px #ffffff22}
 .coin-face.heads{background:radial-gradient(circle at 35% 25%,#fff0b0,#c28a30);color:#2f2515}
 .coin-face.tails{background:radial-gradient(circle at 35% 25%,#a0b5c5,#415568);color:#fff}
 .coin-reverse{transform:rotateY(180deg)}
-.replay-coins .coin:nth-child(2n) .coin-disc{animation-delay:calc(.055s * var(--anim-fast))}
-.replay-coins .coin:nth-child(3n) .coin-disc{animation-delay:calc(.11s * var(--anim-fast))}
-@keyframes arena-coin{0%{transform:translateY(5px) rotateY(90deg)}42%{transform:translateY(-12px) rotateY(900deg)}84%{transform:translateY(0) rotateY(1440deg)}92%{transform:translateY(-3px) rotateY(1440deg)}100%{transform:translateY(0) rotateY(1440deg)}}
+@keyframes arena-coin{from{transform:rotateY(var(--coin-start,90deg))}to{transform:rotateY(var(--coin-end,1440deg))}}
+@keyframes arena-coin-lift{
+  0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.65,.4,1)}
+  36%{transform:translateY(-13px);animation-timing-function:cubic-bezier(.45,0,.65,1)}
+  100%{transform:translateY(0)}
+}
 @keyframes arena-enter{from{opacity:.45;transform:translateY(7px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes arena-strike-right{0%,100%{transform:none}35%{transform:translateX(18%) scale(1.05);filter:brightness(1.35)}60%{transform:translateX(5%)}}
 @keyframes arena-strike-left{0%,100%{transform:none}35%{transform:translateX(-18%) scale(1.05);filter:brightness(1.35)}60%{transform:translateX(-5%)}}

@@ -1,15 +1,17 @@
 import {mappedFrameSound,mappedEventSound} from './card_fx.js?v=20270101-cardfx122';
-// Event-driven presentation cues. All names reference existing assets/sound/*.mp3.
+// Event-driven presentation cues. Existing DB audio and approved local placement sounds.
 // Never infer a hidden card's attribute from a placement or movement.
 const spellByAttribute=Object.freeze({암흑:'spell',불:'spellfire',물:'spellwater',대지:'spellearth',숲:'spellforest',금속:'spelliron',빛:'spelllight',없음:'bell2'});
 export const spellSound=attribute=>Object.hasOwn(spellByAttribute,attribute)?spellByAttribute[attribute]:spellByAttribute.없음;
-const swapCue='dec';
+export const DRAW_CUE_START=120,DRAW_CUE_INTERVAL=150;
+export const ownDrawCount=events=>Math.min(6,(events||[]).reduce((n,e)=>n+(e.e==='draw'&&e.p===0&&Number.isInteger(e.n)&&e.n>0?e.n:0),0));
+const swapCue='cas';
 const cues=Object.freeze({
   'phase-battle':'battlestart',hit:'heavy_slash2',direct:'heavy_slash2',destroy:'de',
-  summon:'dec',transform:'teleport',equip:'dec',magicMade:'dec',magicMoved:'dec',
+  summon:'cas',transform:'teleport',equip:'placement-equip',magicMade:'cas',magicMoved:'cas',
   shadow:'shadow',hero:'pop',status:'bell',statusGone:'bell',
-  terrain:'dec',magicSet:'dec',enchantSet:'dec',fieldSwap:swapCue,handSwap:swapCue,
-  burn:'ct',burnField:'ct',burnTerrain:'ct',shuffle:'flip1',draw:'flip',
+  terrain:'placement-terrain',magicSet:'cas',enchantSet:'cas',fieldSwap:swapCue,handSwap:swapCue,
+  burn:'ct',burnField:'ct',burnTerrain:'ct',shuffle:'flip1',draw:'dec',
   itemGone:'de',terrainGone:'de',magicGone:'de',
   clashMove:'mov',button:'pop',
   turn:'turnstart',end:'bell2'
