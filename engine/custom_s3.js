@@ -70,7 +70,7 @@ P.M01134 = x => { const id = x.idOf('글레디에이터', 'U'); if (!id) return;
 // 블랙워터폴: 중독은 이번 턴에 발동하지 않고 다음 소울코스트부터
 P.M01141 = x => { const t = x.B[1]; if (!t) return; const T = x.B.slice(0, 3);   // 앞에서부터 유닛 3(사이에 마법이 있어도, 원작)
   x.hp([t], x.empty(x.me));
-  for (const u of T) { if (!x.live(u)) continue; u.st = (u.st || []).filter(s => s.name !== '중급중독'); if (u.st.length >= 3) u.st.shift(); u.st.push({ name: '중급중독', left: 2, src: null, eid: null, n: 0, total: 2 }); x.S.log.push({ e: 'status', p: u.owner, slot: u.slot, name: '중급중독', turns: 2 }); } };
+  for (const u of T) { if (!x.live(u)) continue; if (u.st?.some(s => s.name === '상급중독')) continue; u.st = (u.st || []).filter(s => !/중독$/.test(s.name)); if (u.st.length >= 3) u.st.shift(); u.st.push({ name: '중급중독', left: 2, src: null, eid: null, n: 0, total: 2 }); x.S.log.push({ e: 'status', p: u.owner, slot: u.slot, name: '중급중독', turns: 2 }); } };
 // 명검의위력
 P.M01318 = {
   activated: x => x.status(x.A.filter(u => x.eq(u, '장비')), '강철제련', 4),
@@ -878,7 +878,7 @@ P.M03713 = x => { if (!x.A.length || !x.A.every(u => shadow(x.d(u)))) return; co
 // 인공여신제작
 P.M03717 = {
   activated: x => { x.status(x.A.filter(u => x.d(u).aff === '파소에'), '독창적연금술', 3); for (const c of hu(x, x.me).filter(c => x.card(c).aff === '파소에')) hst(c, 'M03717', '독창적연금술', 3); },
-  statuses: { 독창적연금술: { on: x => { if (x.state.n < 2) return; const c = x.me.hand[0]; if (!c) return; const t = x.card(c).t; x.addT([x.self], t === 'L' ? { ap: 1, hp: 1 } : t === 'U' ? { ap: 2 } : t === 'I' ? { ap: 1, hp: 2 } : { hp: 2 }, 'permanent'); } } },
+  statuses: { 독창적연금술: { on: x => { if (x.state.n < 2 && !x.state.late) return; const c = x.me.hand[0]; if (!c) return; const t = x.card(c).t; x.addT([x.self], t === 'L' ? { ap: 1, hp: 1 } : t === 'U' ? { ap: 2 } : t === 'I' ? { ap: 1, hp: 2 } : { hp: 2 }, 'permanent'); } } },
 };
 // 위레브러쉬
 const TRIO = ['닉키', '히트브로', '프린'];

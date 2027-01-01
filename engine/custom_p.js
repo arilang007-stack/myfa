@@ -10,7 +10,7 @@ const permSet = (u, spec) => { for (const [s, set] of Object.entries(spec)) u.mo
 const grantPerm = (x, u, name) => { x.grant([u], name); if (u.gsk?.name === name) { u.gsk.left = Infinity; u.gsk.add = true; } };
 const giveOwn = (x, L, name, n) => x.status(L, name, n);
 // 바로 발동하지 않는 상태(다음 소울코스트부터)
-const silent = (x, u, name, turns, src) => { if (!x.live(u) || u.kind !== 'U') return; u.st = (u.st || []).filter(s => s.name !== name); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: turns, src, eid: null, n: 0, total: turns }); };
+const silent = (x, u, name, turns, src) => { if (!x.live(u) || u.kind !== 'U') return; u.st = (u.st || []).filter(s => s.name.replace(/^(하급|중급|상급)/, '') !== name.replace(/^(하급|중급|상급)/, '')); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: turns, src, eid: null, n: 0, total: turns }); };
 const cardsOf = P => P.hand.filter(Boolean);
 const handUnit = x => x.me.hand.find(h => h && x.card(h).t === 'U');
 const nextAlly = x => x.A.find(u => u !== x.self && u.slot > x.self.slot);

@@ -39,7 +39,7 @@ const handTurn = (x, P, f, spec) => { for (const h of handOf(x, P, f)) turnHm(h,
 const permHm = (card, spec) => { card.hm = [...(card.hm || []), ...Object.entries(spec).map(([s, d]) => ({ s, d, perm: true }))]; };
 const dropShadows = (x, u) => { u.shGone = [0, 1, 2, 3]; };
 // 상태를 걸되 다음 소울코스트부터 발동(“바로 발동하지 않음”)
-const delayed = (x, u, name, turns, src) => { if (!x.live(u) || u.card.noStSh) return; u.st = (u.st || []).filter(s => s.name !== name); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: turns, src, eid: null, n: 0, total: turns }); };
+const delayed = (x, u, name, turns, src) => { if (!x.live(u) || u.card.noStSh) return; u.st = (u.st || []).filter(s => s.name.replace(/^(하급|중급|상급)/, '') !== name.replace(/^(하급|중급|상급)/, '')); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: turns, src, eid: null, n: 0, total: turns }); };
 // 히어로 공체표(생성 유소울이 모두 자신 속성일 때)
 const heroBonus = n => { if (n <= 0) return [0, 0, 0]; if (n <= 5) return [1, 0, 0]; if (n <= 10) return [0, 0, 1]; if (n <= 15) return [1, 0, 1]; const v = [1, 1, 1]; for (let k = 17; k <= Math.min(30, n); k++) v[(k - 17) % 3] += 1; return v; };
 const soulMade = (x, at) => x.me.back.reduce((s, L) => s + (x.prod(L).a?.[at] || 0), 0);

@@ -20,7 +20,7 @@ FIX.M02961 = x => { const n = x.me.hand.filter(c => c && x.card(c).at === '물')
 FIX.M03004 = x => { const a = x.A.find(u => x.d(u).aff === '빛바람용병단'); if (a) x.pool(x.B, Math.min(10, x.st(a, 'ap')), ['hp']); };
 // M03012: 기술이 둘(A/B)인 유닛은 기술별로 판정
 FIX.M03012 = x => {
-  const DEF_SK = new Set('자이언트킬링 서먼데스애쉬 실드오오라 그린그로우 크로스카운트 랜드루인 워킹우드 서먼빅버드 무지개솔변환 코인플레임 에코카피 시체부활 블러드스윕 기술방어 기선제압 헌신방어 코인양도 컨슘 매혹능력 마스터콜링 증오능력 달부수기 펭귄탈출기술 불길한예감 유전자변이 예측방어 랜드스크림 포이즌더스트 주시능력 스포트라이트 중급코인양도 격노 튜터 클로버 하트 스페이드 핫윈드 얼라이디펜스 레이셜디펜스 커즈드밀 룬워드 사기증진 씰브레이커 코인디펜스 소울익스플로 장비압도 야수압도 주문압도 환상압도 환상폭발 네이밍디펜스 데스메모리 돌연변이확산 비기전수 리사이클매직 연합국의의지 망명 그림자폭발 블러드밤 기술제거 빙결의대지 절대의지배자 차원의틈 방어자세 아르슬만축제 강한격노 구원자의인장 에피소드링크 소녀의장난감 희생봉인 반격준비 영혼의사슬 강한헌신방어 소울번 영웅적위업 캣송 타임리커버 글리터윈드'.split(' '));
+  const DEF_SK = new Set('착란의춤 광기확산 클로버 아이템전수 폴리모프아더 권능 침투확산 영력지뢰 기력보조 계승된힘 루돌프의소원 자이언트킬링 서먼데스애쉬 실드오오라 그린그로우 크로스카운트 랜드루인 워킹우드 서먼빅버드 무지개솔변환 코인플레임 에코카피 시체부활 블러드스윕 기술방어 기선제압 헌신방어 코인양도 컨슘 매혹능력 마스터콜링 증오능력 달부수기 펭귄탈출기술 불길한예감 유전자변이 예측방어 랜드스크림 포이즌더스트 주시능력 스포트라이트 중급코인양도 격노 튜터 클로버 하트 스페이드 핫윈드 얼라이디펜스 레이셜디펜스 커즈드밀 룬워드 사기증진 씰브레이커 코인디펜스 소울익스플로 장비압도 야수압도 주문압도 환상압도 환상폭발 네이밍디펜스 데스메모리 돌연변이확산 비기전수 리사이클매직 연합국의의지 망명 그림자폭발 블러드밤 기술제거 빙결의대지 절대의지배자 차원의틈 방어자세 아르슬만축제 강한격노 구원자의인장 에피소드링크 소녀의장난감 희생봉인 반격준비 영혼의사슬 강한헌신방어 소울번 영웅적위업 캣송 타임리커버 글리터윈드'.split(' '));
   const sk = u => skills(x, u).filter(s => !['일반공격', '일반방어'].includes(s));
   const A = x.B.filter(u => sk(u).some(s => !DEF_SK.has(s))), D = x.B.filter(u => sk(u).some(s => DEF_SK.has(s)));
   const down = (L, keys, spec) => { x.add(L, spec); for (const u of L) if (x.live(u)) for (const k of keys) { const v = x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym: '▼', v, until: 'turn' }); } };
@@ -28,7 +28,7 @@ FIX.M03012 = x => {
 };
 // M03013: 효과로 '부여된' ▲도 대상(카드 기본 ▲만 보던 것)
 FIX.M03013 = x => {
-  const symNow = (u, k) => { for (let i = u.mods.length - 1; i >= 0; i--) if (u.mods[i].s === 'sym:' + k) return u.mods[i].sym; const s = u.sym?.[k] || u.synSym?.[k] || ''; return s && u.mods.some(m => m.s === 'symrm:' + k && m.syms.includes(s)) ? '' : s; };
+  const symNow = (u, k) => x.symOf(u, k);
   for (const u of x.B) for (const k of ['ap', 'dp']) if (symNow(u, k) === '▲') u.base[k] -= 2;
   for (const c of x.foe.hand.filter(c => c && x.card(c).t === 'U')) { const st = String(x.card(c).st).split('/'); ['ap', 'dp'].forEach((k, i) => { if ((c.hsym?.[k] ?? st[i]?.trim()[0]) === '▲') c.hadd = { ...c.hadd, [k]: (c.hadd?.[k] || 0) - 2 }; }); }
   const l = x.srcLv(); x.add(x.A, { ap: l, hp: l });

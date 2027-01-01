@@ -102,7 +102,7 @@ const permM = (x, u, v) => { for (const k in v) u.mods.push({ s: k, d: v[k], unt
 const lessH = (x, h) => { const n = lvH(x, h); if (n < 2) return; const k = h.costOv || cd(x, h).cost || { a: {}, t: n }, a = { ...k.a }, q = ALLAT.find(c => a[c] > 0), un = isU(x, h), up = un ? x.handUp(h) : 0, ncs = n - up - sum(Object.values(a), v => v); if (q) a[q]--; setH(h, { a, t: n - 1 }, n - 1); if (un) x.setHandUp(h, q || ncs > 0 ? up : up - 1); };   // 유소울 → NCS → 무소울 차례
 const gone = h => { h.gone = true; return h; };   // 소각장에 안 가고 사라짐
 // 거는 턴에는 발동하지 않는 상태(다음 소울코스트부터 t번)
-const stLater = (x, u, name, t) => { u.st = (u.st || []).filter(s => s.name !== name); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: t, src: null, eid: null, n: 0, total: t }); };
+const stLater = (x, u, name, t) => { u.st = (u.st || []).filter(s => s.name.replace(/^(하급|중급|상급)/, '') !== name.replace(/^(하급|중급|상급)/, '')); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: t, src: null, eid: null, n: 0, total: t }); };
 // 장착: 원래 아이템은 소각장에 안 가고 사라짐
 const gearUp = (x, u, id) => { const it = u.item; if (it) { x.breakItem(u); const G = x.S.players[u.owner].grave, i = G.lastIndexOf(it); if (i >= 0) G.splice(i, 1); } x.equip(u, id); };
 const symOf = (u, k) => { const m = u.mods.findLast(q => q.s === 'sym:' + k); return m ? m.sym : u.sym?.[k] || ''; };

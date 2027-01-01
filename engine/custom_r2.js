@@ -27,7 +27,7 @@ const has = (u, n) => !!u?.st?.some(s => s.name === n);
 // 카드 글에만 있는 토큰: 처음 쓸 때 이번 판의 카드 목록에 등록
 const token = (x, id, def) => { if (!x.S.cards[id]) { const n = def.n.replace(/[SN]$/, ''), b = Object.entries(x.S.cards).find(([k, v]) => k[0] === (def.t || 'U') && k[1] !== '_' && (v.n === def.n || v.n === n))?.[1]; if (b) def = { race: b.race, aff: b.aff, ...def }; if (def.up == null && def.cost) def = { ...def, up: Math.max(0, def.cost.t - Object.values(def.cost.a || {}).reduce((p, q) => p + q, 0)) }; } x.S.cards[id] = x.S.cards[id] || { t: 'U', race: '없음', aff: '없음', at: '무', lv: 1, dp: null, eq: ['장비'], sk: '일반공격', ...def }; return id; };
 // 상태를 걸되 첫 발동은 다음 소울코스트(다음턴 발동)
-const delay = (x, u, name, turns) => { u.st = (u.st || []).filter(s => s.name !== name); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: turns, n: 0, total: turns }); };
+const delay = (x, u, name, turns) => { u.st = (u.st || []).filter(s => s.name.replace(/^(하급|중급|상급)/, '') !== name.replace(/^(하급|중급|상급)/, '')); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: turns, n: 0, total: turns }); };
 // 변이 즉시 적용. 교체된 새 유닛을 돌려줌
 const mutate = (x, u, turns, keepItem) => {
   if (!x.live(u)) return null;

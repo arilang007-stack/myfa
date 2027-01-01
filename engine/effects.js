@@ -1,6 +1,7 @@
 import { DEFSK } from './data/def-skills.js';
 import { ITEM_SKILL } from './data/item-skills.js';
 import { LATE, FLASH } from './data/summon-status.js';
+import { NOFIRE } from './data/late-status.js';
 import { AFF, AFF_KEEP } from './data/affinity.js';
 import { BY_ITEM, BY_UNIT } from './data/item-affinity.js';
 import { auraTurn, auraSummon, selfTurn, selfSummon, AURA_ST } from './aura.js';
@@ -655,7 +656,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     status: (L, name, turns) => {                     // 유닛 직접 코드가 건 상태는 건 카드(src)와 그 상태의 효과 ID를 남김
       if (muted(ctx.unit || ctx.self, ctx.unitSrc)) return;
       const src = ctx.unitSrc || (CUSTOM[ctx.src]?.statuses?.[name] || CUSTOM[ctx.src]?.states?.[name] ? ctx.src : null), row = src && (S.effects?.[src] || []).find(r => r[3] === 'apply_status' && statusArg(r[4], r[5])?.name === ST(name));
-      for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, src, row ? row[6] : null); },
+      const was = S.stFrom; S.stFrom = ctx.src; try { for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, src, row ? row[6] : null); } finally { S.stFrom = was; } },
     grant: (L, name, dur = 'n_turns:1') => { for (const u of L) if (live(u)) grantSkill(S, H, u, name, dur, null); },
     grantOwn: (L, name, atk = true, left = 1) => { for (const u of L) if (live(u) && u.kind === 'U') { u.gsk = { name, rows: [], atk, left, src: null, from: ctx.src }; if (atk) u.sealed = false; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: left === Infinity ? -1 : left }); } },
     addOwn: (L, name) => { for (const u of L) if (live(u) && u.kind === 'U' && !u.xsk?.some(s => s.name === name && s.from === ctx.src)) { u.xsk = [...(u.xsk || []), { name, from: ctx.src }]; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: -1 }); } },
@@ -671,7 +672,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     cast: id => { if ((S.castDepth || 0) > 1) return; S.castDepth = (S.castDepth || 0) + 1; try { runEffects(S, H, id, owner, ['activated'], { ...ctx, src: id, sourceCard: { ...ctx.sourceCard, id } }); } finally { S.castDepth--; if (!S.castDepth) delete S.castDepth; } },   // 다른 마법과 같은 효과
     handMod: (P, f, spec) => { let k = 0; for (const h of handCards(P)) if (f(cdOf({ S }, h))) { h.hm = h.hm || []; for (const [s, d] of Object.entries(spec)) h.hm.push({ s, d, perm: true }); k++; if (k >= (spec.max || 99)) break; } return k; },
     toFront: u => { const F = S.players[u.owner].field; if (!live(u) || !u.slot) return; for (let i = u.slot; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = u; u.slot = 0; synergy(S, null); },
-    magics: P => P.field.filter(x => x && x.kind === 'M'), has: (u, n) => !!u.st?.some(s => s.name === n),
+    magics: P => P.field.filter(x => x && x.kind === 'M'), has: (u, n) => { n = n.replace('스트랭스', '스트렝스'); return !!u.st?.some(s => s.name.replace('스트랭스', '스트렝스') === n); },
     only: f => { const L = [...handCd(c, me).filter(x => x.t === 'U'), ...fieldU(me).map(d)]; return L.length > 0 && L.every(f); },
     back: (P, n) => P.back.filter(x => S.cards[x.id].n === n).length,
     coinN: (u, k) => (u.coinEff || u.coin || {})[k]?.n || 0,
@@ -2369,10 +2370,7 @@ export function publicSkillNames(S,u) {
     const named=(id)=>{
       const n=part(S.cards[id]?.sk);if(!n||n==='일반공격'||n==='일반방어')return plain;
       if(String(S.cards[id]?.sk).includes('/'))return clean(n);
-      const rows=S.effects?.[id]||[],code=CUSTOM[id];
-      const a=n in ATK||ITEM_SIDE.atk.some(t=>rows.some(r=>r[0]===t)||code?.[t]);
-      const d=n in DEF||n in MID||ITEM_SIDE.def.some(t=>rows.some(r=>r[0]===t)||code?.[t]);
-      return (atk?a:d)?clean(n):(a||d?plain:(atk?clean(n):plain));
+      return DEFSK.has(n)===!atk?clean(n):plain;   // 방어기술 목록에 있으면 방어, 아니면 공격(원작 기술 번호와 같음)
     };
     const item=itemSkill(u);
     if(item){
@@ -3157,21 +3155,21 @@ const STATUS = {
   표적: { front: true }, 카운팅이큅: {},
   데스: { end: 'vanish' }, 고갈: { end: 'noItem' },
   // 3-106: 카드 글(★)에 뜻이 적힌 상태
-  속박: { fn: ({ S, H, u, s }) => { if (s.n > 1) sideMove(S, H, u); }, end: 'side' },   // 원작: 매턴 소울코스트에 상대편 필드 맨 뒤로 넘어감(거는 턴에는 안 움직임)
+  속박: {},   // 처리는 custom_us.js ST_ALL   // 원작: 매턴 소울코스트에 상대편 필드 맨 뒤로 넘어감(거는 턴에는 안 움직임)
   검의부름: { end: 'swordCall' },   // 해제시 유닛 속성에 따른 2레벨 유닛을 아군 필드 빈공간에 소환
   환청: { fn: ({ H, u, add }) => { const a = Math.max(0, H.stat(u, 'ap')), h = Math.max(0, H.stat(u, 'hp')); add('ap', h, true); add('hp', a, true); } },   // 공체를 서로 바꾼다
   고독: { end: 'lonely' },   // 해제시 자신을 제외한 아군 필드 유닛 전부 파괴
   돌연변이: { fn: ({ s, add }) => { const n = Math.min(3, s.left + 1) * 2; add('ap', n); add('hp', n); }, end: 'mutant' },   // 유지턴×2만큼 공체 증가, 해제시 1턴간 AP-2/DP-2
   // 3-41: 카드 규칙설명·규칙_상태.csv에 적힌 상태 (지금까지 걸기만 하고 효과가 없었음)
   하급빙결: { d: { ap: -2, dp: 2, hp: -2 } }, 중급빙결: { d: { ap: -3, dp: 3, hp: -3 } }, 상급빙결: { d: { ap: -4, dp: 4, hp: -4 } },
-  하급석화: { set: { ap: 0 }, d: { dp: 1 } }, 프리즈: { set: { ap: 0, dp: 0 } },
+  하급석화: { set: { ap: 0 }, d: { dp: 1 } }, 프리즈: { set: { ap: 0, dp: 0 }, fn: ({ u }) => { for (const k of ['ap', 'dp']) if (!u.sym?.[k]) u.sym = { ...u.sym, [k]: '▼' }; } },
   만취: { d: { ap: -3, dp: -2, hp: 1 }, rate: 0.2 },
   중급스트랭스: { d: { ap: 2, hp: 2 } }, 상급스트랭스: { d: { ap: 3, hp: 3 } }, 중급스트렝스: { d: { ap: 2, hp: 2 } }, 상급스트렝스: { d: { ap: 3, hp: 3 } }, 하급스트렝스: { d: { ap: 1, hp: 1 } },
   감전: { skill: '일반공격', fn: ({ s, add }) => { const n = s.left === Infinity ? 4 : s.left + 1; add('dp', -n); add('hp', -n); } },
   참: { fn: ({ S, add }) => add('ap', -(S.turn % 10)) },
   업화: { fn: ({ u, add }) => { if (u.kills) add('hp', -2 * u.kills); } },
   폭주: { fn: ({ u, add }) => { const n = Math.abs(4 - (u.kills || 0)); add('ap', n); add('hp', n); } },
-  천벌: { fn: ({ H, u, add }) => { const k = u.kills || 0; if (k > 1) for (const st of STATS) { const v = H.stat(u, st); if (v > 0) add(st, Math.ceil(v / k) - v); } } },
+  천벌: { fn: ({ H, u, add }) => { const k = u.kills || 0; if (k > 1) for (const st of STATS) { const v = H.stat(u, st); if (v) add(st, Math.ceil(v / k) - v); } } },
   키스멧: { fn: ({ s, add }) => { const [a, d, h] = [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 2, 2], [3, 3, 2], [3, 3, 3]][Math.min(9, Math.max(1, s.left + 1)) - 1]; add('ap', a); if (d) add('dp', d); if (h) add('hp', h); } },
   중급광폭화: { dynamic: 'kills', skill: '광분공격' },
   라이즈업: { skill: '라이즈업' },
@@ -3228,6 +3226,7 @@ export function statusArg(value, dur) {
 // 상태 걸기 (src = 건 카드 ID, eid = 건 효과 ID)
 export function giveStatus(...a) { const S = a[0]; S.stTick = (S.stTick || 0) + 1; try { return giveStatus0(...a); } finally { S.stTick--; } }
 function giveStatus0(S, H, u, name, turns, src, eid) {
+  name = name.replace('스트랭스', '스트렝스');                 // 카드 글마다 표기가 달라 하나로
   if (!u || u.kind !== 'U' || S.players[u.owner].field[u.slot] !== u || (S.stDepth || 0) > 4) return;
   if (S.fxEq && src === S.fxEq) return;                         // 효과로 장착된 아이템의 상태 부여
   { const parts = name.split(/[+,]/).map(ST); if (parts.length > 1 && parts.every(p => STATUS[p])) { for (const p of parts) giveStatus(S, H, u, p, turns, src, eid); return; } }   // 3-44: '망각+하급행운'처럼 묶인 상태
@@ -3244,6 +3243,7 @@ function giveStatus0(S, H, u, name, turns, src, eid) {
   const s = { name, left: turns, src, eid, n: 0, total: turns };
   u.st.push(s);
   H.ev({ e: 'status', p: u.owner, slot: u.slot, name, turns: turns === Infinity ? -1 : turns });
+  if (name === '속박' || NOFIRE[src] === name || NOFIRE[S.stFrom] === name) { s.total = turns + 1; s.late = true; return; }   // 거는 순간에는 발동하지 않음(원작)
   const plain = name.replace(/^(하급|중급|상급)/, ''), own = S.summoning === u && u.card.id === src;
   if (own && LATE[src]?.has(plain)) { s.left = LATE[src].get(plain); s.total = s.left + 1; s.late = true; return; }                                                  // 소환한 턴에는 발동하지 않고 다음 소울코스트부터(원작)
   S.stDepth = (S.stDepth || 0) + 1; try { fireStatus(S, H, u, s); } finally { S.stDepth--; }                                         // 1번째 발동: 즉시
@@ -3397,14 +3397,6 @@ function otherStatusRow(rows, row, name) {
   if (c.includes(n)) return false;
   return rows.some(r => { if (r[3] !== 'apply_status' || r[6] !== row[6]) return false; const o = /status=([^;]+)/.exec(r[4])?.[1].replace(/\s/g, ''); return !!o && o !== n && c.includes(o); });
 }
-// 속박: 두 편의 상태를 다 처리한 뒤 상대편 필드 맨 뒤로(빈칸이 없으면 그대로)
-function sideMove(S, H, u) {
-  (S.after = S.after || []).push(() => {
-    const P = S.players[u.owner], Q = S.players[1 - u.owner]; if (P.field[u.slot] !== u) return;
-    const at = Q.field.findLastIndex(Boolean) + 1; let to = at < Q.field.length ? at : Q.field.findIndex(v => !v); if (to < 0) return;
-    P.field[u.slot] = null; H.ev({ e: 'fieldMove', p: P.i, from: u.slot, to }); u.owner = Q.i; u.slot = to; Q.field[to] = u;
-  });
-}
 function endStatus(S, H, u, s) {
   u.st = u.st.filter(x => x !== s);
   H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: s.name, why: 'end' });
@@ -3421,7 +3413,6 @@ function endStatus(S, H, u, s) {
   }
   if (D && D.end === 'swordCall' && P.field[u.slot] === u) { const n = SWORD_CALL[cdOf({ S }, u).at], slot = P.field.findIndex(x => !x), id = n && cardArg(n, 'U'); if (id && slot >= 0) H.summon(P, id, slot, {}); }
   if (D && D.race && 'raceBack' in u) { u.raceOv = u.raceBack; delete u.raceBack; }
-  if (D && D.end === 'side') sideMove(S, H, u);
   if (D && D.end === 'die' && P.field[u.slot] === u && !hpProtected(u)) H.destroy(P, u, 'status');
   if (D && D.end === 'toDeck' && P.field[u.slot] === u) { P.field[u.slot] = null; if (u.item) P.grave.push(u.item); P.deck.unshift(u.card); H.ev({ e: 'toDeck', p: P.i, id: u.card.id }); }
   if (D && D.end === 'lonely' && P.field[u.slot] === u) for (const v of fieldU(P)) if (v !== u && P.field[v.slot] === v && !hpProtected(v)) H.destroy(P, v, 'status');

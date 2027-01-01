@@ -584,7 +584,7 @@ export const CUSTOM = {
   M03671: x => { const L = x.A.slice(0, 2); if (L.length < 2 || !L.every(u => x.d(u).aff === '드루이드')) return; const n = x.hand(x.me).length, k = x.handEmpty(x.me); if (n) x.add(L, { ap: n, hp: n }); if (k) x.hp(x.B.slice(0, 2), k); },
   M03716: x => { const n = x.magics(x.me).length + 1; x.add(x.A.filter(u => x.d(u).race === '애니멀'), { ap: 2 * n, hp: 4 * n }); },
   M03750: x => { const t = mine(x, '다크마스터') ? [2, 2, 1, 1, 1] : [3, 3, 2, 1, 1]; x.B.slice(0, 5).forEach((u, i) => x.status([u], '데스', t[i])); },
-  M03751: x => { const L = x.B.slice(0, 3); if (mine(x, '파이어마스터')) x.status(L, '화염영혼', 1); else x.status(L, '화염', 2); },
+  M03751: x => { const L = x.B.slice(0, 3); if (mine(x, '파이어마스터')) x.status(L, '화염영혼', 0); else x.status(L, '화염', 2); },
   M03752: x => { if (mine(x, '워터마스터')) x.status(x.B.slice(0, 2), '중급불안정', 1); else x.status(x.B, '질식', 2); },
   M03753: x => { if (mine(x, '포레스마스터')) return x.status(x.B.slice(0, 3), '상급중독', 4); const high = x.B.some(u => x.has(u, '중급중독') || x.has(u, '상급중독')); x.status(x.B.filter(u => !x.has(u, '중급중독') && !x.has(u, '상급중독')), '하급중독', 4); if (high) x.add(x.B, all(-1)); },
   M03754: x => { const t = mine(x, '메탈마스터') ? [2, 1, 1] : [2, 2, 2]; x.B.slice(0, 3).forEach((u, i) => x.status([u], '고갈', t[i])); },

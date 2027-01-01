@@ -1,8 +1,9 @@
 import { stN } from './stn.js';
 import { ST_YES, ST_NO } from './stshadow.js';
 import { mostOf } from './most.js';
+import { DEFSK } from './data/def-skills.js';
 // J조: 마법(피해·능력치·상태·이동). import 없음 — custom.js에 그대로 병합 가능
-const DEF_ONLY = k => !(k in ATK) && (k in DEF || k in MID);
+const DEF_ONLY = k => DEFSK.has(k);
 const P_ = {};
 const K3 = ['ap', 'dp', 'hp'], PHYS = ['dp', 'hp'];
 const all3 = (v, k = K3) => Object.fromEntries(k.map(s => [s, v]));
@@ -11,7 +12,7 @@ const sum = (a, f) => a.reduce((n, u) => n + f(u), 0);
 const maxBy = (a, f) => a.reduce((m, u) => m === undefined || f(u) > f(m) ? u : m, undefined);
 const minBy = (a, f) => a.reduce((m, u) => m === undefined || f(u) < f(m) ? u : m, undefined);
 const half = n => Math.floor(n / 2), ceil2 = n => Math.ceil(n / 2);
-const DEF_SK = new Set('자이언트킬링 서먼데스애쉬 실드오오라 그린그로우 크로스카운트 랜드루인 워킹우드 서먼빅버드 무지개솔변환 코인플레임 에코카피 시체부활 블러드스윕 기술방어 기선제압 헌신방어 코인양도 컨슘 매혹능력 마스터콜링 증오능력 달부수기 펭귄탈출기술 불길한예감 유전자변이 예측방어 랜드스크림 포이즌더스트 주시능력 스포트라이트 중급코인양도 격노 튜터 클로버 하트 스페이드 핫윈드 얼라이디펜스 레이셜디펜스 커즈드밀 룬워드 사기증진 씰브레이커 코인디펜스 소울익스플로 장비압도 야수압도 주문압도 환상압도 환상폭발 네이밍디펜스 데스메모리 돌연변이확산 비기전수 리사이클매직 연합국의의지 망명 그림자폭발 블러드밤 기술제거 빙결의대지 절대의지배자 차원의틈 방어자세 아르슬만축제 강한격노 구원자의인장 에피소드링크 소녀의장난감 희생봉인 반격준비 영혼의사슬 강한헌신방어 소울번 영웅적위업 캣송 타임리커버 글리터윈드'.split(' '));
+const DEF_SK = new Set('착란의춤 광기확산 클로버 아이템전수 폴리모프아더 권능 침투확산 영력지뢰 기력보조 계승된힘 루돌프의소원 자이언트킬링 서먼데스애쉬 실드오오라 그린그로우 크로스카운트 랜드루인 워킹우드 서먼빅버드 무지개솔변환 코인플레임 에코카피 시체부활 블러드스윕 기술방어 기선제압 헌신방어 코인양도 컨슘 매혹능력 마스터콜링 증오능력 달부수기 펭귄탈출기술 불길한예감 유전자변이 예측방어 랜드스크림 포이즌더스트 주시능력 스포트라이트 중급코인양도 격노 튜터 클로버 하트 스페이드 핫윈드 얼라이디펜스 레이셜디펜스 커즈드밀 룬워드 사기증진 씰브레이커 코인디펜스 소울익스플로 장비압도 야수압도 주문압도 환상압도 환상폭발 네이밍디펜스 데스메모리 돌연변이확산 비기전수 리사이클매직 연합국의의지 망명 그림자폭발 블러드밤 기술제거 빙결의대지 절대의지배자 차원의틈 방어자세 아르슬만축제 강한격노 구원자의인장 에피소드링크 소녀의장난감 희생봉인 반격준비 영혼의사슬 강한헌신방어 소울번 영웅적위업 캣송 타임리커버 글리터윈드'.split(' '));
 const atkSk = (x, u) => !['일반공격', '일반방어'].includes(x.skill(u)) && !DEF_SK.has(x.skill(u));
 const defSk = (x, u) => DEF_SK.has(x.skill(u));
 const special = (x, u) => !['일반공격', '일반방어'].includes(x.skill(u));
@@ -181,7 +182,7 @@ Object.assign(P_, {
     set(x, [...A.filter(u => !allies(u)), ...x.B], AH(3)); set(x, A.filter(u => allies(u) && !tal(u)), AH(5)); x.status(x.B.filter(x.live), '중급망각', 1); },
   M03082: x => { const c = hc(x.me).find(c => is(x, c, 'U')); if (!c) return; const u = put(x, c, 'last', true); if (!u) return; x.me.hand[x.me.hand.indexOf(c)] = null; const n = x.up(u) - 1; if (n > 0) add(x, F(x.me).filter(o => o !== u && x.d(o).aff === '연합국'), AH(n)); },
   M03089: x => { const L = gc(x, x.foe, d => d.t === 'U' && d.lv <= 6); if (!L.length) return; const c = maxBy([...L].reverse(), c => x.card(c).lv), n = x.A.filter(u => x.d(u).aff === '네크로멘서').length;
-    const at = x.foe.grave.indexOf(c); x.foe.grave.splice(at, 1); const u = put(x, c, 'next'); if (u) x.status([u], '데스', 2 + n); else x.foe.grave.splice(at, 0, c); },
+    const at = x.foe.grave.indexOf(c); x.foe.grave.splice(at, 1); const u = put(x, c, 'next'); if (u) x.status([u], '데스', 2 + n + (x.d(u).aff === '네크로멘서' ? 1 : 0)); else x.foe.grave.splice(at, 0, c); },
   M03091: x => { const all = [...hc(x.me).map(c => x.card(c)).filter(d => d.t === 'U').map(d => ({ eq: d.eq, lv: d.lv })), ...x.A.map(u => ({ eq: x.d(u).eq, lv: u.lv }))].filter(o => (o.eq || []).includes('야수'));
     const big = [...hc(x.me).filter(c => x.card(c).t === 'U').map(c => c.lvOv ?? x.card(c).lv), ...x.A.map(u => u.lv)].some(v => v >= 6), n = all.length + (big ? 1 : 0);   // 6레벨 이상은 능력을 가리지 않고, 적 유닛이 1이면 두 번 맞음(원작 0x6c0a8a)
     if (n && x.B.length) { const L = [x.B[0], x.B.at(-1)]; x.hp([L[0]], n); if (x.live(L[1])) x.hp([L[1]], n); } },

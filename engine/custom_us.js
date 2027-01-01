@@ -3,7 +3,7 @@ export const UNIT = {}, SKIP = {};
 const put = (ids, o) => { for (const id of ids.split(' ')) UNIT['U' + id.replace('U', '')] = { ...UNIT['U' + id.replace('U', '')], ...o }; };
 const skip = (ids, f) => { for (const id of ids.split(' ')) SKIP['U' + id.replace('U', '')] = f; };
 const noop = () => {};
-const later = (u, name, t, src) => { u.st = (u.st || []).filter(s => s.name !== name); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: t, src, eid: null, n: 0, total: t + 1 }); };   // 다음 소울코스트부터 발동
+const later = (u, name, t, src) => { u.st = (u.st || []).filter(s => s.name.replace(/^(하급|중급|상급)/, '') !== name.replace(/^(하급|중급|상급)/, '')); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: t, src, eid: null, n: 0, total: t + 1 }); };   // 다음 소울코스트부터 발동
 
 // 그로잉: 상태가 혼자 처리(카드 글의 소울코스트 행은 그 상태의 설명)
 put('05483 05484 05485 05486 05487 05488 05489 05490 05491 05492 05493 05494 05495 05496 07946 07947 07948 07949 07950 07951 07952', { on_soul_cost: noop });
@@ -189,6 +189,8 @@ const eat1 = x => {                   // 제물(하급): 핸드 1을 먹고 영�
 };
 const hatchOf = (id, st) => ({ on: noop, end: x => { if (!x.empty(x.me)) return; const u = newest(x, id); if (u && st) x.bestow([u], st, 2, 'M03120'); } });
 export const ST_ALL = {
+  속박: { on: x => { const S = x.S, u = x.self; (S.after = S.after || []).push(() => { const P = S.players[u.owner], Q = S.players[1 - u.owner], at = Q.field.findLastIndex(Boolean) + 1; if (P.field[u.slot] !== u || at >= Q.field.length) return;
+    P.field[u.slot] = null; S.log.push({ e: 'fieldMove', p: P.i, from: u.slot, to: at, toP: Q.i }); u.owner = Q.i; u.slot = at; Q.field[at] = u; }); }, end() {} },   // 소울코스트마다 상대 필드 맨 뒤로(원작: 유지턴 수만큼)
   중급열사: { on: x => { if (soulToUp(x)) smod(x.self, { dp: -1 }); }, end: noop },
   동사: { on: x => { if (soulToUp(x)) smod(x.self, { ap: -2 }); }, end: noop },
   화염: { on: x => { const n = Math.ceil(leftNow(x) / 2); smod(x.self, { ap: -n, dp: -n, hp: -n }); },

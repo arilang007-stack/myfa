@@ -1,3 +1,5 @@
+import { publicSkillNames } from './effects.js';
+import { DEFSK } from './data/def-skills.js';
 // 2027-01-01 밤: 조건에 맞춘 장면으로 인첸트를 원작과 비교해 고친 것. custom.js 맨 끝에서 합쳐져 앞의 것을 덮음
 const cd = (x, o) => x.card(o?.card || o);
 const ent = x => x.side.ench?.[x.slot]?.find(e => e.card === x.src) || null;
@@ -107,14 +109,27 @@ export const EN = {
   E00069: x => { const u = x.su; if (!u) return; later(u); if (u.lv > 3 || !x.handEmpty(x.me)) return; const c = u.card; if (u.item) x.side.grave.push(u.item); x.side.field[u.slot] = null; x.addHand(x.me, c); },
   // 능력이 하나뿐인 유닛에게만 상태를 줌
   E00522: (x, old) => { const u = x.su; if (!u) return; const eq = x.d(u).eq || []; if (eq.length === 1 && eq[0] !== '만능') return old(x); const b = x.bestow, s = x.status; x.bestow = x.status = () => {}; try { old(x); } finally { x.bestow = b; x.status = s; } },
+  // 상태 유지턴
+  E00402: x => { const u = x.su, n = keep(x); if (u && x.d(u).aff === '위치' && n > 0) x.status(x.B.filter(v => v !== u).slice(0, n + 1), '야수화', n + 1); },
+  E00370: (x, old) => turns(x, old, () => 2),
+  E00606: (x, old) => turns(x, old, () => 2),
+  // 기호: 숫자 앞의 ★까지 걸림. 다른 기호가 있어도 ★로
+  E00658: (x, old) => { const u = x.su, k = u && x.st(u, 'hp') % 2 === 0; old(x); if (k) soft(x, [u], { ap: '★' }); },
+  E00629: (x, old) => { const u = x.su, k = u && x.st(u, 'hp') >= 5; old(x); if (k) soft(x, [u], { ap: '★' }); },
+  E00205: (x, old) => star(x, old), E00211: (x, old) => star(x, old),
+  // 기술: 원래 공격기술은 그대로 두고 방어기술만 / 자폭공격은 방어기술까지 없앰
+  E00133: (x, old) => { old(x); const u = x.su; if (u?.gsk?.name === '홀리디펜스') u.gsk.add = true; },
+  E00184: x => { const u = x.su; if (!u || x.d(u).at !== '빛' || !x.eq(u, '장비')) return; x.grant([u], '기선제압'); for (const v of x.foe.field.filter(Boolean).slice(0, x.neutral(u))) if (v.kind === 'U') v.mods.push({ s: 'rate', d: -0.1, until: 'turn' }); },   // 마법 카드도 한 칸으로 셈
+  E00221: (x, old) => { const k = x.su && x.coins(x.su), n = k ? x.A.filter(v => x.coins(v) === k).length : 0, had = new Map(x.B.map(v => [v, v.mods.length])); old(x); x.B.slice(n).forEach(v => { const i = v.mods.findLastIndex(m => m.s === 'rate'); if (i >= had.get(v)) v.mods.splice(i, 1); }); },   // 코인률도 코인이 늘어난 적만
 };
 // 0턴 발동(유지턴이 0이 될 때)
 export const EN_END = {
   E00753: x => x.bestow([...x.A.slice(0, 3), ...x.B.slice(0, 3)], '페스티벌', 2, 'E00753'),
   // 대나무숲(번호 44)을 2장까지 파괴하고, 그 이름수 합만큼 능력치가 오른 팬더를 맨 뒤에 소환
   E00756: x => { let n = 0; for (let i = 0; i < 2; i++) { const L = x.me.back.find(l => l.id === 'L00044'); if (!L) break; n += x.nlen(x.card(L)); x.dropLands(x.me, l => l === L, 1); }
-    const u = x.summonAt(nid(x, '팬더', 'U'), 'last'); if (u && n) { u.base.ap += n; u.base.hp += n; } },
+    const u = x.summonAt(nid(x, '팬더', 'U'), 'last'); if (u && n) { u.base.ap += n; u.base.hp += n; } if (u) { x.grant([u], '그린그로우', 'permanent'); if (u.gsk) u.gsk.add = true; } },
   E00755: (x, old) => noSwap(x, old),
+  E00678: (x, old) => { old(x); for (const u of [...x.A, ...x.B]) if (u.gsk?.name === '자폭공격') u.gsk.solo = true; },   // 방어기술도 사라짐
 };
 // 조커 소속: 공·체 코인을 없애고 그 수만큼 공·체가 오름 / 그 밖: −코인 1 증가, +코인 1 감소
 export const EN_STATES = { E00753: { 페스티벌: { start: x => { const u = x.self, k = { ap: 0, hp: 0 };
@@ -146,7 +161,85 @@ export const EN_M = {
       else x.status(t?.kind === 'U' ? [a, t] : [a], '엘븐송', 3); } },
   // 감전(방체 -2)으로 HP가 0이 되면 그 자리에서 파괴. 핸드가 가득 차 파괴하게 되면 거기서 끝남
   M03763: x => { const n = uni(x); let k = 2; for (const u of x.B) { if (k <= 0) break; if (u.lv >= n) continue; k--; x.status([u], '감전', 2); if (!x.live(u)) continue; if (x.raw(u, 'hp') <= 0) { x.kill([u]); continue; } if (x.handEmpty(x.foe)) x.handTo(u, x.foe); else { x.kill([u]); k--; } } },
+  // ── 27-01-01 밤: 아이템을 이미 낀 유닛·상태 이름·기술·기호까지 대조해 고친 것 ──
+  // 아이템이 이미 있는 유닛은 건너뜀(낀 것은 그대로)
+  M01063: (x, old) => noSwap(x, old), M01791: (x, old) => noSwap(x, old), M01935: (x, old) => noSwap(x, old), M02859: (x, old) => noSwap(x, old), M02848: (x, old) => noSwap(x, old), M01460: (x, old) => noSwap(x, old),
+  M00786: x => { const id = nid(x, '저주과', 'I'); for (const u of [...x.B, ...x.A]) if (!u.item && (x.d(u).eq || []).join() === '장비') x.equip(u, id); },
+  M01936: x => { const c = x.me.hand.find(c => c && x.card(c).t === 'U'); if (!c) return; const n = x.handNeutral(c), lv = lvOf(x, c), id = nid(x, '사막의망루', 'I'); x.me.hand[x.me.hand.indexOf(c)] = null; x.me.grave.push(c); for (const u of x.A.filter(u => !u.item && u.lv <= lv).slice(0, n)) x.equip(u, id); },
+  M03847: x => { const S = x.A.filter(u => x.d(u).aff === '솔져'), D = S.filter(u => x.has(u, '데스')); for (const u of D) u.st = u.st.filter(s => s.name !== '데스');
+    S.filter(u => !u.item).slice(0, Math.min(4, D.length)).forEach((u, i) => x.equip(u, nid(x, ['뫼비우스의띠', '그레이트헬름', '실버벨', '영주의깃발'][i], 'I'))); },
+  // 아이템을 가진 첫 유닛 → 아이템이 없는 첫 유닛
+  M00183: x => { const a = x.A.find(u => u.item), b = x.A.find(u => !u.item); if (a && b) x.equip(b, a.item.id); },
+  M00311: x => { if (x.A.length < 2) return; const a = x.A.find(u => u.item), b = x.A.find(u => !u.item); if (!a || !b) return; const it = a.item; x.breakItem(a); x.regive(it, [b]); },
+  M00231: x => { const L = x.A.filter(u => x.eq(u, '장비') || x.eq(u, '마법')); if (L[0]) x.set([L[0]], { hp: 1 }); const b = L.slice(1).find(u => !u.item); if (b) x.equip(b, nid(x, '심장관통단검', 'I')); },
+  M00686: x => { const c = x.foe.hand.find(c => c && x.card(c).t === 'I'), a = x.A.find(u => !u.item); if (c && a) x.equip(a, c.id); },
+  // 받을 유닛이 없어도 아이템은 사라짐
+  M00202: (x, old) => { const a = x.A.find(u => u.item); if (a && !x.B.some(u => !u.item)) x.breakItem(a); else old(x); },
+  M00215: (x, old) => { const e = x.B.find(u => u.item); if (e && !x.A.some(u => !u.item)) x.breakItem(e); else old(x); },
+  // 핸드 유닛이 양쪽 다 있고, 적 핸드 유닛에 아이템이 없을 때만 자폭공격
+  M02849: x => { const U = P => P.hand.find(c => c && x.card(c).t === 'U'), a = U(x.me), b = U(x.foe), id = nid(x, '저주과', 'I'), ok = b && !b.gear; if (ok) b.gear = id; if (a && !a.gear) a.gear = id; if (a && ok) x.grant(x.B.filter(u => u.lv <= lvOf(x, b)), '자폭공격'); },
+  // 기호
+  M00836: (x, old) => { old(x); soft(x, x.A, { ap: '★' }); },
+  M00149: (x, old) => { old(x); soft(x, x.A, { ap: '★', dp: '★' }); },
+  M01198: (x, old) => { const sy = x.symbol; x.symbol = () => {}; try { old(x); } finally { x.symbol = sy; } soft(x, x.B, { dp: '▼', hp: '▼' }); },   // 폭포가 없어도 기호는 걸림
+  M02520: x => { const n = x.hand(x.me).length; for (const u of x.B.filter(u => u.lv <= n)) { x.set([u], { ap: 0, hp: 1 }); u.sym = { ...u.sym, ap: '★', hp: '★' }; u.mods = u.mods.filter(m => m.s !== 'symrm:ap' && m.s !== 'symrm:hp'); } },
+  M02541: (x, old) => { const u = x.B[0]; old(x); if (u && x.live(u)) u.sym = { ...u.sym, ap: '▲' }; },
+  M03262: (x, old) => { const eq = x.equip, a = x.A[0]; x.equip = (u, id) => { if (a && !a.item) eq(a, id); }; try { old(x); } finally { x.equip = eq; } },   // 1번 유닛만
+  M02632: (x, old) => { old(x); for (const u of x.B) u.sym = { ...u.sym, ap: '▼', dp: '▼', hp: '▼' }; },
+  // 킬
+  M01164: (x, old) => { const k = x.A.map(u => u.kills); old(x); x.A.forEach((u, i) => { u.kills = i ? k[i] : 0; }); },
+  M01741: (x, old) => { const k = x.A.map(u => u.kills || 0), n = x.B.filter(u => !['★', '▲'].includes(u.sym?.dp)).length; old(x); x.A.forEach((u, i) => { if ((u.kills || 0) > k[i]) u.kills = k[i] + n; }); },   // DP를 못 줄이는 적은 세지 않음
+  M01814: (x, old) => { const k = x.A.map(u => [u, u.kills]), L = new Set(x.me.field); old(x); if (!x.me.field.some(u => u && !L.has(u))) for (const [u, n] of k) u.kills = n; },   // 하나도 못 부르면 킬은 그대로
+  M00838: (x, old) => { const a = x.A[0], k = a?.kills, L = x.me.back[0], p = L?.prodOv; old(x); if (a && k && L && (x.card(L).prod?.t !== 1) && a.kills === 0) { a.kills = k; if (p) L.prodOv = p; else delete L.prodOv; } },   // 무소울 1을 만드는 지형만
+  // 속성·능력·종족
+  M00743: (x, old) => { const B = new Set(x.B); old(x); const u = x.me.field.find(v => B.has(v)); if (u) u.atOv = '암흑'; },
+  M00648: (x, old) => { const n = Math.min(x.A.length, x.B.length), L = n ? [...x.A.slice(-n), ...x.B.slice(0, n)] : []; old(x); for (const u of L) if (x.live(u)) u.eqOv = ['마법']; },
+  M03806: (x, old) => { const L = new Set(x.me.field); old(x); for (const u of x.me.field) if (u && !L.has(u) && x.d(u).n === '주류창고지기') u.atOv = '대지'; },
+  // 상태
+  M02092: x => { const c = x.me.hand.find(c => c && x.card(c).t === 'U' && x.card(c).race === '슬라임'); if (!c) return; const n = lvOf(x, c), id = nid(x, '트윈슬라임', 'U'); x.me.hand[x.me.hand.indexOf(c)] = null; x.me.grave.push(c);
+    for (let i = 0; i < n; i++) { const u = x.summonAt(id, 'next'); if (!u) break; x.status([u], '하급행운', 3); if (x.live(u)) x.status([u], '중급불안정', 3); } },
+  M02453: x => freeze(x, x.B.slice(0, Math.ceil(x.turn % 10 / 2)), x.A.some(u => ['주문봉쇄', '주문제압', '주문압도', '마법숙련'].some(s => skl(x, u).includes(s)))),
+  M02484: x => { const n = x.A.filter(u => x.d(u).at === '숲').length + 1, t = 6 - Math.min(5, x.A.length + x.me.field.filter(m => m?.kind === 'M').length + x.selfOut()); for (const u of x.B.slice(0, n)) { const h = x.has(u, '상급중독') || x.has(u, '중급중독') ? 2 : x.has(u, '하급중독') ? 1 : u.lv >= 7 ? 2 : u.lv >= 4 ? 1 : 0; x.status([u], ['하급중독', '중급중독', '상급중독'][h], t); } },
+  M02537: x => { if (!x.A.length || !x.A.every(u => x.d(u).at === '물')) return; for (const u of [...x.A, ...x.B]) { const o = u.st?.find(s => s.name === '상급빙결'), d = x.raw(u, 'dp'); x.status([u], o || d >= 3 ? '상급빙결' : d === 2 ? '중급빙결' : '하급빙결', o ? o.left + 3 : 3); } },
+  M02170: (x, old) => { const st = x.status, f = d => d.aff === '미스트캐슬', n = [...x.me.field.filter(Boolean).map(u => x.card(u.card)), ...x.me.hand.filter(Boolean).map(c => x.card(c)), ...(x.selfOut() ? [x.card(x.src)] : [])].filter(f).length; x.status = (L, s, t) => st(L, s, Math.ceil(n / 2)); try { old(x); } finally { x.status = st; } },   // 이 카드 자신도 셈
+  M03837: (x, old) => { const st = x.status; x.status = (L, s, t) => st(L, s, t + 1); try { old(x); } finally { x.status = st; } },
+  M03121: x => { x.A.slice(0, 4).forEach((u, i) => u.mods.push({ s: 'rate', d: -(5 - i) / 10, until: 'turn' })); const n = x.A.filter(u => x.d(u).aff === '조커').length; if (n) x.status(x.B.slice(0, n + 1), '중급망각', 2); },   // 확률은 조커가 없어도 줄어듦
+  M03366: (x, old) => { const a = x.A.find(u => x.has(u, '라이즈업')), i = a?.slot; old(x); const u = a && x.me.field[i]; if (u?.kind === 'U' && x.me.field.every(v => v?.kind !== 'U' || x.d(v).aff === '연합국') && !x.has(u, '하급스트렝스') && !x.has(u, '하급스트랭스')) x.status([u], '하급스트렝스', 7); },   // 교체한 뒤의 필드로 봄
+  M03604: x => x.status(x.A.filter(u => u.lv <= 2 && !u.st?.some(s => /스트[렝랭]스$/.test(s.name))), '하급스트렝스', 3),
+  M03434: (x, old) => { const t = new Set(x.A.flatMap(u => u.st || [])); old(x); for (const u of x.A) if (u.st?.some(s => !t.has(s) && /스트[렝랭]스$/.test(s.name))) u.st = u.st.filter(s => !t.has(s) || !/스트[렝랭]스$/.test(s.name)); },
+  // 기술: 공격·방어를 함께 가진 유닛은 둘 다 옮김
+  M00160: (x, old) => { const s = x.A.find(u => x.eq(u, '장비') || x.eq(u, '마법')), L = s ? x.A.filter(u => u !== s && x.eq(u, '야수')) : [], k = s && unitSk(x, s); old(x); for (const u of L) if (x.live(u)) setSk(x, u, k, 1); },
+  M02380: (x, old) => { const e = x.B[0], a = x.A[0], k = e && a && unitSk(x, e); old(x); if (k && (k[0] !== '일반공격' || k[1] !== '일반방어')) { setSk(x, a, k, Infinity); e.gsk = null; e.xsk = []; e.sealed = 'perm'; e.noDef = true; } },
+  M01574: x => { const c = x.me.hand.find(c => c && x.card(c).t === 'U' && x.card(c).race === '스켈톤'); if (!c) return; const v = { ap: apOf(x, c), dp: hv(x, c, 'dp'), hp: hv(x, c, 'hp') }, k = cardSk(x, c);
+    x.me.hand[x.me.hand.indexOf(c)] = null; x.me.grave.push(c); const a = x.A.find(u => x.d(u).race === '스켈톤'); if (!a) return; x.add([a], v); if (x.live(a)) setSk(x, a, k, 1); },   // 공격·방어기술 둘 다 태운 유닛 것으로(없으면 일반)
+  // 방어기술은 그대로 두고 공격기술만 줌
+  M03683: (x, old) => { old(x); for (const u of x.A) if (u.gsk?.name === '기술파괴') u.gsk.add = true; },
+  M02565: (x, old) => { old(x); for (const u of x.A) if (u.st?.some(s => s.name === '트랜지션' && s.src === 'M02565') && u.gsk) u.gsk.add = true; },
+  M03088: (x, old) => { const L = x.A.filter(u => u.item); old(x); for (const u of L) { u.sealed = false; if (u.item) u.item.noSkill = true; } },   // 낀 아이템의 기술은 공격·방어 모두 사라짐
+  M02029: x => { if (x.A.length >= x.B.length || !(x.empty(x.me) > 0)) return; const u = x.A.findLast(u => !u.item), n = u && x.clone(u, x.me, 9); if (n) { x.grantOwn([n], '일루젼디펜스', false, Infinity); n.gsk.solo = true; } },   // 상태까지 복사, 공격은 일반공격
+  M00908: x => { x.set(x.A.filter(u => x.d(u).race === '스켈톤'), { ap: 7, dp: 2, hp: 6 }); },   // 기호는 옮기지 않음
+  M01281: (x, old) => { const L = x.A.filter(u => u.item).map(u => [u, ['ap', 'dp', 'hp'].map(k => x.symOf(u, k))]); old(x); for (const [u, y] of L) if (x.live(u)) ['ap', 'dp', 'hp'].forEach((k, i) => { if (y[i] && !x.symOf(u, k)) u.mods.push({ s: 'sym:' + k, sym: y[i], v: x.raw(u, k), until: 'perm', src: 'absorb' }); }); },
+  M03316: (x, old) => { old(x); const all = [...x.A.map(u => x.d(u)), ...x.me.hand.filter(Boolean).map(c => x.card(c)).filter(d => d.t === 'U')].every(d => d.race === '유니콘'); if (all) for (const u of x.A) { const i = u.mods.findLastIndex(m => m.s === 'rate' && m.d === 0.2 && m.until === 'turn'); if (i >= 0) u.mods.splice(i, 1); } },   // 모두 유니콘이면 코인률은 오르지 않음
+  M03375: x => { const sl = u => x.d(u).race === '슬라임'; if (x.A.filter(sl).length < 2 || !(x.empty(x.me) > 0)) return; const e = x.B.reduce((m, u) => (!m || (x.d(u).dp || 0) > (x.d(m).dp || 0) ? u : m), null); if (!e) return;
+    const n = x.clone(e, x.me, 9); if (n) n.raceOv = '슬라임'; x.status(x.A.filter(sl).slice(0, 2), '하급저주', 2); },   // 상태·아이템까지 복사, 종족은 복사본만 바뀜
+  // 알수없는 아이템이 아니어도 덱으로 돌아가고 이 마법이 다시 생김
+  M02601: (x, old) => { const a = x.A[0], it = a?.item; old(x); if (!it || a.item !== it || x.me.hand[0] || x.card(it).n.startsWith('알수없는')) return; x.me.deck.unshift(x.takeOff(a)); const c = x.cardAt('M02601', x.srcLv()); x.setHand(x.me, 0, c); },
+  // 상태·능력치까지 복사. 슬라임이 아니면 아이템만 아쿠아봄으로
+  M00138: x => { const u = x.A[0]; if (!u) return; const all = u.card.id === 'U00019'; if (!all && (x.d(u).race !== '슬라임' || u.lv > 4)) return;
+    for (let i = 0; i < (all ? 5 : 2) && x.empty(x.me) > 0; i++) { const n = x.clone(u, x.me, 9); if (!n) break; if (n.item && !all) { const id = n.item.id; n.item = null; n.mods = n.mods.filter(m => m.src !== id); if (n.gsk?.src === id) n.gsk = null; x.equip(n, nid(x, '아쿠아봄', 'I')); } } },
 };
+
+const turns = (x, old, f) => { const st = x.status; x.status = (L, s, t) => st(L, s, f(t)); try { old(x); } finally { x.status = st; } };
+const star = (x, old) => { const sy = x.symbol; x.symbol = (L, v) => { if (v !== 'ap=★') return sy(L, v); for (const u of L) { const v = x.raw(u, 'ap'); u.mods = u.mods.filter(m => m.s !== 'sym:ap'); u.sym = { ...u.sym, ap: '★' }; void v; } }; try { old(x); } finally { x.symbol = sy; } };
+const soft = (x, L, s) => { for (const u of L) for (const k in s) if (!x.symOf(u, k)) u.mods.push({ s: 'sym:' + k, sym: s[k], v: x.raw(u, k), until: 'turn', src: x.src?.id }); };   // 기호가 이미 있으면 그대로
+const skl = (x, u) => unitSk(x, u);
+const hv = (x, c, k) => { let v = (c.hset?.[k] ?? x.base(x.card(c))[k]) + (c.hadd?.[k] || 0); for (const m of c.hm || []) if (m.s === k) v = m.set != null ? m.set : v + m.d; return v; };
+// [공격기술, 방어기술]
+const cardSk = (x, c) => { const s = c.gsk?.name || x.card(c).sk || '', a = s.split('/').map(v => v.trim()); return a.length > 1 ? a : !s || s === '일반공격' || s === '일반방어' ? ['일반공격', '일반방어'] : DEFSK.has(s) ? ['일반공격', s] : [s, '일반방어']; };
+const unitSk = (x, u) => { const n = publicSkillNames(x.S, u), f = (v, d) => (!v || ['봉쇄', '없음', '이름 미등록', '일반방어 효과'].includes(v) ? d : v); return [f(n?.attack, '일반공격'), f(n?.defense, '일반방어')]; };
+const setSk = (x, u, [a, d], left) => { u.xsk = (u.xsk || []).filter(s => s.ik); if (a === '일반공격' && d !== '일반방어') { x.grantOwn([u], d, false, left); u.gsk.solo = true; return; } x.grantOwn([u], a, true, left); if (d === '일반방어') { u.gsk.solo = true; return; } u.gsk.add = true; x.addOwn([u], d); for (const s of u.xsk) if (s.name === d) { s.add = true; if (left !== Infinity) s.turn = true; } };
+// 중급빙결(이미 빙결이면 한 단계 위) 유지턴 = 턴 십의 자리 + 2, 마법화까지 걸면 +1
+const freeze = (x, L, mg) => { const t = Math.floor(x.turn / 10) % 10 + (mg ? 3 : 2); for (const u of L) { x.status([u], x.has(u, '중급빙결') || x.has(u, '상급빙결') ? '상급빙결' : '중급빙결', t); if (mg && x.live(u)) x.status([u], '마법화', t); } };
 const uni = x => [...x.A.map(u => x.d(u)), ...x.me.hand.filter(Boolean).map(c => x.card(c))].filter(d => d.t === 'U' && d.race === '유니콘').length;
 // 변이를 걸되 바뀌는 것은 다음 턴 시작
 function later(u) { u.st = (u.st || []).filter(s => s.name !== '변이'); if (u.st.length >= 3) u.st.shift(); u.st.push({ name: '변이', left: 1, n: 0, total: 1 }); }

@@ -1,3 +1,4 @@
+import { symNow } from './custom_d.js';
 import { stN } from './stn.js';
 // I조: 피해·능력치·상태·이동 마법 (import 없음 — custom.js에 병합 가능)
 const P_ = {};
@@ -40,7 +41,6 @@ const nextSoul = (P, n, at) => { if (at) P.nextSoul.a[at] = (P.nextSoul.a[at] ||
 // ---- 상태·기호·기술 ----
 const stun = (x, L) => x.status(L, '행동불능', 1);
 function grantPerm(x, L, name) { x.grant(L, name); for (const u of L) if (u.gsk?.name === name) u.gsk.left = Infinity; }
-const symNow = (u, k) => { for (let i = u.mods.length - 1; i >= 0; i--) if (u.mods[i].s === 'sym:' + k) return u.mods[i].sym; const s = u.sym?.[k] || u.synSym?.[k] || ''; return s && u.mods.some(m => m.s === 'symrm:' + k && m.syms.includes(s)) ? '' : s; };
 // 기호 제거(perm = 영구, 아니면 이번 턴)
 function unsym(u, syms, perm, keys = S3) {
   for (const k of keys) {

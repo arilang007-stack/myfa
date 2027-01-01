@@ -1,3 +1,4 @@
+import { symOf } from './effects.js';
 // D조: 인첸트 카드(E00443~E00816). 공용 함수는 이 파일 안에 둠(import 없음 — custom.js에 그대로 병합 가능)
 // 발동할 때마다 on(x), 유지턴이 0이 될 때 end(x). x.su 슬롯 유닛, x.slot 칸, x.side 깔린 편
 const K3 = ['ap', 'dp', 'hp'];
@@ -29,7 +30,7 @@ const sync = x => x.toBack([]);                                        // 상성
 const perm = (x, L, spec) => x.addT(L, spec, 'permanent');
 const setBase = (u, o) => { Object.assign(u.base, o); };
 const reap = (x, u) => { if (x.live(u) && x.S && x.st(u, 'hp') <= 0) x.vanish([u]); };
-export const symNow = (u, k) => { for (let i = u.mods.length - 1; i >= 0; i--) if (u.mods[i].s === 'sym:' + k) return u.mods[i].sym; const s = u.sym?.[k] || u.synSym?.[k] || ''; return s && u.mods.some(m => m.s === 'symrm:' + k && m.syms.includes(s)) ? '' : s; };
+export const symNow = (u, k) => symOf(u, k);   // 먼저 있던 기호가 남음(원작)
 const addSym = (x, u, k, sym, until = 'turn') => { const v = x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym, v, until, src: x.src?.id }); };
 const rmSym = (x, u, syms, effects = false) => { for (const k of K3) { if (effects) u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && syms.includes(m.sym))); u.mods.push({ s: 'symrm:' + k, syms, until: 'perm', src: x.src?.id }); } };
 const coinAll = (u, f) => { u.coin = Object.fromEntries(K3.map(k => [k, u.coin?.[k] ? f(u.coin[k], k) : null])); };
