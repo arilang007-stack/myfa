@@ -10,7 +10,7 @@ import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } fro
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym, symFirst, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
-import { auraNow, runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
+import { auraNow, runEffects, runSkills, midSkill, lateSeal, skillName, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, handUnitUpkeep, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync, resetTurn } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
@@ -948,8 +948,14 @@ function strike0(S, P, s, Q, t, kind) {
   const equipment = attackEquipment(H), attackH = equipment.H;
   if (t.card.id === 'U06794' && !t.noAbility && !t.sealed && !t.st?.some(v => v.name === '망각')) s.sealed = s.sealed || 'turn';   // 균형의수호자: 어떤 공격특기(기술파괴 포함)보다 먼저 일반공격으로
   runSkills(S, attackH, s, t, AT, 'seal', fx);
-  if (alive(S, t)) runSkills(S, H, t, s, DT, 'seal', fx);
-  if (alive(S, t)) runSkills(S, H, t, s, DT, 'pre', fx);
+  if (S.effects && skillName(S, t, false) === '켄드헬스다운' && stat(s, 'hp') > 0) fx.hpLag = 1;   // 방어기술이 깎은 HP 1은 공격기술의 계산에는 안 들어감(원작)
+  const late = lateSeal(S, t); let was;   // 기술제거·전략예측: 공격 쪽 기술이 다 발동한 뒤, 데미지가 들어가기 직전에 걸림(원작 0x4ca530·0x4cff82)
+  if (alive(S, t) && !late) runSkills(S, H, t, s, DT, 'seal', fx);
+  if (alive(S, t) && !late) {
+    const r0 = fx.reduce; runSkills(S, H, t, s, DT, 'pre', fx);
+    const cut = fx.reduce - r0;      // 방어기술의 '데미지 감소'는 공격기술이 데미지를 셈하기 전에 들어감(원작 0x4d5952 앞) → 흡혈·조롱·혼란 등이 줄어든 데미지로 계산
+    if (cut) { fx.reduce = r0; fx.cut = cut; if (cut >= 999) { const o = fx.o ||= { mul: 1, div: 1 }; o.mul = 0; o.DP = Math.max(0, o.DP ?? stat(t, 'dp')); } else fx.bonus -= cut; }
+  }
   if (alive(S, s)) runSkills(S, attackH, s, t, AT, 'pre', fx);
   if (alive(S, s) && alive(S, t)) {
     const ap = fx.o ? Math.trunc(((fx.power ?? stat(s, 'ap')) * fx.o.mul + Math.trunc(fx.o.div / 2)) / fx.o.div) : fx.power != null ? fx.power : stat(s, 'ap');
@@ -971,16 +977,17 @@ function strike0(S, P, s, Q, t, kind) {
     if (K) { for (const k of ['ap', 'dp', 'hp']) { const r = K.t[k]; if (!r || k === 'hp' && r[0] === '-') continue; if (r[0] === '=') K.x.set([t], { [k]: r[1] }); else K.x.add([t], { [k]: r[0] === '-' ? -r[1] : r[1] }); } }
     if (M?.after) M.x.set([t], M.after);
     fx.overkill = Math.max(0, hp - Math.max(0, stat(t, 'hp')));
-    t.dmg += hp; fx.hpDmg = hp;
-    ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, source: combatView(s), target: combatView(t), ...(fx.reduce ? { reduce: fx.reduce } : {}) },before);
+    t.dmg += hp; fx.hpDmg = e0?.[0] === '=' ? lost : hp;   /* 'HP를 1로' 같은 공격도 깎인 만큼(격노) */
+    ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, source: combatView(s), target: combatView(t), ...(fx.reduce || fx.cut ? { reduce: fx.reduce + (fx.cut || 0) } : {}) },before);
     if (K?.end) K.end();
     runSkills(S, attackH, s, t, AT, 'post', fx);
+    if (late) { was = { sealed: s.sealed, gsk: s.gsk }; for (const f of ['seal', 'pre']) runSkills(S, H, t, s, DT, f, fx); }
     if (alive(S, t)) runSkills(S, H, t, s, DT, 'post', fx);
   }
   let gone = !alive(S, t);
   if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter', s); gone = true; }
   delete t.midDone;
-  if (gone && t.dead && !fx.removed) { s.kills++; if (alive(S, s)) runSkills(S, H, s, t, ['on_kill'], null, fx); }
+  if (gone && t.dead && !fx.removed) { s.kills++; if (alive(S, s)) { const z = { sealed: s.sealed, gsk: s.gsk }; if (was) Object.assign(s, was); runSkills(S, H, s, t, ['on_kill'], null, fx); if (was) for (const k in was) if (s[k] === was[k]) s[k] = z[k]; } }   /* 방금 걸린 봉쇄는 이번 '적 파괴시' 기술을 막지 못함 */
   if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
   const equipped = equipment.finish();
   if (equipped && alive(S, t) && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, 'skill'); gone = true; }

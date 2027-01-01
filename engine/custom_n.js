@@ -343,7 +343,7 @@ export default {
   } },
   U07124: {
     on_attack: x => { const o = foeU(x); if (o && x.card(o.card).dp >= 60) x.equip(x.self, x.idOf('용의조각상', 'I')); },
-    on_defend: x => { const o = x.other; if (o && x.card(o.card).dp >= 60) { o.sealed ||= 'turn'; x.fx.reduce += 2; } },
+    on_defend: x => { const o = x.other; if (o && x.card(o.card).dp >= 60) { o.sealed ||= 'turn'; x.add([o], { ap: -2 }); } },
   },
   U07165: { on_kill: lightShadow, on_defend: creed('다크로어') },
   U07169: { on_kill: lightShadow, on_defend: creed('크룩스교국') },

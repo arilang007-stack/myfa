@@ -8,7 +8,7 @@ export function mkK(x, fx, atkSide) {
   const me = atkSide ? x.self : x.other, foe = atkSide ? x.other : x.self, r = x.raw;
   const o = fx.o ||= { mul: 1, div: 1 };
   const k = {
-    x, fx, o, me, foe, ap: r(me, 'ap'), dp: r(me, 'dp'), hp: r(me, 'hp'), AP: r(foe, 'ap'), DP: o.DP ?? r(foe, 'dp'), HP: r(foe, 'hp'), lv: me.lv, LV: foe.lv, t: {},
+    x, fx, o, me, foe, ap: r(me, 'ap'), dp: r(me, 'dp'), hp: r(me, 'hp') + (atkSide && fx.hpLag || 0), AP: r(foe, 'ap'), DP: o.DP ?? r(foe, 'dp'), HP: r(foe, 'hp'), lv: me.lv, LV: foe.lv, t: {},
     A: atkSide ? x.A : x.B, B: atkSide ? x.B : x.A, P: atkSide ? x.me : x.foe, Q: atkSide ? x.foe : x.me,
     sym: s => x.symOf(foe, s), get safe() { const s = x.symOf(foe, 'hp'); return s === '★' || s === '▲'; },
     eq: (u, e) => x.eq(u, e),
@@ -338,6 +338,8 @@ ATK.희생공격 = k => { if (k.ap < 1) return; const u = mate(k), v = k.hp - 1;
 // ---------- 방어기술: 데미지 셈 앞(DEF) · 데미지가 정해진 뒤 들어가기 직전(MID) ----------
 // 여기서 k.me = 공격 유닛, k.foe = 방어(이 기술의 주인), k.P/k.A = 공격 쪽, k.Q/k.B = 방어 쪽. k.dead = 이번 데미지로 파괴됨, k.lost = 잃을 HP
 export const MID = {};
+// 데미지 직전에 늘어나는 내 능력치: 공격기술이 그 능력치를 어떤 값으로 '정하는' 중이면 그 값에 더함(원작)
+const onTop = (k, m) => { const t = k.fx.res?.t, add = {}; for (const s in m) if (t?.[s]?.[0] === '=') t[s] = ['=', t[s][1] + m[s]]; else add[s] = m[s]; if (Object.keys(add).length) k.x.add([k.foe], add); };
 const own = k => k.B.filter(u => u !== k.foe), die = f => k => { if (k.dead) f(k); };
 const equipAs = (k, u, id, d) => k.x.afterAttack(() => { if (!k.x.live(u)) return; const S = ['ap', 'dp', 'hp'], a = S.map(s => k.x.raw(u, s)); k.x.equip(u, id); const m = {}; S.forEach((s, i) => { const v = a[i] + d[i] - k.x.raw(u, s); if (v) m[s] = v; }); if (Object.keys(m).length) k.x.add([u], m); });
 const born = (k, n, end) => put(k, n, end ? k.Q.field.filter(Boolean).length : k.foe.slot + 1, k.Q);
@@ -365,6 +367,12 @@ MID.눈덩이제작 = die(k => { if (['U06564', 'U07184'].includes(k.foe.card.id
 ATK.U07184 = ATK.U06564 = k => { if (k.ap < 1) return; const n = k.n(); if (!k.P.hand[0]) k.P.hand[0] = { id: 'M01005', k: k.x.S.uid++, made: true }; k.hit(n); };   // 핸드 첫 칸이 비었을 때만
 DEF.일곱개의총신 = k => { const s = k.foe.st?.find(s => s.name === '세븐즈소울'); if (s) k.fx.bonus -= half(Math.min(7, s.left === Infinity ? 7 : s.left + 1)); };
 MID.데스메모리 = k => later(k, k.me, '데스', 1);   // 공격한 유닛 하나에게만, 1턴(원작)
+ATK.함정발동 = onWin(k => { const u = k.B.find(u => u !== k.foe && free(u)); if (u) k.x.set([u], { hp: 1 }); });   // 앞에서부터 행동 가능한 첫 유닛(원작 0x4dc985)
+DEF.켄드헬스다운 = k => { if (k.HP > 1) k.x.addT([k.foe], { hp: -1 }, 'permanent'); k.x.add([k.me], { hp: -1 }); };   // 데미지보다 먼저(원작 0x4d5a7a)
+ATK.애시드브레스 = k => { if (k.ap < 1) return; const n = k.n(); k.hit(n); if (n < k.HP || k.safe) return; const d = k.DP; if (d) k.x.add(k.B.filter(u => u !== k.foe), { ap: -d, dp: -d, hp: -d }); };   // 파괴될 유닛의 파괴시 효과(소환 등)보다 먼저
+DEF.짝수저주 = k => { if (k.ap % 2) return; k.o.mul = 0; k.dp0 = Math.max(0, k.DP); };   // 기본 데미지만 0, 추가 데미지는 받음(원작 0x4d3b43)
+// 아래 둘은 공격 쪽 기술의 결과와 합쳐짐: 상대가 내 AP를 0으로 만들어도 그 위에 적용(원작 0x4c266e, 0x4cfc96)
+MID.쏜즈소울 = k => { if (k.x.raw(k.foe, 'ap') > 4) return; if (k.fx.res) delete k.fx.res.t.ap; k.x.set([k.foe], { ap: 8 }); };
 MID.소녀의장난감 = die(k => { const u = own(k)[0]; if (u && bare(u)) equipAs(k, u, 'I01400', String(k.x.d(u).sk).includes('소녀의장난감') ? [0, 0, 0] : [1, 0, 2]); });
 MID.학살의춤 = die(k => {
   if (k.foe.card.id !== 'U08149') return; const i = k.Q.hand.findIndex(Boolean); if (i < 0) return; k.Q.grave.push(k.Q.hand[i]); k.Q.hand[i] = null;
@@ -499,7 +507,7 @@ ATK.무구소환 = k => { if (k.ap < 1) return; const n = k.n(), a = k.AP, h = k
 // ---- 12-26 튼튼한 상대로 다시 대조해 고친 방어기술 ----
 MID.크로스카운트 = die(k => { const u = k.A.find(u => u.slot > k.me.slot), n = u ? k.AP - k.x.raw(u, 'dp') : 0; if (n > 0) k.x.add([u], { hp: -n }); });   // 공격한 유닛 바로 다음 유닛
 MID.실드오오라 = die(k => { const d = k.DP; for (const u of k.B) if (u.slot > k.foe.slot) k.x.add([u], { dp: d }); const o = k.A.find(u => u.slot > k.me.slot); if (o) k.x.add([o], { ap: -d }); });   // 뒤에 있는 아군 모두
-MID.기술흡수 = k => { if (k.dead) return; const n = k.A.filter(u => skilled(k, u)).length; k.x.add([k.foe], { ap: n, hp: n }); };   // 이 공격으로 파괴될 때는 못 막음
+MID.기술흡수 = k => { if (k.dead) return; const n = k.A.filter(u => skilled(k, u)).length; if (n) onTop(k, { ap: n, hp: n }); };   // 이 공격으로 파괴될 때는 못 막음
 MID.혼의전수 = die(k => { for (const u of k.B) if (u !== k.foe) for (const s of ['ap', 'hp']) u.mods.push({ s, d: 1, until: 'perm', force: true, src: k.foe.card.id }); });   // 기호(▼★)도 무시하고 오름
 const MCM = [301183, 200524, 300482, 300076, 301889, 301184, 200525, 300483, 300103, 301890, 301185, 200526, 300484, 300153, 301891, 301186, 200527, 300485, 300160, 301892, 301187, 200528, 300486, 300176, 301893, 301188, 200529, 300487, 300175, 301894, 301189, 200530, 300488, 301189, 301895], MCU = [102837, 102564, 102215, 101909, 101309, 100743, 100492, 100159, 102838, 102565, 102216, 101910, 101310, 100744, 100493, 100085, 102839, 102566, 102217, 101911, 101311, 100745, 100494, 100089, 102840, 102567, 102218, 101912, 101312, 100746, 100495, 100160, 102841, 102568, 102219, 101913, 101313, 100747, 100496, 100161, 102842, 102569, 102220, 101914, 101314, 100748, 100497, 100162, 102843, 102570, 102221, 101915, 101315, 100749, 100498, 100498];
 MID.마스터콜링 = die(k => {   // 무작위가 아니라 자신 속성과 공격한 유닛 번호로 정해짐
@@ -509,11 +517,11 @@ MID.마스터콜링 = die(k => {   // 무작위가 아니라 자신 속성과 �
 });
 MID.데스미로잉 = die(k => { if (k.me.lv < k.foe.lv && room(k, k.Q) > 0) { const n = k.x.putAt(k.Q, k.foe.slot + 1, k.me.card.id); if (n) k.x.cloneOn(n, k.me, false, true); } });   // 능력치·상태·아이템·코인까지 그대로 복사(원작)
 MID.영혼의사슬 = die(k => { for (let n = 0; n < 2; n++) { const G = k.Q.grave, i = G.findLastIndex(c => k.x.card(c).t === 'U'), e = k.Q.hand.findIndex(h => !h); if (i < 0 || e < 0) return; k.x.setHand(k.Q, e, G.splice(i, 1)[0]); } });   // 자신은 아직 소각장에 없음
-MID.리플렉션실드 = k => { if (k.dead) return; const n = k.Q.hand.filter(h => h && k.x.hd(h).t === 'M').length; if (n) k.x.add([k.foe], { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); if (k.foe.gsk) k.foe.gsk.solo = true; };   // 핸드 마법 수. 이 공격으로 파괴될 때는 못 막음
-MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { k.x.grant([k.foe], '재생능력'); return; } k.x.add([k.foe], { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); };   // 이 공격으로 파괴될 때는 못 막음
+MID.리플렉션실드 = k => { if (k.dead) return; const n = k.Q.hand.filter(h => h && k.x.hd(h).t === 'M').length; if (n) onTop(k, { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); if (k.foe.gsk) k.foe.gsk.solo = true; };   // 핸드 마법 수. 이 공격으로 파괴될 때는 못 막음
+MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { k.x.grant([k.foe], '재생능력'); return; } onTop(k, { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); };   // 이 공격으로 파괴될 때는 못 막음
 MID.평화의상징 = die(k => k.x.morphTo(k.me, 'U00689'));   // 자신을 파괴한 유닛을 평화의비둘기로
 DEF.U06720 = k => { const g = k.B.find(u => u !== k.foe && k.x.d(u).race === '골렘'); if (!g || !(k.ap > 0)) return; k.fx.bonus -= 999; wound(k, g, k.ap); };   // 창조물의복종: 자신의 방어와 상관없이 공격력 전부를 골렘이 받음
-MID.강한격노 = k => { if (k.dead) return; k.x.add([k.foe], { ap: k.lost, hp: T(k.x.colored(k.me) / 2) }); };   // 이 공격으로 파괴될 때는 못 막음
+MID.강한격노 = k => { if (k.dead) return; onTop(k, { ap: k.lost, hp: T(k.x.colored(k.me) / 2) }); };   // 이 공격으로 파괴될 때는 못 막음
 MID.크루콜링 = die(k => {   // 핸드 첫 칸 유닛(같은 소속, 자신 레벨 이하)이 자신 바로 뒤로. 자리가 없으면 그 카드는 사라짐
   const h = k.Q.hand[0]; if (!h || k.x.hd(h).t !== 'U' || (h.affOv ?? k.x.hd(h).aff) !== k.x.d(k.foe).aff || (h.lvOv ?? k.x.hd(h).lv) > k.foe.lv) return;
   k.Q.hand[0] = null; if (room(k, k.Q) > 0) k.x.putAt(k.Q, k.foe.slot + 1, h);

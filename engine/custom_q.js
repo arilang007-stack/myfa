@@ -218,7 +218,7 @@ P.U06718 = {
   ],
 };
 // 자신에게 기술제거 방어기술 영구 부여
-P.U06779 = { shadow: [x => { x.self.sealed = false; x.grantOwn([x.self], '기술제거', false, Infinity); }], skills: { 기술제거: { on_defend: x => { x.self.sealed = 'perm'; if (x.other) x.other.sealed = 'perm'; } } } };
+P.U06779 = { shadow: [x => { x.self.sealed = false; x.grantOwn([x.self], '기술제거', false, Infinity); }], skills: { 기술제거: { on_defend_seal: x => { x.self.sealed = 'perm'; if (x.other) x.other.sealed = 'perm'; } } } };
 
 // ---------- AP를 3~7 무작위로 영구 변경 ----------
 const randAp = x => { x.self.mods.push({ s: 'ap', set: 3 + x.S.rng.int(5), until: 'perm' }); };

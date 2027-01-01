@@ -5730,4 +5730,16 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('1차 강화 부여·제거', [burn('U07813', 0, { boost1: true })[0], burn('U06794', 0, { boost1: true })[0], burn(M.find(k => k !== 'U06794' && !dual(k)), 0, { noEnh: true })[0], burn('U06794', 0, { noEnh: true })[0], burn('U06794', 1)[1].gsk?.name], [1, 3, 0, 3, '일반공격']);
 }
 
+// 전투에서 막는 쪽 기술이 걸리는 때(원작 대조 2027-01-01)
+{ const C = await import('../../tools/check2/core.mjs'), { hooks: HK, strike: ST } = await import('../game.js');
+  const hit = (a, d, p = 0) => { const S = C.scene({ atk: p, F: p ? [[d], [a]] : [[a], [d]] }); S.phase = 'atk'; HK(S); const A = S.players[p], D = S.players[1 - p], u = A.field[0], t = D.field[0]; ST(S, A, u, D, t, 'attack');
+    return { u: ['ap', 'dp', 'hp'].map(k => C.stat(u, k)), t: ['ap', 'dp', 'hp'].map(k => C.stat(t, k)), us: u.sealed, ts: t.sealed }; };
+  for (const p of [0, 1]) {
+    const r = hit(C.dummy({ sk: '매료공격', st: '1 / 0 / 9' }), 'U08376', p);            // 니클라렌 기술제거: 매료공격이 먼저 발동(AP 0), 그 뒤 둘 다 영구 봉쇄
+    eq('기술제거는 공격 기술 뒤에 ' + p, [r.t[0], r.us, r.ts], [0, 'perm', 'perm']);
+    eq('기술방어는 공격 기술보다 먼저 ' + p, hit(C.dummy({ sk: '매료공격', st: '1 / 0 / 9' }), 'U01311', p).t[0], 6);
+    eq('데미지 감소가 조롱공격 계산 앞에 ' + p, hit(C.dummy({ sk: '조롱공격', st: '4 / 0 / 9' }), 'U06818', p).t, [13, 1, 1]);   // 시리우스는 9/1/7로 시작: 4-1(감소)-1(DP)=2 → AP +4, HP 1
+  }
+  eq('짝수저주', [hit(C.dummy({ st: '4 / 0 / 9' }), 'U05392').t[2], hit(C.dummy({ st: '5 / 0 / 9' }), 'U05392').t[2]], [7, 2]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

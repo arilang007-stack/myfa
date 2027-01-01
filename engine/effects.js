@@ -2279,6 +2279,8 @@ export function xSide(u, atk) {
     if (atk ? a : d) hit = { name: g.name, table: !K.length, solo: g.solo }; else if (g.solo && (a || d) && !(hit && hit.solo === g.solo)) hit = { name: atk ? '일반공격' : '일반방어', table: true }; }
   return hit;
 }
+const LATE_SEAL = /(^|\/)(기술제거|전략예측)$/;
+export const lateSeal = (S, u) => { if (!S.effects || u.noDef || u.noAbility) return false; const n = skillName(S, u, false); return LATE_SEAL.test(n || '') || !n && !u.sealed && [...(u.xsk || []), u.gsk].some(g => g && LATE_SEAL.test(g.name || '')); };
 export function skillName(S, u, atk) {
   if (u.sealed || u.st?.some(s => s.name === '망각')) return '일반공격';
   const g = u.gsk; if (g && (g.both || !!g.atk === atk) && !(g.name === '일반방어' && g.src && g.src !== u.item?.id)) return g.from ? null : g.name;

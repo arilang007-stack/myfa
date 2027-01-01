@@ -504,7 +504,7 @@ P.U04469 = {
 };
 
 // ---------- 경국지색 ----------
-P.U04530 = { drop: ['on_kill'], atkKill: x => { const u = x.other && x.B.find(u => u.slot > x.other.slot); if (u) x.coinTurn([u], () => ({ op: 'x', per: 1, n: 1 })); } };
+P.U04530 = { drop: ['on_kill'], atkKill: x => { const u = x.other && x.B.find(u => u !== x.other); if (u) x.coinTurn([u], () => ({ op: 'x', per: 1, n: 1 })); } };
 
 // ---------- 합심 · 질투 ----------
 const holds = (u, name) => !!u.xsk?.some(s => s.name === name);
