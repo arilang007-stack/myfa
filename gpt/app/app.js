@@ -1,4 +1,4 @@
-import { describeState, statePopupPosition } from './state_info.js?v=20270101-statusblink128';
+import { describeState, statePopupPosition } from './state_info.js?v=20270101-statedescription130';
 import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
 import { describeShadows, shadowCostLabel, shadowAvailability } from './shadow_info.js?v=20261231-shadowinfo104';
 import { blendSouls } from './soul_art.js?v=20270101-detail124';
@@ -891,7 +891,7 @@ function openStateInfo(ref,index,anchor,card){
   statePopupKey=key; list.replaceChildren();
   const selected=index>=0&&states[index]?[states[index]]:states;
   for(const st of selected){
-    const info=describeState(S,u,st),entry=mk('div','state-info-entry'),head=mk('div','state-info-head');
+    const info=describeState(S,u,st,cardNotes),entry=mk('div','state-info-entry'),head=mk('div','state-info-head');
     const icon=statusArt(st.name);if(icon)put(head,icon);
     else put(head,mk('span','state-info-fallback',Array.from(st.name).slice(0,2).join('')));
     put(head,mk('strong','state-info-name',info.name),mk('span','state-info-duration',info.duration));
