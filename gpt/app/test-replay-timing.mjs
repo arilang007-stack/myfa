@@ -372,8 +372,8 @@ console.log('PASS sound cue mapping: all eight attributes, magic/enchant, hidden
   const source=appSource.slice(appSource.indexOf('const replayLocks='),appSource.indexOf('function hideReplay('));
   const lock=new Function('$',source+';return replayInert;')(id=>ids[id]);
   lock(true);
-  for(const el of [settings,log,mini,shadow,logPanel,ids.mine,ids.status,field,cell])assert.equal(el.hasAttribute('inert'),false);
-  for(const el of [hero,card,hand,inspector,ids.enemy,ids['turn-actions'],ids['board-options']])assert.equal(el.hasAttribute('inert'),true);
+  for(const el of [settings,log,mini,hero,shadow,logPanel,ids.mine,ids.status,field,cell])assert.equal(el.hasAttribute('inert'),false);
+  for(const el of [card,hand,inspector,ids.enemy,ids['turn-actions'],ids['board-options']])assert.equal(el.hasAttribute('inert'),true);
   lock(false);for(const el of [card,hand,hero,inspector,ids.enemy,ids['turn-actions']])assert.equal(el.hasAttribute('inert'),false);
 }
 {
