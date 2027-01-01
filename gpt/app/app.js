@@ -1,4 +1,5 @@
 import { describeState, statePopupPosition } from './state_info.js?v=20261231-statewords101';
+import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
 import { describeShadows, shadowCostLabel, shadowAvailability } from './shadow_info.js?v=20261231-shadowinfo104';
 import { blendSouls } from './soul_art.js?v=20270101-detail124';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
@@ -414,43 +415,9 @@ function overlayFace(c,view,cls='art') {
 // Presentation only: use the existing public snapshot/live display and DB text.
 const cardTypes={U:'유닛',M:'마법',L:'지형',I:'아이템',E:'인챈트'};
 const frameIndex={불:1,물:2,숲:3,금속:4,대지:5,빛:6,암흑:0};
-// UI-only visual grouping. The DB does not expose a verified state→sprite index.
-// These are provisional artwork choices, never status rules. Unknowns retain their names.
-const statusIconMap=Object.freeze({
-  하급중독:['100',0,0],중급중독:['100',0,2],상급중독:['100',0,4],상위중독:['100',0,4],중독:['100',0,0],
-  하급블라인드:['100',1,0],중급블라인드:['100',1,2],
-  하급분노:['100',2,0],중급분노:['100',2,2],
-  하급저주:['100',3,0],중급저주:['100',3,2],
-  하급강화:['100',4,0],중급강화:['100',4,2],상급강화:['100',4,4],상위강화:['100',4,4],
-  하급스트랭스:['100',4,0],중급스트랭스:['100',4,2],상급스트랭스:['100',4,4],
-  하급스트렝스:['100',4,0],중급스트렝스:['100',4,2],상급스트렝스:['100',4,4],
-  하급석화:['100',5,0],석화:['100',5,0],하급행운:['100',6,0],중급행운:['100',6,2],
-  화염:['100',7,0],지옥의불꽃:['100',7,0],업화:['100',7,0],
-  스턴:['100',17,0],하급생명회복:['100',20,0],중급생명회복:['100',20,2],상급생명회복:['100',20,4],
-  하급빙결:['100',61,0],중급빙결:['100',61,2],상급빙결:['100',61,4],상위빙결:['100',61,4],빙결:['100',61,0],동사:['100',61,4],프리즈:['100',61,0],한파:['100',61,2],
-  만취:['100',80,0],마녀의모자:['100',119,0],드로우카드:['098',77,0],
-  케이지:['102',20,0],레벨링:['102',44,0],트레져헌팅:['102',49,0],
-  열매맺기:['100',67,0],버블:['100',68,0],데스:['100',85,0],
-  수호방벽:['102',32,0],아이언실드:['100',34,0],혼박의사슬:['102',40,0],속박:['102',66,0],
-  죄의시계:['102',41,0],타임코인:['102',41,0],타임디버프:['102',26,0],
-  어택스킬북:['102',33,0],그로잉:['102',72,0],폴리모프:['098',95,0],
-  // Shared visual families for other familiar DB names (not official indices).
-  행동불능:['098',94,0],휴식:['098',94,0],망각:['100',60,0],중급망각:['100',60,0],
-  클랜:['103',0,0],스피시즈:['103',1,0],유니온:['103',3,0],하급연합:['103',3,0],훈련:['103',4,0],인커리지:['103',4,0],
-  열사:['103',9,0],중급열사:['103',9,0],응축:['100',27,0],제물:['100',8,0],
-  광폭화:['100',2,0],중급광폭화:['100',2,2],폭주:['100',2,2],변이:['098',95,0],
-  랭크결박:['102',40,0],추락:['100',51,0],코인증여:['102',59,0],코인지원:['102',59,0],
-  합심:['100',55,0],질투:['100',55,2],표적:['102',92,0],아이컨택:['100',1,0],
-  마법화:['102',33,0],야수화:['098',95,0],정화:['100',86,0],화염영혼:['100',7,0],
-  장비오오라:['100',111,0],마법오오라:['102',33,0],야수오오라:['098',95,0],
-  차원봉쇄:['102',48,0],봉인:['102',66,0],기술봉쇄:['102',48,0],기술봉인:['102',48,0],
-  테이밍:['098',95,0],소울링:['102',0,0],소울링크:['102',0,0],드림워터:['100',19,0],
-  공격증폭:['100',4,2],체력증폭:['100',55,0]
-});
 function statusArt(name){
-  const key=String(name||'').replace(/\s+/g,'').replace(/상태$/,'');
-  if(!Object.hasOwn(statusIconMap,key))return null;
-  const [atlas,row,col]=statusIconMap[key];
+  const found=statusIconOf(name);if(!found)return null;
+  const [atlas,row,col]=found;
   const icon=mk('span','status-art');
   icon.dataset.atlas=atlas;icon.dataset.row=String(row);icon.dataset.col=String(col);
   icon.setAttribute('aria-hidden','true');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { statusIconOf } from './status_icons.js';
 
 const read=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8');
 const app=read('./app.js'),css=read('./style.css'),effects=JSON.parse(read('./card_effect_text.json'));
@@ -11,7 +12,7 @@ class El{
  setAttribute(k,v){this[k]=v}
 }
 const cards={U00001:{n:'시험 유닛',t:'U',at:'불',lv:4,cost:{t:4,a:{불:2}},st:'2 / 1 / 5',coin:'+C1 / 0 / 0',sk:'일반공격'},M00001:{n:'시험 마법',t:'M',at:'물',lv:2,cost:{t:2,a:{물:2}}},L00001:{n:'시험 지형',t:'L',at:'무',lv:0,cost:{t:0,a:{}}}};
-const ctx={S:{cards},mk:(...a)=>new El(...a),put:(p,...n)=>p.append(...n),name:id=>cards[id]?.n,img:(id,cls)=>{const e=new El('img',cls);e.id=id;return e;},publicSkillNames:()=>({attack:'일반공격',defense:'일반방어'}),terrainProduction:()=>({t:1}),productionText:()=> '무 1',attachSouls:(face,art,id,marks)=>{face.marks=marks},cardEffectText:{M00001:'대상 효과 문구'}};
+const ctx={statusIconOf,S:{cards},mk:(...a)=>new El(...a),put:(p,...n)=>p.append(...n),name:id=>cards[id]?.n,img:(id,cls)=>{const e=new El('img',cls);e.id=id;return e;},publicSkillNames:()=>({attack:'일반공격',defense:'일반방어'}),terrainProduction:()=>({t:1}),productionText:()=> '무 1',attachSouls:(face,art,id,marks)=>{face.marks=marks},cardEffectText:{M00001:'대상 효과 문구'}};
 vm.createContext(ctx);
 vm.runInContext(app.slice(app.indexOf('const cardTypes='),app.indexOf('// Only show an extra cost label')),ctx);
 const find=(el,cls)=>el.cls===cls?el:el.children.map(c=>find(c,cls)).find(Boolean);
@@ -38,14 +39,13 @@ assert.ok(parseFloat(stat.style.values['--stat-fit'])<8.8);
 // Icon selection is presentation only; the exact engine name/turn remain on the tile.
 const iconFace=ctx.simpleFace({id:'U00001'},{statuses:[{name:'하급중독',left:1},{name:'상급빙결',left:2},{name:'켄드제압',left:3},{name:'만취',left:4},{name:'레벨링',left:5}]},null);
 const marks=find(iconFace,'frame-states').children;
-assert.deepEqual(marks.map(m=>find(m,'status-art')?.dataset.atlas??null),['100','100',null,'100','102']);
+assert.deepEqual(marks.map(m=>find(m,'status-art')?.dataset.atlas??null),['100','100','102','100','100']);
 assert.equal(find(marks[0],'status-art').dataset.row,'0');
 assert.equal(find(marks[1],'status-art').dataset.col,'4');
 assert.equal(marks[0]['aria-label'],'하급중독 · 남은 1턴');
-assert.equal(marks[2].textContent,'켄드');
 assert.equal(marks[2]['aria-label'],'켄드제압 · 남은 3턴');
 const grouped=ctx.simpleFace({id:'U00001'},{statuses:[{name:'행동불능',left:1},{name:'클랜',left:2},{name:'훈련',left:3}]},null);
-assert.deepEqual(find(grouped,'frame-states').children.map(m=>find(m,'status-art')?.dataset.atlas),['098','103','103']);
+assert.deepEqual(find(grouped,'frame-states').children.map(m=>find(m,'status-art')?.dataset.atlas),[undefined,'100','100']);
 const over=ctx.simpleFace({id:'U00001'},{statuses:Array.from({length:6},(_,i)=>({name:'하급중독',left:i===5?1:3}))},null);
 assert.equal(find(over,'frame-states').children[4].textContent,'+2');
 assert.equal(find(over,'frame-states').children[4].dataset.stateIndex,'-1');
