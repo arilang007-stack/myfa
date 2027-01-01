@@ -186,7 +186,6 @@ const takeKin = x => { const h = handUnit(x); if (!h) return false; const d = x.
 const cutUp = x => { x.self.upd = (x.self.upd || 0) - 1; };
 const eatItem = x => { if (!x.self.item) return false; const n = Math.ceil((x.card(x.self.item).lv || 0) / 2); x.breakItem(x.self); perm(x, x.self, { ap: n, hp: n }); };
 reg('05237 05238 05239 05240 05241', { on_kill: tame });
-reg('05238 05239', { shadow: [undefined, takeKin] });
 reg('05241', { shadow: [eatItem] });
 const sh = o => ({ n: '', kind: '쉬프트', c: { b: 0, o }, inc: null, once: false, nr: false, rows: [] });
 reg('05237', {

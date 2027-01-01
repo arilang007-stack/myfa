@@ -340,7 +340,7 @@ const tame = x => {
 const handUnit = x => x.me.hand.find(h => h && x.card(h).t === 'U');
 const raceAff = () => x => { const h = handUnit(x); if (!h) return false; const d = x.card(h), u = x.self;
   for (const [k, f] of [['raceOv', 'race'], ['affOv', 'aff']]) { u.card[k] = u[k] = h[k] || d[f]; } };
-const kin = key => x => { const me = x.d(x.self)[key]; const n = !me || me === '없음' ? 0 : x.A.filter(u => u !== x.self && x.d(u)[key] === me).length; if (n) x.add([x.self], AH(n)); };
+const kin = key => x => { const me = x.d(x.self)[key]; const n = x.A.filter(u => u !== x.self && (x.d(u)[key] || '없음') === (me || '없음')).length;   /* '없음'끼리도 같은 것으로 셈(원작) */ if (n) x.add([x.self], AH(n)); };
 const tamer = { atkKill: tame };
 full('04280', tamer);
 full('05238', { ...tamer, shadow: [kin('race'), raceAff()] });

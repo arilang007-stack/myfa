@@ -20,12 +20,10 @@ STATES.U05231 = { 미스틱: { start: x => { const n = Math.floor(x.turn / 10) %
 // 금욕: 다음 턴부터 발동
 export const abstain = x => later(x.self, '금욕', 1);
 // 아우에디케: 기본 비용을 제외한 소각량으로 강화 범위를 정한다
-put(['U06670'], 0, x => {
-  const n = x.me.soul.t;
-  if (n < 1) return;
-  x.me.soul.t = 0;
-  const v = n >= 3 ? 2 : 1, other = x.A.find(u => u !== x.self);
-  x.add(n >= 2 && other ? [x.self, other] : [x.self], { ap: v, hp: v });
+put(['U06670'], 0, x => {   // 비용 1을 낸 뒤 남은 무소울 0·1·2 이상 = 글의 1·2·3소울(원작 1-1)
+  const n = x.me.soul.t; x.me.soul.t = 0;
+  const v = n >= 2 ? 2 : 1, other = x.A.find(u => u !== x.self);
+  x.add(n >= 1 && other ? [x.self, other] : [x.self], { ap: v, hp: v });
 });
 // 재현 가능한 난수로 AP를 3~7 중 하나로 정한다.
 export const luckyAp = x => {
@@ -77,12 +75,12 @@ const aura4 = x => {
 // 데우스마키나: 자신이 사라지기 전에 빈칸을 셈. 빈칸 수만큼만 적 소각장 최고 레벨 유닛을 데려옴
 put(['U08395'], 0, x => {
   const lv = c => c.lvOv ?? x.card(c).lv ?? 0, room = x.empty(x.me), L = x.foe.grave.filter(c => x.card(c).t === 'U').reverse().sort((a, b) => lv(b) - lv(a)).slice(0, Math.min(2, room)); x.kill([x.self]);
-  for (const c of L) if (x.summonAt(c.id, 'next', { card: c })) x.foe.grave.splice(x.foe.grave.indexOf(c), 1);
+  for (const c of L) if (x.summonAt(c.id, 'last', { card: c })) x.foe.grave.splice(x.foe.grave.indexOf(c), 1);
 });
 // 포비든 계열: 속성이 대응하는 첫 핸드 카드를 교체, 자신의 섀도우는 모두 사라짐
 const BYAT = { 암흑: ['M00325', 2], 불: ['M00678', 2], 물: ['M02512', 3], 숲: ['사령관의부재', 2], 금속: ['M00221', 2], 대지: ['리절렉션', 3], 빛: ['M01369', 1] };
 const byAttr = x => {
-  const j = x.me.hand.findIndex(h => h && BYAT[h.atOv || x.card(h).at]); if (j < 0) return; const h = x.me.hand[j], at = h.atOv || x.card(h).at, r = BYAT[at]; if (!r) return;
+  x.self.shGone = [0, 1, 2]; const j = x.me.hand.findIndex(Boolean); if (j < 0) return; const h = x.me.hand[j], at = h.atOv || x.card(h).at, r = BYAT[at]; if (!r) return;   // 맨 앞 카드가 무속성이면 교체 없이 섀도우만 사라짐(원작)
   const id = /^M\d/.test(r[0]) ? r[0] : x.idOf(r[0], 'M'), c = x.cardAt(id, r[1], true); Object.assign(c, { lvPerm: true, atOv: at, costOv: { a: {}, t: r[1] } }); x.setHand(x.me, j, c);
   x.self.shGone = [0, 1, 2];
 };
@@ -103,4 +101,43 @@ put(['U05207'], 1, x => {
 put(['U05214'], 1, x => {
   const u = x.A.find(v => v !== x.self);
   if (u) u.mods.push({ s: 'rate', d: 0.1, until: 'turn', src: x.self.card.id });
+});
+
+// ---------- 1-1 원작 섀도우 930개 대조에서 고친 것 ----------
+const U7 = (a, n = 7) => range(a, a + n - 1);
+const pair = (x, u, name, left = 1) => { x.grantOwn([u], name, true, left); if (u.gsk) u.gsk = { ...u.gsk, both: true }; };   // 공격·방어 두 기술 칸을 한꺼번에 바꿈
+// 같은 능력의 '다른' 아군만(자신 제외)
+put(['U05296', 'U05300', 'U05304', 'U05308', 'U05312', 'U05316', 'U05320'], 2, x => x.add(x.A.filter(u => u !== x.self && x.kind(u) === x.kind(x.self)), { ap: 1, dp: 1, hp: 1 }));
+// 매혹능력으로 '변경': 원래 기술은 없어짐
+put([...range(6296, 6303), 'U05321', 'U07049'], 0, x => pair(x, x.self, '일반공격/매혹능력'));
+// 무력화: 기술봉쇄(공격)와 씰브레이커(방어)를 함께
+put(U7(7598), 0, x => pair(x, x.self, '기술봉쇄/씰브레이커'));
+// 솔감소가 아닌 기술을 가진 첫 적 1. 방어기술도 없어짐
+put([...U7(6410), 'U06990', 'U06992', 'U06994', 'U06996', 'U06998', 'U07000', 'U07002'], 0, x => {
+  const u = x.B.find(u => !x.skill(u).split('/').includes('솔감소') && !plain(x, u)); if (u) pair(x, u, '솔감소/일반방어');
+});
+// 중급강화나 세 오오라 중 하나가 이미 있으면 아무 일도 없음
+put(U7(7675), 1, x => { if (x.self.st?.some(s => ['중급강화', '마법오오라', '장비오오라', '야수오오라'].includes(s.name.replace(/ /g, '')))) return; aura4(x); });
+// 적 마법을 빼서 첫 유닛 앞(유닛이 있던 칸)에 끼움: 나머지는 밀림
+put(['U07710'], 0, x => {
+  const F = x.foe.field, L = F.filter(Boolean), m = L.findIndex(u => u.kind === 'M'), u = L.findIndex(u => u.kind === 'U'); if (m < 0 || u < 0) return false;
+  const a = L[m], b = L[u]; if (m > u) { L.splice(m, 1); L.splice(u, 0, a); } else { L.splice(u, 1); L.splice(m, 0, b); }
+  for (let i = 0; i < F.length; i++) { F[i] = L[i] || null; if (F[i]) F[i].slot = i; } x.add([x.self], { ap: -1, hp: -1 }); x.self.shGone = [0, 1, 2];
+});
+// 핸드에 유닛이 없어도 공체 +1
+put([...U7(8337), 'U08417'], 0, x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'), u = x.self; if (h) for (const [k, f] of [['raceOv', 'race'], ['affOv', 'aff']]) u.card[k] = u[k] = h[k] || x.card(h)[f]; x.add([u], { ap: 1, hp: 1 }); });
+// 지형이 아닌 1~4레벨 첫 카드를 바이스 유닛으로, 원래 카드는 소각장으로
+put(['U08603'], 0, x => { const lv = h => h.lvOv ?? x.hd(h).lv, i = x.me.hand.findIndex(h => h && x.card(h).t !== 'L' && lv(h) >= 1 && lv(h) <= 4); if (i < 0) return; const h = x.me.hand[i]; x.me.grave.push(h); x.setHand(x.me, i, { id: 'U0' + (8603 + lv(h)), k: x.S.uid++, made: true }); });
+// 레비의의지: 12턴 이상이면 영구 강화, 기술은 기술파괴/기술방어로 영구 변경(전에는 두 기술이 안 들어갔음)
+put(['U07301'], 0, x => { if (x.turn < 12) return; const u = x.self; u.upd = (u.upd || 0) + 2; x.addT([u], { ap: 2, dp: 1, hp: 2 }, 'permanent'); pair(x, u, '기술파괴/기술방어', Infinity); });
+// 기술을 주는 섀도우는 공격·방어 두 칸을 함께 바꿈: 나머지 칸은 일반이 됨(원작)
+const solo = (x, u, name, atk) => { if (!u) return; x.grantOwn([u], name, atk, 1); if (u.gsk) u.gsk.solo = true; };
+const doubtLast = x => solo(x, x.B.at(-1), '의문공격', true);
+put(U7(5490), 0, doubtLast); put(U7(7974), 1, doubtLast);
+put(U7(6958), 0, x => solo(x, x.self, '이모탈리티', false));
+put(['U05034'], 0, x => solo(x, x.self, '페어리콜', true));
+// 환상: 핸드에 바꿀 카드가 없어도 망각은 걸림
+for (const [id, k] of [['U07281', 1], ['U08174', 1]]) put([id], k, x => {
+  const c = 'U05934', i = x.me.hand.findIndex(h => h && h.id !== c); if (i >= 0) x.setHand(x.me, i, { id: c, k: x.S.uid++, made: true });
+  const t = x.B.find(u => !(u.st || []).some(s => s.name === '중급망각')); if (t) x.status([t], '중급망각', 3);
 });

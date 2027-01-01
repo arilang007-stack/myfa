@@ -99,7 +99,7 @@ const kend = {
   on_defend: x => { if (x.st(x.self, 'hp') > 1) x.addT([x.self], { hp: -1 }, 'permanent'); const o = x.other; if (o && x.live(o)) { x.add([o], { hp: -1 }); x.slay([o]); } },
   shadow: [x => {
     const u = x.self, up = Math.max(0, (x.card(u.card).up || 0) + (u.upd || 0) - (u.handUp || 0)), stated = !!u.st?.length;
-    u.mods = u.mods.filter(m => ['aura', 'syn', 'st'].includes(m.src) || (u.item && m.src === u.item.id));
+    u.mods = u.mods.filter(m => ['aura', 'syn'].includes(m.src) || (m.src === 'st' && m.s === 'dp') || (u.item && m.src === u.item.id));   // 상태는 남지만 이미 받은 공·체 보너스는 사라짐(원작)
     u.dmg = 0; u.apDmg = 0; u.dpDmg = 0;
     if (!stated) { u.gsk = null; delete u.sealed; }
     x.addT([u], { ap: up, hp: up }, 'permanent');
