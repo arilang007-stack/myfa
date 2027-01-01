@@ -52,3 +52,33 @@ if(process.argv.includes('--all')){
   }
   console.log('DB state description rows:',rows.length,'partial descriptions:',partial,'raw internal tokens: 0');
 }
+
+// Explicit card DB definitions, including direct-code statuses with no eid.
+const {readFileSync}=await import('node:fs');
+const notes=JSON.parse(readFileSync(new URL('./card_notes.json',import.meta.url),'utf8'));
+const db=JSON.parse(readFileSync(new URL('../../engine/data/effects.json',import.meta.url),'utf8'));
+const fromDB=(id,name,src,eid)=>describeState({effects:db},{card:{id},st:[{name,src,eid,left:0}]},{name,left:1},notes);
+for(const src of ['U07378',null]){
+  const d=fromDB('U07378','체인징컬러',src,'X08766');
+  assert.equal(d.verified,true);assert.match(d.details[0].effect,/백필드.*유소울.*영구/);
+  assert.equal(d.duration,'이번 턴까지');
+}
+for(const src of ['U08640','U08641',null]){
+  const d=fromDB('U08641','아리스콜',src,null);
+  assert.equal(d.verified,true);assert.match(d.details[0].effect,/파괴.*공방체.*라비아리스/);
+  assert.match(d.details[0].condition,/해제/);
+}
+const bare=fromDB('U01533','포비든파워','U01533','X00396');
+assert.equal(bare.verified,true);assert.match(bare.details[0].effect,/백필드.*AP\/HP 2 증가/);
+const variants={A:['★ 실험효과 상태 : 공격력 2 증가.'],B:['★ 실험효과 상태 : 체력 5 감소.'],C:['★ 별개기술 : 실험효과 상태를 부여한다.']};
+const v=(src,other={})=>describeState(other,{card:{id:'Z'},st:[{name:'실험효과',src,eid:'H',left:0}]},{name:'실험효과',left:1},variants);
+assert.match(v('A').details[0].effect,/공격력 2 증가/);
+assert.match(v('B').details[0].effect,/체력 5 감소/);
+assert.equal(v(null).verified,false);
+assert.equal(v('C').verified,false);
+const mixed={effects:{A:[['on_summon','','self','apply_status','status=실험효과','instant','H'],['on_status_start','','self','modify_stats','hp=-7','instant','H'],['on_status_start','실험효과 상태','self','modify_stats','ap=+9','instant','OTHER']]}};
+assert.match(v('A',mixed).details[0].effect,/체력 7 감소/);
+assert.equal(v('A',mixed).details.length,1);
+const nested={effects:{A:[['on_status_start','중급중독 상태','self','modify_stats','hp=-4','instant','X']]}};
+assert.equal(describeState(nested,{st:[{name:'중독',src:'A'}]},{name:'중독',left:1},{}).verified,false);
+console.log('Card DB state definitions: Changing Color, Ariscol, bare headings, conflicting sources and effect group isolation passed.');
