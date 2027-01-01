@@ -242,7 +242,7 @@ P.U07283 = {
 const clearStatus = u => { u.st = []; };
 P.U07285 = { shadow: [x => { const u = x.B.find(u => u.st?.some(s => s.name === '태양광휘')); if (!u) return; u.st = u.st.filter(s => s.name !== '태양광휘'); x.add([x.self], { ap: 3, hp: 3 }); x.self.upd = (x.self.upd || 0) + 1; }] };
 P.U07301 = {
-  on_destroy: x => { const h = x.me.hand[0]; if (!h || x.card(h).t !== 'U') return; x.me.hand[0] = { id: x.self.card.id, k: x.S.uid++, made: true }; x.burn(x.me, (d, c) => c.k === x.self.card.k, 1); if (x.fx) x.fx.removed = true; x.summonAt('U07302', 'next'); },   // 게임에서 삭제되므로 상대의 킬로 세지 않음
+  on_destroy: x => { x.S.noKill = x.self; const h = x.me.hand[0]; if (!h || x.card(h).t !== 'U') return; x.me.hand[0] = { id: x.self.card.id, k: x.S.uid++, made: true }; x.burn(x.me, (d, c) => c.k === x.self.card.k, 1); x.summonAt('U07302', 'next'); },   // 열정의홀던을 쓰러뜨린 것은 킬로 세지 않음(원작)
   shadow: [x => { if (x.turn < 12) return; const u = x.self; u.upd = (u.upd || 0) + 2; up(x, [u], { ap: 2, dp: 1, hp: 2 }, true); x.grant([u], '기술파괴/기술방어', 'permanent'); }],
 };
 
@@ -368,7 +368,7 @@ P.U07282 = { on_defend: tenacious, shadow: [x => { const u = highest(x, '표적'
 
 // ---------- 손패·소각장 계열(08394·08403·08417·08603) ----------
 const symNow = (u, k) => [...u.mods].reverse().find(m => m.s === 'sym:' + k)?.sym ?? (u.sym?.[k] || u.synSym?.[k] || '');
-const setSym = (x, u, k, sym, v) => { const val = v ?? x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym, v: val, until: 'perm' }); };
+const setSym = (x, u, k, sym, v) => { const val = v ?? x.raw(u, k); u.sym = { ...u.sym, [k]: '' }; u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym, v: val, until: 'perm' }); };
 P.U08394 = {
   on_attack: x => { if (x.ap < 1 || !x.me.hand[0]) return; const t = x.card(x.me.hand[0]).t; if (t === 'L') return; const G = x.foe.grave; for (let i = G.length - 1; i >= 0; i--) if (x.card(G[i]).t === t) { const n = G[i].lvOv ?? x.card(G[i]).lv ?? 0; G.splice(i, 1); if (n) x.add([x.self], { ap: n }); return; } },
   on_destroy: x => { if (!x.me.hand.some(h => !h)) return; const colored = c => Object.values((c.costOv || x.card(c).cost)?.a || {}).reduce((a, v) => a + v, 0); let best = null; for (const c of x.foe.grave) if (colored(c) > 0 && (!best || colored(c) >= colored(best))) best = c; if (!best) return; x.foe.grave.splice(x.foe.grave.indexOf(best), 1); x.addHand(x.me, x.cardAt(best.id, best.lvOv ?? x.card(best).lv, true)); },

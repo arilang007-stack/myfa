@@ -444,8 +444,10 @@ function destroy(S, P, u, why, by = null) {
   // 자신 파괴시(방어기술). by = 파괴시킨 상대 유닛(전투·기술), 없으면 상대 조건 행은 건너뜀
   // 사용자 12-19: 마법·아이템 효과로 파괴되면 "자신 파괴시"(방어기술)는 발동하지 않음(전투·기술로 맞아 죽을 때만)
   // 원작의 파괴시 기술은 지금 공격받고 있는 유닛의 것만 나감: 기술에 휘말린 옆 유닛·상태로 쓰러진 유닛은 발동 안 함(1-1 원작 비교)
-  if (u.kind === 'U' && why !== 'effect' && (!['skill', 'status'].includes(why) || u === S.target) && (S.depth || 0) < 10) {
+  if (u.kind === 'U' && (why !== 'effect' || u === S.target && S.hitter && !S.casting) && (!['skill', 'status'].includes(why) || u === S.target) && (S.depth || 0) < 10) {
     S.depth = (S.depth || 0) + 1;
+    if (!by && u === S.target && S.hitter && alive(S, S.hitter)) by = S.hitter;   // 공격이 건 상태·추가 감소로 쓰러져도 '자신을 파괴한 유닛'은 공격한 유닛(원작)
+    if (by && by === S.hitter && u === S.target) S.before = { u: by, sealed: by.sealed, gsk: by.gsk, xsk: by.xsk, st: [...(by.st || [])] };
     runSkills(S, hooks(S), u, by && by.kind === 'U' ? by : null, ['on_destroy'], null, { ap0: new Map(), lost: new Map(), foeSlot: by ? by.slot : -1, why });
     // 3-50: 새크리파이스 상태
     if (by && by.kind === 'U' && by.owner !== u.owner && by.lv > u.lv && u.st?.some(s => s.name === '새크리파이스') && P.back.length && alive(S, by)) {
@@ -961,9 +963,9 @@ function fight(S, A, u, D, d, rate) {
 // 2 = 전투 중 표시. 기술이 행동불능(true)·행동 회복(false)으로 바꾸지 않았으면 끝나고 원래 값으로 되돌림
 function strike(S, P, s, Q, t, kind) {
   const was = [s, t].map(u => u.acted); s.acted = t.acted = 2;
-  S.striking = (S.striking || 0) + 1; const aim = S.target; S.target = t;
+  S.striking = (S.striking || 0) + 1; const aim = S.target; S.target = t; const hitter = S.hitter; S.hitter = s;
   try { return strike0(S, P, s, Q, t, kind); }
-  finally { S.striking--; if (aim) S.target = aim; else delete S.target; [s, t].forEach((u, i) => { if (u.acted === 2) u.acted = was[i]; });
+  finally { S.hitter = hitter; S.striking--; if (aim) S.target = aim; else delete S.target; [s, t].forEach((u, i) => { if (u.acted === 2) u.acted = was[i]; });
             for (const p of S.players) for (const u of p.field) if (u?.acted === 2) { u.acted = u.owner === P.i ? kind === 'attack' || was[0] : was[1]; if (u.owner === P.i && S.cards[s.card.id]?.sk === '파인드코어') u.kills = 0; } }   // 싸우다 다른 카드로 바뀐 유닛
 }
 function strike0(S, P, s, Q, t, kind) {
@@ -1015,7 +1017,10 @@ function strike0(S, P, s, Q, t, kind) {
   let gone = !alive(S, t);
   if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter', s); gone = true; }
   delete t.midDone;
-  if (gone && t.dead && !fx.removed) { s.kills++; if (alive(S, s)) { const z = { sealed: s.sealed, gsk: s.gsk }; if (was) Object.assign(s, was); runSkills(S, H, s, t, ['on_kill'], null, fx); if (was) for (const k in was) if (s[k] === was[k]) s[k] = z[k]; } }
+  if (gone && t.dead && !fx.removed && S.noKill !== t) { s.kills++; if (alive(S, s)) { const z = { sealed: s.sealed, gsk: s.gsk, xsk: s.xsk }, b = S.before?.u === s ? S.before : null, zs = s.st; if (b && !was) { was = { sealed: b.sealed, gsk: b.gsk, xsk: b.xsk }; }
+    const forgot = b && zs?.some(x => x.name === '망각' || x.name.endsWith('망각')) && !b.st.some(x => x.name.endsWith('망각')), tmp = forgot ? b.st.slice() : null; if (tmp) s.st = tmp;   // 상대의 '자신 파괴시'가 건 망각·봉쇄는 이번 '적 파괴시' 기술을 막지 못함(원작)
+    if (was) Object.assign(s, was); runSkills(S, H, s, t, ['on_kill'], null, fx); if (was) for (const k in was) if (s[k] === was[k]) s[k] = z[k];
+    if (tmp) { const add = (s.st || []).filter(x => !b.st.includes(x)); s.st = [...(zs || []), ...add]; } } delete S.before; }
   if (s.copyTo) { const h = s.copyTo; delete s.copyTo; if (alive(S, s) && S.players.some(Q => Q.hand.includes(h))) copyToHand(S, h, s); }   /* 방금 걸린 봉쇄는 이번 '적 파괴시' 기술을 막지 못함 */
   if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
   const equipped = equipment.finish();
