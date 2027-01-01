@@ -20,10 +20,10 @@ export function tintAttributePixels(data,target,classic=false){
     const title=classic?x>=38&&x<260&&y>=3&&y<28:x>=64&&x<244&&y>=3&&y<39;
     const orb=!classic&&((x-27)/24)**2+((y-27)/24)**2<1;
     const border=classic?y>=31&&y<253&&(x>=30&&x<=34||x>=270&&x<=278):
-      y>=40&&y<251&&(x>=17&&x<=19||x>=276&&x<=282);
+      y>=40&&y<251&&(x>=17&&x<=19||x>=273&&x<=282);
     // Only the coloured background, not the rarity text/marks in the divider.
     const divider=!classic&&y>=252&&y<269&&(x>=30&&x<79||x>=213&&x<276);
-    const lower=y>=278&&y<391&&x>=(classic?36:27)&&x<(classic?230:233);
+    const lower=y>=270&&y<391&&x>=(classic?36:27)&&x<(classic?230:233);
     if(!(title||orb||border||divider||lower))continue;
     if(l<23||l>219&&sat<39)continue; // preserve solid ink, white lettering and specular highlights
     const amount=(orb?.88:lower?.67:title?.89:.8)*(sat<19&&orb?.45:1);
