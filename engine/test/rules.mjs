@@ -5747,4 +5747,8 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   for (const p of [0, 1]) { const a = C.dummy({ st: '4 / 0 / 9' }), d = C.dummy({ st: '8 / 2 / 4' }), S = C.scene({ atk: p, F: p ? [[d], [a]] : [[a], [d]] }); S.phase = 'atk'; HK(S);
     const A = S.players[p], D = S.players[1 - p], t = D.field[0], c = C.mk('I00095'); t.item = c; DE(S, D, t, c); const h = C.stat(t, 'hp'); S.phase = 'battle'; ST(S, A, A.field[0], D, t, 'attack'); eq('고정 체력 아이템도 피해를 받음 ' + p, [h, C.stat(t, 'hp')], [6, 4]); } }
 
+{ const C = await import('../../tools/check2/core.mjs');   // 27-01-01: 매직랜드는 그 속성 유소울 1+무소울 1, 2차 강화가 글에 빠진 유닛
+  eq('지형 비용', ['L00114', 'L00131', 'L00250', 'L00285'].map(k => C.cards[k].cost || null), [{ a: { 암흑: 1 }, t: 1 }, { a: { 암흑: 2, 불: 1 }, t: 2 }, null, { a: { 암흑: 1 }, t: 2 }]);
+  const S = C.scene({ atk: 0, F: [['U06663'], []] }), { secondBoost } = await import('../effects.js'), { hooks: HK } = await import('../game.js'); S.players[0].nextSoul = { a: {}, t: 0 }; secondBoost(S, S.players[0], HK(S)); eq('이와데호아 2차 강화', S.players[0].nextSoul, { a: { 암흑: 1 }, t: 1 }); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
