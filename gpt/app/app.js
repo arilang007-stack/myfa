@@ -1,4 +1,4 @@
-import { describeState, statePopupPosition } from './state_info.js?v=20270101-statedescription130';
+import { describeState, statePopupPosition } from './state_info.js?v=20270101-statetext130';
 import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
 import { describeShadows, shadowCostLabel, shadowAvailability } from './shadow_info.js?v=20261231-shadowinfo104';
 import { blendSouls } from './soul_art.js?v=20270101-detail124';

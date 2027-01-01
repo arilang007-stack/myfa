@@ -1,8 +1,10 @@
 // Display only: descriptions of common engine statuses, never a second rule engine.
 // Prefer an unambiguously linked DB effect row or explicit DB state definition.
 import {stripHistoricalNotices} from './card_notes.js';
+import {extraStateTexts} from './state_texts.js?v=20270101-statetext1';
 const normal = s => String(s||'').replace(/\s+/g,'').replace(/상태$/,'');
 const common = Object.freeze({
+  ...extraStateTexts,
   "허약": "받는 데미지 2배",
   "하급중독": "AP 1 감소 · DP 1 감소 · HP 1 감소",
   "중급중독": "HP 3 감소",
