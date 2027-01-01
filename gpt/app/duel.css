@@ -37,10 +37,10 @@
 #detail #detail-actions button[data-action^=burn]{background:linear-gradient(#522930,#28161e);color:#fff4ea}
 @media(min-width:640px) and (min-aspect-ratio:1/1){
  #battle[data-layout=b] #detail[open]:modal:has(.detail-card-layout){
- display:grid;grid-template-columns:min(35%,38svh) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:2.5vw;row-gap:.8svh;width:min(82vw,119svh,1180px);max-width:94vw;height:fit-content;max-height:88svh;overflow:hidden}
+ display:grid;grid-template-columns:min(35%,38svh) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:clamp(10px,1.45vw,23px);row-gap:.8svh;width:var(--inspector-width);max-width:94vw;height:var(--inspector-height);max-height:var(--inspector-height);overflow:hidden}
  #battle[data-layout=b] #detail[open]:modal:has(.detail-card-layout) #detail-body,#battle[data-layout=b] #detail[open]:modal .detail-card-layout{display:contents}
  #battle[data-layout=b] #detail[open]:modal .detail-card-layout .detail-zoom-trigger{grid-area:1/1/4/2;align-self:center;width:100%;max-width:none}
- #battle[data-layout=b] #detail[open]:modal .detail-info{grid-area:2/2;min-height:0;overflow:auto;overscroll-behavior:contain;max-height:56svh}
+ #battle[data-layout=b] #detail[open]:modal .detail-info{grid-area:2/2;min-height:0;overflow:auto;overscroll-behavior:contain;max-height:none}
  #battle[data-layout=b] #detail[open]:modal .dialog-head{grid-area:1/2;align-self:center;margin:0}
  #battle[data-layout=b] #detail[open]:modal #detail-title{font-size:clamp(21px,2.6vw,40px)}
  #battle[data-layout=b] #detail[open]:modal .card-dialog-footer{grid-area:4/1/5/3;justify-self:stretch;align-self:end;z-index:2}
@@ -252,3 +252,119 @@
     var(--corner) bottom left/8% 1px no-repeat,var(--corner) bottom left/1px 6% no-repeat,
     var(--corner) bottom right/8% 1px no-repeat,var(--corner) bottom right/1px 6% no-repeat;
 }
+
+/* Approved card inspector metadata. The heading stays compact on Fold; on
+   narrower ports, long names and metadata wrap without hiding any fields. */
+#detail .dialog-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;
+  gap:clamp(5px,.8vw,12px);min-width:0;
+}
+#detail .dialog-head h2{flex:0 1 auto;min-width:0;max-width:100%;margin:0;line-height:1.1;overflow-wrap:anywhere}
+#detail-metadata{
+  display:flex;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start;
+  align-items:stretch;min-width:0;max-width:100%;row-gap:6px;
+}
+#detail-metadata .detail-meta-field{
+  display:flex;flex-direction:column;justify-content:center;gap:clamp(2px,.25vw,4px);
+  flex:1 1 auto;min-width:0;max-width:100%;padding:0 clamp(8px,1vw,16px);
+  border-left:1px solid #a98c5e70;line-height:1.13;overflow-wrap:anywhere
+}
+#detail-metadata .detail-meta-field:first-child{border-left-color:var(--edge)}
+#detail-metadata .detail-meta-label{
+  color:#aebcca;font-size:clamp(12px,1.25vw,19px);font-weight:500;white-space:nowrap
+}
+#detail-metadata .detail-meta-value{
+  color:#e0c492;font-size:clamp(15px,1.8vw,27px);font-weight:750;
+  font-variant-numeric:tabular-nums;word-break:normal
+}
+#detail-metadata [data-key=dp] .detail-meta-value{color:#f3f3ed}
+#detail .ux-detail-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  padding:1svh 0;
+}
+#detail .ux-detail-stats[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#detail .ux-detail-chip{
+  display:grid;grid-template-rows:auto auto auto;align-content:start;justify-items:center;
+  gap:clamp(2px,.32svh,4px);padding:2px clamp(2px,.4vw,6px);min-width:0
+}
+#detail .ux-detail-chip .ux-stat-value{font-size:clamp(18px,2.1vw,30px);line-height:1.12}
+#detail .ux-detail-chip .ux-coin-line{
+  display:flex;justify-content:center;align-items:baseline;gap:.35em;flex-wrap:wrap;
+  min-height:clamp(16px,2.1svh,25px);max-width:100%;line-height:1.1
+}
+#detail .ux-detail-chip .ux-coin-label{font-size:clamp(11px,1.15vw,17px);color:#aebcca}
+#detail .ux-detail-chip .ux-coin-formula{
+  font-size:clamp(14px,1.55vw,23px);font-weight:750;
+  color:#e0c492;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0
+}
+#detail .ux-detail-stats[data-has-coins=false] .ux-coin-line{display:none}
+@media(max-width:639px){
+  #detail .dialog-head{align-items:flex-start}
+  #detail-metadata{flex-basis:100%;justify-content:flex-start}
+  #detail-metadata .detail-meta-field{flex:0 1 auto;padding-inline:8px;max-width:100%}
+  #detail-metadata .detail-meta-field:first-child{padding-left:0;border-left:none}
+}
+
+/* Approved matching inspector bounds. Portrait keeps a safe, scrollable dialog;
+   the desktop inline inspector and all other panels retain their old layout. */
+:root{--inspector-width:min(92vw,460px);--inspector-height:85svh}
+#detail[open]:modal,#board-panel:has(#hero-panel)[open]{
+  width:var(--inspector-width);height:var(--inspector-height);max-height:var(--inspector-height);
+}
+#detail[open]:modal #detail-body{flex:1 1 auto}
+#board-panel .hero-dialog-footer{display:none}
+#board-panel:has(#hero-panel)[open]{
+  padding:clamp(12px,1.8vw,29px);border-radius:16px 6px;
+  background:radial-gradient(ellipse at 45% 40%,#13283b,#06121e 85%);
+  box-shadow:inset 0 0 0 5px #091622,inset 0 0 0 6px #b79a6366,0 12px 40px #0009;
+}
+#board-panel:has(#hero-panel) #board-close{display:none}
+#board-panel:has(#hero-panel) #board-title{padding-left:0}
+#board-panel:has(#hero-panel) #board-content{flex:1 1 auto;min-height:0}
+#board-panel:has(#hero-panel) .hero-dialog-footer{
+  display:flex;justify-content:center;flex:none;padding-top:clamp(9px,1.35svh,16px);
+  margin-top:clamp(7px,1svh,12px);border-top:1px solid #a98c5e65;
+}
+#hero-close{
+  width:min(62%,240px);min-height:44px;padding:8px 16px;background:#21384a;color:#f4f4ef;
+  border:1px solid #a98c5e99;font-size:clamp(14px,1.5vw,21px);font-weight:750;
+}
+#hero-close:hover{background:#365369}
+@media(min-width:640px) and (min-aspect-ratio:1/1){
+  :root{--inspector-width:min(66vw,119svh,1180px)}
+  #battle[data-layout=b] #detail[open]:modal:has(.detail-card-layout) .detail-zoom-trigger{
+    width:min(100%,45svh);max-width:none;align-self:center;
+  }
+  #battle[data-layout=b] #detail[open]:modal:not(:has(.detail-card-layout)){
+    width:var(--inspector-width);height:var(--inspector-height);max-height:var(--inspector-height)
+  }
+}
+#detail .ux-stat-value{
+  position:relative;display:grid;place-items:center;width:100%;min-width:0;
+  font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap;
+}
+#detail .ux-stat-value .ux-stat-prefix{
+  position:absolute;left:0;top:50%;transform:translateY(-50%);
+  font-size:.58em;line-height:1;color:inherit;
+}
+#detail .ux-stat-value .ux-stat-number{font-size:inherit;color:inherit}
+#detail .ux-stat-value[data-tone=up]{color:#9cf4a9}
+#detail .ux-stat-value[data-tone=down]{color:#ff9595}
+#detail .detail-state-info{padding:clamp(5px,.9svh,10px) 0;border-bottom:1px solid #a98c5e65}
+#detail .detail-state-info .detail-note-heading{margin:0 0 6px;color:var(--brass)}
+#detail .detail-state-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,.6vw,9px)}
+#detail .detail-state-entry{
+  min-width:0;padding:clamp(5px,.65vw,10px);border:1px solid #62788a6e;border-radius:5px;
+  background:#142936a6;overflow-wrap:anywhere;
+}
+#detail .detail-state-entry:last-child:nth-child(odd){grid-column:1/-1}
+#detail .detail-state-head{display:flex;align-items:center;gap:clamp(4px,.55vw,8px);margin-bottom:4px}
+#detail .detail-state-head>.status-art,#detail .detail-state-head>.state-info-fallback{
+  width:clamp(23px,2.5vw,34px);height:clamp(23px,2.5vw,34px);border-radius:4px;flex:none;
+}
+#detail .detail-state-caption{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 5px;min-width:0}
+#detail .detail-state-name{font-size:.91em;line-height:1.22;color:#eaf3f6}
+#detail .detail-state-turn{font-size:.77em;line-height:1.15;color:#e8c486;white-space:nowrap;border-left:1px solid #9d865c80;padding-left:5px}
+#detail .detail-state-effect{font-size:.88em;color:#e2ebef;font-weight:650;line-height:1.4;margin:3px 0}
+#detail .detail-state-condition{font-size:.77em;color:#b6c7d4;line-height:1.4;margin:2px 0 0}
+@media(max-width:415px){#detail .detail-state-grid{grid-template-columns:minmax(0,1fr)}}

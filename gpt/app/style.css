@@ -1349,13 +1349,14 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   grid-template-rows:repeat(3,minmax(0,1fr));font-size:var(--stat-fit,8.8cqw)
 }
 .framed-face .frame-stat{
-  display:grid;grid-template-columns:1fr;align-items:center;justify-items:center;
+  position:relative;display:grid;grid-template-columns:1fr;align-items:center;justify-items:center;
   height:100%;line-height:1;min-width:0;overflow:hidden;font-variant-numeric:tabular-nums
 }
 .framed-face .frame-stat-symbol{display:none}
-.framed-face .frame-stats[data-marked=true] .frame-stat{grid-template-columns:30% minmax(0,70%)}
+.framed-face .frame-stats[data-marked=true] .frame-stat{grid-template-columns:1fr}
 .framed-face .frame-stats[data-marked=true] .frame-stat-symbol{
-  display:block;font-size:4.5cqw;line-height:1;min-width:0
+  position:absolute;left:.15cqw;top:50%;transform:translateY(-50%);
+  display:block;font-size:3.7cqw;line-height:1;min-width:0
 }
 .framed-face .frame-stat-number{font-size:inherit;line-height:1;min-width:0}
 .framed-face .frame-kill{
@@ -1920,3 +1921,28 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .framed-face[data-native-surface=ready][data-type=I] .frame-name{font-weight:750}
 .framed-face[data-native-surface=ready][data-type=I][data-native-frame=classic] .frame-name{justify-content:flex-start}
 .framed-face[data-native-surface=ready][data-type=I] .frame-item-effect[data-no-db-effect=true]{visibility:hidden}
+
+/* Source-matched unit paper and uninterrupted stat rail. No low-resolution
+   classic item-box swatch or attribute-only colour guess. The icon stays intact. */
+.framed-face[data-type=U][data-unit-surface=ready] :is(.frame-lower,.frame-stat-bg){
+  background-image:var(--unit-blank-texture);background-size:var(--unit-blank-size);
+  background-position:var(--unit-blank-position);background-repeat:no-repeat;
+}
+.framed-face[data-type=U][data-unit-surface-geometry=classic] .frame-stat-bg{
+  clip-path:inset(78.0247% 1.8% 2% 84.5%);
+}
+.framed-face[data-type=U][data-unit-stat-ink=dark] .frame-stats{color:#35291f;text-shadow:0 0 1px #fff6db}
+.framed-face[data-type=U][data-unit-stat-ink=dark] .frame-stat[data-tone=up]{color:#125e2a}
+.framed-face[data-type=U][data-unit-stat-ink=dark] .frame-stat[data-tone=down]{color:#a31913}
+.framed-face[data-type=U][data-unit-stat-ink=light] .frame-stats{color:#fff;text-shadow:0 1px 1px #000}
+.framed-face[data-type=U][data-unit-stat-ink=light] .frame-stat[data-tone=up]{color:#9cf4a9}
+.framed-face[data-type=U][data-unit-stat-ink=light] .frame-stat[data-tone=down]{color:#ff9595}
+.framed-face[data-type=U][data-unit-body-ink=dark] :is(.frame-skill,.frame-coins,.frame-kill){color:#35291f;text-shadow:0 0 1px #fff6db}
+.framed-face[data-type=U][data-unit-body-ink=light] :is(.frame-skill,.frame-coins){color:#fff;text-shadow:0 1px 2px #000}
+
+/* 058 units have three native bevelled stat capsules. Preserve them rather
+   than replacing them with an unadorned blank strip from another generation. */
+.framed-face[data-type=U][data-unit-capsules=true] .frame-stat-bg{
+  background-image:var(--unit-capsule-patch);background-size:100% 100%;background-position:0 0;clip-path:none;
+}
+.framed-face[data-type=U][data-unit-capsules=true] .frame-stats{top:76%;bottom:4.15%;right:2.1%;width:13.8%}

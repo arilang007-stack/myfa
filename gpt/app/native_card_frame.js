@@ -141,3 +141,86 @@ export function renderNativeNonUnit(face,picture,type,artId,asset,onReady){
   };
   if(picture.complete)start();else{picture.addEventListener('load',start,{once:true});picture.addEventListener('error',()=>apply(null),{once:true});}
 }
+
+// Unit sheets have a dedicated, unbroken stat rail (classic row 0).
+// Classic row 1 contains item/magic boxes, not the unit stat background.
+// Match printed texture first, then select the live attribute's tile when
+// the engine really changed that attribute. This applies to every shared face.
+export function chooseNativeUnitBlank(pixels,candidates,attributeIndex=null){
+  const units=candidates.filter(f=>f.geometry==='modern'||f.row===0);
+  const printed=chooseNativeBlank(pixels,units);
+  if(!printed||attributeIndex==null)return printed;
+  return units.find(f=>f.file===printed.file&&f.row===printed.row&&f.col===attributeIndex)||printed;
+}
+function unitPatchInk(pixels,x0,y0,x1,y1){
+  const l=[];
+  for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){
+    const i=(y*W+x)*4;l.push(luminance(pixels[i],pixels[i+1],pixels[i+2]));
+  }
+  l.sort((a,b)=>a-b);return l[Math.floor(l.length/2)]>115?'dark':'light';
+}
+
+// The 058 generation has individually printed stat capsules which its blank
+// sheet lacks. Remove only the printed digits inside those original capsules;
+// keep the real surrounding frame, silver rims, and icon completely intact.
+export function unitCapsulePatch(source){
+  const out=new Uint8ClampedArray(W*H*4);
+  for(const cy of [321,348,375]){
+    const samples=[];
+    for(let y=cy-9;y<=cy+9;y++)for(let x=249;x<=275;x++){
+      const i=(y*W+x)*4;samples.push([luminance(source[i],source[i+1],source[i+2]),source[i],source[i+1],source[i+2]]);
+    }
+    samples.sort((a,b)=>a[0]-b[0]);const base=samples[Math.floor(samples.length*.25)];
+    for(let y=cy-10;y<=cy+10;y++){
+      // The left metal bevel is angled; never repaint the bevel or outer rim.
+      const left=Math.abs(y-cy)>6?249:244;
+      for(let x=left;x<=275;x++){
+        const i=(y*W+x)*4;
+        out[i]=base[1];out[i+1]=base[2];out[i+2]=base[3];out[i+3]=255;
+      }
+    }
+  }
+  return out;
+}
+
+const unitCache=new Map(),unitPending=new Map();
+export function renderNativeUnitSurface(face,picture,artId,asset,attributeIndex=null){
+  const key=artId+'|'+(attributeIndex??'original');
+  const apply=info=>{
+    if(!info)return;
+    face.dataset.unitSurface='ready';
+    face.dataset.unitSurfaceGeometry=info.geometry;
+    face.dataset.unitStatInk=info.statInk;face.dataset.unitBodyInk=info.bodyInk;
+    face.dataset.unitSurfaceAtlas=info.file;
+    if(info.capsulePatch){face.dataset.unitCapsules='true';face.style?.setProperty('--unit-capsule-patch',info.capsulePatch);}
+    face.style?.setProperty('--unit-blank-texture','url("'+asset('ui/Global/'+info.file)+'")');
+    face.style?.setProperty('--unit-blank-size','1000% '+(info.geometry==='classic'?'200%':'100%'));
+    face.style?.setProperty('--unit-blank-position',(info.col/9*100)+'% 0%');
+  };
+  if(unitCache.has(key)){apply(unitCache.get(key));return;}
+  const start=()=>{
+    if(!picture.naturalWidth)return;
+    let task=unitPending.get(key);
+    if(!task){
+      task=loadFrames(asset).then(frames=>{
+        if(!frames.length)return null;
+        const src=canvas(W,H),ctx=src.getContext('2d',{willReadFrequently:true});if(!ctx)return null;
+        ctx.drawImage(picture,0,0,W,H);
+        const source=ctx.getImageData(0,0,W,H);
+        const blank=chooseNativeUnitBlank(source.data,frames,attributeIndex);
+        if(!blank)return null;
+        const info={file:blank.file,col:blank.col,geometry:blank.geometry,
+          statInk:unitPatchInk(blank.pixels,244,318,278,395),
+          bodyInk:unitPatchInk(blank.pixels,38,280,230,390)};
+        if(blank.file.startsWith('058')){
+          const patch=canvas(W,H),pc=patch.getContext('2d');
+          if(pc){const image=pc.createImageData(W,H);image.data.set(unitCapsulePatch(source.data));pc.putImageData(image,0,0);
+            info.capsulePatch='url('+patch.toDataURL()+')';info.statInk='light';}
+        }
+        if(unitCache.size>=512)unitCache.delete(unitCache.keys().next().value);unitCache.set(key,info);return info;
+      }).catch(()=>null).finally(()=>unitPending.delete(key));unitPending.set(key,task);
+    }
+    task.then(apply);
+  };
+  if(picture.complete)start();else picture.addEventListener?.('load',start,{once:true});
+}
