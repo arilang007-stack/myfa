@@ -416,7 +416,7 @@ const P = {
   U08203: defender(x => { burn1(x); const h = handUnit(x), id = x.idOf('투석기', 'I'); if (h && id) h.gear = id; }),
   U08205: defender(x => {
     burn1(x); const L = x.A.filter(u => u !== x.self); if (L.length) perm(x, L, { ap: 1, hp: 1 });
-    for (const h of cardsOf(x.me)) if (x.card(h).t === 'U') h.hm = [...(h.hm || []), { s: 'ap', d: 1, perm: true }, { s: 'hp', d: 1, perm: true }];
+    for (const h of cardsOf(x.me)) if (x.card(h).t === 'U') h.hm = [...(h.hm || []), { s: 'ap', d: 1, force: true, perm: true }, { s: 'hp', d: 1, force: true, perm: true }];
   }),
 
   U08215: castle, U08216: castle, U08217: castle, U08218: castle, U08219: castle, U08220: castle, U08221: castle,

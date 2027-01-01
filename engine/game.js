@@ -10,7 +10,7 @@ import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } fro
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { battleAff, copyToHand, frail, symOf, baseSym, symFirst, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
-import { auraNow, runEffects, runSkills, midSkill, lateSeal, skillName, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
+import { skillLabels, auraNow, runEffects, runSkills, midSkill, lateSeal, skillName, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, fieldSoulRaw, handUnitUpkeep, settleHandCard, setHandUp, handCarry, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync, resetTurn } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
@@ -355,7 +355,7 @@ function unitView(u,S,inHand) {
   const statuses=(u.st||[]).filter(s=>s.name).map(s=>({name:s.name,left:Number.isFinite(s.left)&&s.left>0?s.left:null}));
   if(u.noAbility&&!statuses.some(s=>s.name==='능력 제거'))statuses.push({name:'능력 제거',left:null});
   if(u.sealed&&!statuses.some(s=>s.name==='봉인'||s.name==='망각'))statuses.push({name:'기술 봉쇄',left:null});
-  const skills=S&&(u.item||u.absorbed||u.gsk||u.xsk?.length||u.skillCard||u.sealed||u.noDef)?publicSkillNames(S,u):null;
+  const skills=S&&(u.item||u.absorbed||u.gsk||u.xsk?.length||u.skillCard||u.sealed||u.noDef)?skillLabels(S,u):null;
   const printed=S?.cards[u.card.id],changes=[];
   if(printed&&!inHand){
     if(u.lv!==printed.lv)changes.push('Lv '+u.lv);
@@ -970,7 +970,7 @@ function strike0(S, P, s, Q, t, kind) {
   const before=replayBefore(S);
   const H = hooks(S);
   const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, dpDmg: 0, through: false,
-               lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), foeSlot: t.slot, striker: s, slots: { atk: s.slot, def: t.slot } };
+               lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), hp0: new Map([[s, stat(s, 'hp')], [t, stat(t, 'hp')]]), foeSlot: t.slot, striker: s, slots: { atk: s.slot, def: t.slot } };
   const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
   const equipment = attackEquipment(H), attackH = equipment.H;
   if (t.card.id === 'U06794' && !t.noAbility && !t.sealed && !t.st?.some(v => v.name === '망각')) s.sealed = s.sealed || 'turn';   // 균형의수호자: 어떤 공격특기(기술파괴 포함)보다 먼저 일반공격으로

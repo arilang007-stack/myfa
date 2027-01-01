@@ -1,3 +1,4 @@
+import SKILL_SHOW from './data/skill-show.js';
 import { DEFSK } from './data/def-skills.js';
 import { ITEM_SKILL } from './data/item-skills.js';
 import { LATE, FLASH } from './data/summon-status.js';
@@ -2357,6 +2358,16 @@ const ITEM_SKILL_LABELS = {
 // Read-only names for the public card display; do not change skill execution.
 // skillName() returns null for some custom implementations and returns a
 // single printed unit name for both calls; use direction metadata for display.
+// 화면 표시용: 카드 본래 기술이면 카드 글에 적힌 정식 이름으로 바꿔 줌. 계산에는 publicSkillNames 를 씀
+export function skillLabels(S,u) {
+  const now=publicSkillNames(S,u);if(!now)return now;
+  const id=u.skillCard||u.card.id,t=SKILL_SHOW[id];if(!t)return now;
+  const nat=publicSkillNames(S,{kind:'U',card:{id}}),p=t.split('/').map(v=>v.trim());
+  const at=p.length===2?p:[p[0],p[0]],out={...now};
+  if(nat.attack!=='일반공격'&&now.attack===nat.attack)out.attack=at[0];
+  if(nat.defense!=='일반방어'&&now.defense===nat.defense)out.defense=at[1];
+  return out;
+}
 export function publicSkillNames(S,u) {
   if(!u||u.kind!=='U'||!S.effects)return null;
   const clean=n=>ITEM_SKILL_LABELS[n]||(/^#(?:30[89]|31[0-9])$/.test(n||'')?'일반방어 효과':n&&!/^#\d+$/.test(n)?n:'이름 미등록');

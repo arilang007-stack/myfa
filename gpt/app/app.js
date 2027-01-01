@@ -7,10 +7,10 @@ import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
 import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination, canPay, publicSoul, publicTerrainSoul } from '../../engine/game.js';
-import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engine/effects.js';
+import { shadowsOf, shadowCost, shadowOpen, skillLabels as publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
-import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
+import { cardNoteLines } from './card_notes.js?v=20270102-skillname';
 import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-attribute134';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270102-coin';
 import { appActions, appAIAction } from './placement.js';
@@ -1030,8 +1030,8 @@ function openDetail(ref) {
         const section=mk('section','duel-skill '+side),head=mk('h3','duel-heading');
         put(head,mk('span','',label),mk('strong','',skill));put(section,head);
         for(let i=0;i<lines.length;){
-          const line=lines[i].replace(/^[★☆▶\s]+/,''),cut=line.search(/[:：]/);
-          if(cut<0||line.slice(0,cut).trim()!==skill){i++;continue;}
+          const line=lines[i].replace(/^[★☆▶◇\s]+/,''),cut=line.search(/[:：]/);
+          if(cut<0||skillNoteName(line.slice(0,cut))!==skillNoteName(skill)){i++;continue;}
           put(section,mk('p','detail-note',line.slice(cut+1).trim()));lines.splice(i,1);
         }
         put(box,section);
@@ -1056,6 +1056,8 @@ function openDetail(ref) {
   for(const v of list)if(v.t!=='swap')put(a,actionButton(v,ref.i));
   if(!$('detail').open){if(wideDetail?.matches&&!boardMode())$('detail').show();else $('detail').showModal();}
 }
+// '코스튬체인지(고유기술)', '환상봉인기술'처럼 꼬리가 붙은 제목도 같은 기술로 봄
+const skillNoteName=n=>n.replace(/\([^)]*\)/g,'').replace(/\s+/g,'').replace(/(.{4,})기술$/,'$1');
 function dropTarget(el,ref) {
   el.dataset.dropZone=ref.zone;el.dataset.dropPlayer=ref.p;
   if(ref.i!=null)el.dataset.dropIndex=ref.i;

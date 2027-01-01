@@ -242,7 +242,7 @@ P.U07283 = {
 const clearStatus = u => { u.st = []; };
 P.U07285 = { shadow: [x => { const u = x.B.find(u => u.st?.some(s => s.name === '태양광휘')); if (!u) return; u.st = u.st.filter(s => s.name !== '태양광휘'); x.add([x.self], { ap: 3, hp: 3 }); x.self.upd = (x.self.upd || 0) + 1; }] };
 P.U07301 = {
-  on_destroy: x => { const h = x.me.hand[0]; if (!h || x.card(h).t !== 'U') return; x.me.hand[0] = { id: x.self.card.id, k: x.S.uid++, made: true }; x.burn(x.me, (d, c) => c.k === x.self.card.k, 1); x.summonAt('U07302', 'next'); },
+  on_destroy: x => { const h = x.me.hand[0]; if (!h || x.card(h).t !== 'U') return; x.me.hand[0] = { id: x.self.card.id, k: x.S.uid++, made: true }; x.burn(x.me, (d, c) => c.k === x.self.card.k, 1); if (x.fx) x.fx.removed = true; x.summonAt('U07302', 'next'); },   // 게임에서 삭제되므로 상대의 킬로 세지 않음
   shadow: [x => { if (x.turn < 12) return; const u = x.self; u.upd = (u.upd || 0) + 2; up(x, [u], { ap: 2, dp: 1, hp: 2 }, true); x.grant([u], '기술파괴/기술방어', 'permanent'); }],
 };
 

@@ -55,6 +55,7 @@ export function cardNoteLines(card, entry) {
   // A portion of the CSV packs bullets and directional synergy into one line.
   // Split only known visual separators, leaving numerical values untouched.
   note=note.replace(/([^\n])([▶☆])/g,'$1\n$2')
+    .replace(/([^\n])\s*★(?=\s*[가-힣][가-힣 ]{1,11}(?:\([^)\n]*\))?\s*[:：])/g,'$1\n★')   // 한 줄에 이어 적힌 기술 설명을 나눔
     .replace(/([▶☆]\s*상성효과)\s*:\s*\.?\s*/g,'$1\n')
     .replace(/\.(?=[가-힣A-Za-z][^\n.:]{0,44}\s*→)/g,'\n')
     .replace(/\b((?:AP|DP|HP)(?:\/(?:AP|DP|HP))+)([+-]\d+)/g,(_,keys,change)=>keys.split('/').map(k=>k+change).join(', '));
