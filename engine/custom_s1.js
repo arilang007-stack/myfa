@@ -292,10 +292,7 @@ const forbidAll = x => {
   const k = Object.keys(A);
   if (!(k.length === 1 && k[0] === at) && !x.self.noAbility) { x.self.noAbility = true; x.S.log.push({ e: 'abilityGone', p: x.self.owner, slot: x.self.slot }); }
 };
-const ITEM_BONUS = { 석류석목걸이: [{ ap: 2, hp: 2 }], 꽃신: [{ ap: 1, hp: 2 }, { dp: -1 }] };
-reg('04331', { on_status_start: forbidAll, on_soul_cost: noop, passive: a => {
-  const b = a.self.item && ITEM_BONUS[a.card(a.self.item).n]; if (b) { a.add(b[0]); if (b[1]) a.coin(b[1]); }
-} });
+reg('04331', { on_status_start: forbidAll, on_soul_cost: noop });
 reg('06912', { drop: ['on_attack'], on_status_start: forbidAll, atkHit: x => { if (x.ap >= 1 && x.fx.hpDmg > 0) x.add([x.self], { hp: Math.ceil(x.fx.hpDmg / 2) }); } });
 
 // ---------- 눈높이교육 ----------

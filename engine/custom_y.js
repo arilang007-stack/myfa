@@ -199,7 +199,7 @@ P.U08337 = {
 };
 
 // ---------- 운명의퍼즐 유닛: 동전 · 후폭풍 ----------
-const after = x => { const n = upkeep(x, x.self); const kl = x.killer; if (n) x.hp([...(kl && x.B.includes(kl) ? [kl] : []), ...x.B.filter(u => u !== kl)].slice(0, 2), n); };   // 공격한 유닛 + 맨 앞 유닛
+const after = x => { const n = upkeep(x, x.self); const kl = x.killer; if (n) x.hp([kl, ...x.B.filter(u => u !== kl)].slice(0, kl ? 2 : 3).filter(u => u && x.B.includes(u)), n); };   // 공격한 유닛 + 맨 앞 유닛
 const coinPerm = (u, k, d) => { if (u.coin?.[k]) u.mods.push({ s: 'coin_' + k, d, until: 'perm' }); };
 P.U08397 = { on_attack: x => { for (const u of x.B.filter(u => u !== x.other && !u.acted && u.slot > (x.other ? x.other.slot : -1)).slice(0, 2)) { u.coin = { ...u.coin, dp: { n: 2, op: '-', per: 2 } }; x.coinTurn([u], (o, k) => (k === 'dp' ? { n: 2, op: '-', per: 2 } : undefined)); } }, on_destroy: after };
 P.U08399 = {

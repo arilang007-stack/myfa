@@ -344,7 +344,7 @@ P.M02500 = { activated: x => x.grantOwn(x.A.filter(u => x.eq(u, '장비')), '사
 // 교감
 P.M02515 = x => { const m = x.magics(x.foe)[0]; if (m) { if (m.card.id !== 'M02515') x.cast(m.card.id); return; } const n = Math.min(10, x.me.soul.a.금속 || 0), i = x.me.hand.findIndex(c => !c); if (n > 0 && i >= 0) x.setHand(x.me, i, x.cardAt('M02515', n)); };
 // 음성장부기입
-const SPGEM = new Set(['오천만SP', '삼천만SP', '천만SP', '오백만SP', '삼백만SP', '백만SP', '오십만SP', '삼십만SP', '십만SP', '오만SP', '삼만SP', '일만SP', '오천SP', '삼천SP', '일천SP', '탄자나이트', '다이아몬드', '루비', '에메랄드', '사파이어', '토파즈'].map(s => s.toUpperCase()));
+const SPGEM = (G => ({ has: s => G.has(String(s).toUpperCase()) }))(new Set(['오천만SP', '삼천만SP', '천만SP', '오백만SP', '삼백만SP', '백만SP', '오십만SP', '삼십만SP', '십만SP', '오만SP', '삼만SP', '일만SP', '오천SP', '삼천SP', '일천SP', '탄자나이트', '다이아몬드', '루비', '에메랄드', '사파이어', '토파즈'].map(s => s.toUpperCase())));   // 카드 이름은 '삼백만sp'처럼 소문자
 const isGem = (x, c) => SPGEM.has(x.card(c).n.toUpperCase());
 const broker = (x, u) => ['브로커', '콜렉터', '갬블러'].includes(x.d(u).aff);
 P.M02544 = {

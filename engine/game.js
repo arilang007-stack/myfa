@@ -8,7 +8,7 @@ const BUILD_ONLY = new Set([...Array(7).keys()].flatMap(i => [1649, 1671, 1720].
 import { makeRng } from './rng.js';
 import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
-import { frail, symOf, baseSym, symFirst, productionKinds } from './effects.js';
+import { copyToHand, frail, symOf, baseSym, symFirst, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { auraNow, runEffects, runSkills, midSkill, lateSeal, skillName, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, fieldSoulRaw, handUnitUpkeep, settleHandCard, setHandUp, handCarry, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync, resetTurn } from './effects.js';
@@ -280,6 +280,7 @@ function carryToHand(S, u, was = {}) {
   const hm = u.mods.filter(m => m.until !== 'equip' && !m.post && m.src !== 'syn' && m.src !== 'aura').map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), ...(m.sym && { sym: m.sym }), ...(m.syms && { syms: m.syms }), ...(m.force && { force: true }), ...(m.until === 'perm' && { perm: true }) }));
   if (u.rate) hm.push({ s: 'rate', d: u.rate, perm: true });
   if (u.dmg) hm.push({ s: 'hp', d: -u.dmg, force: true });
+  for (const k in u.stCoin || {}) if (u.stCoin[k] && u.coin[k]) hm.push({ s: 'coin_' + k, d: u.stCoin[k] });   // 상태가 바꾼 코인도 그 턴 동안 남음
   hm.push(...late, ...Object.entries(plus).map(([s, d]) => ({ s, d, perm: true })));
   if (hm.length) c.hm = hm;
   if (u.kills) c.hkills = u.kills;
@@ -760,7 +761,7 @@ function attackEquipment(H) {
 // 효과 소환: 소환시 효과 없음(12-25 원작), 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
 function fxSummon(S, P, id, slot, o = {}) {
   if (P.field[slot]) return null;
-  const u = makeUnit(S, P, o.card || { id, k: S.uid++, made: true }, slot); P.field[slot] = u;
+  const u = makeUnit(S, P, o.card || { id, k: S.uid++, made: true }, slot); P.field[slot] = u; u.affAt = S.turn + 1;
   if (o.stun) u.acted = true;
   if (o.ncs) u.ncs = true;                                          // 마스터콜링으로 생긴 유닛: 소울 구성 전부 무소울(사용자 12-19)
   ev(S, { e: 'summon', p: P.i, id, slot, base: { ...u.base }, by: 'effect' });
@@ -786,7 +787,7 @@ export function fxTransform(S, u, id, o = {}) {
   const n = makeUnit(S, P, { id, k: S.uid++, made: true }, u.slot);
   const it = u.item, keep = it && (S.castM ? KEEP_ITEM.has(S.castM.card.id) : !!S.striking);   // 전투 중 기술로 교체되면 아이템을 이어받음(원작)
   if (it && !keep) swapGrave(S, P).push(it);
-  n.acted = u.acted;
+  n.acted = u.acted; n.affAt = S.turn + 1;
   P.field[u.slot] = n;
   ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id });
   if (keep) { u.item = null; n.item = it; const rate = n.rate; runEffects(S, hooks(S), it.id, P.i, ['passive'], { unit: n, src: it.id }); ownRate(n, it, rate); itemAdjust(n); }
@@ -796,7 +797,7 @@ export function fxTransform(S, u, id, o = {}) {
 function itemReset(u) { if (!itemSkill(u)) return; u.gsk = null; if (u.sealed && !u.st?.some(s => s.name === '망각' || s.name === '봉인')) u.sealed = false; }
 export function directEquip(S, P, u, c) {
   const slot = u.slot, o = { src: c.id, direct: true };
-  itemReset(u);
+  itemReset(u); delete c.affAt;
   runEffects(S, hooks(S), c.id, P.i, ['on_equip'], { unit: u, ...o });
   if (P.field[slot] !== u || u.item !== c) return;   // 효과로 다른 카드가 됐거나 아이템이 바뀜
   const rate = u.rate; runEffects(S, hooks(S), c.id, P.i, ['passive'], { unit: u, ...o }); cardTextItem(S, u, rate); ownRate(u, c, rate); itemAdjust(u);
@@ -813,6 +814,7 @@ function fxEquip(S, u, id, o = {}) {
   u.item = o.card || { id, k: S.uid++, made: true }; itemReset(u);
   if (o.plus) u.item.plus = { ...o.plus };
   itemPlus(u);
+  u.item.affAt = S.turn + 1;                                      // 효과로 장착한 아이템의 상성은 다음 턴부터(공식 규칙글, 1-1 원작 대조)
   ev(S, { e: 'equip', p: P.i, id, slot: u.slot, by: 'effect' });
   const rate = u.rate;
   // 원작: 아이템빌드업의 상태(응축·클랜·세력 …)는 핸드에서 직접 장착할 때만 걸림(12-25 대조)
@@ -1012,7 +1014,8 @@ function strike0(S, P, s, Q, t, kind) {
   let gone = !alive(S, t);
   if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter', s); gone = true; }
   delete t.midDone;
-  if (gone && t.dead && !fx.removed) { s.kills++; if (alive(S, s)) { const z = { sealed: s.sealed, gsk: s.gsk }; if (was) Object.assign(s, was); runSkills(S, H, s, t, ['on_kill'], null, fx); if (was) for (const k in was) if (s[k] === was[k]) s[k] = z[k]; } }   /* 방금 걸린 봉쇄는 이번 '적 파괴시' 기술을 막지 못함 */
+  if (gone && t.dead && !fx.removed) { s.kills++; if (alive(S, s)) { const z = { sealed: s.sealed, gsk: s.gsk }; if (was) Object.assign(s, was); runSkills(S, H, s, t, ['on_kill'], null, fx); if (was) for (const k in was) if (s[k] === was[k]) s[k] = z[k]; } }
+  if (s.copyTo) { const h = s.copyTo; delete s.copyTo; if (alive(S, s) && S.players.some(Q => Q.hand.includes(h))) copyToHand(S, h, s); }   /* 방금 걸린 봉쇄는 이번 '적 파괴시' 기술을 막지 못함 */
   if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
   const equipped = equipment.finish();
   if (equipped && alive(S, t) && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, 'skill'); gone = true; }

@@ -63,7 +63,6 @@ P.U05006 = { passive: fortune };
 P.U06272 = { passive: fortune, turn_start: () => false, atkSeal: x => { const o = x.other; if (o && x.ap <= 0) x.addT([o], { ap: -3, hp: -3 }, 'permanent'); } };
 
 // ---------- 상성(받는 쪽·아이템 쪽 행에 없는 것만) ----------
-P.U01171 = { passive: a => { if (held(a, '야수반지', '그린맨의자켓')) a.add({ ap: 1 }); } };
 P.U02964 = { passive: a => { if (partner(a, '캡틴잭')) { a.coin({ ap: 1 }); a.rate(0.15); } } };
 P.U03128 = { passive: a => { if (partner(a, '컨빅터')) a.add({ dp: 1, hp: 1 }); } };
 // ---------- 카드의 남은 행이 이미 다른 행·상태·능력치 계산으로 처리되는 것 ----------

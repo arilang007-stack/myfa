@@ -2,6 +2,7 @@ import { DEFSK } from './data/def-skills.js';
 import { ITEM_SKILL } from './data/item-skills.js';
 import { LATE, FLASH } from './data/summon-status.js';
 import { AFF, AFF_KEEP } from './data/affinity.js';
+import { BY_ITEM, BY_UNIT } from './data/item-affinity.js';
 import { auraTurn, auraSummon, selfTurn, selfSummon, AURA_ST } from './aura.js';
 import RARITY from './data/rarity.js';
 import { ATK, DEF, MID, KILL, mkK } from './skills_o.js';
@@ -482,6 +483,12 @@ function carryHands(S, m) {
     carryOne(S, u);
   }
 }
+// 핸드 카드 h를 필드 유닛 u의 지금 모습으로(능력치·코인·상태까지, 아이템은 능력치만 남음)
+export function copyToHand(S, h, u) {
+  for (const q of ['hm', 'affOv', 'costAdd', 'gsk', 'gear', 'hst', 'hadd', 'hset', 'hsym', 'hcoin']) delete h[q];
+  h.id = u.card.id; const b = u.card; u.card = h; u.carried = false; carryOne(S, u); u.card = b; u.carried = false;
+  delete h.gear; delete h.gearPlus; const L = u.mods.filter(m => STATS.includes(m.s) && !m.post && (m.until === 'equip' || m.src === 'syn' || m.src === 'aura')).map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }) })); if (L.length) h.hm = [...L, ...(h.hm || [])];
+}
 export function carryOne(S, u) { if (!handCarry.run || u.carried || u.kind !== 'U') return; u.carried = true; handCarry.run(S, u, nowMark?.get(u)?.[4]); }
 const carryCard = (S, c) => { for (const [u] of nowMark || []) if (u.card === c && !u.dead && !S.players.some(P => P.field.includes(u))) return carryOne(S, u); };
 const settleHands = S => { for (const P of S.players) for (const h of P.hand) if (h && (h.costOv || h.csSig || h.csSig === undefined)) settleHandCard(S, h); };
@@ -954,6 +961,7 @@ function runEffects0(S, H, cardId, owner, triggers, ctx = {}) {
     if (ctx.stName && ctx.stName !== '각성' && row[1].startsWith('각성 상태')) continue;   // 같은 효과 ID의 각성 행이 '고갈' 대상에게도 실행되던 것 (A2 점검)
     // The field aura pass computes these from scratch on every equipment change.
     if (S.cards[cardId].t==='I' && itemCoinRow(row) && auraSupported(row)===true) continue;
+    if (affTableRow(S, cardId, row)) continue;
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     if(gatherMindDescription(row))continue;
     if(S.cards[cardId].t==='U'&&secondBoostRow(row)||firstBoostDescription(row,S.cards[cardId].t)||soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
@@ -2164,11 +2172,10 @@ function buildRule(row) {
       const id=c.foe?.card.id,cd=id&&c.S.cards[id],h=handTargets(c.S,me.owner,target,op)[0];
       if(cd?.t!=='U'||!h)return 0;
       const old=c.S.cards[h.id],k=h.costOv||old.cost||{a:{},t:old.lv||0};
-      const cost={a:{...k.a},t:k.t+(h.costAdd||0)},lv=h.lvOv??old.lv??cost.t;
+      const cost={a:{...k.a},t:k.t+(h.costAdd||0)},lv=h.lvOv??old.lv??cost.t,up0=handUnitUpkeep(c.S,h);
       h.id=id;h.costOv=cost;h.lvOv=lv;h.lvPerm=true;
-      for(const q of ['hm','affOv','costAdd','gsk','gear','hst','hadd','hset','hsym','hcoin'])delete h[q];
-      if(c.foe.kind==='U'){const b=c.foe.card;c.foe.card=h;c.foe.carried=false;carryOne(c.S,c.foe);c.foe.card=b;if(h.gear){const o=gearStats(c.S,h.gear);h.hm=[...(h.hm||[]),...Object.keys(o).filter(q=>o[q]).map(q=>({s:q,d:o[q]}))];delete h.gear;delete h.gearPlus;}}   // 파괴시킨 유닛의 지금 능력치 그대로(원작)
-      H.ev({e:'handFx',p:me.owner,id,op});return 1;
+      if(c.foe.kind==='U'){copyToHand(c.S,h,c.foe);c.foe.copyTo=h;}   // 파괴시킨 유닛의 지금 능력치 그대로(원작). 처치 효과 뒤에 한 번 더 맞춤(game.js)
+      setHandUp(c.S,h,up0);H.ev({e:'handFx',p:me.owner,id,op});return 1;
     };
     return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
   }
@@ -2570,6 +2577,33 @@ function battleCoin(S, u, n) {
   for (const k of STATS) u.coinAdd[k] += n;
   u.coinEff = Object.fromEntries(STATS.map(k => [k, u.coin[k] ? { ...u.coin[k], n: Math.max(0, Math.min(5, u.stCoinSet ?? u.coin[k].n + u.coinAdd[k])) } : null]));
 }
+// 아이템 행 가운데 '특정 유닛이 끼면' 주는 능력치·코인: 표로 처리하므로 건너뜀
+const affNames = new WeakMap();
+function affTableRow(S, id, row) {
+  if (!REAL_I.test(id) || !row[1] || !['passive', 'on_equip'].includes(row[0]) || !['equipped_unit', 'affinity_partner', 'self'].includes(row[2]) || !/^modify_(stats|coin)$/.test(row[3])) return false;
+  let m = affNames.get(S.cards);
+  if (!m) {
+    affNames.set(S.cards, m = {}); const put = (i, u) => { const n = S.cards[u]?.n; if (n) (m[i] = m[i] || []).push(n); };
+    for (const i in BY_ITEM) put(i, BY_ITEM[i][0]);
+    for (const u in BY_UNIT) put(BY_UNIT[u][0], u);
+  }
+  return !!m[id]?.some(n => row[1].includes(n));
+}
+const REAL_U = /^U\d{5}$/, REAL_I = /^I\d{5}$/;
+// 아이템 상성 표 적용. 효과로 장착한 턴에는 상성이 없고 다음 턴부터 붙는다. 단 코인 개수를 바꾸는 아이템은 상성이 바로 붙고, '=숫자'로 정한 능력치에는 묻힌다(1-1 확인)
+function itemAff(S, u, add) {
+  const now = u.item.affAt > S.turn, L = [];
+  if (now && !(S.effects?.[u.item.id] || []).some(r => r[0] === 'passive' && !r[1] && r[3] === 'modify_coin' && /(^|;|_)coin=/.test(r[4]))) return;
+  if (BY_ITEM[u.item.id]?.[0] === u.card.id) L.push(BY_ITEM[u.item.id][1]);
+  if (!u.noAbility && BY_UNIT[u.card.id]?.[0] === u.item.id) L.push(BY_UNIT[u.card.id][1]);
+  if (!L.length) return;
+  const fix = now ? new Set((S.effects?.[u.item.id] || []).filter(r => r[0] === 'passive' && !r[1] && r[3] === 'set_stats').flatMap(r => STATS.filter(k => String(r[4]).includes(k + '=')))) : null;
+  for (const f of L) for (const [k, v] of Object.entries(f)) {
+    if (k === 'rate') u.synRate += v / 100;
+    else if (STATS.includes(k)) { if (!fix?.has(k)) add(k, v); }
+    else { u.coinAdd = u.coinAdd || { ap: 0, dp: 0, hp: 0 }; for (const s of k === 'coin' ? STATS : [k.slice(0, 2)]) u.coinAdd[s] += v; }
+  }
+}
 export function synergy(S, H) {
   initCards(S.cards,S.effects);
   if (S.inBattle) return;                                         // 전투 중에는 상성·오라를 다시 계산하지 않음: 주는 쪽이 죽어도 그 전투 턴은 유지(사용자 12-18)
@@ -2609,7 +2643,7 @@ export function synergy(S, H) {
     : [{ kv: row[4], key: `${name}|${row[3]}|${row[4]}` }];
   for (const pass of ['self', 'all_allies']) for (const u of [...all, ...gone]) {
     const field = [...S.players[u.owner].field.filter(x => x && x.kind === 'U'), ...(S.players[u.owner].left || [])];
-    const ready = (r, s) => r.summonTurn < S.turn || s.seq > r.seq;      // 받는 쪽이 먼저 있었으면 즉시
+    const ready = (r, s) => !(s.affAt > S.turn) && (r.summonTurn < S.turn || s.seq > r.seq);      // 받는 쪽이 먼저 있었으면 즉시. 상대가 효과로 소환됐으면 다음 턴부터(공식 규칙글)
     const synList = !S.effects || u.noAbility ? [] : [...(S.effects[u.card.id] || []).filter(r => !CUSTOM[u.card.id]?.skipSyn?.(r)), ...(CUSTOM[u.card.id]?.synRows || [])];
     for (const row of synList) {   // 봉인으로 능력 제거된 유닛은 자기 상성 없음
       if (row[0] !== 'passive' || synSupported(row) !== true) continue;
@@ -2617,8 +2651,8 @@ export function synergy(S, H) {
       if (!plan && row[8] && /^U\d{5}$/.test(u.card.id) && /^상성 ?(카드|유닛)=/.test(row[1]) && !(row[2] === 'self' ? AFF_KEEP.has(u.card.id) : row[2] === 'all_allies' && field.some(p => AFF_KEEP.has(p.card.id) && isPartner(S, p, row[8])))) continue;   // 유닛끼리의 상성은 아래 AFF 표로
       if ((pass === 'all_allies') !== (!plan && row[2] === 'all_allies')) continue;
       if(plan){
-        const item=u.item&&S.cards[u.item.id].n===plan.item,
-          duplicate=item&&(S.effects[u.item.id]||[]).map(canonicalEffectRow).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8]));
+        const item=u.item&&!(REAL_I.test(u.item.id)&&REAL_U.test(u.card.id))&&S.cards[u.item.id].n===plan.item,
+          duplicate=item&&!(u.item.affAt>S.turn)&&(S.effects[u.item.id]||[]).map(canonicalEffectRow).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8]));
         if(!duplicate&&(item||field.some(p=>p!==u&&isPartner(S,p,plan.ps)&&ready(u,p))))give(u,row);
         continue;
       }
@@ -2632,8 +2666,10 @@ export function synergy(S, H) {
       }
     }
     if (pass === 'self' && !u.noAbility) { const p = field.find(p => p !== u && AFF[p.card.id]?.[0] === u.card.id && ready(u, p)); if (p) for (const row of AFF[p.card.id][1]) give(u, row); }
-    if (pass === 'self' && u.item) for (const raw of (S.effects && S.effects[u.item.id]) || []) {
+    if (pass === 'self' && u.item) itemAff(S, u, (k, d) => u.mods.push({ s: k, d, until: 'syn', src: 'syn' }));
+    if (pass === 'self' && u.item && !(u.item.affAt > S.turn)) for (const raw of (S.effects && S.effects[u.item.id]) || []) {
       const row=canonicalEffectRow(raw);
+      if (REAL_I.test(u.item.id) && REAL_U.test(u.card.id) && /^modify_(stats|coin)$/.test(row[3])) continue;   // 능력치·코인 상성은 표(itemAff)로
       const plan=itemPartnerPlan(row);
       if(plan){if(S.cards[u.item.id].n===plan.item&&isPartner(S,u,plan.ps))give(u,row);continue;}
       if (row[0] === 'passive' && row[2] === 'equipped_unit' && synSupported(row) === true && isPartner(S, u, row[8])) give(u, row);
@@ -3668,16 +3704,15 @@ function auras(S, H, all) {
       grantSkill(S,{ev(){}},u,plan.name,'while_equipped',u.item.id);
       if(u.gsk)u.gsk.equipAura=true;
     }
-    if (u.noAbility) continue;                                       // 봉인: 오라 같은 유닛 능력도 영구 제거(3-7)
     const ip = u.item && CUSTOM[u.item.id]?.passive;                 // 아이템 직접 코드(장착 중 상성 등)
     if (ip) ip(itemAura(S, u));
     const lost4 = !!u.card.noEnh && ENH4.test(u.card.id);             // 5차 강화에 4차 오라를 잃은 유닛
-    if (!lost4) CUSTOM[u.card.id]?.passive?.(itemAura(S, u));         // 유닛 상시 능력 직접 코드(카드의 상시 행에 더해 실행)
+    if (!lost4 && !u.noAbility) CUSTOM[u.card.id]?.passive?.(itemAura(S, u));         // 유닛 상시 능력 직접 코드(카드의 상시 행에 더해 실행)
     const itemRows = u.item ? (S.effects[u.item.id] || []).filter(itemCoinRow) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
     // 점검(A1): 같은 상성이 아이템 행(synergy가 줌)과 유닛 카드의 '○○ 장착' 행에 둘 다 적혀 있으면 한 번만
     const itemName = u.item && S.cards[u.item.id].n, synKv = row => row[4].split(';').flatMap(kv => kv.startsWith('coin=') ? STATS.map(k => k + '_' + kv) : [kv]).map(kv => ({ kv, key: row[3] + '|' + kv }));
     const fromItem = new Set(u.item ? (S.effects[u.item.id] || []).map(canonicalEffectRow).filter(r => { const p = itemPartnerPlan(r); return p ? p.item === itemName && isPartner(S, u, p.ps) : r[0] === 'passive' && r[2] === 'equipped_unit' && r[8] && synSupported(r) === true && isPartner(S, u, r[8]); }).flatMap(r => synKv(r).map(x => x.key)) : []);
-    for (const raw of [...(S.effects[u.card.id] || []), ...itemRows]) {
+    for (const raw of [...(u.noAbility ? [] : S.effects[u.card.id] || []), ...itemRows]) {   // 봉인: 오라 같은 유닛 능력은 영구 제거(3-7), 낀 아이템의 효과는 남음(1-1 확인)
       if (!itemRows.includes(raw) && CUSTOM[u.card.id]?.skipSyn?.(raw)) continue;   // 아이템의 코인 변경은 유닛 쪽 설정과 상관없이 적용(12-25 밤)
       if (lost4 && !itemRows.includes(raw)) continue;
       let row=canonicalEffectRow(raw);
@@ -3686,6 +3721,7 @@ function auras(S, H, all) {
         if (!rest.length) continue;
         row = [...row.slice(0, 4), rest.map(x => x.kv).join(';'), ...row.slice(5)];
       }
+      if (u.item && REAL_I.test(u.item.id) && REAL_U.test(u.card.id) && !itemRows.includes(raw) && row[0] === 'passive' && ['self', 'equipped_unit'].includes(row[2]) && /^modify_(stats|coin)$/.test(row[3]) && /장착/.test(row[1]) && row[1].includes(itemName)) continue;   // 아이템 상성은 표로
       if (ITEM_DESC.has(u.card.id) && /^아이템 장착=/.test(raw[1]) && row[0] === 'passive' && /^modify_(stats|coin)$/.test(row[3])) continue;   // 2차 점검: 카드 글이 아이템 자체를 설명한 행(아이템이 이미 줌)
       if(!itemRows.includes(raw)&&CUSTOM[u.card.id]?.skipRow?.(raw))continue;               // 직접 코드가 대신하는 상시 행
       if(raw[0]==='on_equip'&&row[0]==='passive'&&u.item&&(S.effects[u.item.id]||[]).map(canonicalEffectRow).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8])&&S.cards[u.item.id].n===raw[1].slice(4)))continue;

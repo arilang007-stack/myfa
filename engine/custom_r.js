@@ -12,8 +12,7 @@ const nextAlly = (x, f = () => true) => x.A.find(u => u !== x.self && u.slot > x
 const handAt = (x, P, f) => P.hand.findIndex(h => h && f(x.card(h), h));
 
 // 상성(장착 유닛 이름이 상대 카드일 때): 장착 중 적용
-const partner = (names, f, rk) => ({ passive: x => { if (names.includes(x.name) && (!rk || x.rk === rk)) f(x); } });
-const partnerIds = (ids, f) => ({ passive: x => { if (ids.includes(x.id)) f(x); } });
+const partner = () => ({}), partnerIds = partner;   // 아이템 상성의 능력치·코인은 data/item-affinity.js 표로(1-1)
 const merge = (...L) => Object.assign({}, ...L);
 
 // 아이템빌드업(핸드에서 직접 장착할 때만): 조건이 맞으면 ▼·★ 기호 영구 제거 후 상태
@@ -303,7 +302,6 @@ export default {
   } },
   I01048: {
     on_attack: x => { const o = foeU(x); if (o) x.fx.power = x.st(x.self, 'ap') + x.neutral(o); },
-    passive: x => { if (x.name === '고대의기사') x.add({ dp: 1 }); },
   },
   I01065: { on_attack: x => { x.fx.power = x.raw(x.self, 'ap') + x.raw(x.self, 'dp'); } },
   I01133: { on_attack: x => { const o = foeU(x); if (o) x.fx.power = x.st(x.self, 'ap') + x.neutral(o); } },

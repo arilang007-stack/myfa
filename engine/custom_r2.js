@@ -199,8 +199,8 @@ M.M01434 = x => {
     if(d.t==='L'||skip(d,lv(x,h)))continue;
     const k=costOf(x,h),t=k.t+(h.costAdd||0);
     const up=d.t==='U'?x.handUp(h):Math.max(0,t-colored(k));
-    if(d.t==='U')h.hup=(h.hup||0)+x.handColored(h)-up;
-    h.costOv=cost(d,t,up);delete h.costAdd;
+    const nu=t-up;
+    h.costOv=cost(d,t,up);delete h.costAdd;if(d.t==='U')x.setHandUp(h,nu);
   }
 };
 // 마법물약제작

@@ -729,7 +729,7 @@ full('07980', {
 });
 const lighten = x => { const h = x.me.hand[0]; if (h && x.card(h).t === 'U') colorUp(x, h); };
 full('08090', {
-  selfDie: x => { const h = handUnit(x); if (!h) return; const i = x.me.hand.indexOf(h), at = x.me.field.findLastIndex(Boolean) + 1; if (x.summonIn(x.me, h, at, { stun: true })) x.me.hand[i] = null; },
+  selfDie: x => { const h = x.me.hand[0]; if (!h || x.card(h).t !== 'U') return; const i = 0, at = x.me.field.findLastIndex(Boolean) + 1; if (x.summonIn(x.me, h, at, { stun: true })) x.me.hand[i] = null; },
   on_summon: x => x.status([x.self], '경량화', 4), statuses: { 경량화: { on: lighten } },
 });
 full('08125', { atkHit: atk1((x, o) => { if (o && x.live(o)) x.symOp([o], 'flip_symbol', 'dp=반대 기호'); }) });

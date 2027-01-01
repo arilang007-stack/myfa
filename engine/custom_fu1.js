@@ -130,14 +130,9 @@ export default {
   U03435: { skipSyn: r => r[2] === 'all_allies' },
   // 상성 '야누스가면 HP+1': 유닛 쪽 조건 없는 상시 hp=+1 행은 가면 없이도 적용됨(가면 쪽 행이 이미 +1을 줌)
   U03354: { skipSyn: r => r[0] === 'passive' && r[1] === '' && r[3] === 'modify_stats' },
-  // 정령 아이템 능력치는 아이템 자체가 주므로 유닛 쪽 상시 행은 중복. 상성(용기 AP+1·지혜 DP+1·사랑 HP+1)은 상대가 아이템이라 상성 처리에서 안 걸림
+  // 정령 아이템 능력치는 아이템 자체가 주므로 유닛 쪽 상시 행은 중복. 상성(용기 AP+1·지혜 DP+1·사랑 HP+1)은 아이템 상성 표로
   U03599: {
     skipSyn: r => r[0] === 'passive' && r[3] !== 'grant_skill',
-    passive: a => {
-      const n = a.self.item && a.card(a.self.item).n;
-      const v = { 용기의정령: { ap: 1 }, 지혜의정령: { dp: 1 }, 사랑의정령: { hp: 1 } }[n];
-      if (v) a.add(v);
-    },
   },
   // 전용 아이템 상성: 아이템 쪽 상성 행과 유닛 쪽 '장착' 행이 같은 보너스라 두 번 적용됨
   U03687: { skipSyn: r => r[0] === 'passive' && /장착$/.test(r[1]) },

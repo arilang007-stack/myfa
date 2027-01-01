@@ -109,7 +109,7 @@ function poison(x, u, base, t, t2 = t, extend = false) {
 function relv(x, c, lv) { const k = x.cardAt(c.id, lv); for (const p of ['lvOv', 'lvPerm', 'costOv']) delete c[p]; setCost(c, lv, k.costOv?.a || x.card(c).cost?.a || {}, k.costOv?.t ?? x.card(c).cost?.t ?? lv); }
 const prodNu = (x, L) => { const p = x.card(L).prod; return p ? p.t : 0; };
 const equipNew = (x, u, name) => { if (u && !u.item) x.equip(u, nid(x, name, 'I')); };
-const SPGEM = new Set('오천만SP,삼천만SP,천만SP,오백만SP,삼백만SP,백만SP,오십만SP,삼십만SP,십만SP,오만SP,삼만SP,일만SP,오천SP,삼천SP,일천SP,탄자나이트,다이아몬드,루비,에메랄드,사파이어,토파즈'.split(','));
+const SPGEM = (G => ({ has: s => G.has(String(s).toUpperCase()) }))(new Set('오천만SP,삼천만SP,천만SP,오백만SP,삼백만SP,백만SP,오십만SP,삼십만SP,십만SP,오만SP,삼만SP,일만SP,오천SP,삼천SP,일천SP,탄자나이트,다이아몬드,루비,에메랄드,사파이어,토파즈'.split(',')));   // 카드 이름은 '삼백만sp'처럼 소문자
 // 필드 유닛을 상대/자기 핸드로(아이템은 원래 주인 소각장)
 function takeToHand(x, u, P, ncs) { if (!x.live(u) || !x.handEmpty(P)) return false; const O = x.S.players[u.owner]; O.field[u.slot] = null; if (u.item) O.grave.push(u.item); x.addHand(P, ncs ? ncsCard(x, u.card) : u.card); return true; }
 // 종족이 가장 많은가(핸드+필드 유닛)

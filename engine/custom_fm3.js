@@ -173,7 +173,7 @@ T.M02756 = x => {
   const GEM = new Set('오천만SP,삼천만SP,천만SP,오백만SP,삼백만SP,백만SP,오십만SP,삼십만SP,십만SP,오만SP,삼만SP,일만SP,오천SP,삼천SP,일천SP,탄자나이트,다이아몬드,루비,에메랄드,사파이어,토파즈'.split(','));
   const units = [...x.me.field, ...x.foe.field].filter(u => u && u.kind === 'U'), hand = [...hc(x.me), ...hc(x.foe)];
   const names = [...[...hand, ...units.map(u => u.item).filter(Boolean)].map(c => x.card(c).n), ...hand.filter(c => c.gear).map(c => x.S.cards[c.gear]?.n)];
-  const n = names.filter(s => GEM.has(s)).length; if (n) x.phys(x.B, n);
+  const n = names.filter(s => GEM.has(String(s).toUpperCase())).length; if (n) x.phys(x.B, n);
 };
 
 T.M02866 = x => {
