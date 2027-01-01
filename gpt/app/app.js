@@ -1030,8 +1030,10 @@ function openDetail(ref) {
   } else if(ench){put(body,mk('div','back detail-back','◆'),mk('p','muted','비공개 인챈트 · '+(ref.i+1)+'번 칸'));}
   const a=$('detail-actions');a.replaceChildren();
   // Hand ordering is still available via drag. It does not belong in the inspector.
-  const list=actionsFor(ref).filter(v=>!(v.t==='swap'&&v.h!=null));
+  const options=actionsFor(ref);
+  const list=options.filter(v=>v.t!=='shadow'&&!(v.t==='swap'&&v.h!=null));
   if(list.some(v=>v.t==='swap'&&v.slot!=null))put(a,btn('필드 교환',()=>selectSwap(ref),'primary ux-swap-select'));
+  if(options.some(v=>v.t==='shadow'))put(a,btn('섀도우 능력',()=>openShadowPicker(ref.i,c.k),'shadow-inspect'));
   for(const v of list)if(v.t!=='swap')put(a,actionButton(v,ref.i));
   if(!$('detail').open){if(wideDetail?.matches&&!boardMode())$('detail').show();else $('detail').showModal();}
 }
@@ -1381,20 +1383,27 @@ function renderShadowPicker(id,rows,all,soul,select){
   $('shadow-picker-title').textContent=name(id)+' · 섀도우';
   const body=$('shadow-picker-body');body.replaceChildren();
   const descriptions=describeShadows(id,all,cardNotes[id],S.effects[id]);
-  put(body,mk('p','shadow-current-soul','현재 보유 소울 '+soul));
-  for(const entry of rows){
-    const {sh,a,cost,reason}=entry;
-    const row=btn('',()=>{if(a&&!replaying)select(a);},'shadow-choice');
-    row.disabled=!a;row.dataset.ability=entry.k;row.dataset.action='shadow';
-    const info=descriptions[entry.k];
+  $('shadow-balance').textContent=soul??'–';
+  for(const {k,sh,a,cost,reason} of rows){
+    const info=descriptions[k],enabled=!!a&&!replaying;
+    const row=mk('section','shadow-choice'),copy=mk('div','shadow-copy');
+    row.dataset.ability=k;
+    const icon=mk('span','shadow-glyph');
+    icon.dataset.symbol=/아이템\s*삭제/.test(info.title)?'break':/소환\s*소울\s*감소/.test(info.title)?'cards':'moon';
+    icon.setAttribute('aria-hidden','true');
     const limit=sh.once?' · 1회성':sh.nr?' · 턴당 1회':'';
-    const status=mk('span','shadow-choice-state',reason);
-    status.dataset.ready=String(!!a);
-    put(row,mk('span','shadow-choice-name',info.title),
-      mk('span','shadow-choice-cost',shadowCostLabel(cost)+limit),status,
-      mk('span','shadow-choice-desc',info.description));
-    put(body,row);
+    // Balance only reflects the activation price, before the ability resolves.
+    const balance=enabled&&Number.isFinite(soul)&&Number.isFinite(cost?.t)?' · 잔여 '+(soul-cost.t):'';
+    put(copy,mk('h3','shadow-choice-name',info.title),
+      mk('p','shadow-choice-desc',info.description),
+      mk('p','shadow-choice-cost',shadowCostLabel(cost)+balance+limit));
+    const trigger=btn('발동',()=>{if(enabled&&!replaying&&d.open)select(a);},'shadow-activate');
+    trigger.disabled=!enabled;trigger.dataset.ability=k;trigger.dataset.action='shadow';
+    trigger.setAttribute('aria-label',info.title+' 발동');
+    if(!enabled)put(copy,mk('p','shadow-reason',reason));
+    put(row,icon,copy,trigger);put(body,row);
   }
+  body.scrollTop=0;
   if(!d.open)d.showModal();
 }
 function shadowTrigger(u,slot){
@@ -1412,8 +1421,13 @@ function makeShadowTrigger(id,rows,open){
   b.dataset.shadowReady=String(count);b.dataset.shadowCount=String(rows.length);
   b.setAttribute('aria-label',name(id)+' 섀도우 스킬 '+rows.length+'개 · 사용 가능 '+count+'개');
   b.setAttribute('title','섀도우 능력');
-  const mark=mk('span','shadow-emblem','◆');
-  if(rows.length>1)put(mark,mk('small','shadow-count',rows.length));
+  const mark=mk('span','shadow-emblem');
+  mark.setAttribute('aria-hidden','true');
+  if(rows.every(r=>r.reason==='이번 턴 사용함')){
+    b.dataset.spent='1';b.setAttribute('aria-label',name(id)+' 섀도우 · 이번 턴 사용함');
+    put(mark,mk('small','shadow-count','✓'));
+  }
+  else if(rows.length>1)put(mark,mk('small','shadow-count',rows.length));
   put(b,mark);return b;
 }
 // Only decorate a unit that still has the same public instance after its ability resolves.
