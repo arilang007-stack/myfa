@@ -90,7 +90,7 @@ Z.E00083 = { states: { 질식: { start: x => { const n = Math.max(1, 3 - x.state
 } };
 Z.E00145 = { on: x => {
   const u = x.su; if (!u?.st?.length) return;
-  const L = hands(x, x.me); if (!L.length) return;
+  const L = hands(x, x.me);   // 핸드에 유닛이 없어도 상태는 사라짐(원작)
   const st = u.st; u.st = []; if (u.gsk?.stateOf) u.gsk = null;
   for (const h of L) h.hst = [...(h.hst || []), ...st.map(s => ({ name: s.name, turns: 3, src: s.src }))];
   resync(x);
@@ -198,8 +198,8 @@ Z.E00636 = { on: x => {
 } };
 Z.E00638 = { states: { 속죄: { start: x => { const k = x.self.kills || 0; if (k) x.add(x.A, { ap: -k, dp: -k }); }, end: toSoul } }, on: x => {
   const u = x.su; if (!u || x.d(u).aff !== '프리스트') return;
-  const t = x.B.find(e => e.lv === u.lv); if (!t) return;
-  x.bestow([t], '속죄', 2, 'E00638'); moveEnch(x, x.side, x.slot - 1);
+  const t = x.B[0];   // 원작: 적 필드 맨 앞 유닛의 레벨만 봄. 안 맞아도 인첸트는 앞 슬롯으로 감
+  if (t && t.lv === u.lv) x.bestow([t], '속죄', 2, 'E00638'); moveEnch(x, x.side, x.slot - 1);
 } };
 Z.E00644 = { on: x => { const e = x.entry(); if (e && sc(x)?.kind === 'U') addTurn(x, e.keep); } };
 Z.E00662 = { states: { 속박 }, on: x => { const u = x.su; if (u && isE(x.d(u), '마법')) x.bestow([u], '속박', 3, 'E00662'); } };

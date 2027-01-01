@@ -122,7 +122,7 @@ const talen = aff => ({ on: x => { const u = x.su; if (!u || x.d(u).aff !== aff)
 const PART = {
   E00443: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '위치') return; stunU(x, u); const n = x.handEmpty(x.me) + x.handEmpty(x.foe); if (!n) return; const t = born(x, '위치캣'); if (t) setBase(t, { ap: n, hp: n }); } },
   E00444: { on: x => { const u = x.su; if (!u || x.d(u).at !== '암흑') return; toGrave(x, x.me, '죽음의늪', u.lv); soulNext(x.foe, keep(x)); } },
-  E00445: { on: x => { const u = x.su; if (!u || !skillHas(x, u, '화염공격')) return; grant(x, u, '일반공격'); born(x, '피닉스'); } },
+  E00445: { on: x => { const u = x.su; if (!u || !skillHas(x, u, '화염공격')) return; grant(x, u, '일반공격'); x.resetTurn(u); born(x, '피닉스'); } },   // 그 턴만 바뀐 수치도 되돌아감(원작)
   E00446: { on: x => { const u = x.su; if (!u || x.d(u).race !== '뮤턴트') return; let k = 0; for (let n = upk(x, u); k < n && cut(x, x.me, () => true); k++); for (const e of x.B.filter(e => e.lv < k)) move(x, e, x.me.i, 'last'); } },
   E00447: { on: x => { const u = x.su, s = u && { C: '상급강화', B: '중급강화', A: '하급강화' }[cd(x, u).rk]; if (s) x.status([u], s, keep(x) + 1); } },
   E00448: { on: x => { const u = x.su; if (!u || x.d(u).race !== '펭귄') return; const n = Math.abs(u.lv - keep(x)); x.kill([u]); if (!x.live(u)) for (let i = 0; i < n; i++) if (!born(x, '큐브크래쉬')) break; } },
@@ -165,8 +165,9 @@ const PART = {
   E00489: { on: x => { const c = sc(x); if (c?.kind === 'U') x.status([c], '중급빙결', 2); else if (c) { c.lv += 2; c.card.lvOv = c.lv; c.card.lvPerm = true; } prevSlot(x); } },
   E00490: { on: x => { const u = x.su; if (!u) return; x.add([u], { hp: Math.abs(x.len(u) - u.lv) }); prevSlot(x); } },
   E00491: { on: x => { const u = x.su; if (!u || x.d(u).at !== '숲') return; const n = upk(x, u), onlyNeutral = x.colored(u) === 0; addUp(x, u, -n); if (n) x.add([u], { ap: n }); if (onlyNeutral) { u.lv = 1; u.card.lvOv = 1; u.card.lvPerm = true; } } },
-  E00494: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '리빙') return; const i = x.me.hand.findIndex(c => c && x.card(c).t === 'U' && x.card(c).aff === '리빙'); if (i < 0) return; const lv = u.lv; x.kill([u]); if (x.live(u)) return;
-    const c = cut(x, x.me, (d, h) => h === x.me.hand[i]), n = lv + lvOf(x, c), t = born(x, '듀클레이터'); if (t) { setBase(t, { ap: n, hp: n }); x.status([t], '고갈', 2); } } },
+  E00494: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '리빙') return; const i = x.me.hand.findIndex(c => c && x.card(c).t === 'U' && x.card(c).aff === '리빙'), lv = u.lv;   // 핸드에 없으면 슬롯 유닛 레벨만으로 나옴(원작)
+    x.kill([u]); if (x.live(u)) return;
+    const c = i >= 0 ? cut(x, x.me, (d, h) => h === x.me.hand[i]) : null, n = lv + (c ? lvOf(x, c) : 0), t = born(x, '듀클레이터'); if (t) { setBase(t, { ap: n, hp: n }); x.status([t], '고갈', 2); } } },
   E00496: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '사막왕국') return; rmSym(x, u, ['★', '▼'], true); x.status([u], u.lv % 2 ? '중급강화' : '상급강화', 2); } },
   E00497: { on: x => { const u = x.su; if (!u || !(soul(x, u).a.빛 > 0)) return; const n = neu(x, u); if (!n) return; const k = soul(x, u); setSoul(u, k.a, colOf(k.a)); const e = x.B[0]; if (e) x.add([e], { ap: -n }); } },
   E00498: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '노블') return; x.add([u], eqv(x.len(u), AH)); coinAll(u, c => ({ ...c, op: '+' })); x.status([u], '데스', 1); } },
@@ -256,7 +257,7 @@ const PART = {
   E00597: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '위나라') return; const b = u.item && x.card(u.item).aff === '위나라' ? 2 : 0; x.add([u], { ap: col(x, u) + b, hp: upk(x, u) + b }); } },
   E00598: { on: x => { const u = x.su; if (!u) return; if (x.st(u, 'hp') >= 10) x.kill([u]); else x.add([u], eqv(-1)); nextSlot(x); } },
   E00599: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '위나라') return; x.hp(x.B.slice(0, 1), Math.ceil(x.st(u, 'ap') / 2)); if (u.item && x.card(u.item).aff === '위나라') x.status([u], '중급생명회복', 3); } },
-  E00600: { on: x => { const u = x.su; if (u && symNow(u, 'ap')) grant(x, u, '솔감소'); } },
+  E00600: { on: x => { const u = x.su; if (u && symNow(u, 'ap')) { grant(x, u, '솔감소'); if (u.gsk?.name === '솔감소') u.gsk.add = true; } } },
   E00601: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '오나라') return; const n = x.raw(u, 'dp'), L = x.B.filter(e => x.raw(e, 'dp') > n).slice(0, 2); x.set(L, { ap: 0, dp: 0 }); if (u.item && x.card(u.item).aff === '오나라') for (const e of L) grant(x, e, '일반공격', 1); } },
   E00602: { on: x => { const u = x.su; if (u && tot(K3, k => x.raw(u, k)) >= 10) x.status([u], '천벌', 2); } },
   E00604: { on: x => { const u = x.su; if (u) x.add([u], eqv(-u.lv, AH)); } },

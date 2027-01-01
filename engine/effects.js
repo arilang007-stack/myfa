@@ -1,3 +1,4 @@
+import { DEFSK } from './data/def-skills.js';
 import { ITEM_SKILL } from './data/item-skills.js';
 import { LATE, FLASH } from './data/summon-status.js';
 import { AFF, AFF_KEEP } from './data/affinity.js';
@@ -3295,7 +3296,7 @@ function fireStatus(S, H, u, s) {
     if (D.rate) add('rate', D.rate);
     if (D.forest) { const n = S.players[u.owner].back.filter(x => S.cards[x.id] && S.cards[x.id].n === '가을의물든숲').length; if (n) { add('ap', n); add('hp', n); } grantSkill(S, H, u, '장거리공격', 'n_turns:1', null); if (u.gsk?.name === '장거리공격') u.gsk.solo = true; }
     if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; battleCoin(S, u, D.coinN); synergy(S, null); }
-    if (D.skill) { grantSkill(S, H, u, D.skill, 'n_turns:1', null); if (u.gsk && !u.gsk.both && !ADDST.has(s.name)) u.gsk.solo = true; }
+    if (D.skill) { grantSkill(S, H, u, D.skill, 'n_turns:1', null); if (u.gsk && !u.gsk.both) { if (ADDST.has(s.name)) u.gsk.add = true; else u.gsk.solo = true; } }
     if (D.fn) D.fn({ S, H, u, s, add });
     if (D.race) { if (!('raceBack' in u)) u.raceBack = u.raceOv; u.raceOv = D.race; }
     if (D.ability) u.eqOv = [D.ability];
@@ -3448,7 +3449,7 @@ function itemSkNames(S, u) {
 export function skNow(S, u) {
   if (u.sealed || u.noAbility || u.st?.some(s => s.name === '망각')) return '일반공격';
   const own = ((u.skillCard ? S.cards[u.skillCard] : S.cards[u.card.id])?.sk || '일반공격'), it = itemSkNames(S, u), I = itemSkill(u);
-  const atk = n => skillLib(S).m[n]?.atk ?? !(S.effects[u.item?.id] || []).some(r => ['on_defend', 'on_damaged', 'on_destroy'].includes(r[0]));
+  const atk = n => !DEFSK.has(n) && (skillLib(S).m[n]?.atk ?? !(S.effects[u.item?.id] || []).some(r => ['on_defend', 'on_damaged', 'on_destroy'].includes(r[0])));
   const plain = n => !n || n === '일반공격' || n === '일반방어' || n === '없음';
   let a = '', d = ''; const put = L => { for (const n of L) if (!plain(n)) { if (L.length === 2 ? n === L[0] : atk(n)) a = n; else d = n; } };
   put(own.split('/'));

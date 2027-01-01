@@ -268,7 +268,7 @@ Object.assign(P_, {
   E00086: { on: x => { const u = x.su; if (!u || !u.item) return; const n = x.ilv(u); x.breakItem(u); sm(x, '댄싱시미터', 'last', n); } },
   E00088: { on: x => { const o = sc(x); if (!o || lastMove(x) || o.lv <= x.slot + 1 || freeHand(x.me) < 1) return; x.side.field[x.slot] = null; if (o.item) x.S.players[o.owner].grave.push(o.item); x.addHand(x.me, o.card); moveSelf(x, x.me, x.slot + 1); } },
   E00089: { on: x => { const u = x.su; if (!u || x.d(u).race !== '비스트') return; x.set([u], { hp: u.lv }); x.symbol([u], 'hp=★' + u.lv); stunU(x, [u]); const L = ['U03380', 'U03250', 'U03136', 'U03040', 'U02983', 'U02932', 'U02881'], k = 100000 + (+u.card.id.slice(1) || 0); putW(x, mk(x, L[(x.side.field.filter(Boolean).length + k * 5) % 7]), 'last'); } },   // 번호로 정해짐(원작)
-  E00090: { on: x => { const u = x.su; if (!u || u.kills) return; const v = x.B.find(v => v !== u && v.kills > 0); if (v) swapU(x, u, v.card.id); } },
+  E00090: { on: x => { const u = x.su; if (!u || u.kills) return; const v = x.B.find(v => v !== u && v.kills > 0); if (v) x.cloneOn(u, v); } }   /* 상태까지 그대로 복사(원작) */,
   E00091: { on: x => { const u = x.su; if (!u || !hasEn(x, x.foe, 0, '고통의책')) return; x.add([u], { ap: 5, hp: 5 }); rate(x, [u], 0.1); } },
   E00092: { on: x => { const m = mg(x), e = ent(x), u = x.su; if (!e) return; if (m) e.keep = Math.min(9, e.keep + m.lv); else if (u && x.d(u).n !== '마녀의미로') { const k = e.keep, n = become(x, u, '마녀의미로'); if (n && n !== u) setBase(n, { ap: k, hp: k }); } } },
   E00093: { on: x => { const m = mg(x); if (m) become(x, m, '죽음의물결'); } },
@@ -368,7 +368,7 @@ Object.assign(P_, {
   E00239: { on: x => { const u = x.su; if (!u || x.d(u).race !== '페어리') return; const n = x.coins(u); if (!n) return; soulPlus(x.me, '숲', n); x.coin(x.B.filter(v => v !== u).slice(0, 1), -n); } },
   E00240: { on: x => { const u = x.su; if (!u) return; const r = x.d(u).race; x.grant([u], '밴딩어택'); if (r !== '없음') x.grant(x.A.filter(v => v !== u && x.d(v).race === r), '연합공격'); } },
   E00241: { on: x => { const u = x.su; if (!u) return; const aff = x.d(u).aff; if (aff === '없음') return; let k = 0; for (const v of x.A) if (v !== u && x.d(v).aff === aff && noItem(x, v, '정의의저울')) k++; const id = nid(x, '정의의저울', 'I'); for (const c of hcards(x.me).filter(c => c.id !== id).slice(0, k)) turn(x, c, id); } },
-  E00243: { on: x => { const u = x.su; if (!u || x.d(u).race !== '자이언트') return; sm(x, '브릿지컬렙스', 'front'); sm(x, '시반콜리언', 'front', 1, { side: x.foe.i }); } },
+  E00243: { on: x => { const u = x.su; if (!u || x.d(u).race !== '자이언트' || !x.empty(x.me)) return; sm(x, '브릿지컬렙스', 'front'); sm(x, '시반콜리언', 'front', 1, { side: x.foe.i }); } },
   E00244: { on: x => { const u = x.su; if (!u || !x.B.length) return; const k = x.kind(u), m = Math.max(...x.B.map(v => x.st(v, 'ap'))), n = x.A.length; const F = x.B.filter(v => x.kind(v) === k); x.set(x.A.filter(v => x.kind(v) === k), { ap: m }); x.add(F, { dp: -n }); } },
   E00246: { on: x => { const u = x.su; if (!u) return; const v = maxBy(x.A.filter(v => x.eq(v, '야수')), v => v.lv); if (!v || v === u) return; if (x.eq(u, '야수') && u.owner === x.me.i && u.lv >= v.lv) return; swapPos(x, u, v); stunU(x, [v]); } },
   E00247: { on: x => { const u = x.su; if (!u) return; if (!x.A.some(v => v !== u && x.len(v) === x.len(u) && x.kind(v) === x.kind(u))) return; const [n] = sm(x, '도플갱어', 'front'); if (n) x.equip(n, nid(x, '데스다이스', 'I')); } },

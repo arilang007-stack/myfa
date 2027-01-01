@@ -89,6 +89,7 @@ FIX.E00548 = { on: x => {
   const m = x.side.field[x.slot]; if (!m || m.kind !== 'M' || x.S.cards[m.card.id].at !== '숲') return;
   const n = x.back(x.me, '버섯숲') * 2, lv = m.lv, id = m.card.id;
   if (n) {
+    if (!x.empty(x.me)) return;   // 필드가 꽉 차면 마법도 그대로 있음(원작)
     const F = x.me.field, old = new Set(F);
     x.make(lv >= 5 ? '혼머슈룸맨' : lv >= 3 ? '머슈룸킹' : '머슈룸맨', 'next', 1, false, x.me.i);
     const t = F.find(u => u && !old.has(u)); if (t) { Object.assign(t.base, { hp: n }); x.toBack([]); }
