@@ -114,7 +114,7 @@ const soulNext = (P, n, at) => { if (at) P.nextSoul.a[at] = (P.nextSoul.a[at] ||
 const landSoul = at => x => { const n = x.me.back.length; if (n <= 9) soulNext(x.me, 1, at); else { soulNext(x.me, 2, at); const e = ent(x); if (e && e.keep >= 3) e.keep -= 1; } };
 // 745~751: 0턴에 유닛 소환 / 발동 때 핸드 1번 교체 후 유지턴 -1
 const gate = (ok, to, token) => ({
-  on: x => { const c = x.me.hand[0]; if (c && ok(x.card(c))) { x.setHand(x.me, 0, { id: cid(x, to), k: x.S.uid++, made: true }); x.me.grave.push(c); cut1(x); } },
+  on: x => { const c = x.me.hand[0]; if (c && ok(x.card(c))) { x.setHand(x.me, 0, { id: cid(x, to), k: x.S.uid++, made: true }); x.me.grave.push(c); const e = ent(x); if (e && e.keep >= 3) e.keep -= 1; } },
   end: x => { born(x, token, 'last'); },
 });
 // 761~763: 탈렌티움 장착, 이미 장착했으면 같은 유닛 생성 후 인첸트 파괴

@@ -222,7 +222,7 @@ Z.E00731 = { on: x => {
 const nest = (at, item, unit) => ({
   on: x => {
     const h = x.me.hand[0], e = x.entry(); if (!e || !h || x.card(h).t !== 'U' || h.gear || x.card(h).at !== at) return;
-    h.gear = item; e.keep = Math.max(1, e.keep - 1);
+    h.gear = item; if (e.keep >= 3) e.keep -= 1;   // 원작: 2턴 이상 남았을 때만 1 더 줄어듦
   },
   end: x => { x.summonAt(unit, 'last'); },
 });

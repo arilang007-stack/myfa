@@ -699,7 +699,7 @@ const enchSide = (S, F, e) => C(S, e.card).side === 'foe' ? F.i : e.owner;
 // 유지턴은 자기 발동 시점의 턴(깔린 쪽 기준 공격/방어턴, 공방은 매 턴)이 끝날 때만 1씩 줄고(아래 깔린 것·유지비 못 낸 것도), 0이면 깐 사람의 소각장으로 (12-10 확정, 12-24 재확인)
 function enchantTick(S) {
   for (const F of S.players) F.ench.forEach((st, slot) => {
-    for (const e of st) if (timingOk(Ct(S, e.card), role(S, F.i))) e.keep -= 1;
+    for (const e of st) if (e.fresh !== S.turn && timingOk(Ct(S, e.card), role(S, F.i))) e.keep -= 1;   // fresh = 이번 턴 인첸트 효과로 새로 생긴 것(원작: 발동하지 않은 턴에는 안 줄어듦)
     for (const e of st.filter(x => x.keep <= 0)) {
       S.players[e.owner].grave.push(e.card);
       const tm = e.card.tmEnch ? e.card.tmOv : null;           // 인첸트가 스스로 바꾼 발동 시점: 소각장에 가면 원래대로
@@ -849,7 +849,7 @@ function itemPlus(u) { for (const s of u.item?.xsk || []) if (!u.xsk?.some(t => 
 function magItem(u) { if (u.item?.noStat) { const it = u.item; u.mods = u.mods.filter(m => !(m.src === it.id && m.until === 'equip')); if (Array.isArray(it.noStat)) for (const m of it.noStat) u.mods.push({ ...m, until: 'equip', src: it.id }); } if (u.item?.mag) itemUp(u, u.item.mag, u.item.magN); }
 // conv: 수치가 없던 칸도 +로 바뀌어 늘어남
 export function itemUp(u, g, conv) { const it = u.item, mine = m => m.src === it.id && m.until === 'equip', had = new Set(u.mods.filter(m => mine(m) && (m.set != null || m.d)).map(m => m.s));
-  u.mods = u.mods.map(m => { const d = mine(m) ? g[m.s] : 0; return !d ? m : m.set != null ? { ...m, set: m.set + d } : m.d ? { ...m, d: m.d + Math.sign(m.d) * d } : m; });
+  u.mods = u.mods.map(m => { if (mine(m) && m.v && g[String(m.s).replace('sym:', '')] && /^sym:/.test(m.s)) return { ...m, v: m.v + g[m.s.slice(4)] }; const d = mine(m) ? g[m.s] : 0; return !d ? m : m.set != null ? { ...m, set: m.set + d } : m.d ? { ...m, d: m.d + Math.sign(m.d) * d } : m; });
   if (conv) for (const [s, d] of Object.entries(g)) if (d && !had.has(s)) u.mods.push({ s, d, until: 'equip', src: it.id }); }
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
 function fireBoth(S, A, x, D, y) {

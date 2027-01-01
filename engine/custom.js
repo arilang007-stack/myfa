@@ -86,6 +86,7 @@ import CUSTOM_O1 from './custom_o1.js';
 import CUSTOM_O2, { AFTER } from './custom_o2.js';
 import CUSTOM_XS from './custom_xs.js';
 import CUSTOM_X3, { SHADOW_ADD, SAME, FORBID_ALL, FORBID_ENH, forbidAll, forbidEnh } from './custom_x3.js';
+import { EN, EN_END, EN_STATES } from './custom_en.js';
 
 export const CUSTOM = {
   M00035: x => x.set(x.A, { dp: x.mu(x.me) }),
@@ -841,6 +842,10 @@ for (const [k, f] of Object.entries(SKIP)) { const old = CUSTOM[k]?.skipRow; CUS
 for (const id in CUSTOM) if (CUSTOM[id].on_destroy && CUSTOM[id].selfDie) { const { selfDie, ...rest } = CUSTOM[id]; CUSTOM[id] = rest; }
 CUSTOM.U07108.on_destroy = CUSTOM.U06848.on_destroy;   // 같은 기술(포어캐스팅)
 
+for (const [k, f] of Object.entries(EN)) { const old = CUSTOM[k]?.on || (() => {}); CUSTOM[k] = { ...CUSTOM[k], on: x => f(x, old) }; }   // 27-01-01 인첸트
+for (const [k, f] of Object.entries(EN_END)) { const old = CUSTOM[k]?.end || (() => {}); CUSTOM[k] = { ...CUSTOM[k], end: x => f(x, old) }; }
+delete CUSTOM.E00758.end;   // 0턴 발동은 on 안에서 처리함(두 번 소환되던 것)
+for (const [k, o] of Object.entries(EN_STATES)) CUSTOM[k] = { ...CUSTOM[k], states: { ...CUSTOM[k]?.states, ...o } };
 // 활성화 행을 일반 처리기로 실행할 수 없는 섀도우. 비용 증가는 sh.inc에서 처리한다.
 CUSTOM.U06287.shadow = [x => x.add(x.B, { ap: -1, dp: -1 })];
 CUSTOM.U06341.shadow = [x => {

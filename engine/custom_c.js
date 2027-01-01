@@ -130,7 +130,7 @@ function moveOther(x, e, P, s) { if (s < 0 || s >= P.ench.length || !pullE(x, e)
 function copySelf(x, P, s, turns) {
   if (s < 0 || s >= P.ench.length) return false;
   const c = { id: x.src.id, k: x.S.uid++, made: true }, d = x.S.cards[c.id];
-  P.ench[s].push({ card: c, owner: x.placer ?? x.me.i, keep: turns ?? (+d.keep || 1), up: d.up || 0, placedTurn: x.turn, ok: false, open: false, moved: x.turn });
+  P.ench[s].push({ card: c, owner: x.placer ?? x.me.i, keep: turns ?? (ent(x)?.keep || +d.keep || 1), up: d.up || 0, placedTurn: x.turn, ok: false, open: false, moved: x.turn });   // 남은 유지턴 그대로 복사(원작)
   x.S.log?.push({ e: 'enchantSet', p: x.me.i, field: P.i, slot: s, id: c.id }); return true;
 }
 // 필드 생성 위치: next = 슬롯 칸 뒤 첫 빈칸, last = 맨 뒤 다음, front = 맨 앞(뒤로 밀림)
@@ -214,7 +214,7 @@ const noItem = (x, u, name) => { if (u && u.kind === 'U' && !u.item) { x.equip(u
 function newE(x, name, P, s, turns) {
   if (s < 0 || s >= P.ench.length) return false;
   const c = { id: nid(x, name, 'E'), k: x.S.uid++, made: true }, d = x.S.cards[c.id];
-  P.ench[s].push({ card: c, owner: x.placer ?? x.me.i, keep: turns ?? (+d.keep || 1), up: d.up || 0, placedTurn: x.turn, ok: false, open: false });
+  P.ench[s].push({ card: c, owner: x.placer ?? x.me.i, keep: turns ?? (+d.keep || 1), up: d.up || 0, placedTurn: x.turn, ok: false, open: false, fresh: x.S.turn });
   x.S.log?.push({ e: 'enchantSet', p: x.me.i, field: P.i, slot: s, id: c.id }); return true;
 }
 function clearSt(u, keepF = () => false) { const gone_ = (u.st || []).filter(s => !keepF(s)); u.st = (u.st || []).filter(keepF); return gone_; }

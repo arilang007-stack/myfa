@@ -109,7 +109,7 @@ M.E00056 = { on: x => { const u = x.su; if (!u) return; const P = x.S.players[u.
   x.S.log?.push({ e: 'toDeck', p: P.i, id: u.card.id }); } };
 // 화염의강: 업화·누명 3턴, 다음 칸이 비어 있으면 이 인첸트를 복사 생성
 M.E00375 = { on: x => { const u = x.su; if (u) x.status([u], '업화+누명', 3);
-  const st = x.side.ench?.[x.slot + 1], e = x.entry(); if (st && !st.length && e) st.push({ card: { id: 'E00375', k: x.S.uid++, made: true }, owner: e.owner, keep: +x.S.cards.E00375.keep || 1, up: x.S.cards.E00375.up || 0, placedTurn: x.turn, ok: false, open: false }); },
+  const st = x.side.ench?.[x.slot + 1], e = x.entry(); if (st && !st.length && e) st.push({ card: { id: 'E00375', k: x.S.uid++, made: true }, owner: e.owner, keep: e.keep, up: x.S.cards.E00375.up || 0, placedTurn: x.turn, ok: false, open: false }); },
   statuses: { 누명: { on: x => { x.self.kills = (x.self.kills || 0) + 1; } } } };
 // 세계수의의지: 플랜트 슬롯 유닛의 AC만큼 공체·HC만큼 레벨(숲 소울)인 트리언트를 소환하고 슬롯 유닛 코인 2개 영구 제거
 M.E00505 = { on: x => { const u = x.su; if (!u || x.d(u).race !== '플랜트') return; const cn = k => (u.coin?.[k] ? Math.max(0, Math.min(5, u.coin[k].n + (u.stCoin?.[k] || 0))) : 0), ac = cn('ap'), hc = cn('hp'), id = x.idOf('트리언트', 'U'); if (!id) return;
