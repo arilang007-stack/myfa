@@ -160,10 +160,10 @@ T.M02330 = x => {
 T.M02342 = x => { const L = x.foe.back.at(-1); if (!L) return; const n = neuProd(x, L); x.dropLands(x.foe, l => l === L, 1); x.foe.lp += n * 2; };
 T.M02456 = x => {
   const a = x.A.find(u => x.d(u).at === '숲'); if (!a) return; x.status([a], '행동불능', 1);
-  const c = a.coin || {}, v = (c.ap?.n || 0) * (c.hp?.n || 0); if (v) x.pool(x.B, v);
-  if (x.d(a).race === '플랜트') { a.coin = Object.fromEntries(Object.entries(c).filter(([k, o]) => o && (k === 'dp' || o.op !== '-'))); x.status([a], '하급행운', 3); }
+  const c = a.coin || {}, e = a.coinEff || c, v = (e.ap?.n || 0) * (e.hp?.n || 0); if (v) x.pool(x.B, v);   // 상태로 늘어난 코인까지 셈(원작 0x55d5e0)
+  if (x.d(a).race === '플랜트') { a.coin = Object.fromEntries(Object.entries(c).filter(([k, o]) => o && o.op !== '-')); x.status([a], '하급행운', 3); }
   else { const b = { ...c }; delete b.ap; delete b.hp; a.coin = b; }
-  delete a.coinEff;
+  const left = f => Object.fromEntries(Object.entries(f).filter(([k]) => a.coin[k])); a.coinEff = a.coinEff ? left(a.coinEff) : null;
 };
 T.M02542 = x => {
   const L = x.me.back[0], a = x.A[0]; if (!L) return; const p = x.prod(L)?.a?.숲 || 0; x.dropLands(x.me, l => l === L, 1);
