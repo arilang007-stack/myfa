@@ -1,5 +1,5 @@
 import {loadCardFx} from './card_fx.js?v=20270101-cardfx122';
-import {frameSound,actionSound} from './battle_audio.js?v=20270101-cardfx122';
+import {frameSound,actionSound,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL} from './battle_audio.js?v=20270102-placement-sfx';
 // Optional presentation layer. No game state or replay RNG is consumed.
 const tracks = {
  'bgm-3rdBattle':'전투 3rd','bgm-GamePlay1':'대전 1','bgm-GamePlay2':'대전 2','bgm-battle':'전투',
@@ -26,8 +26,13 @@ const dialog=el('dialog'),board=$('battle'),player=new Audio(),fx=new Audio();
 const voices=Array.from({length:4},()=>new Audio()),combatFallback=new Audio(),combatCache=new Map();
 let combatVoice=null,combatSerial=0;
 let voiceCursor=0,lastSoftCue='',lastSoftAt=0;
+const drawTimers=new Set();
+function clearDrawSounds(){for(const timer of drawTimers)clearTimeout(timer);drawTimers.clear();}
+function queueDrawSounds(count){
+ for(let i=0;i<count;i++){const timer=setTimeout(()=>{drawTimers.delete(timer);if(active)sound('dec',saved);},DRAW_CUE_START+i*DRAW_CUE_INTERVAL);drawTimers.add(timer);}
+}
 function stopCombat(){combatSerial++;combatVoice?.pause();combatVoice=null;}
-function silence(){fx.pause();for(const a of voices)a.pause();stopCombat();lastSoftCue='';lastSoftAt=0;}
+function silence(){clearDrawSounds();fx.pause();for(const a of voices)a.pause();stopCombat();lastSoftCue='';lastSoftAt=0;}
 const combatKinds=new Set(['hit','direct','magic','enchant']);
 function warmCombatAudio(rows){
  if(!rows||!saved.enable)return;
@@ -94,7 +99,7 @@ document.addEventListener('click',e=>{
  musicUnlocked=true;
  if(musicStage==='lobby'&&!e.target?.closest?.('#start'))resumeStage();
 },{capture:true,once:true});
-const src=name=>'../../assets/sound/'+name+'.mp3';
+const src=name=>['placement-equip','placement-terrain'].includes(name)?'./media/'+name+'.mp3':'../../assets/sound/'+name+'.mp3';
 const image=name=>'./media/field-'+name+'.webp';
 const portraitImage=name=>'../../assets/ui/'+name+'/000_800x600.webp';
 const portraitLayer=document.createElement('div');portraitLayer.className='battle-portrait';portraitLayer.hidden=true;
@@ -135,13 +140,16 @@ function sound(name,p,preview=false){
  // AI may place several cards within one animation frame. Do not stack the
  // same quiet placement cue; all important combat cues still play.
  const now=performance.now();
- if(!preview&&['flip','flip1','dec','bell','pop'].includes(name)){
+ if(!preview&&['flip','flip1','dec','cas','placement-equip','placement-terrain','bell','pop'].includes(name)){
   if(lastSoftCue===name&&now-lastSoftAt<100)return;
   lastSoftCue=name;lastSoftAt=now;
  }
  const voice=preview?fx:voices.find(a=>a.paused||a.ended)||voices[voiceCursor++%voices.length];
  voice.pause();voice.src=src(name);voice.volume=p.fx/100;
- voice.play().catch(()=>{if(dialog.open)feedback('효과음을 재생할 수 없습니다.')});
+ voice.play().catch(()=>{
+  if(active&&!preview&&['placement-equip','placement-terrain'].includes(name)&&voice.src.endsWith('/'+name+'.mp3')){voice.src=src('cas');voice.play().catch(()=>{});}
+  else if(dialog.open)feedback('효과음을 재생할 수 없습니다.');
+ });
 }
 function paint(){
  paintPortrait();
@@ -245,7 +253,9 @@ window.battleMedia={start,stop,finish,open,silence,
  },
  action:(events,definitions,afterReplay)=>{
   if(!active)return;
-  const cue=actionSound(events,definitions,afterReplay),fallback=actionSound(events,definitions,afterReplay,null);
+  const count=ownDrawCount(events),other=(events||[]).filter(e=>!(e.e==='draw'&&e.p===0));
+  const cue=actionSound(other,definitions,afterReplay),fallback=actionSound(other,definitions,afterReplay,null);
+  if(count)queueDrawSounds(count);
   if(cue!==fallback)combatSound(cue,fallback,saved);
   else {if(cue==='turnstart'||cue==='bell2'||cue==='de')stopCombat();sound(cue,saved);}
  }

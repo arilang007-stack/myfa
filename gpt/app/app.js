@@ -14,7 +14,7 @@ import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-attribute134';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-destroy132';
 import { appActions, appAIAction } from './placement.js';
-import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270101-clashstats131';
+import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270102-placement-sfx';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 import { attributePalette, changedAttribute, tintAttributePixels, decorateAttributeFrame } from './attribute_frame.js?v=20270101-attribute134';
 import { strengthenUnitIdentity, strengthenTitleInk } from './unit_identity.js?v=20270101-identity136';

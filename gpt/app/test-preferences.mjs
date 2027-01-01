@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL} from './battle_audio.js';
 const read=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8');
 const html=read('index.html'),source=read('preferences.js').replace(/^import .*$/gm,'');
 class El{
@@ -14,7 +15,9 @@ class El{
 }
 function init(raw,rand=.01){
  const nodes=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new El()]));
- const sounds=[],handlers={},window={};let value=JSON.stringify(raw);
+ const sounds=[],handlers={},window={},timers=new Map();let value=JSON.stringify(raw),now=500,timerId=0;
+ const schedule=(fn,delay)=>{const id=++timerId;timers.set(id,{fn,at:now+delay});return id};
+ const flush=()=>{for(const [id,t] of [...timers].sort((a,b)=>a[1].at-b[1].at)){if(timers.delete(id)){now=t.at;t.fn()}}};
  class Audio{
   constructor(){sounds.push(this);this.paused=true;this.listeners={};this.loads=0;this.plays=0}
   set src(v){this.path=v;this.loads++}
@@ -25,10 +28,10 @@ function init(raw,rand=.01){
   end(){this.paused=true;this.listeners.ended()}
  }
  class Image{set src(v){this.source=v;this.onload()}get src(){return this.source}}
- const sandbox={window,document:{getElementById:id=>nodes[id],createElement:()=>new El(),addEventListener:(k,f)=>handlers[k]=f},Option:class{constructor(title,id){this.value=id}},Audio,Image,localStorage:{getItem:()=>value,setItem:(k,v)=>value=v},Math:Object.assign(Object.create(Math),{random:()=>rand}),performance:{now:()=>500},loadCardFx:async()=>({}),frameSound:f=>f.kind==='coin'?'coin':null,actionSound:()=>null};
+ const sandbox={window,document:{getElementById:id=>nodes[id],createElement:()=>new El(),addEventListener:(k,f)=>handlers[k]=f},Option:class{constructor(title,id){this.value=id}},Audio,Image,localStorage:{getItem:()=>value,setItem:(k,v)=>value=v},Math:Object.assign(Object.create(Math),{random:()=>rand}),performance:{now:()=>now},loadCardFx:async()=>({}),frameSound:f=>f.kind==='coin'?'coin':null,actionSound:()=>null,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL,setTimeout:schedule,clearTimeout:id=>timers.delete(id)};
  vm.runInNewContext(source,sandbox);
  const el=k=>nodes['media-'+k],click=k=>el(k).onclick();
- return {m:window.battleMedia,nodes,el,click,audio:sounds[0],sounds,firstClick:()=>handlers.click({target:{closest:()=>null}}),saved:()=>JSON.parse(value)};
+ return {m:window.battleMedia,nodes,el,click,audio:sounds[0],sounds,flush,firstClick:()=>handlers.click({target:{closest:()=>null}}),saved:()=>JSON.parse(value)};
 }
 const lobby=['bgm-3rdLobby','bgm-NewLobby','bgm-lobby','bgm-NewLogin','bgm-tutorialquest','carol','carol2'];
 const battle=['bgm-3rdBattle','bgm-GamePlay1','bgm-GamePlay2','bgm-battle','bgm-login','bgm-ready'];
@@ -59,4 +62,10 @@ const restored=init(x.saved());restored.m.start();assert.equal(id(restored.audio
 const off=init({track:'off'});off.firstClick();off.m.start();off.m.finish();off.m.stop();assert.equal(off.audio.plays,0);
 assert.match(source,/deck:\['bgm-NewDeck','bgm-deck'\]/);
 assert.match(read('app.js'),/if\(!result.hidden\)\{\s*window.battleMedia\?\.finish\?\.\(\)/);
+const draw=init({enable:true,fx:45});draw.m.start();
+const drawPlays=()=>draw.sounds.filter(a=>a.src?.endsWith('/dec.mp3')).reduce((n,a)=>n+a.plays,0);
+draw.m.action([{e:'draw',p:0,n:3},{e:'draw',p:1,n:4}],{},true);
+assert.equal(drawPlays(),0);draw.flush();assert.equal(drawPlays(),3,'one cue per visible card even after replay');
+draw.m.action([{e:'draw',p:0,n:2}],{},false);draw.m.stop();draw.flush();assert.equal(drawPlays(),3,'no stale cues after exiting');
+assert.equal(ownDrawCount([{e:'draw',p:0,n:0},{e:'draw',p:1,n:3}]),0);
 console.log('PASS: 84 playlist samples, stage separation, result one-shot, settings, volume, fixed track, migration, muted mode, deck reservation, and result wiring');

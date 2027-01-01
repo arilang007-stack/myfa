@@ -326,17 +326,17 @@ for(const [at,cue] of Object.entries(expected))for(const kind of ['magic','encha
 }
 assert.equal(spellSound('unknown'),'bell2');assert.equal(spellSound(undefined),'bell2');
 for(const at of Object.keys(expected))for(const e of ['magicSet','enchantSet','magicMade','magicMoved']){
-  assert.equal(eventSound({e,p:1,id:'test'},{test:{at}}),'dec','hidden placement must not expose attribute');
+  assert.equal(eventSound({e,p:1,id:'test'},{test:{at}}),'cas','hidden placement must not expose attribute');
 }
-for(const [kind,cue] of Object.entries({'phase-battle':'battlestart',hit:'heavy_slash2',direct:'heavy_slash2',destroy:'de',summon:'dec',transform:'teleport',equip:'dec',status:'bell',statusGone:'bell'}))assert.equal(frameSound({kind}),cue);
-for(const [e,cue] of Object.entries({shadow:'shadow',hero:'pop',terrain:'dec',shuffle:'flip1',burn:'ct',burnField:'ct',burnTerrain:'ct',fieldSwap:'dec',handSwap:'dec',turn:'turnstart',end:'bell2'}))assert.equal(eventSound({e}),cue);
+for(const [kind,cue] of Object.entries({'phase-battle':'battlestart',hit:'heavy_slash2',direct:'heavy_slash2',destroy:'de',summon:'cas',transform:'teleport',equip:'placement-equip',status:'bell',statusGone:'bell'}))assert.equal(frameSound({kind}),cue);
+for(const [e,cue] of Object.entries({shadow:'shadow',hero:'pop',terrain:'placement-terrain',shuffle:'flip1',burn:'ct',burnField:'ct',burnTerrain:'ct',fieldSwap:'cas',handSwap:'cas',turn:'turnstart',end:'bell2'}))assert.equal(eventSound({e}),cue);
 assert.equal(frameSound({kind:'coin',cards:[{rolled:false,f:[1]}]}),null);
 assert.equal(frameSound({kind:'magic-pair'}),null);
 for(const e of ['fieldSwap','handSwap']){
-  assert.equal(frameSound({kind:e}),'dec');
-  for(const p of [0,1])assert.equal(actionSound([{e,p}]),'dec');
+  assert.equal(frameSound({kind:e}),'cas');
+  for(const p of [0,1])assert.equal(actionSound([{e,p}]),'cas');
 }
-assert.equal(eventSound({e:'draw',n:1}),'flip','drawing still uses its own sound');
+assert.equal(eventSound({e:'draw',n:1}),'dec','drawing still uses its own sound');
 assert.equal(actionSound([{e:'shuffle'}]),'flip1','shuffle sound unchanged');
 assert.equal(frameSound({kind:'handFx',fx:{type:'soulUp'}}),'mup');
 assert.equal(frameSound({kind:'handFx',fx:{type:'soulDown'}}),'mdown');
@@ -397,7 +397,7 @@ assert.match(css,/arena-coin calc\(1\.6s \* var\(--anim-fast\)\)/);
 assert.equal(frameSound({kind:'clashMove'}),'mov');assert.equal(frameSound({kind:'button'}),'pop');
 assert.equal(frameSound({kind:'coin',coinStage:'result',cards:[{rolled:true,f:[1]}]}),'coin2');
 assert.equal(frameSound({kind:'coin',coinStage:'result',cards:[{rolled:false,f:[1]}]}),null);
-assert.equal(eventSound({e:'summon'}),'dec');assert.equal(eventSound({e:'destroy'}),'de');
+assert.equal(eventSound({e:'summon'}),'cas');assert.equal(eventSound({e:'destroy'}),'de');
 assert.equal(eventSound({e:'burn'}),'ct');
 assert.equal(spellScenario({side:0,mode:'both'}).frames.find(f=>f.kind==='magic-pair').ms,850);
 assert.ok(spellScenario({side:0,mode:'both'}).frames.filter(f=>f.kind==='magic').every(f=>f.ms===1800));
