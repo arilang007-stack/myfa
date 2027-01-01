@@ -7,12 +7,19 @@ const tracks = {
  'bgm-deck':'덱','bgm-lobby':'로비','bgm-login':'로그인','bgm-ready':'준비','bgm-result':'결과',
  'bgm-tutorialquest':'튜토리얼 퀘스트',carol:'캐럴 1',carol2:'캐럴 2'
 };
+// User-approved playlist. The role lists are disjoint and cover the existing BGM library.
+const playlist=Object.freeze({
+ lobby:['bgm-3rdLobby','bgm-NewLobby','bgm-lobby','bgm-NewLogin','bgm-tutorialquest','carol','carol2'],
+ deck:['bgm-NewDeck','bgm-deck'],
+ battle:['bgm-3rdBattle','bgm-GamePlay1','bgm-GamePlay2','bgm-battle','bgm-login','bgm-ready'],
+ result:['bgm-result']
+});
 const portraits=Array.from({length:24},(_,i)=>'BG'+i);
 const sceneLabels={fire:'불',water:'물',forest:'숲',earth:'대지',metal:'금속',light:'빛',dark:'암흑',neutral:'무소울',galaxy:'우주',aurora:'오로라'};
 const scenes=Object.keys(sceneLabels);
 const framing=[[17,451,10],[5,452,12],[12,451,10],[1,428,20],[14,458,7],[7,450,15],[10,455,15],[11,452,12],[10,450,12],[12,452,10],[10,454,12],[8,465,5],[11,455,12],[12,488,-3],[12,463,6],[13,452,10],[10,456,8],[12,463,5],[13,445,12],[9,451,8],[12,456,12],[12,475,2],[12,433,18],[13,465,7]];
 
-const key='myfa.presentation.v1',defaults={track:'off',scene:'random',portrait:'random',music:35,fx:45,enable:false,light:50};
+const key='myfa.presentation.v1',defaults={playlistVersion:1,track:'random',scene:'random',portrait:'random',music:35,fx:45,enable:false,light:50};
 const $=id=>document.getElementById(id),el=id=>$('media-'+id);
 const dialog=el('dialog'),board=$('battle'),player=new Audio(),fx=new Audio();
 // Separate preview, ordinary UI cues and one exclusive combat voice.
@@ -52,10 +59,10 @@ function combatSound(name,fallback,p,rate=1){
  };
  playCue(name,true);
 }
-const musicKeys=Object.keys(tracks),pick=list=>list[Math.floor(Math.random()*list.length)];
+const musicKeys=playlist.battle,pick=list=>list[Math.floor(Math.random()*list.length)];
 function validated(raw){
  const p={...defaults};
- if(['off','random',...musicKeys].includes(raw?.track))p.track=raw.track;
+ if(raw?.track==='off'||raw?.track==='random'||raw?.playlistVersion===1&&musicKeys.includes(raw?.track))p.track=raw.track;
  if(['off','random',...scenes].includes(raw?.scene))p.scene=raw.scene;
  if(portraits.includes(raw?.scene))p.portrait=raw.scene; // migrate legacy background as portrait
  if(['off','random',...portraits].includes(raw?.portrait))p.portrait=raw.portrait;
@@ -65,6 +72,28 @@ function validated(raw){
 let saved=validated(null);
 try{saved=validated(JSON.parse(localStorage.getItem(key)))}catch{}
 let draft,active=false,playing='',scene='',portrait='',sample='',samplePortrait='',previewing=false,serial=0,chosen='',sceneSerial=0;
+let musicStage='lobby',stageSong=pick(playlist.lobby),resultFinished=false;
+let musicUnlocked=false;
+function enterMusicStage(stage){
+ musicStage=stage;resultFinished=false;
+ stageSong=stage==='battle'?chosen:pick(playlist[stage]);
+ resumeStage();
+}
+function resumeStage(){
+ if(!musicUnlocked||saved.track==='off'||musicStage==='result'&&resultFinished){pauseMusic();return;}
+ play(musicStage==='battle'?chosen:stageSong,saved.music,false,musicStage!=='result');
+}
+player.addEventListener('ended',()=>{
+ if(musicStage==='result'&&!previewing&&playing===stageSong){
+  resultFinished=true;pauseMusic();
+ }
+});
+// Mobile browsers allow sound after an actual interaction. Don't autoplay before it.
+document.addEventListener('click',e=>{
+ if(musicUnlocked)return;
+ musicUnlocked=true;
+ if(musicStage==='lobby'&&!e.target?.closest?.('#start'))resumeStage();
+},{capture:true,once:true});
 const src=name=>'../../assets/sound/'+name+'.mp3';
 const image=name=>'./media/field-'+name+'.webp';
 const portraitImage=name=>'../../assets/ui/'+name+'/000_800x600.webp';
@@ -93,10 +122,10 @@ const shade=p=>1-p.light*.0075;
 const resolve=(value,list)=>value==='random'?pick(list):value;
 function feedback(t){el('feedback').textContent=t}
 function pauseMusic(){serial++;player.pause();playing='';previewing=false;el('listen').textContent='미리 듣기'}
-function play(name,volume,preview=false){
+function play(name,volume,preview=false,loop=true){
  if(name==='off'){pauseMusic();return}
  if(playing!==name||player.paused){pauseMusic();player.src=src(name)}
- playing=name;player.volume=volume/100;player.loop=true;previewing=preview;
+ playing=name;player.volume=volume/100;player.loop=loop;previewing=preview;
  el('listen').textContent=preview?'듣기 중지':'미리 듣기';
  const n=++serial;
  player.play().catch(()=>{if(n===serial){pauseMusic();feedback('음악을 재생할 수 없습니다. 설정에서 다시 시도해 주세요.')}});
@@ -127,9 +156,13 @@ function paint(){
 }
 function start(){
  active=true;void loadCardFx().then(warmCombatAudio);scene=resolve(saved.scene,scenes);portrait=resolve(saved.portrait,portraits);chosen=resolve(saved.track,musicKeys);
- paint();play(chosen,saved.music);
+ musicUnlocked=true;paint();enterMusicStage('battle');
 }
-function stop(){active=false;pauseMusic();silence();paint();if(dialog.open)dialog.close()}
+function stop(){active=false;pauseMusic();silence();paint();if(dialog.open)dialog.close();enterMusicStage('lobby')}
+function finish(){
+ if(!active||musicStage==='result')return;
+ pauseMusic();silence();enterMusicStage('result');
+}
 function preview(){
  const color='rgba(3,10,23,'+((100-draft.light)*.003)+')';
  el('preview').style.backgroundImage=sample==='off'?'linear-gradient(120deg,#040818,#19427c)':'linear-gradient('+color+','+color+'),url("'+image(sample)+'")';
@@ -157,10 +190,10 @@ function open(){
 }
 function close(){
  silence();
- if(active)play(chosen,saved.music);else pauseMusic();
+ resumeStage();
  dialog.close();
 }
-for(const [id,title] of Object.entries({off:'끄기',random:'대전마다 무작위',...tracks})){
+for(const [id,title] of Object.entries({off:'BGM 전체 끄기',random:'대전마다 무작위',...Object.fromEntries(musicKeys.map(id=>[id,tracks[id]]))})){
  el('track').append(new Option(title,id));
 }
 for(const id of ['off','random',...scenes]){
@@ -188,10 +221,13 @@ for(const k of ['fx','music','light'])el(k).oninput=()=>{
 };
 el('reset').onclick=()=>{pauseMusic();silence();draft={...defaults};sync();feedback('')};
 el('apply').onclick=()=>{
- saved=validated(draft);void loadCardFx().then(warmCombatAudio);chosen=draftSong;scene=sample;portrait=samplePortrait;paint();
+ const previousTrack=saved.track;
+ saved=validated(draft);musicUnlocked=true;void loadCardFx().then(warmCombatAudio);
+ if(active&&musicStage==='battle'&&previousTrack!==saved.track)chosen=draftSong;
+ scene=sample;portrait=samplePortrait;paint();
  try{localStorage.setItem(key,JSON.stringify(saved))}catch{
   el('saving').textContent='기기 저장이 차단되어 이번 실행에만 적용됩니다.';
-  if(active)play(chosen,saved.music);else pauseMusic();return;
+  resumeStage();return;
  }
  close();
 };
@@ -199,7 +235,7 @@ el('close').onclick=close;dialog.oncancel=e=>{e.preventDefault();close()};
 el('open').onclick=open;el('open').hidden=false;
 // Read the table without delaying setup or the engine, even if sound is off.
 void loadCardFx();
-window.battleMedia={start,stop,open,silence,
+window.battleMedia={start,stop,finish,open,silence,
  button:()=>{if(active)sound('pop',saved)},
  effect:(frame,rate=1)=>{
   if(!active)return;
