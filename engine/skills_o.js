@@ -313,7 +313,7 @@ ATK.U08340 = k => {   // 암흑/금속: 피닉스스톰이 있으면 버리고 �
   k.hit(n); };
 ATK.U08507 = k => { const c = k.me.coin?.ap, n = k.x.coinN ? k.x.coinN(k.me, 'ap') : c?.n || 0, h = c?.op === '-' && handU(k, k.Q); if (h) { h.hup = (h.hup || 0) + n; const d = k.x.hd(h), lv = Math.min(10, (h.lvOv ?? d.lv) + n), q = h.costOv || d.cost || { a: {} }; h.costOv = { a: { ...q.a }, t: lv }; h.lvOv = lv; h.lvPerm = true; } if (k.ap > 0) k.hit(k.n()); };
 ATK.U08547 = k => { const u = mate(k); if (u) { k.x.add([u], { dp: 2 }); k.x.grant([u], '돌진공격'); if (u.gsk) u.gsk.add = true; } k.hit(k.n()); };   // 추가부여: 방어기술은 그대로
-ATK.U08563 = k => { const w = k.B.find(u => u.item?.id === 'I01729'); if (w) k.x.set([w], { hp: 0 }); else { const u = k.B.find(bare); if (u) k.x.afterAttack(() => { if (!k.x.live(u)) return; const a = k.x.raw(u, 'ap'), h = k.x.raw(u, 'hp'); k.x.equip(u, 'I01729'); k.x.add([u], { ap: a - k.x.raw(u, 'ap'), hp: h - k.x.raw(u, 'hp') }); }); } k.hit(k.n()); };
+ATK.U08563 = k => { const w = k.B.find(u => u.item?.id === 'I01729'); if (w) k.x.set([w], { hp: 0 }); else { const u = k.B.find(bare); if (u) k.x.afterAttack(() => { if (!k.x.live(u)) return; const a = k.x.raw(u, 'ap'), h = k.x.raw(u, 'hp'); k.x.equip(u, 'I01729'); k.x.afterAttack(() => { if (!k.x.live(u)) return; for (const [s, v] of [['ap', a], ['hp', h]]) { const d = v - k.x.raw(u, s); if (d) u.mods.push({ s, d, force: true, until: 'turn', src: 'I01729' }); } }); }); } k.hit(k.n()); };
 ATK.U08566 = always(k => { for (let i = Math.min(k.P.soul.t + 1, room(k, k.P)); i > 0; i--) put(k, 301005); });
 ATK.U08599 = always(k => { k.P.nextSoul.t = half(k.LV); });
 ATK.U08623 = k => {

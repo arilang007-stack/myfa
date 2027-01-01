@@ -408,7 +408,7 @@ const byName = (x, name, t = 'U') => Object.keys(x.S.cards).filter(k => x.S.card
 const combatRows2 = (x, u) => (u.gsk?.rows?.length ? u.gsk.rows : u.gsk ? [] : combatRows(x, u.card.id));
 const DEF = ['on_defend', 'on_damaged', 'on_destroy'];
 const defRows = (x, u) => (u.noDef || u.noAbility ? [] : combatRows2(x, u).filter(r => DEF.includes(r[0])));
-const hasDef = (x, u) => defRows(x, u).length > 0 || (!u.gsk && !u.noDef && ['defPre', 'defHit', 'selfDie'].some(k => M[u.card.id]?.[k]));
+const hasDef = (x, u) => (u.gsk || x.d(u).sk !== '일반공격') && (defRows(x, u).length > 0 || (!u.gsk && !u.noDef && ['defPre', 'defHit', 'selfDie'].some(k => M[u.card.id]?.[k])));
 
 // 복사공격: 데미지를 준 뒤 상대 카드로 교체. 아이템은 유지, 상태는 다음 소울코스트부터
 const copy = atk1((x, o) => {

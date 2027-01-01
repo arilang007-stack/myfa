@@ -304,7 +304,8 @@ champion('07131', { on_kill: x => {
   const o = x.other; if (!o) return;
   if (o.lv >= x.self.lv) { x.make('게르던', 'last'); return; }
   if (x.B.some(u => x.d(u).n === '평화의비둘기')) return;
-  for (let i = 0; i < 2; i++) { const u = born(x, '평화의비둘기', 'last', true, x.foe.i); if (u) u.upd = 2 - (x.card(u.card).up || 0); }
+  const room = x.foe.field.filter(v => !v).length - 1;   // 쓰러지는 유닛이 아직 칸을 차지함(원작)
+  for (let i = 0; i < Math.min(2, room); i++) { const u = born(x, '평화의비둘기', 'last', true, x.foe.i); if (u) u.upd = 2 - (x.card(u.card).up || 0); }
 } });
 
 // ======================= 그 밖 =======================

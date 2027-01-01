@@ -187,7 +187,7 @@ const chain = x => {
   if (i >= 0 && x.handEmpty(x.me) > 0) { const [c] = x.me.grave.splice(i, 1); x.addHand(x.me, c); }
 };
 // 방어시 한 번 쓰고 방어기술 영구 삭제
-const once = f => x => { if (x.self.defUsed) return; x.self.defUsed = true; f(x); };
+const once = f => x => { if (x.self.defUsed) return; x.self.defUsed = true; f(x); x.self.noDef = true; };   // 쓴 방어기술은 영구히 없어짐
 const burn1 = (x, f = () => true) => x.discard(x.foe, f);
 const takeFoe = (x, pick) => { const c = pick(x.foe.hand.filter(Boolean)); if (!c || unitSlot(x.me) < 0) return; const i = x.foe.hand.indexOf(c); if (born(x, c.id, 'last', true)) x.foe.hand[i] = null; };
 const defender = f => ({ on_summon: chain, on_defend: once(f) });
@@ -404,6 +404,8 @@ const P = {
     burn1(x);
     const i = x.foe.grave.findLastIndex(c => x.card(c).t === 'U'); if (i >= 0 && born(x, x.foe.grave[i].id, 'next')) x.foe.grave.splice(i, 1);
   }),
+  // 적 소각장 맨 위 '유닛'(위에 마법이 있어도)을 가져와 바로 다음 자리에 끼워 넣음(원작)
+  U01309: { on_destroy: x => { const i = x.foe.grave.findLastIndex(c => x.card(c).t === 'U'); if (i >= 0 && x.me.field.includes(null) && x.putAt(x.me, x.self.slot, x.foe.grave[i].id)) x.foe.grave.splice(i, 1); } },
   U08200: defender(x => { burn1(x); const h = handUnit(x), id = x.idOf('메테오', 'M'); if (h && id) x.setHand(x.me, x.me.hand.indexOf(h), x.cardAt(id, 2)); }),
   U08201: defender(x => {
     const i = x.foe.hand.findIndex(c => c && x.card(c).t === 'M'); if (i < 0) return;
