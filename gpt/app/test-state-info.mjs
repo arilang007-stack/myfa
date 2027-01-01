@@ -82,5 +82,5 @@ assert.equal(v('A',mixed).details.length,1);
 const nested={effects:{A:[['on_status_start','중급중독 상태','self','modify_stats','hp=-4','instant','X']]}};
 // 등급이 다른 중급중독(-4)의 설명이 섞이면 안 됨. '중독'은 하급중독의 뜻으로 나옴(state_texts.js)
 assert.doesNotMatch(describeState(nested,{st:[{name:'중독',src:'A'}]},{name:'중독',left:1},{}).details[0].effect,/4/);
-assert.match(describeState(nested,{st:[{name:'중독',src:'A'}]},{name:'중독',left:1},{}).details[0].effect,/HP 1 감소/);
+assert.match(describeState(nested,{st:[{name:'중독',src:'A'}]},{name:'중독',left:1},{}).details[0].effect,/체력 1 감소/);
 console.log('Card DB state definitions: Changing Color, Ariscol, bare headings, conflicting sources and effect group isolation passed.');
