@@ -1439,7 +1439,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   color:transparent!important;text-shadow:none!important;font-size:0!important
 }
 .framed-face[data-native-title=custom] .frame-name{
-  display:block;text-align:left;padding-inline:1cqw;align-content:center;
+  display:block;text-align:left;padding-inline:1cqw;align-content:center;font-weight:700;
   color:#f4f0dd;text-shadow:0 1px 1px #151617;
 }
 .framed-face[data-native-title=custom][data-ink=dark] .frame-name{
@@ -1820,3 +1820,6 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* A changed attribute recolours the native frame beneath live stats, never the illustration or zoom. */
 .card-face>.attribute-frame-pixels{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
 .card-face>.attribute-frame-pixels[hidden]{display:none}
+
+/* Native glyph-only clarity patch: original race/affiliation band, no new labels. */
+.framed-face[data-type=U] .frame-identity-band{position:absolute;left:0;right:0;top:var(--identity-top,0%);height:var(--identity-height,0%);background-image:var(--native-identity,none);background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;z-index:1}

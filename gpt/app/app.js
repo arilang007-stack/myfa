@@ -17,6 +17,7 @@ import { appActions, appAIAction } from './placement.js';
 import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270101-clashstats131';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 import { attributePalette, changedAttribute, tintAttributePixels, decorateAttributeFrame } from './attribute_frame.js?v=20270101-attribute134';
+import { strengthenUnitIdentity, strengthenTitleInk } from './unit_identity.js?v=20270101-identity136';
 
 // Optional decoration must never be required to load the battle engine.
 let spriteModule;
@@ -560,18 +561,8 @@ function nativeFramePresentation(face,picture,heading,artId,title,printedName,ty
         // Strengthen the ORIGINAL glyphs by a fraction of a pixel using their
         // own light/dark ink. Use local extrema only at a real contrast edge,
         // so the printed texture, ornament and title position remain intact.
-        const image=out.getImageData(0,0,box.w,box.h),before=new Uint8ClampedArray(image.data);
-        const lum=i=>.2126*before[i]+.7152*before[i+1]+.0722*before[i+2];
-        for(let y=1;y<box.h-1;y++)for(let x=1;x<box.w-1;x++){
-          const i=(y*box.w+x)*4,base=lum(i);
-          let best=i,bestLum=base;
-          for(const off of [-4,4,-box.w*4,box.w*4]){
-            const j=i+off,l=lum(j);
-            if(ink==='dark'?l<bestLum:l>bestLum){best=j;bestLum=l;}
-          }
-          if(Math.abs(bestLum-base)<22)continue;
-          for(let k=0;k<3;k++)image.data[i+k]=before[i+k]*.52+before[best+k]*.48;
-        }
+        const image=out.getImageData(0,0,box.w,box.h);
+        strengthenTitleInk(image.data,box.w,box.h,ink);
         out.putImageData(image,0,0);
       }else{
         // Changed/generated names cannot reuse the baked title. Sample the
@@ -586,6 +577,28 @@ function nativeFramePresentation(face,picture,heading,artId,title,printedName,ty
         '--name-top':box.y/405*100+'%',
         '--name-height':box.h/405*100+'%'
       };
+      if(type==='U'){
+        // Extract just the native race/affiliation strip from the already tinted
+        // source. Keep center grade emblem and all surrounding pixels unchanged.
+        const patch=ctx.getImageData(0,0,285,405);
+        const original=new Uint8ClampedArray(patch.data);
+        if(strengthenUnitIdentity(patch.data,geometry,S?.cards?.[artId])){
+          const band=document.createElement('canvas');
+          const y=classic?259:255,h=classic?14:12;
+          band.width=285;band.height=h;
+          const bc=band.getContext('2d');
+          if(bc){
+            // Transparent unchanged pixels keep every surrounding overlay intact.
+            for(let i=y*285*4;i<(y+h)*285*4;i+=4){
+              if(patch.data[i]===original[i]&&patch.data[i+1]===original[i+1]&&patch.data[i+2]===original[i+2])patch.data[i+3]=0;
+            }
+            bc.putImageData(patch,0,-y,0,y,285,h);
+            vars['--native-identity']='url('+band.toDataURL()+')';
+            vars['--identity-top']=y/405*100+'%';
+            vars['--identity-height']=h/405*100+'%';
+          }
+        }
+      }
       if(type==='L'){
         const lower=document.createElement('canvas');lower.width=200;lower.height=24;
         const lc=lower.getContext('2d',{willReadFrequently:true});
@@ -787,7 +800,7 @@ function simpleFace(c,view,marks,note='',replay=false){
   nativeFramePresentation(face,picture,heading,artId||id,title,printed,d.t,changed);
   if(marks)attachSouls(face,picture,view?.artId||c.id,marks);
   if(d.t==='U'){
-    const panel=mk('span','frame-lower');put(face,panel);
+    const panel=mk('span','frame-lower');put(face,mk('span','frame-identity-band'),panel);
     const skills=view?.skills||publicSkillNames(S,{kind:'U',card:{id:c.id}});
     const skillText=(skills?.attack||'일반공격')+' / '+(skills?.defense||'일반방어');
     const skill=mk('span','frame-skill');
