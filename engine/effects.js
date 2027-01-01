@@ -546,8 +546,8 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     symbol: (L, v) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_symbol', v, dur, {}); },
     onlyField: f => { const L = fieldU(me).map(d); return L.length > 0 && L.every(f); },
     add: (L, spec) => run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')),
-    // 공격흡수·생명흡수: ▲▼★ 무시, 하한 없음(AP -1, HP 0 → 파괴). 데미지가 아님(12-10 확정)
-    drain: (u, k) => { if (!u || !live(u)) return; u.mods.push({ s: k, d: -1, until: 'perm', force: true, post: !!u.flips, src: ctx.src }); if (k === 'hp' && H.stat(u, 'hp') <= 0) H.destroy(S.players[u.owner], u, 'skill'); },
+    // 공격흡수·생명흡수: ▲▼★ 무시, AP·HP가 1 이하면 줄이지 않음(2027-01-01 사용자 확정: 원작대로). 데미지가 아님
+    drain: (u, k) => { if (!u || !live(u) || H.stat(u, k) <= 1) return; u.mods.push({ s: k, d: -1, until: 'perm', force: true, post: !!u.flips, src: ctx.src }); if (k === 'hp' && H.stat(u, 'hp') <= 0) H.destroy(S.players[u.owner], u, 'skill'); },
     addT: (L, spec, t) => { const keep = dur; dur = t; run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')); dur = keep; },
     nlen: data => nameLen(data),
     dropLands: (P, f, n) => { for (let k = 0; k < n; k++) { const i = P.back.findIndex(f); if (i < 0) break; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },

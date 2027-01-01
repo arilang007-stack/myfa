@@ -338,6 +338,10 @@ ATK.희생공격 = k => { if (k.ap < 1) return; const u = mate(k), v = k.hp - 1;
 // ---------- 방어기술: 데미지 셈 앞(DEF) · 데미지가 정해진 뒤 들어가기 직전(MID) ----------
 // 여기서 k.me = 공격 유닛, k.foe = 방어(이 기술의 주인), k.P/k.A = 공격 쪽, k.Q/k.B = 방어 쪽. k.dead = 이번 데미지로 파괴됨, k.lost = 잃을 HP
 export const MID = {};
+const permOf = (u, s) => (u.base?.[s] ?? 0) + (u.mods || []).reduce((n, m) => n + (m.s === s && m.until === 'perm' ? m.d || 0 : 0), 0);
+// 생명흡수(원작, 2027-01-01 사용자 확정): 자신 HP+1은 공격기술 계산 앞, 상대 HP-1은 계산 뒤. 상대의 HP(상태로 오른 몫은 빼고)가 1 이하면 안 줄어듦
+DEF.생명흡수 = k => { if (k.lv < k.LV) k.x.addT([k.foe], { hp: 1 }, 'permanent'); };
+MID.생명흡수 = k => { if (permOf(k.me, 'hp') - (k.me.dmg || 0) > 1) k.x.drain(k.me, 'hp'); if (k.lv < k.LV && k.fx.res?.t.hp?.[0] === '=') k.fx.res.t.hp = ['=', k.fx.res.t.hp[1] - 1]; };   // 공격기술이 HP를 숫자로 정하면 그 숫자가 됨(영구 +1은 다음 턴부터 보임)
 // 데미지 직전에 늘어나는 내 능력치: 공격기술이 그 능력치를 어떤 값으로 '정하는' 중이면 그 값에 더함(원작)
 const onTop = (k, m) => { const t = k.fx.res?.t, add = {}; for (const s in m) if (t?.[s]?.[0] === '=') t[s] = ['=', t[s][1] + m[s]]; else add[s] = m[s]; if (Object.keys(add).length) k.x.add([k.foe], add); };
 const own = k => k.B.filter(u => u !== k.foe), die = f => k => { if (k.dead) f(k); };

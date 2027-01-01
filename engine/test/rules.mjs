@@ -5454,10 +5454,10 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     const S = setup(); S.cards = { ...T, U07095: { ...T.U, st: '1 / 0 / 9' }, ST: { ...T.V, st: '★0 / 0 / ★20' } }; S.effects = { U07095: fx }; initCards(S.cards, S.effects);
     put(S, 0, atk ? 'U07095' : 'ST', 0); act(S, { t: 'ready' }); put(S, 1, atk ? 'ST' : 'U07095', 0); act(S, { t: 'ready' });
     const x = S.players[atk ? 1 : 0].field[0];
-    eq(atk ? '공격흡수는 ★ AP도 깎음' : '생명흡수는 ★ HP도 깎음', stat(x, atk ? 'ap' : 'hp'), atk ? -1 : 19);
+    eq(atk ? '공격흡수는 AP 0을 안 깎음(27-01-01 확정)' : '생명흡수는 ★ HP도 깎음', stat(x, atk ? 'ap' : 'hp'), atk ? 0 : 19);
   }   const S = setup(); S.cards = { ...T, U07095: { ...T.U, st: '0 / 0 / 9' }, ST: { ...T.V, st: '★0 / 0 / ★1' } }; S.effects = { U07095: fx }; initCards(S.cards, S.effects);
   put(S, 0, 'ST', 0); act(S, { t: 'ready' }); put(S, 1, 'U07095', 0); act(S, { t: 'ready' });
-  eq('생명흡수로 ★1 HP는 0이 되어 파괴', [S.players[0].field[0], S.players[0].grave.length], [null, 1]); }
+  eq('생명흡수는 HP 1을 안 깎음(27-01-01 확정)', [S.players[0].field[0] && stat(S.players[0].field[0], 'hp'), S.players[0].grave.length], [1, 0]); }
 
 // 12-24: 차원의작은신 중급 에카마엘 (지형 0개는 보너스 없음, 12-24 사용자 확정)
 { const fx = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url))).U05322.filter(r => r[0] === 'turn_start');
