@@ -111,11 +111,6 @@ function canonicalEffectRow(row){
   if(tr==='activated'&&!cond&&target==='ally_empty_slot'&&op==='create_card'&&row[5]==='instant'&&/^card=[^;]+;count=아군 필드 빈 공간 수;to=next$/.test(value))
     return [tr,cond,target,op,value.replace(/;to=next$/,';to=next_location'),...row.slice(5)];
 
-  if(tr==='passive'&&target==='equipped_unit'&&op==='modify_stats'&&row[5]==='while_equipped'&&value.includes('(고정)')){
-    const parts=value.split(';');
-    if(parts.every(x=>/^(ap|dp|hp)=(?:[+-]?\d+|\d+\(고정\))$/.test(x)))
-      return [tr,cond,target,op,parts.map(x=>x.replace(/=(\d+)\(고정\)$/,'=★$1')).join(';'),...row.slice(5)];
-  }
   if(tr==='turn_start'&&target==='own_player'&&op==='generate_soul'&&row[5]==='instant'&&!cond&&/^type=[^;]+;count=적군1 카드 이름 글자 수$/.test(value))
     return [tr,cond,target,op,value+';when=next_turn',...row.slice(5)];
   if(tr==='turn_start'&&target==='self'&&op==='modify_stats'&&row[5]==='while_on_field'&&cond.replace(/\s+/g,'')==='같은속성유닛또는아이템이핸드에존재'&&value==='ap=+(해당 카드 수+1);hp=+(해당 카드 수+1)')

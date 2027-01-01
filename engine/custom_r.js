@@ -240,7 +240,7 @@ export default {
   // ---------- 요리 ----------
   I01713: cook('배합술사', x => { const t = top(x); if (t) x.set([t], { ap: x.part(t, 'ap', 2, Math.ceil), hp: Math.ceil(x.st(t, 'hp') / 2) }); }),
   I01714: cook('악마요리사', x => { const t = top(x); if (t) x.add([t], { dp: -x.st(t, 'ap') }); }),
-  I01715: cook('거북요리사', x => { const t = top(x); if (t) while (x.toNeutral(t)); }),
+  I01715: cook('거북요리사', x => { const t = top(x); if (!t) return; while (x.toNeutral(t)); const n = t.lv - x.up(t); if (n > 0) { t.upd = (t.upd || 0) + n; t.soulOv = { a: {}, t: t.lv }; } }),   // NCS도 유지비로
   I01717: { on_equip: x => {
     if (!x.direct) return;
     const i = handAt(x, x.me, d => d.t === 'U');
@@ -308,8 +308,8 @@ export default {
   I01065: { on_attack: x => { x.fx.power = x.raw(x.self, 'ap') + x.raw(x.self, 'dp'); } },
   I01133: { on_attack: x => { const o = foeU(x); if (o) x.fx.power = x.st(x.self, 'ap') + x.neutral(o); } },
   I01142: { on_attack: x => { if (x.ap >= 1) x.fx.power = Math.max(0, x.st(x.self, 'ap') - 1) * 2; } },
-  I01158: { on_attack: x => {
-    const o = foeU(x); if (!o) return;
+  I01158: { on_attack_post: x => {   // 데미지를 준 뒤에 빙결(빙결의 DP 증가가 이번 데미지를 막지 않음)
+    const o = foeU(x); if (!o || x.ap < 1) return;
     const next = x.has(o, '상급빙결') || x.has(o, '중급빙결') ? '상급빙결' : x.has(o, '하급빙결') ? '중급빙결' : '하급빙결';
     o.st = (o.st || []).filter(s => !/빙결$/.test(s.name));
     x.status([o], next, 2);

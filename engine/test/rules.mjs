@@ -2287,7 +2287,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const rev=[...r];rev[1]='칼 장착; 상성카드=시험유닛';S.effects.I=[rev];u.item=card('I');synergyCheck(S);eq('26 조건 순서 또는 무등급',[stat(u,'ap'),stat(v,'ap')],[5,2]);
   }
   {
-    const r=['passive','','equipped_unit','modify_stats','ap=+1;dp=0;hp=6(고정)','while_equipped','B26B',''],S=mk('I',r);
+    const r=['passive','','equipped_unit','modify_stats','ap=+1;dp=0;hp=★6','while_equipped','B26B',''],S=mk('I',r);   // ★만 고정. '=6'은 값만(2027-01-01 정정)
     put(S,0,'U',0);const u=S.players[0].field[0];u.item=card('I');runEffects(S,hooks(S),'I',0,['passive'],{unit:u,src:'I'});
     eq('26 장착 중 고정 기호',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp'),symOf(u,'hp')],[4,2,6,'★']);
     u.item=null;u.mods=u.mods.filter(m=>m.src!=='I');eq('26 장착 고정 해제',[stat(u,'ap'),stat(u,'hp'),symOf(u,'hp')],[3,9,'']);eq('26 장착 고정 지원',supported(r,'I'),true);
@@ -5741,5 +5741,10 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     eq('데미지 감소가 조롱공격 계산 앞에 ' + p, hit(C.dummy({ sk: '조롱공격', st: '4 / 0 / 9' }), 'U06818', p).t, [13, 1, 1]);   // 시리우스는 9/1/7로 시작: 4-1(감소)-1(DP)=2 → AP +4, HP 1
   }
   eq('짝수저주', [hit(C.dummy({ st: '4 / 0 / 9' }), 'U05392').t[2], hit(C.dummy({ st: '5 / 0 / 9' }), 'U05392').t[2]], [7, 2]); }
+
+// 아이템 '=숫자'는 값만 정함(12-03 사용자): 고래꼬리 HP=6을 끼고 맞으면 깎임
+{ const C = await import('../../tools/check2/core.mjs'), { hooks: HK, strike: ST, directEquip: DE } = await import('../game.js');
+  for (const p of [0, 1]) { const a = C.dummy({ st: '4 / 0 / 9' }), d = C.dummy({ st: '8 / 2 / 4' }), S = C.scene({ atk: p, F: p ? [[d], [a]] : [[a], [d]] }); S.phase = 'atk'; HK(S);
+    const A = S.players[p], D = S.players[1 - p], t = D.field[0], c = C.mk('I00095'); t.item = c; DE(S, D, t, c); const h = C.stat(t, 'hp'); S.phase = 'battle'; ST(S, A, A.field[0], D, t, 'attack'); eq('고정 체력 아이템도 피해를 받음 ' + p, [h, C.stat(t, 'hp')], [6, 4]); } }
 
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
