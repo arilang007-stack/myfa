@@ -1,5 +1,6 @@
 // Display only: descriptions of common engine statuses, never a second rule engine.
-// Prefer an unambiguously linked DB effect row for card-specific variants.
+// Prefer an unambiguously linked DB effect row or explicit DB state definition.
+import {stripHistoricalNotices} from './card_notes.js';
 const normal = s => String(s||'').replace(/\s+/g,'').replace(/상태$/,'');
 const common = Object.freeze({
   "허약": "받는 데미지 2배",
@@ -106,6 +107,42 @@ const common = Object.freeze({
   "숲잠입": "아군 가을의물든숲 지형 수만큼 AP·HP 증가 · 장거리공격 부여",
   "중급포춘": "감소 코인 외 기존 코인 개수 1 증가",
   "세이크리드": "아군 핸드 유닛·아이템 수 + 1만큼 AP, 해당 수만큼 HP 증가",
+  "새크리파이스": "발동 시 아군 소각장 위 4장 삭제 후 훈련·중급강화·광폭화 중 하나를 1턴 부여 · 4장 미만이면 상태 모두 해제 후 자신 파괴",
+  "응축": "소울코스트 시 유지비 1을 자신의 속성 유소울로 변경",
+  "열사": "소울코스트 시 자신의 유소울 1을 유지비로 변경",
+  "중급불안정": "양측 핸드·필드 능력치 및 턴 등에 따라 AP·DP·HP를 각각 0~4로 변경",
+  "불안정": "양측 핸드·필드 능력치 및 턴 등에 따라 AP·HP를 각각 1~7로 변경",
+  "체인징컬러": "소환 시와 상태 유지 중 소울코스트 시, 아군 백필드에서 가장 많이 생성하는 유소울 속성으로 자신의 속성을 영구 변경",
+  "아리스콜": "상태 해제 시 자신을 파괴하고 자신의 공방체를 가진 라비아리스 소환",
+  "결계해제": "인챈트 발동 단계에 자신이 있는 슬롯의 맨 위 인챈트 1장 파괴",
+  "하급에카마엘": "아군 백필드 에카마엘 지형 수가 홀수면 AP 1, 양의 짝수면 HP 1 증가",
+  "중급에카마엘": "아군 백필드 에카마엘 지형 수가 홀수면 AP 3·HP 1, 양의 짝수면 AP 1·HP 3 증가",
+  "중급트라이브": "아군 백필드 지형 수가 홀수면 AP 1·HP 2, 짝수면 AP 2·HP 1 증가",
+  "패황의위엄": "덱포인트 60 미만인 유닛의 AP·DP·HP 1 증가",
+  "속박": "부여한 턴 이후 매 소울코스트 및 상태 해제 시 상대 필드 맨 뒤로 이동",
+  "용맹": "자신의 레벨에서 유지비를 뺀 수치만큼 AP·HP 증가",
+  "아이언실드": "동일 특성 조합인 아군 필드 유닛 수만큼 AP·DP·HP 증가 · 강철화 기술 부여",
+  "데모닉": "종족을 데몬으로 변경 · 적 필드 데몬 유닛 수만큼 DP 감소",
+  "감전": "일반공격 부여 · 남은 턴 수만큼 DP·HP 감소",
+  "참": "현재 턴 수의 일의 자리만큼 AP 감소",
+  "폭주": "4와 자신의 킬 수 차이의 절댓값만큼 AP·HP 증가",
+  "돌연변이": "남은 턴 수(최대 3)의 2배만큼 AP·HP 증가 · 해제 시 해당 턴 AP·DP 2 감소",
+  "어딕션": "유닛 이름의 한글·영문·숫자 글자 수만큼 AP·HP 증가 · 해제 시 파괴",
+  "킨들링": "남은 턴 수가 5 미만이면 5에서 남은 턴 수를 뺀 만큼 DP·HP 감소",
+  "질식": "남은 턴 수가 4 미만이면 4에서 남은 턴 수를 뺀 만큼 AP·DP 감소",
+  "한파": "남은 턴 수가 4 미만이면 4에서 남은 턴 수를 뺀 만큼 DP·HP 감소",
+  "지옥의불꽃": "남은 턴 수가 6 미만이면 6에서 남은 턴 수를 뺀 만큼 HP 감소",
+  "카르마": "남은 턴 수(최대 9)만큼 AP·DP·HP를 번갈아 1씩 감소 (AP부터)",
+  "키스멧": "남은 턴 수(최대 9)만큼 AP·DP·HP를 번갈아 1씩 증가 (AP부터)",
+  "엘븐송": "남은 턴 수(최대 3)만큼 엘프는 AP·HP 증가, 그 외 종족은 감소",
+  "하급디바": "상대 백필드에 자신과 다른 속성의 지형이 있으면 HP 1 증가",
+  "중급디바": "상대 백필드에 자신과 다른 속성의 지형이 있으면 AP·HP 1 증가",
+  "오키쉬": "양측 필드 오크 수만큼 오크는 AP·HP 증가, 그 외 종족은 감소 · 오크가 아니면 기존 코인 1 감소, 오크가 있으면 오크의 기존 코인 1 증가",
+  "게더마인드": "이번 턴 턴 수의 십의 자리만큼 유지비 증가 (최대 10레벨) · 자신의 유지비만큼 AP·HP 증가",
+  "스피시즈": "아군 필드·핸드의 같은 종족 유닛 수(최대 10)에 따라 AP·DP·HP 증가",
+  "업보": "남은 턴 수와 자신의 AP 차이의 절댓값만큼 HP 감소",
+  "위축": "남은 턴 수(최대 9)만큼 AP 감소",
+  "암흑성장": "남은 턴 수가 20 미만이면 해당 수만큼 AP·HP 증가",
   "이카젠오라": "상대 소각장 위 유닛 등급에 따라 능력치 증가"
 });
 const timing = name => ['성장','차원성장','데스','고갈','회피','고독','정화','화염영혼','트랜스랭크','검의부름'].includes(name)?'상태 해제 시 발동':'상태 발동 시 적용';
@@ -218,16 +255,90 @@ export function formatStatusRow(r,name=''){
   if(!targets[target]||condition.includes(detailUnknown))complete=false;
   return {effect,condition,complete};
 }
-export function describeState(S,u,display){
+// Card notes contain many explicit state definitions even when the engine uses
+// a direct-code hook with no separate on_status row. Index ONLY named definitions;
+// never reuse an entire card's skill text or a status application sentence.
+const noteCache=new WeakMap();
+const definitionKey=s=>s.replace(/\s+/g,'').replace(/[.。]+$/,'');
+function noteDefinitions(entry){
+  const text=stripHistoricalNotices(Array.isArray(entry)?entry[0]||'':'');
+  const sections=text.split(/[★☆※▶]/).flatMap(part=>part.split(/\n(?=[가-힣A-Za-z][가-힣A-Za-z ()]{0,35}\s*[:：])/));
+  const out=[];
+  for(const part of sections){
+    const m=part.trim().match(/^([^:\n]{1,38})\s*[:：]\s*([\s\S]+)$/);
+    if(!m)continue;
+    const label=m[1].trim(),body=m[2].trim();
+    const marked=/상태$/.test(label);
+    // Bare headings are indexed separately: they need an exact source-card
+    // status-application row before they can be shown.
+    const name=normal(label);
+    const effect=body.split(/\r?\n/).map(v=>v.trim()).filter(v=>v&&!/^(?:\d{4}[-년]|공지사항|고객센터)/.test(v)).join(' · ').replace(/\.{2,}/g,'.').trim();
+    if(!/^[가-힣A-Za-z0-9]+$/.test(name)||!effect||effect.length>900)continue;
+    out.push({name,effect,marked});
+  }
+  return out;
+}
+function noteIndex(notes){
+  if(!notes||typeof notes!=='object')return null;
+  if(noteCache.has(notes))return noteCache.get(notes);
+  const byCard=new Map(),byName=new Map(),bareByCard=new Map();
+  for(const [id,entry] of Object.entries(notes)){
+    for(const d of noteDefinitions(entry)){
+      const cards=d.marked?byCard:bareByCard;
+      if(!cards.has(id))cards.set(id,new Map());
+      const card=cards.get(id);
+      if(!card.has(d.name))card.set(d.name,new Map());
+      card.get(d.name).set(definitionKey(d.effect),d.effect);
+      // A bare heading can only be used on its own verified source card.
+      if(d.marked){if(!byName.has(d.name))byName.set(d.name,new Map());byName.get(d.name).set(definitionKey(d.effect),d.effect);}
+    }
+  }
+  const index={byCard,byName,bareByCard};noteCache.set(notes,index);return index;
+}
+const uniqueText=map=>map?.size===1?map.values().next().value:null;
+function noteDetail(effect){
+  return {effect,condition:/^(?:해당 )?상태\s*(?:해제|종료)/.test(effect)?'상태 해제 시':'상태 효과',complete:true};
+}
+const statusRows=r=>['on_status_start','on_status_end'].includes(r[0]);
+function rowNames(r){
+  return (String(r[4]||'').match(/(?:^|;)status=([^;]+)/)?.[1]||'').split(/[+,]/).map(normal).filter(Boolean);
+}
+function namedCondition(cond,name){
+  const text=String(cond||'').trim(),escaped=name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return new RegExp('(?:^|[^가-힣A-Za-z0-9])'+escaped+'(?:상태|해제|발동|적용|부여|$|[^가-힣A-Za-z0-9])').test(text);
+}
+function rowsForName(rows,name,allowImplicit){
+  const applied=new Set(rows.filter(r=>r[3]==='apply_status').flatMap(rowNames));
+  return rows.filter(r=>statusRows(r)&&(namedCondition(r[1],name)||
+    allowImplicit&&applied.size===1&&applied.has(name)&&!/(?:상태|status=)/.test(String(r[1]||''))));
+}
+export function describeState(S,u,display,notes){
   const name=normal(display.name), state=u?.st?.find(x=>normal(x.name)===name);
-  const duration=display.left===1?'이번 턴까지':display.left!=null?'남은 '+display.left+'턴':'지속';
-  // A source group can define several different statuses; do not attach a row
-  // to the wrong status merely because it belongs to the same effect group.
-  const group=state?.src&&state.eid?(S?.effects?.[state.src]||[]).filter(r=>r[6]===state.eid):[];
-  const applied=new Set(group.filter(r=>r[3]==='apply_status').flatMap(r=>String(r[4]).match(/status=([^;]+)/)?.[1]?.split(/[+,]/).map(normal)||[]));
-  const rows=group.filter(r=>['on_status_start','on_status_end'].includes(r[0])&&(normal(r[1]).includes(name)||(applied.size===1&&applied.has(name)&&!String(r[1]).includes('상태'))));
+  const duration=display.left===1||display.left==null&&Number.isFinite(state?.left)&&state.left<=0?'이번 턴까지':display.left!=null?'남은 '+display.left+'턴':'지속';
+  const source=state?.src||u?.card?.id, sourceRows=S?.effects?.[source]||[];
+  const group=state?.src&&state.eid?sourceRows.filter(r=>r[6]===state.eid):[];
+  const linked=rowsForName(group,name,true).map(r=>formatStatusRow(r,name));
+  const idx=noteIndex(notes);
+  const sourceApplies=sourceRows.some(r=>r[3]==='apply_status'&&rowNames(r).includes(name));
+  const exactNote=uniqueText(idx?.byCard.get(source)?.get(name))||
+    (sourceApplies?uniqueText(idx?.bareByCard.get(source)?.get(name)):null);
+  // Different state variants on the same card must not cross effect groups.
+  // Prefer the engine-linked complete rows when available, otherwise the
+  // explicitly named state definition from that source card.
+  const named=rowsForName(sourceRows,name,false);
+  const groups=new Set(named.map(r=>r[6]));
+  const explicit=(!group.length&&groups.size===1?named:[]).map(r=>formatStatusRow(r,name));
   const known=Object.hasOwn(common,name)?common[name]:null;
-  const details=rows.length?rows.map(r=>formatStatusRow(r,name)):known?[{effect:readableText(known)||detailUnknown,condition:name==='만석기원'?'발동 조건: 아군 백필드에 소원의달 존재':name==='인커리지'?'예: 3대 1이면 공격력 +2, 체력 +2':timing(name),complete:true}]:[{effect:'상태 효과의 상세 설명을 확인 중입니다.',condition:'확정된 설명 데이터 없음',complete:false}];
+  const sharedNote=uniqueText(idx?.byName.get(name));
+  let details;
+  if(linked.length&&linked.every(v=>v.complete))details=linked;
+  else if(exactNote)details=[noteDetail(exactNote)];
+  else if(explicit.length&&explicit.every(v=>v.complete))details=explicit;
+  else if(linked.length)details=linked;
+  else if(explicit.length)details=explicit;
+  else if(known)details=[{effect:readableText(known)||detailUnknown,condition:name==='만석기원'?'발동 조건: 아군 백필드에 소원의달 존재':name==='인커리지'?'예: 3대 1이면 공격력 +2, 체력 +2':timing(name),complete:true}];
+  else if(sharedNote)details=[noteDetail(sharedNote)];
+  else details=[{effect:'확인된 상태 효과 설명이 없습니다.',condition:'상태 이름과 남은 턴은 실제 엔진 값입니다.',complete:false}];
   return {name:display.name,duration,details,verified:details.every(v=>v.complete)};
 }
 // Anchor the card-edge panel to the pressed icon; always keep it in the viewport.
