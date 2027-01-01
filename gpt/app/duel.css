@@ -214,3 +214,41 @@
 #battle[data-layout=b]>#field-atmosphere{position:absolute;grid-area:2/2/4/3;inset:0}
 #battle:not([data-scene])>#field-atmosphere,#battle>#field-atmosphere[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#battle>#field-atmosphere{display:none!important}}
+
+/* Approved hand area: calm full-width navy mat, hairline faded gold separator,
+   engraved arcane seats only for the player's actual empty hand positions. */
+#battle[data-layout=b]::after{
+  content:"";position:absolute;grid-area:4/1/5/-1;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent,#a38b5b70 17%,#bfa16c85 50%,#a38b5b70 83%,transparent) top/100% 1px no-repeat,
+    radial-gradient(ellipse at 50% 48%,#122334 0%,#0b1724 45%,#070f1a 75%,#060b13 100%);
+}
+#battle[data-layout=b] #mine>.hand>.card.empty[data-zone=hand]:not(.drop-valid):not(.drop-hover):not(.swap-selected):not(.can-act){
+  border-style:solid;border-color:#82744e63;border-radius:3px;
+  background:linear-gradient(155deg,#13202d73,#0914217a);
+  color:#7895b9;box-shadow:inset 0 0 0 1px #1824337d;
+}
+#battle[data-layout=b] #mine>.hand>.card.empty[data-zone=hand]>span{position:relative;z-index:1}
+#battle[data-layout=b] #mine>.hand>.card.empty[data-zone=hand]:not(.drop-valid):not(.drop-hover):not(.swap-selected):not(.can-act)::before{
+  content:"";position:absolute;pointer-events:none;left:50%;top:50%;width:88%;aspect-ratio:1;
+  transform:translate(-50%,-50%);z-index:0;
+  background:
+    radial-gradient(circle closest-side,transparent 87%,#49617940 88% 89%,transparent 90% 96%,#49617948 97% 98%,transparent 99%) center/100% 100% no-repeat,
+    radial-gradient(circle closest-side,transparent 95%,#4961793d 96% 98%,transparent 99%) center 15%/55% 55% no-repeat,
+    radial-gradient(circle closest-side,transparent 95%,#4961793d 96% 98%,transparent 99%) center 85%/55% 55% no-repeat,
+    radial-gradient(circle closest-side,transparent 95%,#4961793d 96% 98%,transparent 99%) 15% center/55% 55% no-repeat,
+    radial-gradient(circle closest-side,transparent 95%,#4961793d 96% 98%,transparent 99%) 85% center/55% 55% no-repeat,
+    linear-gradient(#647d984d,#647d984d) center top/1px 8% no-repeat,
+    linear-gradient(#647d984d,#647d984d) center bottom/1px 8% no-repeat,
+    linear-gradient(90deg,#647d984d,#647d984d) left center/8% 1px no-repeat,
+    linear-gradient(90deg,#647d984d,#647d984d) right center/8% 1px no-repeat;
+}
+#battle[data-layout=b] #mine>.hand>.card.empty[data-zone=hand]:not(.drop-valid):not(.drop-hover):not(.swap-selected):not(.can-act)::after{
+  content:"";position:absolute;pointer-events:none;inset:3%;z-index:0;
+  --corner:linear-gradient(#b89a5d9e,#b89a5d9e);
+  background:
+    var(--corner) top left/8% 1px no-repeat,var(--corner) top left/1px 6% no-repeat,
+    var(--corner) top right/8% 1px no-repeat,var(--corner) top right/1px 6% no-repeat,
+    var(--corner) bottom left/8% 1px no-repeat,var(--corner) bottom left/1px 6% no-repeat,
+    var(--corner) bottom right/8% 1px no-repeat,var(--corner) bottom right/1px 6% no-repeat;
+}
