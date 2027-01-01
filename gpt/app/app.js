@@ -972,6 +972,8 @@ function openDetail(ref) {
   detailRef={...ref}; detailKey=c?.k??null;
   $('detail-title').textContent=d?.n||'비공개 인챈트';
   const body=$('detail-body');body.replaceChildren();
+  $('detail').dataset.unit=d?.t==='U'?'yes':'no';
+  const race=$('detail-race');if(race)race.textContent=d?.t==='U'&&d.race!=='없음'?d.race||'':'';
   if(c&&d){
     const view=cardView(ref,c,u),cost=ref.zone==='hand'?changedHandCost(S,c):null;
     const change=ref.zone==='back'?'생산 '+productionText(terrainProduction(S,c)):
@@ -993,23 +995,32 @@ function openDetail(ref) {
     const box=mk('div','detail-text');
     if(cardEffectText[c.id]){put(box,mk('h3','detail-note-heading','효과'),mk('p','detail-effect',cardEffectLabel(d.t,cardEffectText[c.id])));}
     const lines=cardNoteLines(d,cardNotes[c.id]);
+    if(d.t==='U'){
+      const skills=view?.skills||publicSkillNames(S,u||{kind:'U',card:c});
+      const summary=mk('div','ux-detail-stats');
+      const rows=view?.stats||String(d.st||'').split('/').map((s,i)=>({key:['ap','dp','hp'][i],value:s.trim()}));
+      for(const stat of rows){
+        const chip=mk('div','ux-detail-chip');
+        put(chip,mk('span','',({ap:'공격',dp:'방어',hp:'체력'})[stat.key]||stat.key),mk('strong','',(stat.symbol||'')+stat.value));put(summary,chip);
+      }
+      if(view?.kills>0){const chip=mk('div','ux-detail-chip');put(chip,mk('span','','킬'),mk('strong','',view.kills));put(summary,chip);}
+      put(box,summary);
+      for(const [side,label] of [['attack','공격 기술'],['defense','방어 기술']]){
+        const skill=skills?.[side];if(!skill)continue;
+        const section=mk('section','duel-skill '+side),head=mk('h3','duel-heading');
+        put(head,mk('span','',label),mk('strong','',skill));put(section,head);
+        for(let i=0;i<lines.length;){
+          const line=lines[i].replace(/^[★☆▶\s]+/,''),cut=line.search(/[:：]/);
+          if(cut<0||line.slice(0,cut).trim()!==skill){i++;continue;}
+          put(section,mk('p','detail-note',line.slice(cut+1).trim()));lines.splice(i,1);
+        }
+        put(box,section);
+      }
+      for(const st of view?.statuses||[])put(box,mk('p','detail-note',st.name+(st.left?' · 남은 '+st.left+'턴':'')));
+    }
     if(lines.length){
       put(box,mk('h3','detail-note-heading','부가설명'));
       for(const line of lines)put(box,mk('p',line.startsWith('▶ 상성효과')?'detail-note affinity-heading':'detail-note',line));
-    }
-    if(view?.skills){
-      const skillInfo=mk('div','detail-skill-info');
-      put(skillInfo,mk('p','detail-note','공격 기술: '+view.skills.attack),mk('p','detail-note','방어 기술: '+view.skills.defense));put(box,skillInfo);
-    }
-    if(view?.stats?.length||view?.statuses?.length||view?.kills>0){
-      const states=mk('div','detail-state-info');
-      put(states,mk('h3','detail-note-heading','현재 상태'));
-      const summary=mk('div','ux-detail-stats');
-      for(const stat of view.stats||[]){const chip=mk('div','ux-detail-chip');put(chip,mk('span','',stat.key.toUpperCase()),mk('strong','', (stat.symbol||'')+stat.value));put(summary,chip);}
-      if(view.kills>0){const chip=mk('div','ux-detail-chip');put(chip,mk('span','','킬 수'),mk('strong','',view.kills));put(summary,chip);}
-      if(summary.childElementCount)put(states,summary);
-      for(const st of view.statuses||[])put(states,mk('p','detail-note',st.name+(st.left?' · 남은 '+st.left+'턴':'')));
-      put(box,states);
     }
     if(u?.item)put(box,btn('장착 아이템: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
     // The image already contains printed costs, level and timing, and the
@@ -1019,7 +1030,7 @@ function openDetail(ref) {
   const a=$('detail-actions');a.replaceChildren();
   // Hand ordering is still available via drag. It does not belong in the inspector.
   const list=actionsFor(ref).filter(v=>!(v.t==='swap'&&v.h!=null));
-  if(list.some(v=>v.t==='swap'&&v.slot!=null))put(a,btn('필드 카드 선택하여 교환',()=>selectSwap(ref),'primary ux-swap-select'));
+  if(list.some(v=>v.t==='swap'&&v.slot!=null))put(a,btn('필드 교환',()=>selectSwap(ref),'primary ux-swap-select'));
   for(const v of list)if(v.t!=='swap')put(a,actionButton(v,ref.i));
   if(!$('detail').open){if(wideDetail?.matches&&!boardMode())$('detail').show();else $('detail').showModal();}
 }
