@@ -330,7 +330,7 @@ export default {
     on_attack: x => {
       if (x.ap < 1 || !x.other) return;
       const n = x.st(x.other, 'ap');
-      if (n > x.raw(x.self, 'ap')) { x.fx.power = n; x.fx.ignoreDp = true; }   // 공격복제(엔진의 '상대 AP'와 같음)
+      if (n > x.raw(x.self, 'ap')) x.fx.power = n;   // 상대 AP로 공격. DP는 그대로 막음(원작)
     },
     on_destroy: x => { const k = x.killer; if (!k) return; if (k.lv < x.self.lv) x.kill([k]); else if (k.lv > x.self.lv) x.status([k], '고갈', 3); },
   },

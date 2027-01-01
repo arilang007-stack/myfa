@@ -243,7 +243,7 @@ const hunt = x => { if (x.stName !== '트레져헌팅') return false; born(x, HU
 const sealFoes = x => { for (const u of x.B) { x.grant([u], '일반공격'); if (u.gsk) u.gsk.solo = true; } };
 const addDet = x => x.addOwn([x.self], '디토네이트');
 const detSkill = Y.U07327.skills;
-const coinUp = n => (c) => !c ? undefined : c.op === '+' ? { ...c, n: c.n + n } : c.op === '-' ? { ...c, n: Math.max(0, c.n - n) } : undefined;
+const coinUp = n => (c) => !c ? undefined : c.op === '+' ? { ...c, n: Math.max(c.n, Math.min(5, c.n + n)) } : c.op === '-' ? { ...c, n: Math.max(0, c.n - n) } : undefined;
 P.U07322 = {
   on_status_end: hunt,
   on_kill: x => {

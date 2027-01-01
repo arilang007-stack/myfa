@@ -156,7 +156,7 @@ export default {
   U04479: { on_status_start: x => x.stName === '훈련' ? 'table' : false },                 // 훈련 행이 실행되지 않음 → 상태표(훈련·속박) 사용
   // 혼령매료: '아군 필드 맨뒤로 이동' = 적 유닛을 내 필드로 (전에는 상대 필드 안에서만 뒤로 감)
   U04485: { atkHit: x => {
-    const o = x.other; if (!o || !x.live(o) || x.fx.hpDmg !== 0) return;
+    const o = x.other; if (!o || !x.live(o) || x.fx.hpDmg !== 0 || !x.empty(x.me)) return;   // 내 필드가 꽉 차면 아무 일도 없음(원작)
     x.status([o], '속박', 1); x.grant([o], '일반공격');
     const P = x.me, i = P.field.findLastIndex(Boolean) + 1;
     if (x.live(o) && i < P.field.length) { x.S.players[o.owner].field[o.slot] = null; P.field[i] = o; o.owner = P.i; o.slot = i; }

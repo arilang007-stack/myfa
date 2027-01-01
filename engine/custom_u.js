@@ -36,7 +36,8 @@ export default {
   U00436: { on_destroy: x => { const k = x.killer; if (k && k.lv < x.self.lv) x.make(x.card(k.card).n, 'next', 1); } },
   U00945: { on_destroy: selfToLand },
   U02014: { on_destroy: soulBlessing },
-  U03189: { on_destroy: x => { const n = x.self.kills || 0; if (n) x.addT(x.B.slice(0, n), { hp: -3 }, 'permanent'); } },
+  U03189: { on_destroy: x => { const n = Math.max(1, x.self.kills || 0); x.addT(x.B.slice(0, n), { hp: -3 }, 'permanent');   // 킬이 없어도 첫 유닛에게는 들어감(원작)
+    } },
   U03190: { on_destroy: x => { let n = x.self.kills || 0; for (let i = 0; i < x.foe.hand.length && n > 0; i++) if (x.foe.hand[i]) { toHandCard(x, x.foe, i, '파도지대', 'L'); n--; } } },
   U03196: { on_destroy: wishMoon },
   U03296: { on_destroy: x => toHandCard(x, x.foe, hc(x, x.foe, d => d.t === 'U' && d.lv <= 3), '지옥행인', 'U', true) },
@@ -57,7 +58,7 @@ export default {
   U08029: { on_destroy: bloodBomb },
   U06372: { on_destroy: x => { const n = Math.min(15, x.me.lp + x.foe.lp + x.me.back.filter(c => x.card(c).at === '대지').length), L = x.B.filter(u => u !== x.killer); if (n > 0 && L.length) x.pool(L, n, 'DP→HP'); } },
   U06509: { on_destroy: x => { x.make('떠오르는섬', 'last', 1, true); } },
-  U06512: { on_destroy: x => { x.discard(x.me, d => d.t === 'U'); const u = x.B.at(-1) || x.killer; if (u) x.kill([u]); for (let i = x.foe.hand.length - 1; i >= 0; i--) { const h = x.foe.hand[i]; if (h && x.card(h).t === 'U') { x.foe.hand[i] = null; x.foe.grave.push(h); break; } } } },
+  U06512: { on_destroy: x => { if (!x.me.hand.some(h => h && x.card(h).t === 'U')) return; x.discard(x.me, d => d.t === 'U'); const u = x.B.at(-1) || x.killer; if (u) x.kill([u]); for (let i = x.foe.hand.length - 1; i >= 0; i--) { const h = x.foe.hand[i]; if (h && x.card(h).t === 'U') { x.foe.hand[i] = null; x.foe.grave.push(h); break; } } } },
   U06773: { on_destroy: x => soulBlessing(x) },
   U07050: { on_summon: x => { const at = x.card(x.self.card).at, i = hc(x, x.me, d => d.t === 'U' && d.at === at && d.lv <= x.self.lv); if (i >= 0 && x.summonAt(x.me.hand[i].id, 'last')) x.me.hand[i] = null; } },
   U07108: { on_destroy: x => { const n = P => P.hand.filter(Boolean).length; if (n(x.me) !== n(x.foe)) toHandCard(x, x.foe, hc(x, x.foe, d => d.t !== 'L'), '고양이조각상', 'I', true); } },

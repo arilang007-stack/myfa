@@ -338,8 +338,6 @@ export default {
   U07103: { on_kill: x => {
     if (x.mu(x.me) < 1) return;
     x.me.soul.t--;
-    const k = Object.keys(x.me.soul.a).find(a => x.me.soul.a[a] > 0);
-    if (k && colored(x.me.soul) > x.me.soul.t) x.me.soul.a[k]--;
     const u = spawn(x, x.idOf('펌프킨헤드', 'U'), 'next');
     if (u) { u.lv = 1; u.ncs = true; u.soulOv = { a: {}, t: 1 }; u.atOv = '없음'; u.upd = (u.upd || 0) - x.up(u); }   // NCS 1이라 유지비 0
   } },

@@ -267,11 +267,12 @@ M.U08056 = { drop: ['on_destroy'], selfDie: x => { const n = x.graveN(x.foe, d =
 M.U08058 = { drop: ['on_destroy'], selfDie: x => { const t = x.B.filter(u => !u.item).sort((a, b) => b.lv - a.lv)[0]; if (t) x.equip(t, 'I00193', { card: { id: 'I00193', k: x.S.uid++, made: true, textOf: 'U08058' } }); } };
 M.U08380 = { on_attack: x => { if (x.ap < 1) return; const g = gr(x.self.card); x.fx.bonus += x.A.filter(u => u !== x.self && gr(u.card) !== g).length; },
   on_defend: x => { const t = handUnits(x, x.me)[0]; if (!t) return; const e = x.B.find(u => (x.card(u.card).dp || 0) > (cd(x, t[0]).dp || 0)); if (e) x.setHand(x.me, t[1], nk(x, e.card.id)); } };
-M.U08561 = { drop: ['on_attack', 'on_destroy'],
-  atkSeal: x => { const i = x.me.grave.findLastIndex(c => gr(c) === 'event' && cd(x, c).t !== 'I'); if (i < 0) return; x.me.grave.splice(i, 1); perm(x, [x.self], { ap: 1 }); },   // 아이템은 세지 않음(원작)
+M.U08561 = { drop: ['on_attack', 'on_destroy'], on_attack: undefined, on_destroy: undefined,   // 예전 코드가 같이 돌아 두 번 발동하던 것을 막음
+  atkSeal: x => { const i = x.me.grave.findLastIndex(c => gr(c) === 'event'); if (i < 0) return; x.me.grave.splice(i, 1); perm(x, [x.self], { ap: 1 }); },
  
   selfDie: x => { const i = x.me.grave.findLastIndex(c => gr(c) === 'event' && c !== x.self.card); if (i < 0) return; const [c] = x.me.grave.splice(i, 1); if (!x.addHand(x.me, c)) { x.me.grave.push(c); return; }
-    x.me.nextSoul.t -= Math.min(Math.ceil((cd(x, c).lv || 0) / 2), Math.max(0, x.me.nextSoul.t)); } };
+    x.me.nextSoul.t -= Math.ceil((cd(x, c).lv || 0) / 2);   // 다음 턴 수입에서 빠짐
+    } };
 M.U08661 = { drop: ['on_destroy'], selfDie: x => { const k = x.killer; if (!k || k.lv > x.self.lv) return; x.set([k], { ap: 0, dp: 0 }); x.status([k], '중급열사', 3); k.acted = true; x.toBack([k]); } };
 M.U08395 = { drop: ['on_destroy'], atkHit: x => { x.grant([x.self], '기술파괴', 'n_turns:99'); if (x.self.gsk) x.self.gsk.add = true; },
   selfDie: x => { const L = HC(x.foe).filter(c => gr(c) !== 'legend').sort((a, b) => (cd(x, b).dp || 0) - (cd(x, a).dp || 0)); if (L[0]) { x.foe.hand[x.foe.hand.indexOf(L[0])] = null; x.foe.grave.push(L[0]); } },

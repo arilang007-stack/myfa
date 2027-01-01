@@ -1859,7 +1859,8 @@ function buildRule(row) {
   if(op==='create_card'&&d==='instant'){
     const post=make=>({phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make});
     const rankId=(name,rank)=>Object.keys(GROUPS?.src||{}).find(id=>GROUPS.src[id].t==='U'&&GROUPS.src[id].n===name&&GROUPS.src[id].rk===rank);
-    const next=(P,me)=>P.field.findIndex((x,i)=>i>me.slot&&!x);
+    // 쓰러지는 유닛 바로 뒤에 끼워 넣음. 쓰러지는 유닛까지 쳐서 꽉 차 있으면 못 나옴(원작)
+    const next=(P,me)=>{const F=P.field;if(F.filter(Boolean).length+(F.includes(me)?0:1)>=F.length)return -1;const at=me.slot+1,e=F.findIndex((x,i)=>i>=at&&!x);if(e<0)return -1;for(let i=e;i>at;i--){F[i]=F[i-1];if(F[i])F[i].slot=i;}F[at]=null;return at;};
     const last=P=>{const i=P.field.findLastIndex(Boolean)+1;return i<P.field.length?i:-1;};
     const magic=(c,H,P,id,slot,acted)=>{P.field[slot]={kind:'M',card:{id,k:c.S.uid++,made:true},owner:P.i,slot,lv:c.S.cards[id].lv||0,acted,placedTurn:c.S.turn};H.ev({e:'magicMade',p:P.i,id,slot});};
     if(trigger==='on_kill'&&target==='last_ally_field_unit'&&cond==='적 1 파괴시'&&value==='card=헬크로스;count=1;status=행동불능'&&cardArg('헬크로스','M')){

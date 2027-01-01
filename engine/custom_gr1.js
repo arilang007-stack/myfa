@@ -124,7 +124,7 @@ trick('08513', x => {
 
 // ======================= 매직체이서 (공격 기술은 카드 행) =======================
 reg('08540 08541 08542 08543 08544 08545 08546', { on_destroy: x => {
-  if (!x.me.hand[0] || !x.burn(x.me, (d, c) => d.t === 'M' && rar(c.id) === '3', 1)) return;
+  if (!x.burn(x.me, (d, c) => d.t === 'M' && ['3', '12', '13'].includes(rar(c.id)), 1) || !x.me.hand[0]) return;   // 핸드 첫 칸이 비어도 마법은 사라짐(원작)
   const old = x.self.card;
   x.setHand(x.me, 0, made(x, old.id, { hm: [...permHm(old), ...plus1(1, 1)] }));
 } });

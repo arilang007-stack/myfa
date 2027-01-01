@@ -668,7 +668,7 @@ full('07706', {
   atkKill: x => { const t = nextFoe(x, x.other); if (t) x.status([t], '북해의저주', 3); },
   selfDie: x => {
     const n = x.me.back.filter(L => x.card(L).n === '바닷속풍경').length;
-    place(x, made(x, 'U07233', n ? { hadd: { ap: n, hp: n } } : {}), 'last');
+    if (!place(x, made(x, 'U07233', n ? { hadd: { ap: n, hp: n } } : {}), 'last')) return;   // 자리가 없으면 지형도 그대로(원작)
     const i = x.me.back.findIndex(L => x.card(L).n === '바닷속풍경'); if (i >= 0) x.me.deck.unshift(...x.me.back.splice(i, 1));
   },
   shadow: [x => delayed(x, x.self, '북해의바람', 2, 'U07706')],

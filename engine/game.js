@@ -3,6 +3,8 @@ import { clearEquipCost } from './shadow_helpers.js';
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { EQUIP_FREE } from './data/equip-free.js';
 import { KEEP_ITEM } from './data/keep-item.js';
+// 직접 장착할 때만 나가는 아이템빌드업(이드카피·같은 아이템 장착·우산준비·신선한열매·만취한주당). 나머지 빌드업은 카드별 코드에서 거름
+const BUILD_ONLY = new Set([...Array(7).keys()].flatMap(i => [1649, 1671, 1720].map(n => 'I0' + (n + i))).concat('I01716', 'I01718'));
 import { makeRng } from './rng.js';
 import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
@@ -787,7 +789,7 @@ function fxEquip(S, u, id, o = {}) {
   ev(S, { e: 'equip', p: P.i, id, slot: u.slot, by: 'effect' });
   const rate = u.rate;
   // 원작: 아이템빌드업의 상태(응축·클랜·세력 …)는 핸드에서 직접 장착할 때만 걸림(12-25 대조)
-  const eq0 = S.fxEq; S.fxEq = id; try {runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain }); } finally { S.fxEq = eq0; }
+  const eq0 = S.fxEq; S.fxEq = id; try {runEffects(S, hooks(S), id, P.i, BUILD_ONLY.has(id) ? ['passive'] : ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain }); } finally { S.fxEq = eq0; }
   if (o.mag) u.item.mag = { ...o.mag };
   if (o.noStat) u.item.noStat = o.noStat;   // true: 아이템 수치 없음, 배열: 그 수치로 바꿈
   cardTextItem(S, u, rate); ownRate(u, u.item, rate);

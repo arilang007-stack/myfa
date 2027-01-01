@@ -407,3 +407,22 @@ put('U07671', { on_destroy: x => {
 } });
 
 export default P;
+// ---------- 1-1: 방어 기술 100판 비교에서 나온 것 ----------
+const fullOf = P => P.field.filter(Boolean).length >= P.field.length;   // 쓰러지는 유닛도 아직 한 칸을 차지함(원작)
+// 펭귄탈출: 쓰러지는 유닛까지 쳐서 필드가 꽉 차면 더 안 나옴
+put('U03256', { on_destroy: x => {
+  const L = ['펭귄솔져', '펭귄대장', '시프펭귄', '펭귄아처'].slice(0, x.self.kills || 0), here = x.me.field.includes(x.self) ? 0 : 1;
+  const room = x.me.field.length - x.me.field.filter(Boolean).length - here; for (const n of L.slice(0, Math.max(0, room))) x.make(n, 'last', 1);
+} });
+// 타임리커버: 필드가 꽉 차 클락아울이 못 나오면 바로 뒤 유닛이 수리도구를 낌(원작). 나오는 경우는 카드 행 그대로
+put('U06654', { selfDie: x => {
+  if (!x.me.grave.some(c => x.card(c).t === 'I')) return;
+  const F = x.me.field, here = F.includes(x.self) ? 0 : 1; if (F.filter(Boolean).length + here < F.length) return;
+  const n = F.find(v => v && v !== x.self && v.slot === x.self.slot + 1); if (n?.kind === 'U') x.equip(n, x.idOf('수리도구', 'I'));
+} });
+// 주시능력: 이름 글자 수가 같은 첫 카드(마법도 셈)를 그 주인 핸드로(공격한 유닛 제외)
+put('U03376', { on_destroy: x => {
+  const P = x.foe, len = c => x.nlen(x.card(c)), t = P.field.find(c => c && c.kind !== 'X' && c !== x.killer && len(c.card) === len(x.self.card));
+  if (!t || !P.hand.some(h => !h)) return;
+  if (t.kind === 'U') x.toHand([t]); else { P.field[t.slot] = null; x.addHand(P, t.card); }
+} });

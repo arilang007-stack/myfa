@@ -118,7 +118,7 @@ P.U06281 = {
   on_attack: x => { if (x.ap < 1 || x.me.grave.length < 2) return; x.burn(x.me, () => true, 2); x.addT([x.self], { ap: 1, hp: 1 }, 'permanent'); },
   shadow: [allMinus, x => { const u = x.self; u.mods.push({ s: 'dp', set: 1, until: 'perm' }); u.coin = Object.fromEntries(Object.entries(u.coin).map(([k, c]) => [k, c && c.op === '-' ? { ...c, op: '+' } : c])); delete u.coinEff; }],
 };
-P.U06282 = { on_kill: x => { const i = x.me.hand.findIndex(h => h && ['M', 'E'].includes(x.card(h).t)), id = x.idOf('메테오', 'M'); if (i < 0 || !id) return; const h = x.me.hand[i], d = x.card(h); x.setHand(x.me, i, { id, k: x.S.uid++, made: true, costOv: h.costOv || d.cost }); }, shadow: [allMinus] };
+P.U06282 = { on_kill: x => { const i = x.me.hand.findIndex(h => h && ['M', 'E'].includes(x.card(h).t)), id = x.idOf('메테오', 'M'); if (i < 0 || !id) return; const h = x.me.hand[i], d = x.card(h); x.setHand(x.me, i, { id, k: x.S.uid++, made: true, costOv: h.costOv || d.cost, lvOv: h.lvOv ?? d.lv }); }, shadow: [allMinus] };
 // 자신 뒤쪽 빈칸부터 마법 n장
 const magicBehind = (x, name, n) => { const F = x.me.field, id = x.idOf(name, 'M'); for (let i = x.self.slot; id && i < F.length && n > 0; i++) if (!F[i]) { F[i] = { kind: 'M', card: { id, k: x.S.uid++, made: true }, owner: x.me.i, slot: i, lv: x.S.cards[id].lv || 0, acted: false, placedTurn: x.turn }; n--; } };
 P.U06283 = { on_destroy: x => { const id = x.idOf('리콜', 'M'); for (let n = (x.me.soul.a.물 || 0) + 1; id && n > 0; n--) if (!x.putAt(x.me, x.self.slot, id)) break; },   // 쓰러진 자리 바로 뒤에 끼워 넣음(그 자리도 찬 것으로 셈, 원작)
@@ -236,7 +236,7 @@ P.U07280 = {
   shadow: [x => { const u = x.self, a = at(x, u), k = soulOf(x, u), c = k.a[a] > 0 ? a : Object.keys(k.a).find(c => k.a[c] > 0); const m = x.me.field.find(m => m && m.kind === 'M' && x.card(m.card).at === '불'); if (!c || !m) return; const n = Math.floor((m.lv ?? x.card(m.card).lv ?? 0) / 2); x.kill([m]); k.a[c]--; u.soulOv = k; delete u.neutralAdd; u.upd = (u.upd || 0) + 1; if (n) up(x, [u], { ap: n, hp: n }, true); }],
 };
 P.U07283 = {
-  on_kill: x => { const d = Math.min(3, Math.floor(x.st(x.self, 'ap') / 3)); if (d <= 0) return; x.add([x.self], { ap: -d }); if (!x.fx) return; let n = d; for (const u of x.B.filter(u => u.slot > x.fx.foeSlot)) { if (n <= 0) break; x.add([u], { ap: -n, hp: -n }); n--; } },
+  on_kill: x => { const d = Math.min(3, Math.floor(x.st(x.self, 'ap') / 3)); if (d <= 0) return; x.add([x.self], { ap: -d }); if (!x.fx) return; let n = d; for (const u of x.B.filter(u => u !== x.other && x.live(u))) { if (n <= 0) break; x.add([u], { ap: -n, hp: -n }); n--; } },
   shadow: [x => { x.add([x.self], { ap: 1 }); x.set([x.self], { dp: upkeepOfU(x, x.self) }); }],
 };
 const clearStatus = u => { u.st = []; };
@@ -309,7 +309,8 @@ const unUp = x => { const u = x.B.find(u => ['ap', 'dp', 'hp'].some(k => x.symOf
 const giveDoubt = x => x.grantOwn(x.B.slice(-1), '의문공격');
 const doubtSkills = { 의문공격: { on_attack: doubt } };
 P.U07974 = {
-  on_attack: x => { if (x.ap < 1) return; if (x.foe.grave.filter(c => x.card(c).t === 'U').length < 4) return; x.burn(x.foe, d => d.t === 'U', 4); const u = x.fx && nextFoeReady(x), id = x.idOf('데브', 'U'); if (u && id) x.morphTo(u, id); },
+  on_attack: x => { if (x.ap < 1) return; if (x.foe.grave.filter(c => x.card(c).t === 'U').length < 4) return; x.burn(x.foe, d => d.t === 'U', 4); const u = x.fx && x.B.find(v => v !== x.other && !v.acted && !x.stun(v)), id = x.idOf('데브', 'U');   // 다음 유닛이 아니라 맨 앞부터 행동 가능한 유닛(원작)
+   if (u && id) x.morphTo(u, id); },
   shadow: [unUp, giveDoubt], skills: doubtSkills,
 };
 P.U07975 = { on_kill: x => x.make('헬파이어', 'last', 1), shadow: [unUp, giveDoubt], skills: doubtSkills };

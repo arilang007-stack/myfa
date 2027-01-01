@@ -442,10 +442,14 @@ const P = {
   }),
   U08307: engraver(x => { const u = x.B.find(u => u !== x.other && u.slot > (x.other ? x.other.slot : -1) && !u.acted); if (u) x.hp([u], 4); }),
   U08308: engraver(x => {
+    const t = x.other; if (x.fx && t) { const o = x.fx.o ||= { mul: 1, div: 1 }; o.DP ??= x.raw(t, 'dp'); }
+    const last = x.foe.field.filter(Boolean).at(-1);   // 적 필드 맨 뒤 카드가 기호 있던 유닛이면 맞는 유닛의 그 수치도 같은 값(AP는 -2)이 됨(원작)
+    const copyTo = (k, v) => { const d = v - x.raw(t, k); if (d) t.mods.push({ s: k, d, force: true, until: 'turn', src: 'U08308' }); };
     for (const u of x.B) {
       for (const k of STATS) {
         if (!['▲', '▼', '★'].includes(x.symOf(u, k))) continue;
         const v = x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.sym = { ...u.sym, [k]: '▼' }; const d = v - (k === 'ap' ? 2 : 0) - x.raw(u, k); if (d) u.mods.push({ s: k, d, force: true, until: 'perm', src: 'U08308' });   // AP에 기호가 있던 유닛만 AP-2
+        if (t && u !== t && u === last && k !== 'hp') copyTo(k, k === 'ap' ? v - 2 : v);
       }
     }
   }),
@@ -454,7 +458,7 @@ const P = {
     const t = x.other; if (t?.st?.length) { t.st = []; }
   }),
   U08310: engraver(x => { const d = x.turn % 10; if (d <= 4) { if (x.other) x.add([x.other], { ap: -4 }); } else x.fx.bonus += Math.floor(d / 2); }),
-  U08311: engraver(x => { const u = nextReady(x); if (u) grantPerm(x, u, '리벤지'); }, {}),
+  U08311: engraver(x => { const u = nextReady(x); if (!u) return; x.grantOwn([u], '리벤지', false, Infinity); if (u.gsk?.name === '리벤지') u.gsk.add = true; }, {}),   // 공격기술은 그대로
   // 라쉬레트(12-23 확인: 낙뢰·감전 각 1턴)
   U08312: engraver(x => { const u = nextReady(x); if (u) x.status([u], '낙뢰', 1); const e = x.B[x.B.length - 1]; if (e) x.status([e], '감전', 1); }, {
     statuses: { 낙뢰: {
@@ -465,6 +469,7 @@ const P = {
     const p = x.d(a), q = x.d(b);
     if (!(p.race === q.race && p.race !== '없음') && !(p.aff === q.aff && p.aff !== '없음')) return;
     for (const u of [a, b]) { u.raceOv = '없음'; u.affOv = '없음'; }
+    if (x.fx && x.other) { const o = x.fx.o ||= { mul: 1, div: 1 }; o.DP ??= x.raw(x.other, 'dp'); }   // 데미지는 깎이기 전 DP로 셈(원작)
     x.add([a, b], { ap: -1, dp: -1 });
   }),
 

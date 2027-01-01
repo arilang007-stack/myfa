@@ -201,9 +201,10 @@ export default {
   U05027: {
     on_kill: x => { const id = x.idOf('죽음의대지', 'L'); for (let i = 0; i < (x.other?.lv || 0); i++) x.me.grave.push(newCard(x, id)); },
     on_destroy: x => {
-      let n = 0;
+      let n = 0; if (x.me.grave.length < 3) return;
       x.burn(x.me, d => { n += x.nlen(d); return true; }, 3);
-      x.pool(x.B.filter(x.live), n, 'AP→DP→HP');
+      const from = x.killer && x.B.includes(x.killer) ? x.killer.slot : 0;
+      x.pool(x.B.filter(u => x.live(u) && u.slot >= from), n, 'AP→DP→HP');   // 공격한 유닛부터 뒤로(원작)
     },
   },
   U05122: { on_attack: moebius, on_destroy: soulExplo },
@@ -297,11 +298,11 @@ export default {
   U07286: {
     on_kill: x => { const h = x.foe.hero?.shift(); if (h) x.S.log.push({ e: 'heroPoint', p: x.foe.i, name: h.n, c: 0 }); },
     on_destroy: x => {
-      const a = hand(x.me)[0], b = hand(x.foe)[0]; if (!a || !b) return;
-      const odd = h => x.card(h).t === 'L' ? 0 : (h.lvOv ?? x.card(h).lv) % 2;
+      const a = hand(x.me)[0], b = hand(x.foe)[0];
+      const odd = h => !h || x.card(h).t === 'L' ? 0 : (h.lvOv ?? x.card(h).lv) % 2;
       if (odd(a) !== odd(b)) return;
       const c = [...x.me.grave].reverse().find(c => c !== x.self.card && x.card(c).t === 'U'); if (!c) return;
-      if (spawn(x, x.card(c).n, 'last', true, c.id)) x.me.grave.splice(x.me.grave.indexOf(c), 1);
+      if (spawn(x, x.card(c).n, 'last', false, c.id)) x.me.grave.splice(x.me.grave.indexOf(c), 1);
     },
   },
   U07325: { on_kill: x => {

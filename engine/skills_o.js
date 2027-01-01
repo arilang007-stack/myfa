@@ -16,7 +16,7 @@ export function mkK(x, fx, atkSide) {
     n: (add = 0, ap = k.ap) => k.base(add, ap) - k.DP,
     hit: n => { if (n > 0) k.t.hp = ['-', n]; return n; },
     mine: spec => k.self(spec),
-    self: spec => { for (const [s, [op, v]] of Object.entries(spec)) if (op === '=') x.set([me], { [s]: v }); else x.add([me], { [s]: op === '-' ? -v : v }); },
+    self: spec => { for (const [s, [op, v]] of Object.entries(spec)) if (op === '=') x.set([me], { [s]: v }); else if (v > 0) x.add([me], { [s]: op === '-' ? -v : v }); },   // 0 이하 증감은 없음(원작)
     each: (L, s, f, op = '-') => { for (const [u, v] of L.map(u => [u, f(u)])) if (op === '=') x.set([u], { [s]: v }); else x.add([u], { [s]: op === '-' ? -v : v }); },
     alive: n => n < k.HP || k.safe,
   };
@@ -284,7 +284,7 @@ ATK.전투경험 = onWin(k => colorUp(k, k.me));
 ATK.용술사의권능 = k => { const u = nx(k, free); if (u) u.acted = true; k.hit(k.n()); };
 ATK.본질의힘 = k => { const d = Math.abs(k.DP); k.x.grant([k.foe], '일반공격'); k.hit(k.n() + d); k.fx.noCounter = true; };
 ATK.켄드드레인 = k => { if (k.ap < 1) return; const a = [...k.P.hand, ...k.Q.hand].filter(c => c && k.x.card(c).t === 'L').length; k.self({ ap: ['+', a], hp: ['+', a] }); k.hit(k.n(0, k.x.raw(k.me, 'ap'))); };
-ATK.U08312 = k => { if (k.ap >= 4) {   /* 감전·낙뢰는 바로 발동 */ const u = k.A.find(u => u.slot > k.me.slot && free(u)), e = k.B.at(-1); if (u) k.x.status([u], '낙뢰', 1); if (e) k.x.bestow([e], '감전', 1, null); } if (k.ap > 0) k.hit(k.n()); };
+ATK.U08312 = k => { if (k.ap >= 4) {   /* 감전·낙뢰는 바로 발동 */ const u = k.A.find(u => u.slot > k.me.slot && free(u)), e = k.B.at(-1); if (u) k.x.status([u], '낙뢰', 1); if (e === k.foe) { k.x.statusQuiet(e, '감전', 0); k.x.grant([e], '일반공격'); } else if (e) k.x.bestow([e], '감전', 1, null);   /* 맞고 있는 상대에게 걸린 감전은 그 자리에서 발동하지 않음(원작) */ } if (k.ap > 0) k.hit(k.n()); };
 ATK.U08380 = k => { const g = u => RAR[u.card.id] ?? '', a = k.A.filter(u => g(u) !== g(k.me)).length;   // 등급이 다른 유닛 수
   k.self({ ap: ['+', a] }); k.hit(k.n(a)); };
 ATK.U08391 = k => { const n = k.n(); k.self({ ap: ['+', 1], dp: ['=', 3] }); k.hit(n); };

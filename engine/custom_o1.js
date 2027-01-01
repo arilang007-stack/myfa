@@ -46,7 +46,7 @@ P.U06793 = {
     t.sealed = t.sealed || 'turn';
     if (k >= 1) strip(t);
     if (k >= 2) t.noAbility = true;
-    if (k >= 3) { const v = x.B.find(v => v.slot > t.slot && !v.acted && !x.stun(v)), n = k >= 4 ? 2 : 1; if (v) x.add([v], { ap: -n, hp: -n }); }
+    if (k >= 3) { const v = x.B.find(v => v.slot > t.slot && !v.acted && !x.stun(v)), n = k >= 4 ? 2 : 1; if (v) { x.add([v], { ap: -n, hp: -n }); x.add([t], { ap: -n }); } }   // 살아남은 상대도 공격력이 같이 깎임(원작)
     if (k < 5) return;
     const RIFT = 'L00121', BLAST = 'M01920', has = L => L.some(c => c && c.id === BLAST);
     if (x.me.back.some(L => L.id === RIFT)) {
