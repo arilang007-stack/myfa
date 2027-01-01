@@ -130,7 +130,7 @@ const runLoop=async(speed,skipKind=null,fixture=null,spellFX=false)=>{
     if(current?.kind==='enchant')assert.deepEqual(vacant,[],'enchant must not vacate any slot');
     timeline.push({type:'wait',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,ms,board,vacant,
       info:$('replay-info').textContent,actions:$('replay-cards').children.map(a=>a.children[0].dataset.action),
-      centralFX:$('replay-effects').children.length,players:$('replay-cards').children.map(a=>Number(a.dataset.player)),
+      centralFX:$('replay-effects').children.length,destroyLocal:$('replay-cards').children.map(a=>({action:a.children[0].dataset.action,fx:a.children.some(c=>c.cls.includes('destroy-local-fx'))})),players:$('replay-cards').children.map(a=>Number(a.dataset.player)),
       stats:$('replay-cards').children.map(a=>a.children[0].querySelector('.card-face')?.querySelector('.frame-stats')?.textContent)});
       clock+=ms;if(skipKind===stage.dataset.kind&&(skipKind!=='coin'||stage.dataset.coinPhase==='toss'))stop();},
     // Variables that the replay function mutates are supplied in its own closure below.
@@ -139,6 +139,11 @@ const runLoop=async(speed,skipKind=null,fixture=null,spellFX=false)=>{
   const {run,stop,clear}=factory(...Object.values(callbacks));
   await run(events,1);assert.equal(stage.hidden,true);clear();
   for(const p of [0,1])for(const cell of $(p?'enemy':'mine').children[0]?.children||[])assert.ok(cell.children.every(c=>!c.dataset.replaySource&&!c.dataset.replayVacant),'skip/end must clear temporary vacancy');
+  for(const w of timeline.filter(x=>x.type==='wait'&&x.kind==='destroy')){
+    assert.equal(w.centralFX,0,'do not duplicate destroy effect at the central stage');
+    assert.equal(w.destroyLocal.filter(x=>x.fx).length,1);
+    assert.ok(w.destroyLocal.find(x=>x.fx).action==='destroy','effect sits on the dying actor');
+  }
   if(fixture)return timeline;
   const firstCoin=frames.find(f=>f.kind==='coin');
   const roll=timeline.find(x=>x.type==='wait'&&x.phase==='toss');
@@ -196,6 +201,9 @@ assert.match(css,/\.replay-card\[data-action="destroy"\]\{animation:arena-destro
 const cut=css.match(/@keyframes arena-destroy-cut\{([^\n]+)\}/)?.[1];
 assert.ok(cut&&cut.includes('visibility:visible')&&cut.includes('visibility:hidden'));
 assert.doesNotMatch(cut,/transform|scale|opacity|filter|translate/);
+assert.match(css,/destroy-local-fx\[data-sprite-active\]/);
+assert.match(css,/animation:none;visibility:hidden/);
+assert.match(playSource,/put\(destroyedActor.el,effect\)/);
 assert.match(playSource,/if\(v\.action==='destroy'\|\|previous\.has\(key\)\|\|reducedMotion\)continue/);
 assert.match(appSource,/if\(!el\.animate\|\|v\.key==null\|\|v\.action==='destroy'/);
 assert.match(css,/\.skill-label-ink\{[^}]*width:max-content/);
@@ -570,3 +578,40 @@ for(const side of [0,1])for(const speed of [1,2]){
   assert.ok(!skip.some(x=>x.type==='spell-impact'));
 }
 console.log('PASS production spell sequence: cast sound -> windup -> flight -> impact -> cleanup at 1x/2x, no duplicate sound, skip');
+
+// Check the actual atlas and renderer with a deterministic sprite clock, not
+// a second reconstructed destruction animation. No network request may cause
+// a late sprite to replace the already-running CSS fallback.
+const {spriteFrames,playSprite,warmSprites}=await import('./battle_sprites.js');
+const atlas=JSON.parse(fs.readFileSync(new URL('../../assets/fx/fx.json',import.meta.url),'utf8'));
+const deathFrames=spriteFrames('destroy',atlas.destroy);
+assert.equal(deathFrames.length,12);
+assert.deepEqual(deathFrames[0],atlas.destroy.frames[4]);
+assert.deepEqual(deathFrames.at(-1),atlas.destroy.frames[15]);
+const deathFrame={kind:'destroy',fx:{type:'destroy',target:0},cards:[]};
+const savedGlobals={Image:globalThis.Image,fetch:globalThis.fetch,requestAnimationFrame:globalThis.requestAnimationFrame,document:globalThis.document};
+const requests=[],draws=[],ticks=[],clocks=[];
+globalThis.fetch=async url=>({ok:true,json:async()=>String(url).endsWith('fx.json')?atlas:{}});
+globalThis.Image=class{naturalWidth=1024;naturalHeight=512;set src(url){requests.push(url);queueMicrotask(()=>this.onload?.());}};
+globalThis.requestAnimationFrame=fn=>{ticks.push(fn);return ticks.length;};
+globalThis.document={createElement(){return {dataset:{},isConnected:false,hidden:false,setAttribute(){},
+  getContext(){return {clearRect(){},drawImage(...args){draws.push(args.slice(1,5));}};},
+  animate(_,opts){const c={currentTime:0,duration:opts.duration};clocks.push(c);return c;}};}};
+const layer=()=>({dataset:{},isConnected:true,children:[],append(canvas){this.children.push(canvas);canvas.isConnected=true;}});
+try{
+  const cold=layer();await playSprite(cold,deathFrame,780);
+  assert.equal(cold.children.length,0,'cold sprite must not start after the fallback');
+  warmSprites();await new Promise(resolve=>setTimeout(resolve,0));
+  for(const duration of [780,390]){
+    const ready=layer();await playSprite(ready,deathFrame,duration);
+    assert.equal(ready.children.length,1);assert.equal(ready.dataset.spriteActive,'1');
+    assert.deepEqual(draws.at(-1),[512,0,128,170],'skip turning-card frames');
+    const clock=clocks.at(-1);assert.ok(clock);assert.equal(clock.duration,duration*.92);
+    clock.currentTime=clock.duration*.5;ticks.shift()(performance.now());
+    assert.deepEqual(draws.at(-1),deathFrames[6].slice(2,4).concat([128,170]));
+    clock.currentTime=clock.duration;ticks.shift()(performance.now());
+    assert.equal(ready.children[0].hidden,true);
+    assert.equal(ready.dataset.spriteActive,'1','face must not reappear after effect ends');
+  }
+}finally{for(const [key,value] of Object.entries(savedGlobals))if(value===undefined)delete globalThis[key];else globalThis[key]=value;}
+console.log('PASS destruction atlas: single warmed sprite, first crack frame, no late load, 1x/2x clock and no face reappearance');
