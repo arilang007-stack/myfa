@@ -70,7 +70,7 @@ const give = (k, u, n) => { const id = ID(n); if (!u || !k.x.S.cards[id]) return
 // 기술로 저절로 낀 아이템은 그 턴에 상성 보너스가 없음(원작)
 export const noSyn = (k, u, id, had) => { const m = {}, nm = k.x.d(u).n;
   for (const r of k.x.S.effects[id] || []) if (r[0] === 'passive' && r[3] === 'modify_stats' && r[1].startsWith('상성카드=') && r[1].slice(5).split(/[,·]/).some(s => s.trim() === nm)) for (const [, s, v] of String(r[4]).matchAll(/(ap|dp|hp)=([+-]\d+)/g)) m[s] = (m[s] || 0) - +v;
-  if (Object.keys(m).length) k.x.afterAttack(() => { if (k.x.live(u) && u.item && u.item !== had && u.item.id === id) k.x.add([u], m); }); };
+  if (Object.keys(m).length) k.x.afterAttack(() => { if (k.x.live(u) && u.item && u.item !== had && u.item.id === id) { for (const q in m) if (m[q] < 0 && ['▲', '★'].includes(k.x.symOf(u, q))) { u.mods.push({ s: q, d: m[q], until: 'turn', force: true }); delete m[q]; } if (Object.keys(m).length) k.x.add([u], m); } }); };
 const morph = (k, u, id) => k.x.S.cards[id] && k.x.morphTo(u, id);
 const heads = u => (u.flips || []).filter(Boolean).length;
 const skilled = (k, u) => !['일반공격', '', '없음', undefined].includes(k.x.skill(u));
@@ -174,7 +174,7 @@ ATK.야수매료 = k => {
 };
 ATK.미지의검술 = k => { if (k.ap < 1) return; const n = k.n(); k.hit(n); if (win(k, n) && !k.P.hand[0]) k.x.setHand(k.P, 0, { id: ID([, 201052, 201269, 201051, 201054, 201053, 201055][Math.min(k.LV, 7)] || 201056), k: k.x.S.uid++, made: true }); };
 // 선물: 무작위가 아니라 (내 필드×3 + 적 필드 빈칸×2 + 2 + 내 지형 + 내 소각장×3 + 턴×2)를 5로 나눈 나머지로 정해짐(원작)
-ATK.선물전달 = surv(k => { if (k.safe || k.foe.item) return; const c = P => P.field.filter(Boolean).length; const id = ID([200133, 200024, 200165, 200022, 200740][(c(k.P) * 3 + (5 - c(k.Q)) * 2 + 2 + k.P.back.length + k.P.grave.length * 3 + k.x.S.turn * 2) % 5]); if (k.x.S.cards[id]) { k.x.equipNow(k.foe, id); noSyn(k, k.foe, id, null); } });   // 데미지가 들어가기 전에 장착(붉은이슬의 HP 4에서 데미지가 빠짐, 원작)
+ATK.선물전달 = surv(k => { if (k.safe || k.foe.item) return; const c = P => k.fx.n0[P.i].f, N = k.fx.n0[k.P.i]; /* 방어기술로 늘기 전의 수(원작) */ const id = ID([200133, 200024, 200165, 200022, 200740][(c(k.P) * 3 + (5 - c(k.Q)) * 2 + 2 + N.b + N.g * 3 + k.x.S.turn * 2) % 5]); if (k.x.S.cards[id]) { k.x.equipNow(k.foe, id); noSyn(k, k.foe, id, null); } });   // 데미지가 들어가기 전에 장착(붉은이슬의 HP 4에서 데미지가 빠짐, 원작)
 ATK.대지의왕 = plus1(k => { if (k.me.card.id !== 'U03220') return 0; let a = T(landsOf(k, k.P, '대지') / 3); if (a > 0 && !(k.P.back.length && k.P.back.every(c => k.x.card(c).at === '대지'))) a--; if (a > 0) k.self({ ap: ['+', a], hp: ['+', a] }); return Math.max(0, a); });
 ATK.진실규명 = always(k => { if (k.x.blank(k.foe) > k.x.colored(k.foe)) { k.foe.nameOv = '유력용의자'; k.x.status([k.foe], '고독', 3); } });
 
@@ -277,7 +277,7 @@ ATK.미스틱더스트 = always(k => {
 // 공격받은 유닛은 DP가 두 번 깎임(원작)
 ATK.태양의일격 = k => { if (k.ap < 1) return; const d = ['★', '▲'].includes(k.sym('dp')) ? 0 : 1; if (d) k.x.add([k.foe], { dp: -2 }); k.x.add(k.B.filter(u => u !== k.foe), { dp: -1 }); for (const h of k.Q.hand) if (h && k.x.hd(h).t === 'U') gainHand(h, { dp: -1 }); k.hit(k.n() + d); };
 ATK.야생의해방 = always(k => { const u = k.B.filter(u => u !== k.foe).at(-1) || k.foe; if (u) k.x.status([u], '와일드니스', Infinity); });
-ATK.랜덤어택 = k => { if (k.ap < 1) return; k.hit(k.n()); const v = k.Q.field.filter(Boolean).length + k.Q.back.length + hc(k.P) + k.P.grave.length + fieldNo(k, k.P) + fieldNo(k, k.Q); const e = ['장비', '마법', '야수'][v % 3]; k.me.eqOv = [e]; if (k.x.kind(k.foe) === e) k.x.status([k.foe], '스턴', 2); };   // 자신의 능력도 그것으로 바뀜
+ATK.랜덤어택 = k => { if (k.ap < 1) return; k.hit(k.n()); const q = k.fx.n0[k.Q.i], p = k.fx.n0[k.P.i], v = q.f + q.b + p.h + p.g + fieldNo(k, k.P) + fieldNo(k, k.Q); const e = ['장비', '마법', '야수'][v % 3]; k.me.eqOv = [e]; if (k.x.kind(k.foe) === e) k.x.status([k.foe], '스턴', 2); };   // 자신의 능력도 그것으로 바뀜
 ATK.대지의신념 = onWin(k => {
   const H = k.Q.hand; if (H.filter(c => c?.id === 'L00025').length < 2) { const i = H.findIndex(c => c && c.id !== 'L00025'); if (i >= 0) { k.Q.grave.push(H[i]); H[i] = { id: 'L00025', k: k.x.S.uid++, made: true }; } }
   const a = H.filter(c => c && k.x.card(c).t === 'L').length + 1; k.self({ ap: ['+', a], hp: ['+', a] });
@@ -348,7 +348,7 @@ MID.생명흡수 = k => { if (permOf(k.me, 'hp') - (k.me.dmg || 0) > 1) k.x.drai
 // 데미지 직전에 늘어나는 내 능력치: 공격기술이 그 능력치를 어떤 값으로 '정하는' 중이면 그 값에 더함(원작)
 const onTop = (k, m) => { const t = k.fx.res?.t, add = {}; for (const s in m) if (t?.[s]?.[0] === '=') t[s] = ['=', t[s][1] + m[s]]; else add[s] = m[s]; if (Object.keys(add).length) k.x.add([k.foe], add); };
 const own = k => k.B.filter(u => u !== k.foe), die = f => Object.assign(k => { if (k.dead) f(k); }, { die: true });
-const equipAs = (k, u, id, d) => k.x.afterAttack(() => { if (!k.x.live(u)) return; const S = ['ap', 'dp', 'hp'], a = S.map(s => k.x.raw(u, s)); k.x.equip(u, id); const m = {}; S.forEach((s, i) => { const v = a[i] + d[i] - k.x.raw(u, s); if (v) m[s] = v; }); if (Object.keys(m).length) k.x.add([u], m); });
+const equipAs = (k, u, id, d) => k.x.afterAttack(() => { if (!k.x.live(u)) return; const S = ['ap', 'dp', 'hp'], a = S.map(s => k.x.raw(u, s)); k.x.equip(u, id); const m = {}; S.forEach((s, i) => { const v = a[i] + d[i] - k.x.raw(u, s); if (v) m[s] = v; }); for (const q in m) if (m[q] < 0 && ['▲', '★'].includes(k.x.symOf(u, q))) { u.mods.push({ s: q, d: m[q], until: 'turn', force: true }); delete m[q]; } if (Object.keys(m).length) k.x.add([u], m); });   // ▲·★ 수치도 낮춤(원작)
 const born = (k, n, end) => put(k, n, end ? k.Q.field.filter(Boolean).length : k.foe.slot + 1, k.Q);
 const COLORS = ['암흑', '불', '물', '숲', '금속', '대지', '빛'];
 MID.솔리스톨 = die(k => { k.Q.nextSoul.t += k.LV; for (const [a, n] of Object.entries(k.x.colors(k.foe))) k.Q.nextSoul.a[a] = (k.Q.nextSoul.a[a] || 0) + n; });
@@ -403,7 +403,7 @@ MID.수호희생 = die(k => {
   if (k.B.length < k.A.length) { const i = k.P.hand.findIndex(Boolean); if (i >= 0) { k.P.grave.push(k.P.hand[i]); k.P.hand[i] = null; } }
 });
 MID.풍요로운대지 = die(k => { if (room(k, k.Q)) k.x.putAt(k.Q, k.Q.field.filter(Boolean).length, 'M00055'); });
-DEF.절대의지배자 = k => { if (k.lv >= k.LV) return; k.x.set([k.me], { ap: half(k.ap), dp: half(k.dp) }); };
+DEF.절대의지배자 = k => { if (k.lv >= k.LV) return; for (const [s, v] of [['ap', k.ap], ['dp', k.dp]]) if (half(v) !== v) k.me.mods.push({ s, d: half(v) - v, until: 'turn', force: true }); };   // ▲·★도 절반이 됨(원작)
 
 // ---------- 카드마다 다른 기술(이름은 같아도 원작 번호가 다름) ----------
 // 방어강탈: 데미지는 보통 공격과 같고, 상대의 방어기술을 가져옴(상대는 일반방어)

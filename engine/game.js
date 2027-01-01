@@ -980,7 +980,7 @@ function strike(S, P, s, Q, t, kind) {
 function strike0(S, P, s, Q, t, kind) {
   const before=replayBefore(S);
   const H = hooks(S);
-  const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, dpDmg: 0, through: false,
+  const fx = { n0: S.players.map(p => ({ f: p.field.filter(Boolean).length, b: p.back.length, g: p.grave.length, h: p.hand.filter(Boolean).length })), bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, dpDmg: 0, through: false,
                lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), hp0: new Map([[s, stat(s, 'hp')], [t, stat(t, 'hp')]]), foeSlot: t.slot, striker: s, slots: { atk: s.slot, def: t.slot } };
   const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
   S.oblit = S.effects && stat(s, 'ap') > 0 && /^(오블리비언|기억소멸)$/.test(skillName(S, s, true) || '') ? t : null;

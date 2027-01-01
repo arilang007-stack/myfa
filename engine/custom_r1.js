@@ -1,3 +1,4 @@
+import { MID } from './skills_o.js';
 import { defSk } from './custom_o2.js';
 import { permanentHandSoulChange } from './hand.js';
 import { pumpCost } from './pump_cost.js';
@@ -713,15 +714,14 @@ full('07811', {
 const despair = x => { const t = units(x.foe).find(u => STATS.some(k => x.symOf(u, k) === '▲')); if (!t) return false; x.symOp([t], 'remove_symbol', 'symbol=▲', 'permanent'); };
 const doubt = x => { const t = units(x.foe).at(-1); if (!t) return false; x.grantOwn([t], '의문공격', true, 1); };
 const doubtSk = { 의문공격: { on_attack_seal: x => { if (freeHand(x.me) >= 0 && x.st(x.self, 'ap') % 2 === (x.turn % 10) % 2) x.toHand([x.self]); } } };
-full('07976', {
-  shadow: [despair, doubt], skills: doubtSk,
-  defPre: x => {
+full('07976', { shadow: [despair, doubt], skills: doubtSk });
+const wisdom = x => {
     const t = x.A.find(u => u !== x.self && !u.acted); if (!t) return;   // 자신 뒤가 아니라 맨 앞에서부터 행동가능한 첫 유닛
     const stats = Object.fromEntries(STATS.map(k => [k, x.raw(x.self, k)])), slot = t.slot;
     const same = t.card.id === x.self.card.id; x.cloneOn(t, x.self); const n = x.me.field[slot]; if (!n || n === t && !same) return;   // 자신을 상태·아이템까지 복사(원작)
-    x.set([n], stats); plainPerm(x, x.self); plainPerm(x, n);
-  },
-});
+    const diff = Object.fromEntries(STATS.filter(k => x.raw(n, k) !== stats[k]).map(k => [k, stats[k]])); if (Object.keys(diff).length) x.set([n], diff); plainPerm(x, x.self); if (x.self.gsk) { x.self.gsk.add = true; x.self.gsk.solo = false; } plainPerm(x, n); if (n.gsk) n.gsk.solo = true;   // 방어기술은 처음 유닛에 그대로 남음(원작)
+  };
+MID.근원의지혜 = k => wisdom(k.x);   // 공격기술 계산이 끝난 뒤의 자신을 복사(원작)
 full('07980', {
   shadow: [despair, doubt], skills: doubtSk,
   defPre: x => { x.me.nextSoul.t += 1; },
