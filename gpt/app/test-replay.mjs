@@ -23,7 +23,7 @@ for(let seed=1;seed<=12;seed++){
       if(e.e==='coin'){assert.deepEqual(f.cards,[e.a,e.d]);}
       if(e.e==='hit'){assert.equal(f.info.includes(String(e.dmg)),true);assert.deepEqual(f.cards.map(c=>c.stats),[e.source,e.target].filter(Boolean).map(c=>c.stats));}
       if(e.e==='magic')assert.equal(f.cards[0].id,e.id);
-      if(e.e==='enchant')assert.equal(f.cards[0].id,e.id);
+      if(e.e==='enchant')assert.equal(f.slotCast.id,e.id);
       if(e.e==='destroy'&&e.p===1&&S.cards[e.id]?.t!=='U')assert.equal(f.cards[0].id,null);
     }
   }
@@ -37,8 +37,8 @@ const repeat=replayFrames([{e:'coin',a:first,d:retained},{e:'coin',a:{...first,r
 assert.deepEqual(repeat.map(v=>v.title),['코인 판정','전투 대치']);
 assert.equal(repeat[0].cards[1].rolled,false);
 assert.equal(repeat[1].ms,650);
-assert.equal(repeat[0].ms,1550);assert.equal(freshCoinRoll(repeat[0]),true);assert.equal(freshCoinRoll(repeat[1]),false);
-assert.equal(COIN_TIMING.spin,1200);assert.equal(COIN_TIMING.spin+COIN_TIMING.stagger+COIN_TIMING.hold,repeat[0].ms);
+assert.equal(repeat[0].ms,2820);assert.equal(freshCoinRoll(repeat[0]),true);assert.equal(freshCoinRoll(repeat[1]),false);
+assert.equal(COIN_TIMING.spin,2000);assert.equal(COIN_TIMING.spin+COIN_TIMING.stagger+COIN_TIMING.hold,repeat[0].ms);
 const noCoins=replayFrames([{e:'coin',a:{...first,f:[]},d:{...retained,f:[]}}],{})[0];
 assert.equal(freshCoinRoll(noCoins),false);assert.equal(noCoins.ms,650);
 assert.match(repeat[0].info,/유지/);

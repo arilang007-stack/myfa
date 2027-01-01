@@ -114,7 +114,7 @@ const runLoop=async(speed,skipKind=null,fixture=null,spellFX=false)=>{
         timeline.push({type:'spell-flight',kind:f.kind,clock,ms,targets:targets.length});
         return {impact(ms){timeline.push({type:'spell-impact',kind:f.kind,clock,ms});},remove(){timeline.push({type:'spell-cleanup',kind:f.kind,clock});}};
       }
-    }:null,window:{battleMedia:{effect(f){const cue=frameSound(f);if(cue)timeline.push({type:'sound',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,cue,board});}}},
+    }:null,window:{battleMedia:{effect(f,rate=1){const cue=frameSound(f);if(cue)timeline.push({rate,type:'sound',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,cue,board});}}},
     returnPair:async()=>{},
     pauseReplay:async(ms)=>{const vacant=[0,1].flatMap(p=>($(p?'enemy':'mine').children[0]?.children||[]).flatMap(cell=>{
       const original=cell.children[0],blank=cell.children.find(c=>c.dataset.replayVacant==='1');
@@ -156,6 +156,12 @@ const runLoop=async(speed,skipKind=null,fixture=null,spellFX=false)=>{
   assert.ok(timeline.every(x=>x.type!=='sound'||x.kind!=='coin'||x.cue==='mov'||x.phase==='toss'&&x.cue==='coin'||x.phase==='result'&&x.cue==='coin2'),'retained coins must be silent');assert.equal(roll.ms,(COIN_TIMING.spin+COIN_TIMING.stagger)/speed);
   if(skipKind==='coin'){assert.equal(result,undefined);return;}
   assert.equal(result.board,firstCoin.board);
+  assert.equal(result.ms,COIN_TIMING.hold/speed);
+  const tossCue=timeline.find(x=>x.type==='sound'&&x.phase==='toss'&&x.cue==='coin');
+  const resultCue=timeline.find(x=>x.type==='sound'&&x.phase==='result'&&x.cue==='coin2');
+  assert.equal(tossCue.clock,roll.clock);
+  assert.equal(resultCue.clock,roll.clock+roll.ms);
+  assert.equal(tossCue.rate,speed);assert.equal(resultCue.rate,speed);
   assert.deepEqual(result.stats,internalNumbers(firstCoin,firstCoin.board),'internal card numbers update when results appear');
   const firstHit=frames.find(f=>f.kind==='hit');
   const wind=timeline.find(x=>x.type==='wait'&&x.kind==='hit'&&x.actions.includes('strike'));
@@ -392,8 +398,8 @@ assert.match(appSource,/replaying&&replayLogLimit!=null\?S.log.slice\(0,replayLo
 assert.match(css,/\.field-slot:has\(>\[data-replay-source\]\)>\.shadow-trigger\{display:none\}/);
 console.log('PASS replay controls: local shadow snapshot, allowlisted buttons, paused clock/resume/skip, progress-limited log');
 
-assert.equal(COIN_TIMING.spin,1600);assert.equal(COIN_TIMING.hold,420);
-assert.match(css,/arena-coin calc\(1\.6s \* var\(--anim-fast\)\)/);
+assert.equal(COIN_TIMING.spin,2000);assert.equal(COIN_TIMING.hold,820);
+assert.match(css,/arena-coin calc\(2s \* var\(--anim-fast\)\)/);
 assert.equal(frameSound({kind:'clashMove'}),'mov');assert.equal(frameSound({kind:'button'}),'pop');
 assert.equal(frameSound({kind:'coin',coinStage:'result',cards:[{rolled:true,f:[1]}]}),'coin2');
 assert.equal(frameSound({kind:'coin',coinStage:'result',cards:[{rolled:false,f:[1]}]}),null);

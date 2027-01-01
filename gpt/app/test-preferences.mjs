@@ -28,7 +28,7 @@ function init(raw,rand=.01){
   end(){this.paused=true;this.listeners.ended()}
  }
  class Image{set src(v){this.source=v;this.onload()}get src(){return this.source}}
- const sandbox={window,document:{getElementById:id=>nodes[id],createElement:()=>new El(),addEventListener:(k,f)=>handlers[k]=f},Option:class{constructor(title,id){this.value=id}},Audio,Image,localStorage:{getItem:()=>value,setItem:(k,v)=>value=v},Math:Object.assign(Object.create(Math),{random:()=>rand}),performance:{now:()=>now},loadCardFx:async()=>({}),frameSound:f=>f.kind==='coin'?'coin':null,actionSound:()=>null,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL,setTimeout:schedule,clearTimeout:id=>timers.delete(id)};
+ const sandbox={window,document:{getElementById:id=>nodes[id],createElement:()=>new El(),addEventListener:(k,f)=>handlers[k]=f},Option:class{constructor(title,id){this.value=id}},Audio,Image,localStorage:{getItem:()=>value,setItem:(k,v)=>value=v},Math:Object.assign(Object.create(Math),{random:()=>rand}),performance:{now:()=>now},loadCardFx:async()=>({}),frameSound:f=>f.kind==='coin'?(f.coinStage==='result'?'coin2':'coin'):null,actionSound:()=>null,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL,setTimeout:schedule,clearTimeout:id=>timers.delete(id)};
  vm.runInNewContext(source,sandbox);
  const el=k=>nodes['media-'+k],click=k=>el(k).onclick();
  return {m:window.battleMedia,nodes,el,click,audio:sounds[0],sounds,flush,firstClick:()=>handlers.click({target:{closest:()=>null}}),saved:()=>JSON.parse(value)};
@@ -56,7 +56,12 @@ x.el('track').value='bgm-GamePlay1';x.el('track').onchange();x.click('listen');a
 x.el('music').value='25';x.el('music').oninput();assert.equal(x.audio.volume,.25);
 x.el('enable').checked=true;x.el('enable').onchange();x.click('apply');
 assert.equal(x.nodes.battle.dataset.scene,'aurora');assert.equal(x.saved().playlistVersion,1);assert.equal(id(x.audio),'bgm-GamePlay1');
-x.m.effect({kind:'coin'});assert.ok(x.sounds.some(a=>a.src?.endsWith('/coin.mp3')));
+x.m.effect({kind:'coin'},2);
+const toss=x.sounds.find(a=>a.src?.endsWith('/coin.mp3'));
+assert.ok(toss&&!toss.paused);assert.equal(toss.playbackRate,2);
+x.m.effect({kind:'coin',coinStage:'result'},2);
+const landing=x.sounds.find(a=>a.src?.endsWith('/coin2.mp3'));
+assert.ok(toss.paused&&landing&&!landing.paused);assert.equal(landing.playbackRate,2);
 x.m.open();x.click('reset');x.click('close');assert.equal(id(x.audio),'bgm-GamePlay1');
 const restored=init(x.saved());restored.m.start();assert.equal(id(restored.audio),'bgm-GamePlay1');assert.equal(restored.audio.volume,.25);
 const off=init({track:'off'});off.firstClick();off.m.start();off.m.finish();off.m.stop();assert.equal(off.audio.plays,0);

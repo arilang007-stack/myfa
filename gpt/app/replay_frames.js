@@ -36,7 +36,7 @@ function handChanges(events,definitions,localHands){
   return result;
 }
 // Replay timings only; coin outcomes and combat order are engine events.
-export const COIN_TIMING=Object.freeze({spin:1600,stagger:110,hold:420,arrival:360,settle:30,static:650});
+export const COIN_TIMING=Object.freeze({spin:2000,stagger:0,hold:820,arrival:360,settle:100,static:650});
 export const IMPACT_TIMING=Object.freeze({contact:289,reduced:180}); // 34% of the 850 ms duel lunge
 export const freshCoinRoll=frame=>frame.kind==='coin'&&frame.cards.some(v=>v.rolled!==false&&v.f?.length);
 const phaseLabels={enchant:'인챈트 준비',battle:'전투 시작'};

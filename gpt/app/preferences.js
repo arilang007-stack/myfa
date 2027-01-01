@@ -33,10 +33,10 @@ function queueDrawSounds(count){
 }
 function stopCombat(){combatSerial++;combatVoice?.pause();combatVoice=null;}
 function silence(){clearDrawSounds();fx.pause();for(const a of voices)a.pause();stopCombat();lastSoftCue='';lastSoftAt=0;}
-const combatKinds=new Set(['hit','direct','magic','enchant']);
+const combatKinds=new Set(['hit','direct','magic','enchant','coin']);
 function warmCombatAudio(rows){
- if(!rows||!saved.enable)return;
- for(const name of new Set(Object.values(rows).map(row=>row[1]).filter(Boolean))){
+ if(!saved.enable)return;
+ for(const name of new Set(['coin','coin2',...Object.values(rows||{}).map(row=>row[1]).filter(Boolean)])){
   if(combatCache.has(name))continue;
   const a=new Audio();a.preload='auto';a.src=src(name);combatCache.set(name,a);
  }
@@ -163,7 +163,7 @@ function paint(){
  img.src=image(scene);
 }
 function start(){
- active=true;void loadCardFx().then(warmCombatAudio);scene=resolve(saved.scene,scenes);portrait=resolve(saved.portrait,portraits);chosen=resolve(saved.track,musicKeys);
+ active=true;warmCombatAudio();void loadCardFx().then(warmCombatAudio);scene=resolve(saved.scene,scenes);portrait=resolve(saved.portrait,portraits);chosen=resolve(saved.track,musicKeys);
  musicUnlocked=true;paint();enterMusicStage('battle');
 }
 function stop(){active=false;pauseMusic();silence();paint();if(dialog.open)dialog.close();enterMusicStage('lobby')}
@@ -230,7 +230,7 @@ for(const k of ['fx','music','light'])el(k).oninput=()=>{
 el('reset').onclick=()=>{pauseMusic();silence();draft={...defaults};sync();feedback('')};
 el('apply').onclick=()=>{
  const previousTrack=saved.track;
- saved=validated(draft);musicUnlocked=true;void loadCardFx().then(warmCombatAudio);
+ saved=validated(draft);musicUnlocked=true;warmCombatAudio();void loadCardFx().then(warmCombatAudio);
  if(active&&musicStage==='battle'&&previousTrack!==saved.track)chosen=draftSong;
  scene=sample;portrait=samplePortrait;paint();
  try{localStorage.setItem(key,JSON.stringify(saved))}catch{
