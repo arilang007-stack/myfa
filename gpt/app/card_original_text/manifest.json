@@ -1,0 +1,63 @@
+{
+ "format": "myfa-original-text-ocr-v1",
+ "source_commit": "9aa0f98950b8f261e29dedd281415e89ee354518",
+ "source_path": "assets/cards/{card_id}.webp",
+ "total_source_cards": 15382,
+ "ocr_card_count": 669,
+ "ocr_remaining": 14713,
+ "manual_verified_count": 12,
+ "review_status_counts_for_ocr_cards": {
+  "missing_delimiter_review": 353,
+  "ocr_review": 291,
+  "unsegmented_review": 13,
+  "unreadable_review": 8,
+  "manually_verified": 4
+ },
+ "source_card_type_counts": {
+  "E": 823,
+  "I": 1751,
+  "L": 291,
+  "M": 3859,
+  "U": 8658
+ },
+ "ocr_card_type_counts": {
+  "I": 140,
+  "L": 120,
+  "U": 140,
+  "E": 129,
+  "M": 140
+ },
+ "current_processing_errors": {},
+ "complete": false,
+ "batches": [
+  {
+   "file": "batch_0001.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0002.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0003.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0004.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0005.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0006.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0007.json",
+   "count": 69
+  }
+ ],
+ "verification": "OCR candidates are NOT verified original text. Only verified_text.json or verified_original_text fields are visually checked; originals are unchanged."
+}
