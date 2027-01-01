@@ -12,6 +12,7 @@ import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
 import { cardNoteLines } from './card_notes.js?v=20270102-skillname';
 import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-attribute134';
+import { renderNativeNonUnit } from './native_card_frame.js?v=20270102-native-paper';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore, captureReplayCoinScopes } from './replay_frames.js?v=20270102-coin-scope';
 import { appActions, appAIAction } from './placement.js';
 import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270102-placement-sfx';
@@ -599,44 +600,6 @@ function nativeFramePresentation(face,picture,heading,artId,title,printedName,ty
           }
         }
       }
-      if(type==='L'){
-        const lower=document.createElement('canvas');lower.width=200;lower.height=24;
-        const lc=lower.getContext('2d',{willReadFrequently:true});
-        if(lc){
-          const x=classic?34:27,w=classic?198:207;
-          // Match the native lower-panel texture without leaving printed lore
-          // under the displayed live production values.
-          lc.filter='blur(1.5px)';lc.drawImage(src,x,375,w,15,0,0,200,24);lc.filter='none';
-          const pix=lc.getImageData(0,0,200,24).data;
-          const lums=[];
-          for(let i=0;i<pix.length;i+=20)lums.push(.2126*pix[i]+.7152*pix[i+1]+.0722*pix[i+2]);
-          lums.sort((a,b)=>a-b);const dark=lums[Math.floor(lums.length/2)]>135;
-          vars['--native-terrain']='url('+lower.toDataURL()+')';
-          vars['--terrain-ink']=dark?'#513511':'#f3efdf';
-          vars['--terrain-shadow']=dark?'none':'0 1px 1px #0009';
-          vars['--terrain-shade']=dark?'#dcae5533':'#121b2228';
-        }
-      }
-      if(type==='I'){
-        // The classic item has one inset panel. Modern items use a coloured
-        // modifier strip above a separate description panel. Sample each from
-        // its own texture; never overlay the unit atlas or the right icon.
-        const texture=(x,y,w,h,key)=>{
-          const sample=document.createElement('canvas');sample.width=200;sample.height=36;
-          const sc=sample.getContext('2d',{willReadFrequently:true});if(!sc)return;
-          const center=((y+Math.floor(h/2))*285+x+Math.floor(w/2))*4;
-          sc.fillStyle='rgb('+all[center]+','+all[center+1]+','+all[center+2]+')';sc.fillRect(0,0,200,36);
-          sc.filter='blur(2px)';sc.drawImage(src,x,y,w,h,0,0,200,36);sc.filter='none';
-          const pixels=sc.getImageData(0,0,200,36).data,lums=[];
-          for(let i=0;i<pixels.length;i+=20)if(pixels[i+3]>200)lums.push(.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2]);
-          lums.sort((a,b)=>a-b);const dark=lums[Math.floor(lums.length/2)]>125;
-          vars['--item-'+key+'-texture']='url('+sample.toDataURL()+')';
-          vars['--item-'+key+'-ink']=dark?'#35240f':'#fff9ed';
-          vars['--item-'+key+'-shadow']=dark?'0 0 1px #f8e3ac':'0 1px 2px #151515,0 0 2px #151515';
-        };
-        texture(classic?34:28,385,classic?196:202,6,'panel');
-        if(!classic)texture(205,272,24,13,'stats');
-      }
       const info={geometry,ink,printed,box,vars};
       if(nativeFrameCache.size>=512)nativeFrameCache.delete(nativeFrameCache.keys().next().value);
       nativeFrameCache.set(cacheKey,info);apply(info);
@@ -669,7 +632,7 @@ function effectFontSize(content){
     }
     return lines*size*1.08<=40.5;
   };
-  for(let n=75;n>=20;n--)if(fits(n/10))return n/10;
+  for(let n=64;n>=20;n--)if(fits(n/10))return n/10;
   return 2;
 }
 function measureFit(node,property,min,max,multiline){
@@ -718,12 +681,13 @@ function effectFaceText(content){
   const effect=mk('span','frame-effect',content);
   effect.title=content;effect.setAttribute('aria-label',content);
   effect.style?.setProperty('--effect-fit',effectFontSize(content)+'cqw');
-  measureFit(effect,'--effect-fit',2,7.5,true);
+  measureFit(effect,'--effect-fit',2,6.4,true);
   return effect;
 }
 function itemEffectFace(raw){
   const {stats,extra}=itemEffectParts(raw);
   const effect=mk('span','frame-effect frame-item-effect');
+  if(!raw)effect.dataset.noDbEffect='true';
   effect.title=cardEffectLabel('I',raw)||'효과는 상세 보기';effect.setAttribute('aria-label',effect.title);
   if(stats){
     const row=mk('span','frame-item-stats',stats);fitText(row,3,8.8,stats,66);put(effect,row);
@@ -731,8 +695,8 @@ function itemEffectFace(raw){
   if(extra||!stats){
     const more=mk('span','frame-item-extra',extra||'효과는 상세 보기');
     more.style?.setProperty('--effect-fit',effectFontSize(extra)+'cqw');
-    measureFit(more,'--effect-fit',2,7.5,true);put(effect,more);
-  }
+    measureFit(more,'--effect-fit',2,6.4,true);put(effect,more);
+  }else put(effect,mk('span','frame-item-extra'));
   return effect;
 }
 function statParts(v,printed){
@@ -797,7 +761,12 @@ function simpleFace(c,view,marks,note='',replay=false){
   heading.title=title;put(face,heading);
   const id=view?.artId||c.id,artId=typeof cardArtId==='function'?cardArtId(S.cards,id):id;
   const printed=S.cards[artId]?.n;
-  nativeFramePresentation(face,picture,heading,artId||id,title,printed,d.t,changed);
+  if(d.t==='U')nativeFramePresentation(face,picture,heading,artId||id,title,printed,d.t,changed);
+  else renderNativeNonUnit(face,picture,d.t,artId||id,asset,info=>{
+    fitText(heading,1.5,info.geometry==='classic'?7.0:7.5,title,info.geometry==='classic'?77:63);
+    for(const el of face.querySelectorAll?.('.frame-effect:not(.frame-item-effect), .frame-item-extra, .frame-terrain')||[])
+      measureFit(el,el.classList.contains('frame-terrain')?'--terrain-fit':'--effect-fit',2,el.classList.contains('frame-terrain')?6.5:6.4,true);
+  });
   if(marks)attachSouls(face,picture,view?.artId||c.id,marks);
   if(d.t==='U'){
     const panel=mk('span','frame-lower');put(face,mk('span','frame-identity-band'),panel);
@@ -838,7 +807,7 @@ function simpleFace(c,view,marks,note='',replay=false){
       const lines=[label,cost,lp].filter(Boolean),summary=mk('span','frame-terrain',lines.join('\n'));
       summary.title=lines.join(' · ');summary.setAttribute('aria-label',summary.title);
       summary.style?.setProperty('--terrain-fit',effectFontSize(lines.join('\n'))+'cqw');
-      measureFit(summary,'--terrain-fit',2,7.2,true);put(face,summary);
+      measureFit(summary,'--terrain-fit',2,6.5,true);put(face,summary);
     }
   }else if(d.t==='I'){
     put(face,itemEffectFace(cardEffectText[c.id]||''));

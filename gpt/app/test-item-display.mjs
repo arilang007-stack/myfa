@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {nativeSurfaceBoxes} from './native_card_frame.js';
 import {itemEffectParts,cardEffectLabel} from './card_display.js';
 const read=(path)=>fs.readFileSync(new URL(path,import.meta.url),'utf8');
 const cards=JSON.parse(read('../../engine/data/cards.json'));
@@ -29,12 +30,12 @@ const app=read('./app.js'),css=read('./style.css');
 assert.match(app,/const printed=type!=='I'&&/);
 assert.match(app,/else if\(d\.t==='I'\)\{\s*put\(face,itemEffectFace/);
 assert.match(app,/cardEffectLabel\(d\.t,cardEffectText\[c\.id\]\)/);
-assert.match(css,/\.framed-face\[data-type=I\] \.frame-item-effect\{\s*left:9\.3%;right:18\.2%;top:66\.55%;bottom:3\.6%/);
-assert.match(css,/\.framed-face\[data-type=I\]\[data-native-frame=classic\] \.frame-item-effect\{\s*left:10\.9%;right:18\.4%;top:67\.9%;bottom:3\.7%/);
-for(const [left,right,top,bottom] of [[9.3,18.2,66.55,3.6],[10.9,18.4,67.9,3.7]]){
-  for(const width of [80,100,188,300]){
-    const h=width*1.42,box={x:width*left/100,end:width*(1-right/100),y:h*top/100,bottom:h*(1-bottom/100)};
-    assert.ok(box.x>=width*.09&&box.end<=width*.82&&box.y>=h*.66&&box.bottom<=h*.97);
-  }
+assert.match(app,/else renderNativeNonUnit\(face,picture,d\.t/);
+assert.match(css,/\.framed-face\[data-native-surface=ready\]\[data-type=I\] \.frame-item-effect\{[^}]*--card-body-left/);
+for(const geometry of ['classic','modern']){
+ const {title,body,stats}=nativeSurfaceBoxes(geometry,'I');
+ assert.ok(title.x>=34&&title.x+title.w<=265&&title.y+title.h<=33);
+ assert.ok(body.x>=20&&body.x+body.w<=234&&body.y>=270&&body.y+body.h<=393);
+ if(stats){assert.equal(stats.x,body.x);assert.equal(stats.w,body.w);assert.equal(stats.y+stats.h,body.y);}
 }
 console.log('PASS all 1,751 item records: 1,727 ordered AP/DP/HP lines, 24 missing text unchanged; item-only native title and panel contract');
