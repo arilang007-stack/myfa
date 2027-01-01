@@ -1007,7 +1007,9 @@ function openDetail(ref) {
         const number=match?.[2]||raw;
         const value=mk('strong','ux-stat-value');
         value.dataset.tone=stat.tone||'same';value.setAttribute('aria-label',(stat.symbol||'')+raw);
-        put(value,mk('span','ux-stat-prefix',prefix),mk('span','ux-stat-number',number));
+        const aligned=mk('span','ux-stat-aligned');
+        put(aligned,mk('span','ux-stat-prefix',prefix),mk('span','ux-stat-number',number));
+        put(value,aligned);
         put(chip,mk('span','ux-stat-label',({ap:'공격',dp:'방어',hp:'체력'})[stat.key]||stat.key),value);
         const formula=mk('span','ux-coin-line');
         if(formulas[stat.key])put(formula,mk('span','ux-coin-label','코인'),mk('b','ux-coin-formula',formulas[stat.key]));

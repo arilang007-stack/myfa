@@ -343,9 +343,15 @@
   position:relative;display:grid;place-items:center;width:100%;min-width:0;
   font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap;
 }
+/* Center only the number; anchor the sign to its own left edge instead of
+   the far edge of the entire stat cell. All digits remain on the same axis. */
+#detail .ux-stat-value .ux-stat-aligned{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  font-size:inherit;color:inherit;line-height:inherit;white-space:nowrap;
+}
 #detail .ux-stat-value .ux-stat-prefix{
-  position:absolute;left:0;top:50%;transform:translateY(-50%);
-  font-size:.58em;line-height:1;color:inherit;
+  position:absolute;right:calc(100% + .12em);top:50%;transform:translateY(-50%);
+  font-size:.72em;line-height:1;color:inherit;
 }
 #detail .ux-stat-value .ux-stat-number{font-size:inherit;color:inherit}
 #detail .ux-stat-value[data-tone=up]{color:#9cf4a9}
