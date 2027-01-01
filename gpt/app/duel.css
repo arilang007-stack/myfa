@@ -56,3 +56,56 @@
 #battle[data-layout=b] .grave-zone::before, #detail button[data-action^=burn]::before{content:"";display:inline-block;vertical-align:middle;width:1.24em;height:1.24em;flex:none;pointer-events:none;background:#ff9950;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M11%201Q20%208%2017%2013Q20%2012%2020%208Q26%2019%2014%2023Q18%2018%2012%2014Q13%2019%209%2019L7%2016Q6%2021%2010%2023Q-1%2019%205%208L7%2012Q12%209%2011%201Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 #detail .duel-skill.attack .duel-heading span::before{content:"";display:inline-block;vertical-align:middle;width:1.24em;height:1.24em;flex:none;pointer-events:none;background:var(--brass);mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%2021l5-6-3-3%202-2%202%202L18%202h4v4L12%2016l2%202-2%202-3-3-5%206z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 #detail .duel-skill.defense .duel-heading span::before{content:"";display:inline-block;vertical-align:middle;width:1.24em;height:1.24em;flex:none;pointer-events:none;background:#8bcdf3;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%201L22%205V12Q21%2019%2012%2023Q3%2019%202%2012V5Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+
+/* Quiet phase cue between the two field rows */
+#battle .ux-turn-sweep{
+  display:flex;align-items:center;justify-content:center;gap:.85em;top:41%;
+  width:fit-content;max-width:95%;padding:.25em 1em;font-weight:600;
+  font-size:clamp(14px,min(1.65vw,3.1svh),26px);letter-spacing:.025em;
+  color:#ffc1ac;text-shadow:0 1px 3px #050910;background:linear-gradient(90deg,transparent,#081421db 30% 70%,transparent);
+  animation:phase-fade .7s ease both
+}
+#battle .ux-turn-sweep.def{color:#b4dafa}
+#battle .ux-turn-sweep::before,#battle .ux-turn-sweep::after{content:"";width:3em;height:1px;background:currentColor;opacity:.44}
+@keyframes phase-fade{0%,100%{opacity:0}18%,72%{opacity:1}}
+#state-info[data-kind=terrain]{width:min(40vw,31svh,212px);padding:6px;border-radius:9px;border-color:#b79a63;background:#091522}
+#state-info[data-kind=terrain]::before{background:#091522;border-color:#b79a63}
+#state-info .land-summary{display:grid;gap:.14em;width:100%;padding:0 0 .32em;border:0;background:none;box-shadow:none;text-align:center;color:#f4eddc;font-size:clamp(12px,1.35vw,17px);line-height:1.32}
+.land-crop{display:block;overflow:hidden;aspect-ratio:16/9;border-radius:5px;width:100%}
+.land-crop img{width:111%;max-width:none;display:block;margin:-22% 0 0 -5%}
+.land-summary strong{color:#efd598;border-bottom:1px solid #806947;padding:.22em;font-size:1.12em}
+#board-panel:has(#log-panel){background:#0b1928;border:1px solid #a48754;width:min(92vw,960px);max-height:94svh}
+#board-panel:has(#log-panel) #board-title{color:#ebce93}
+#log-tabs{display:flex;gap:5px;max-width:100%;margin:.55em 0}
+#log-tabs button{flex:1;padding:5px 0;min-height:34px;font-size:clamp(12px,1.5vw,16px);border-radius:7px}
+#log-tabs button[aria-pressed=true],#events button[aria-pressed=true]{background:#292b2b;border-color:#ba9a61;color:#ffe1a7}
+#log-panel #events{list-style:none;overflow:auto;overscroll-behavior:contain;padding:0 4px 0 0;margin:0;line-height:1.5}
+#events summary{padding:.6em .85em;cursor:pointer;border:1px solid #314961;border-radius:7px;background:#132334;margin-bottom:4px}
+#events details[open] summary{border-color:#b79a63;color:#ffe1a7}
+.turn-events{margin:5px 0 10px 12px;padding-left:10px;border-left:1px solid #675638}
+.turn-events p{margin:0;padding:6px 3px;border-bottom:1px solid #ffffff12}
+#log-detail{border-color:#826b43;background:#0d1a28}
+#log-detail h3{font-size:1.2em;color:#efd598}
+@media(min-width:650px){#log-detail .ux-log-art{float:left;width:43%;margin:0 12px 6px 0}#board-panel #log-detail,#board-panel #events{font-size:clamp(14px,1.3vw,18px)}}
+#battle #result:not([hidden]){
+  position:relative;isolation:isolate;text-align:center;background:radial-gradient(ellipse at top,#203147,#081322 74%);
+  border:1px solid #b79a63;border-radius:14px;color:#eee7d9;overflow:hidden
+}
+#battle[data-layout=b] #result:not([hidden]){position:absolute;width:min(78vw,970px);padding:clamp(10px,2.3svh,28px) 16%;overflow:auto;max-height:91svh}
+#result .result-art{position:absolute;z-index:-1;inset:0 auto 0 0;width:26%;overflow:hidden;mask-image:linear-gradient(90deg,#000 40%,transparent);pointer-events:none}
+#result .result-art.right{left:auto;right:0;transform:scaleX(-1)}
+.result-art img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:3% 34%;transform:scale(1.5);transform-origin:7% 35%;opacity:.84}
+#battle #result h2{font-size:clamp(25px,6svh,60px);letter-spacing:.14em;margin:0;line-height:1.2}
+#result h2::before,#result h2::after{content:"";display:inline-block;width:1em;height:1px;background:currentColor;vertical-align:middle;margin:0 .45em}
+#battle #result p{margin:.45em 0;font-size:clamp(12px,1.2vw,16px)}
+#result .ux-result-stats{grid-template-columns:repeat(3,1fr);gap:0;margin:1.6svh 0;border-block:1px solid #9e804857;padding:.8svh 0}
+#result .ux-detail-chip{display:grid;background:none;border:0;color:#ece5d5;font-size:clamp(11px,1.35vw,17px);padding:4px;align-items:end}
+#result .ux-detail-chip+div{border-left:1px solid #977e5259;border-radius:0}
+#result .ux-detail-chip strong{font-size:clamp(20px,3.5svh,38px);color:#e8c786}
+#result .ux-result-actions{grid-template-columns:1fr 1.4fr}
+#result .ux-result-actions button{font-size:clamp(12px,1.4vw,19px);min-height:36px;padding:7px 3px}
+#battle #result .ux-result-exit{color:#d7dfea;font-size:14px;margin-top:4px}
+@media(max-width:600px){#battle[data-layout=b] #result:not([hidden]){width:92vw;padding-inline:5%}#result .result-art{opacity:.3}}
+#battle #result:not([hidden]){gap:clamp(2px,.65svh,8px)}
+#log-panel #events{max-height:45svh}
+@media(max-width:440px){#log-panel #events{max-height:27svh}}

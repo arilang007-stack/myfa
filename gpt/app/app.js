@@ -55,6 +55,7 @@ function showBoardPanel(id,title,force=false){
   closeBoardPanel();
   $('board-title').textContent=title;
   $('board-content').append($(id));
+  if(id==='log-panel'){logFilter='전체';uxLogSelection=null;updateBattleLog();}
   $('board-panel').showModal();
 }
 $('board-close')?.addEventListener('click',closeBoardPanel);
@@ -1143,11 +1144,24 @@ function cardTile(ref,c,u=null) {
   return p;
 }
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}
+function terrainSummary(anchor,ref,c,production,snapshot){
+  const panel=$('state-info'),list=$('state-info-list'),d=S.cards[c.id];
+  const lp=c.lpOv??d.lp;
+  const tile=snapshot?mk('div'):btn('',()=>openDetail(ref));
+  tile.className='land-summary';
+  const crop=mk('span','land-crop');
+  put(crop,img(c.id,'land-picture'));
+  put(tile,crop,mk('strong','',name(c.id)),mk('span','','생산 '+(productionText(production)||'없음')));
+  if(lp!=null)put(tile,mk('span','',lp>0?'LP '+lp+' 소모':'LP 소모 없음'));
+  list.replaceChildren(tile);panel.dataset.kind='terrain';panel.hidden=false;
+  panel.setAttribute('aria-label','지형 정보');statePopupKey='land:'+ref.p+':'+ref.i;
+  positionCardInfo(panel,anchor,anchor);
+}
 function terrainTile(p,i,c,snapshot=false){
   const ref={p,zone:'back',i}, pr=snapshot?c.production:terrainProduction(S,c);
   const canDrag=p===0&&actionsFor(ref).some(a=>a.t==='burnTerrain');
   const b=mk('button','terrain-card'+(canDrag?' drag-source':''));b.type='button';
-  bindCardDrag({element:b,source:ref,targets:canDrag?dragTargets:()=>[],actions:()=>available,execute:humanAction,onTap:()=>openDetail(ref)});
+  bindCardDrag({element:b,source:ref,targets:canDrag?dragTargets:()=>[],actions:()=>available,execute:humanAction,onTap:()=>terrainSummary(b,ref,c,pr,snapshot),onLongPress:()=>snapshot?terrainSummary(b,ref,c,pr,true):openDetail(ref)});
   b.dataset.zone='back'; b.dataset.index=i; b.dataset.player=p;if(!snapshot)tagUXCard(b,p,c,'back',i);
   b.setAttribute('aria-label',name(c.id)+' 지형 카드 정보');
   const art=costFace(c,'terrain-art',snapshot?c.souls:undefined);art.loading='eager';
@@ -1417,7 +1431,10 @@ function eventText(e) {
   // 허용 목록만 표시: 비공개 효과의 id, 원시 로그, 핸드/덱 이동 카드명은 노출하지 않는다.
   const p=who(e.p), card=()=>e.id?name(e.id):'카드';
   switch(e.e){
-    case 'statusFire':return e.name==='켄드제압'?p+' 켄드제압 발동':null;
+    case 'status':case 'statusGone':case 'statusFire':
+      if(e.hidden||!e.name||![0,1].includes(e.p))return null;
+      return p+(Number.isInteger(e.slot)?' '+(e.slot+1)+'번':'')+' · '+e.name+
+        (e.e==='statusGone'?' 해제':e.e==='statusFire'?' 발동':' 적용'+(e.turns>0?' · '+e.turns+'턴':''));
     case 'controlSkip':
       if(e.p!==0)return null;
       return '컨트롤카드 · '+(e.reason==='ap'?'AP 1 미만':e.reason==='empty'?'지형 외 카드 없음':card()+' 비용 '+e.toCost+' · 최소 2소울 제한');
@@ -1982,17 +1999,63 @@ function drawMap(root,board){
   }
 }
 function visibleBattleLog(){return replaying&&replayLogLimit!=null?S.log.slice(0,replayLogLimit):S.log;}
+let logFilter='전체';
+const logTypes={
+  전투:['hit','direct','destroy','skill','shadow','hero','summon','equip'],
+  마법:['magic','magicSet','magicMoved','magicMade','enchant','enchantSet'],
+  상태:['status','statusFire','statusGone','transform'],
+  소울:['terrain','burnTerrain','upkeep','handFx','controlSkip']
+};
+function turnGroups(events,filter){
+  let turn=1;
+  const groups=new Map();
+  for(const e of events){
+    if(e.hidden)continue;
+    if(e.e==='turn')turn=e.turn;
+    if(!groups.has(turn))groups.set(turn,{turn,rows:[]});
+    const group=groups.get(turn);
+    if(e.e==='turn'){group.attacker=e.attacker;continue;}
+    if(filter!=='전체'&&!logTypes[filter].includes(e.e))continue;
+    const label=eventText(e);
+    if(label)group.rows.push({e,label,turn,id:logCardId(e,S.cards)});
+  }
+  return [...groups.values()].filter(g=>g.rows.length).reverse();
+}
 function updateBattleLog(){
-  let turn=1;const lines=[];
-  for(const e of visibleBattleLog()){if(e.e==='turn')turn=e.turn;const label=eventText(e);if(label)lines.push({e,label,turn,id:logCardId(e,S.cards)});}
-  const recent=lines.slice(-18).reverse(),selected=recent.find(x=>x.e===uxLogSelection&&x.id);
-  const detail=$('log-detail');if(detail){detail.hidden=!selected;if(selected)showLogDetail(detail,selected);}
-  $('events').replaceChildren(...recent.map(x=>{
-    const li=mk('li',x.id?'ux-log-entry':'',x.id?'':x.label);
-    if(x.id){const b=btn('',()=>{uxLogSelection=x.e;updateBattleLog();},'ux-log-button');b.setAttribute('aria-pressed',String(x===selected));put(b,img(x.id,'spell-thumb'),mk('span','',x.label));put(li,b);}
-    return li;
-  }));
   refreshOverview();
+  if(boardMode()&&$("log-panel")?.parentElement!==$('board-content'))return;
+  const tabs=$('log-tabs'),list=$('events'),detail=$('log-detail');
+  tabs?.replaceChildren(...['전체',...Object.keys(logTypes)].map(key=>{
+    const tab=btn(key,()=>{logFilter=key;uxLogSelection=null;updateBattleLog();list.scrollTop=0;});
+    tab.setAttribute('aria-pressed',String(key===logFilter));return tab;
+  }));
+  const groups=turnGroups(visibleBattleLog(),logFilter);
+  const rows=groups.flatMap(g=>g.rows);
+  const selected=rows.find(x=>x.id&&x.e===uxLogSelection)||groups[0]?.rows.find(x=>x.id);
+  if(detail){detail.hidden=!selected;if(selected)showLogDetail(detail,selected);}
+  let active;
+  list.replaceChildren(...groups.map((g,index)=>{
+    const li=mk('li'),fold=mk('details'),body=mk('div','turn-events');
+    fold.open=index===0||g.turn===selected?.turn;
+    const title=g.turn+'턴'+(g.attacker==null?'':' · '+(g.attacker===0?'내':'상대')+' 공격');
+    put(fold,mk('summary','',title),body);put(li,fold);
+    function fill(){
+      if(!fold.open||body.childElementCount)return;
+      for(const x of g.rows){
+        if(!x.id){put(body,mk('p','',x.label));continue;}
+        const button=btn('',()=>{
+          active?.setAttribute('aria-pressed','false');active=button;
+          button.setAttribute('aria-pressed','true');uxLogSelection=x.e;
+          showLogDetail(detail,x);detail.scrollTop=0;
+        },'ux-log-button');
+        if(x===selected)active=button;
+        button.setAttribute('aria-pressed',String(x===selected));
+        put(button,img(x.id,'spell-thumb'),mk('span','',x.label));put(body,button);
+      }
+    }
+    fill();fold.addEventListener('toggle',fill);return li;
+  }));
+  if(!groups.length)put(list,mk('li','','표시할 기록이 없습니다.'));
 }
 function showLogDetail(root,{id,label,turn}){
   root.hidden=false;root.replaceChildren();
@@ -2035,7 +2098,7 @@ function render(feedback={}) {
   closeStateInfo();
   if(!S)return 0;
   const root=$('battle'),sameGame=uxGame===gameId;
-  if(!sameGame){uxGame=gameId;uxTurn=null;uxLogSelection=null;root.querySelectorAll?.('.ux-turn-sweep,.ux-motion-ghost')?.forEach(e=>e.remove());}
+  if(!sameGame){uxGame=gameId;uxTurn=null;uxLogSelection=null;logFilter='전체';root.querySelectorAll?.('.ux-turn-sweep,.ux-motion-ghost')?.forEach(e=>e.remove());}
   const before=sameGame?captureFeedback(root):null;
   const moveBefore=sameGame&&feedback.events?captureMoves(root):null;
   const previousTurn=uxTurn;uxTurn=S.turn;
@@ -2089,22 +2152,30 @@ function render(feedback={}) {
     const facts=resultFacts(S);
     const reason={life:'라이프 판정',nodraw:'덱 보충 판정'}[[...S.log].reverse().find(e=>e.e==='end')?.why]||'엔진 종료 판정';
     result.dataset.outcome=S.winner===0?'win':S.winner===1?'loss':'draw';
-    result.replaceChildren(mk('h2','',facts.title),mk('p','',facts.turn+'턴 · '+reason));
+    result.replaceChildren(mk('h2','',facts.title),mk('p','',reason+' · LIFE '+facts.life.join(' / ')));
     const portrait=root.querySelector?.('.battle-portrait:not([hidden]) img');
-    if(portrait?.naturalWidth){const picture=portrait.cloneNode();picture.className='ux-result-portrait';picture.alt='';put(result,picture);}
+    if(portrait?.naturalWidth){
+      const bg=Number(portrait.src.match(/BG(\d+)\//)?.[1]||0);
+      for(const side of ['left','right']){
+        const picture=mk('div','result-art '+side);
+        const art=mk('img');art.alt='';art.src=side==='left'?portrait.src:asset('ui/BG'+((bg+12)%24)+'/000_800x600.webp');
+        art.addEventListener('error',()=>picture.remove());put(picture,art);put(result,picture);
+      }
+    }
     const stats=mk('div','ux-result-stats');
-    for(const [label,val] of [['내 LIFE',facts.life[0]],['상대 LIFE',facts.life[1]],['상대 유닛 파괴',facts.destroyed]]){
+    const spells=S.log.filter(e=>e.e==='magic'&&e.p===0&&!e.hidden).length;
+    for(const [label,val] of [['전투 턴',facts.turn],['상대 유닛 파괴',facts.destroyed],['내 마법 사용',spells]]){
       const chip=mk('div','ux-detail-chip');put(chip,mk('span','',label),mk('strong','',val));put(stats,chip);
     }
     const actions=mk('div','ux-result-actions');
-    put(actions,btn('전투 기록',()=>showBoardPanel('log-panel','전투 기록',true)),btn('다시 대전',()=>{restart();start();},'primary'));
+    put(actions,btn('전투 기록',()=>showBoardPanel('log-panel','전투 기록',true)),btn('동일 덱 재대전',()=>{restart();start();},'primary'));
     put(result,stats,actions,btn('대기 화면으로',restart,'ux-result-exit'));
   }
   applyFeedback(root,before);
   if(previousTurn!=null&&S.turn>previousTurn&&!over){
     root.querySelector?.('.ux-turn-sweep')?.remove();
-    const sweep=mk('div','ux-turn-sweep '+mineRole,mineRole==='atk'?'내 공격턴':'내 방어턴');
-    sweep.setAttribute('aria-hidden','true');put(root,sweep);setTimeout(()=>sweep.remove(),1300);
+    const sweep=mk('div','ux-turn-sweep '+mineRole,S.turn+'턴  ·  '+(mineRole==='atk'?'공격 준비':'방어 준비'));
+    sweep.setAttribute('aria-hidden','true');put(root,sweep);setTimeout(()=>sweep.remove(),800);
   }
   let motion=0;
   if(moveBefore){
