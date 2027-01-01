@@ -8,7 +8,7 @@ const BUILD_ONLY = new Set([...Array(7).keys()].flatMap(i => [1649, 1671, 1720].
 import { makeRng } from './rng.js';
 import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
-import { copyToHand, frail, symOf, baseSym, symFirst, productionKinds } from './effects.js';
+import { battleAff, copyToHand, frail, symOf, baseSym, symFirst, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { auraNow, runEffects, runSkills, midSkill, lateSeal, skillName, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, fieldSoulRaw, handUnitUpkeep, settleHandCard, setHandUp, handCarry, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync, resetTurn } from './effects.js';
@@ -277,10 +277,10 @@ function carryToHand(S, u, was = {}) {
   if (!eq(f.base, u.base)) c.hset = { ...u.base };
   if (!eq(f.sym, u.sym)) c.hsym = { ...u.sym };
   if (!eq(f.coin, u.coin)) c.hcoin = { ...u.coin };
-  const hm = u.mods.filter(m => m.until !== 'equip' && !m.post && m.src !== 'syn' && m.src !== 'aura').map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), ...(m.sym && { sym: m.sym }), ...(m.syms && { syms: m.syms }), ...(m.force && { force: true }), ...(m.until === 'perm' && { perm: true }) }));
+  const hm = u.mods.filter(m => m.until !== 'equip' && !m.post && m.src !== 'syn' && m.src !== 'aura').map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), ...(m.sym && { sym: m.sym }), ...(m.syms && { syms: m.syms }), ...(m.force && { force: true }), ...(m.until === 'perm' && { perm: true }), ...(m.src === 'st' && { st: true }) }));
   if (u.rate) hm.push({ s: 'rate', d: u.rate, perm: true });
   if (u.dmg) hm.push({ s: 'hp', d: -u.dmg, force: true });
-  for (const k in u.stCoin || {}) if (u.stCoin[k] && u.coin[k]) hm.push({ s: 'coin_' + k, d: u.stCoin[k] });   // 상태가 바꾼 코인도 그 턴 동안 남음
+  for (const k in u.stCoin || {}) if (u.stCoin[k] && u.coin[k]) hm.push({ s: 'coin_' + k, d: u.stCoin[k], st: true });   // 상태가 바꾼 코인도 그 턴 동안 남음
   hm.push(...late, ...Object.entries(plus).map(([s, d]) => ({ s, d, perm: true })));
   if (hm.length) c.hm = hm;
   if (u.kills) c.hkills = u.kills;
@@ -822,7 +822,7 @@ function fxEquip(S, u, id, o = {}) {
   if (o.mag) u.item.mag = { ...o.mag };
   if (o.noStat) u.item.noStat = o.noStat;   // true: 아이템 수치 없음, 배열: 그 수치로 바꿈
   cardTextItem(S, u, rate); ownRate(u, u.item, rate);
-  itemAdjust(u);
+  itemAdjust(u); battleAff(S, u);
 }
 // 12-24 사용자 확정: 유닛이 만들어 낸 아이템은 그 유닛 카드 글의 수치(card.textOf = 만든 유닛). 원래 있는 아이템은 자기 수치 그대로
 function cardTextItem(S, u, rate) {

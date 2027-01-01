@@ -42,7 +42,7 @@ export default {
   M01245: x => { if (x.B.length < 2) return; const L = x.B.slice(0, 2), n = half(sum(L, u => x.st(u, 'ap'))), t = x.A.at(-1); if (t) x.phys([t], n); stun(x, L); },
   M01270: x => { const c = hf(x, x.me, d => d.at === '대지')[0]; if (!c) return; const n = x.nlen(x.card(c)); stun(x, [...x.A, ...x.B].filter(u => x.len(u) === n)); },
   M01332: x => { const h = hf(x, x.me, magic)[0]; if (!h) return; const lv = lvOf(x, h), made = [];
-    for (const c of hf(x, x.me, d => unit(d) && d.at === '물').filter(c => lvOf(x, c) <= lv).slice(0, 2)) { const u = fromHand(x, c); if (u) made.push(u); } ordered(x, made); },
+    for (const c of hf(x, x.me, d => unit(d) && d.at === '물').filter(c => lvOf(x, c) <= lv).slice(0, 2)) { const u = fromHand(x, c); if (u) made.unshift(u); } ordered(x, made); },   // 둘 다 마법 바로 뒤에 들어가 나중 유닛이 앞(원작)
   M01358: x => { for (const c of hc(x.me)) delete c.hst; for (const u of x.A) { if (!u.st?.length) continue; u.st = []; } x.toBack([]); },
   M01367: x => { stun(x, x.B.filter(u => ['▲', '★'].includes(symK(u, 'dp')))); x.vanish(x.B.filter(u => ['▲', '★'].includes(symK(u, 'hp')))); },
   M01378: x => { const n = new Set(x.A.flatMap(u => x.d(u).eq || [])).size; for (const u of x.B.slice(0, 2)) x.dmg([u], n + 1, 'DP→HP'); if (n === 3) x.make(x.card(x.src).n, 'last', 1, true); },

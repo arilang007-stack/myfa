@@ -593,7 +593,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
       H.summon(P, c0.id, i, { ...o, card: c0 }); return F[i]; },
     // 레벨을 n으로 하고 전부 자기 속성 유소울로(유지비 0). perm이 아니면 그 턴만
     paint: (u, n, perm, at = d(u).at) => { if (!live(u)) return; n = Math.max(0, Math.min(10, n)); if (!perm) { u.lvBack ??= u.lv; u.soulBack = u.soulBack || { v: u.soulOv }; u.updBack ??= u.upd || 0; }
-      u.lv = n; u.soulOv = { a: at && at !== '무' && at !== '없음' ? { [at]: n } : {}, t: n }; delete u.neutralAdd; u.upd = -(S.cards[u.card.id].up || 0) + (u.handUp || 0); },
+      u.lv = n; u.soulOv = { a: at && at !== '무' && at !== '없음' ? { [at]: n } : {}, t: n }; delete u.neutralAdd; u.upd = -(S.cards[u.card.id].up || 0) + (u.handUp || 0); if (!at || at === '무' || at === '없음') u.upNcs = true; },
     addUp: (u, n) => { n = Math.min(n, 10 - u.lv); if (live(u) && n) { u.upd = (u.upd || 0) + Math.max(-upkeepOf(S, u), n); } },
     // 필드 카드를 뽑아 다른 편(또는 같은 편) 필드 at칸에 끼워 넣음. stun: true 행동불능 / false 행동가능 / 없으면 그대로
     moveTo: (u, P, at, stun) => { const Q = S.players[u.owner]; if (!live(u) || P !== Q && P.field.filter(Boolean).length >= P.field.length) return null; Q.field[u.slot] = null; compactSide(Q.field); const F = P.field; compactSide(F); const m = F.filter(Boolean).length, i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = u; u.slot = i; u.owner = P.i; if (stun != null) u.acted = stun; H.ev({ e: 'moved', p: P.i, slot: i, id: u.card.id }); synergy(S, null); return u; },
@@ -623,7 +623,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     carry: u => carryOne(S, u), carryTo: (u, card) => { const c0 = u.card; u.card = card; u.carried = false; carryOne(S, u); u.card = c0; },
     // 핸드로 온 유닛 카드의 아이템을 뺌. 'keep' = 아이템이 준 능력치는 남음, 그 밖은 그 턴만 바뀐 능력치까지 없어짐
     ungear: (c, mode, P) => { const g = c.gear; if (g) { delete c.gear; delete c.gearPlus; P?.grave.push({ id: g, k: S.uid++ }); if (mode === 'keep') { const o = gearStats(S, g); c.hm = [...(c.hm || []), ...Object.keys(o).filter(k => o[k]).map(k => ({ s: k, d: o[k] }))]; } } if (mode !== 'keep' && c.hm) c.hm = c.hm.filter(m => m.perm); },
-    noTemp: c => { if (c.hm) { c.hm = c.hm.filter(m => m.perm); if (!c.hm.length) delete c.hm; } }, gearStats: id => gearStats(S, id),
+    noTemp: c => { if (c.hm) { c.hm = c.hm.filter(m => m.perm || m.st); if (!c.hm.length) delete c.hm; } }, gearStats: id => gearStats(S, id),
     addHand: (P, card) => { if (handFull(P)) return false; handAdd(P, card); carryCard(S, card); H.ev({ e: 'toHand', p: P.i, id: card.id }); return true; },
     graveN: (P, f) => P.grave.filter(c => f(S.cards[c.id], c)).length,
     burn: (P, f, n) => { let k = 0; const v = ctx.self, own = v?.card && v.owner === P.i && P.field[v.slot] !== v ? [v.card, v.fell] : [];   // 파괴되면서 쓰는 기술은 자신과 자기 아이템을 소각장 카드로 보지 않음(원작)
@@ -2604,6 +2604,8 @@ function itemAff(S, u, add) {
     else { u.coinAdd = u.coinAdd || { ap: 0, dp: 0, hp: 0 }; for (const s of k === 'coin' ? STATS : [k.slice(0, 2)]) u.coinAdd[s] += v; }
   }
 }
+// 전투 중에 효과로 장착한 아이템: synergy가 전투 뒤에야 돌므로 바로 붙는 상성은 여기서
+export function battleAff(S, u) { if (S.inBattle && u.item) itemAff(S, u, (k, d) => u.mods.push({ s: k, d, until: 'syn', src: 'syn' })); }
 export function synergy(S, H) {
   initCards(S.cards,S.effects);
   if (S.inBattle) return;                                         // 전투 중에는 상성·오라를 다시 계산하지 않음: 주는 쪽이 죽어도 그 전투 턴은 유지(사용자 12-18)

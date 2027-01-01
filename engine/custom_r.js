@@ -206,7 +206,6 @@ export default {
   I01356: {
     on_equip: x => { if (x.direct) x.status([x.self], '응축', 2); },
     on_soul_cost: () => {},                                   // 전환은 응축 상태가 처리
-    passive: x => { if (x.name === '전쟁의여신') x.coin({ dp: 1 }); },
     on_defend: x => {
       const i = handAt(x, x.me, () => true);
       if (i >= 0) { x.me.deck.unshift(x.me.hand[i]); x.me.hand[i] = null; }
@@ -216,7 +215,6 @@ export default {
   I01357: {
     on_equip: x => { if (x.direct) x.status([x.self], '응축', 2); },
     on_soul_cost: () => {},
-    passive: x => { if (x.name === '전쟁의여신') x.coin({ hp: 1 }); },
     on_attack: x => {
       if (x.ap < 1) return;
       const i = handAt(x, x.foe, () => true);

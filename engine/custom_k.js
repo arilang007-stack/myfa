@@ -60,12 +60,14 @@ const revive = x => {
 const revived = x => { const c = x.self.card; if (c.reviveUpd != null) x.self.upd = c.reviveUpd; };
 // 호드키퍼류: 아이템·상태도 유지
 const reviveFull = x => {
-  const u = x.self, c = u.card, item = u.item, st = (u.st || []).map(s => [s.name, s.left]);
+  const u = x.self, c = u.card;
   if (!revive(x)) return;
   delete c.gear;   // 아이템은 소각장으로(원작)
-  c.reviveSt = st;
+  // 상태와 상태가 준 능력치·코인은 그대로(1-1 원작 확인)
+  const L = (u.st || []).filter(s => s.left > 0); if (L.length) c.hst = L.map(s => ({ name: s.name, turns: s.left, keep: { ...s } }));
+  c.hm = [...(c.hm || []), ...u.mods.filter(m => m.src === 'st').map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }) })), ...Object.entries(u.stCoin || {}).filter(([k, d]) => d && u.coin[k]).map(([k, d]) => ({ s: 'coin_' + k, d }))];
 };
-const revivedFull = x => { revived(x); const c = x.self.card; for (const [n, left] of c.reviveSt || []) x.status([x.self], n, Math.max(1, left)); delete c.reviveSt; delete c.gear; };
+const revivedFull = x => { revived(x); delete x.self.card.gear; };
 
 // ---------- 카드별 ----------
 const pierce = x => { if (x.ap >= 1) x.fx.staged = true; };

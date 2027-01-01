@@ -65,8 +65,6 @@ Object.assign(M, {
     on_discard: x => { const n = x.src?.stone; if (n) x.me.soul.t += n; } },
   M01080: x => onCoin(x, x.A, ['hp'], sign('+')),
   M01086: x => onCoin(x, x.A.slice(0, 2), ['ap'], sign('x')),
-  M01096: x => { const t = x.B.slice().sort((p, q) => q.lv - p.lv)[0]; if (!t) return; const st = Object.fromEntries(KS.map(k => [k, x.raw(t, k)]));
-    for (const c of hu(x, x.me).slice(0, 2)) { hset(c, st); c.hcoin = JSON.parse(JSON.stringify(t.coin)); } },
   M01104: x => onCoin(x, x.A.filter(u => x.d(u).at === '불'), ['ap'], o => ({ ...o, per: Math.min(9, o.per * 2) })),
   M01113: x => { const c = hu(x, x.me)[0]; if (c) hst(c, '코인증여', 3); },
   M01127: x => { const L = x.A.filter(u => x.d(u).race === '리자드'); x.add(L, { ap: 1, hp: 1 }); coinT(x, L, o => (o ? (o.op === '-' ? null : o.op === '+' ? { ...o, n: Math.min(5, o.n + 1) } : o) : undefined)); x.add(x.B, { ap: -1 }); },

@@ -468,7 +468,7 @@ export default {
   M01149: x => { const n = hands(x, x.me, d => d.t === 'L').length, g = topG(x, x.me, d => d.t === 'U' && d.lv === 1)[0]; if (n && g) add(x, x.A.slice(0, n), x.base(x.card(g))); },
   M01151: x => { const a = x.A[0]; if (!a || !x.eq(a, '야수')) return; if (x.B[0]) x.phys([x.B[0]], x.st(a, 'ap')); set(x, [a], { ap: 0 }); x.hp(B(x), 1); },
   M01154: x => { const e = maxBy(x.B, u => x.colored(u)); if (!e) return; add(x, [e], { dp: -2, hp: -2 }); if (x.live(e)) x.toFront(e); },
-  M01155: x => { const a = x.A[0], e = x.B[0]; if (!a || !e || x.kind(a) !== x.kind(e)) return; const n = x.st(e, 'ap'); if (!toBackF(x, e)) return; stun(x, [e]); x.pool(B(x), n, 'HP'); },
+  M01155: x => { const a = x.A[0], e = x.B[0]; if (!a || !e || x.kind(a) !== x.kind(e)) return; const n = x.st(e, 'ap'); if (!toBackF(x, e)) return; stun(x, [e]); x.pool(B(x).slice(0, Math.max(0, n - 1)), n, 'HP'); },   // 데미지는 (AP-1)번째 유닛까지(원작)
   M01159: x => { for (const c of hU(x, x.me)) { const n = ms(x, c); if (n) relv(x, c, -n); } },
   M01162: x => { const c = hU(x, x.me)[0]; if (!c) return; const n = lvOf(x, c); toss(x, x.me, c); if (n >= 6 || n < 1) return; const t = x.foe.field[n - 1]; if (!t) return; if (t.kind === 'U') x.vanish([t]); else x.kill([t]); },
   M01164: x => { const a = x.A[0]; if (!a?.kills) return; for (const c of hands(x, x.foe, d => d.t === 'M')) relv(x, c, a.kills); for (const u of x.A) u.kills = 0; },

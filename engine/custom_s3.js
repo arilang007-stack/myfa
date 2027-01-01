@@ -594,7 +594,7 @@ P.M03138 = {
 // 새장속의노래
 const LBM = '빛바람용병단';
 P.M03140 = x => { if ([...x.hand(x.me), ...x.A.map(x.d)].filter(d => d.t === 'U' && d.aff === LBM).length < 2) return; const t = x.B.slice().sort((p, q) => (q.kills || 0) - (p.kills || 0))[0], at = x.me.hand.findIndex(c => !c);
-  if (!t || t.item || at < 0) return; const card = t.card, n = Math.ceil(t.lv / 2); x.foe.field[t.slot] = null; Object.assign(card, { affOv: LBM, lvOv: n, lvPerm: false, costOv: { a: {}, t: n }, gear: 'I01197', gearPlus: { ap: 2 } }); x.setHand(x.me, at, card); };
+  if (!t || t.item || at < 0) return; const card = t.card, n = Math.ceil(t.lv / 2); x.foe.field[t.slot] = null; Object.assign(card, { affOv: LBM, lvOv: n, lvPerm: false, costOv: { a: {}, t: n }, gear: 'I01197', gearPlus: { ap: 2 } }); x.setHandUp(card, 0); x.setHand(x.me, at, card); };
 // 마스터리
 P.M03147 = {
   activated: x => { const S1 = x.A.filter(hasSk(x)), S0 = x.A.filter(u => !hasSk(x)(u)); x.add(S1, { ap: 2, dp: 1 }); x.grant(S1, '돌진공격'); x.add(S0, { ap: 2, hp: 2 }); pair(x, S0, '기술파괴·그림자폭발'); },
@@ -985,7 +985,7 @@ P.M01667 = { activated: x => { const a = x.A.find(u => x.d(u).aff === '조커');
 P.M00819 = x => { const i = x.me.hand.findIndex(c => c && x.card(c).t === 'I'), c = x.foe.hand[i], F = x.foe.field, at = F.findLastIndex(Boolean) + 1; if (i < 0 || !c || x.card(c).t !== 'U' || at >= F.length) return; const it = x.me.hand[i];
   x.me.hand[i] = null; x.foe.hand[i] = null; x.make(x.card(c).n, 'last', 1, false, x.foe.i, c.id); const u = F[at]; if (u?.kind === 'U') x.equip(u, it.id); };
 // 저주의저울질
-P.M00184 = x => { const a = x.A[0]; if (!a) return; const n = a.lv; for (const u of x.B) { const at = x.d(u).at, c = at && at !== '무' && at !== '없음'; lvTurn(u, n); x.soulTurn(u, { a: c ? { [at]: n } : {}, t: n }); const k = x.up(u); if (!c && k > 0) { u.updBack ??= u.upd || 0; u.upd = (u.upd || 0) - k; } } };   // 무속성은 전부 NCS
+P.M00184 = x => { const a = x.A[0]; if (!a) return; const n = a.lv; for (const u of x.B) { const at = x.d(u).at, c = at && at !== '무' && at !== '없음'; lvTurn(u, n); x.soulTurn(u, { a: c ? { [at]: n } : {}, t: n }); const k = x.up(u); if (!c && k > 0) { u.updBack ??= u.upd || 0; u.upd = (u.upd || 0) - k; u.upNcs = true; } } };   // 무속성은 전부 NCS
 // 강남이교 ('주유-소교'·'손책-대교' 유닛은 카드 목록에 없음)
 P.M02679 = { activated: x => { const n = x.me.back.filter(c => x.card(c).n === '곤륜').length; if (!n) return; const t = x.B.find(u => u.lv <= n); if (t) x.status([t], '위축', 3); }, statuses: { 위축: P.M02792.statuses.위축 } };
 // 피버: 팡팡 상태

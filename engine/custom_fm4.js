@@ -114,7 +114,7 @@ FIX.M03314 = x => { const n = new Set([...x.A.map(u => x.d(u)), ...x.me.hand.fil
 // M03371: 기술이 둘인 유닛도 '이미 저주공격'
 FIX.M03371 = x => { const already = x.A.filter(u => hasSk(x, u, '저주공격')), g = x.skillEntry('저주공격'), all = [...x.A, ...x.B];
   for (const u of all) if (x.live(u)) { x.grant([u], '저주공격'); if (u.gsk?.name === '저주공격') u.gsk.left = Infinity; if (u.sealed === 'perm') u.sealed = false; }
-  if (g) for (const P of [x.me, x.foe]) for (const c of P.hand) if (c && x.card(c).t === 'U') c.gsk = { ...g }; x.add(already, { ap: 2, hp: 2 }); };
+  if (g) for (const P of [x.me, x.foe]) for (const c of P.hand) if (c && x.card(c).t === 'U') { if (P === x.me && String(x.card(c).sk || '').split('/').includes('저주공격')) c.hm = [...(c.hm || []), { s: 'ap', d: 2 }, { s: 'hp', d: 2 }]; c.gsk = { ...g }; } x.add(already, { ap: 2, hp: 2 }); };
 // M03372: "다음 유닛"은 마법 뒤 칸의 행동 가능 유닛
 FIX.M03372 = x => { const n = x.me.grave.filter(c => c !== x.src && x.card(c).n === '헬크로스').length; if (n) { const d = Math.min(5, n + 2), T = x.B.slice(0, n); x.phys(T, d); x.add(T, { dp: -1 }); }
   { const F = x.me.field, i = F.findIndex(m => m?.kind === 'M' && m.card !== x.src && m.card.id === 'M03372'); if (i >= 0) F[i] = null; }   // '헬크로스N'(신규 = 이 카드)이 필드에 또 있으면 1장 삭제, 소각장에도 안 감(12-25 사용자 해석)

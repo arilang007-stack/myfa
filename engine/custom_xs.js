@@ -35,7 +35,7 @@ P.M00629 = x => {
 };
 P.M00867 = x => { const e = x.B.find(u => u.kills > 0), n = Math.min(Math.floor((e?.kills || 0) / 2), 5 - end(x.me)); if (n <= 0) return; x.make('버서커', 'next', n); x.make('파이어월', 'last', 1, false, x.foe.i); };
 const eqs = (x, u) => ['장비', '마법', '야수'].filter(k => x.eq(u, k));
-P.M00872 = x => { const a = x.A[0], e = x.B[0]; if (a && e && eqs(x, a).some(k => !x.eq(e, k))) x.cloneOn(e, a); };
+P.M00872 = x => { const a = x.A[0], e = x.B[0]; const key = u => { const L = eqs(x, u); return L.includes('만능') || L.length > 2 ? '만능' : [...L].sort().join(); }; if (a && e && key(a) !== key(e)) x.cloneOn(e, a); };   // 종류가 완전히 같지 않으면 바뀜
 P.M01017 = x => { for (const [a, e] of pairs(x)) if (a.item && !e.item) { const n = x.ilv(a); x.add([e], { ap: -n, dp: -n, hp: -n }); } };
 P.M01120 = x => { const m = x.magics(x.foe)[0], n = m?.lv || 0; if (!n) return; const s = x.me.nextSoul; s.a.암흑 = (s.a.암흑 || 0) + n; s.t = (s.t || 0) + n; x.foe.nextSoul.t = (x.foe.nextSoul.t || 0) - Math.ceil(n / 2); };
 P.M01218 = x => { for (const L of [x.A, x.B]) if (L[0] && L[1]) x.cloneOn(L[0], L[1]); };
@@ -226,7 +226,7 @@ P.M00112 = x => { if (!x.empty(x.me)) return; const at = next(x), m = x.me.field
 P.M00182 = x => { const [a, ...L] = x.A; if (!a) return; const n = Math.min(5, maxN(a)), s = skOf(a); for (const u of L.slice(0, 2)) { x.coinTurn([u], o => (!o ? undefined : n ? { ...o, n } : null)); putSk(u, s); } };
 P.M00583 = x => { let n = 0; for (const u of x.A) { n += maxN(u); x.coinTurn([u], o => (o ? null : undefined)); } for (; n > 0; n--) { const G = x.foe.grave, i = G.findLastIndex(c => cd(x, c).t === 'U'); if (i < 0) break; x.me.grave.push(...G.splice(i, 1)); } };
 P.M01154 = x => { let e = null, m = 0; for (const u of x.B) { const n = x.colored(u); if (n > m || !e) { m = n; e = u; } } if (!e) return; const f = x.B[0].slot; if (e !== x.B[0]) { const F = x.foe.field, i = e.slot; for (let j = i; j > f; j--) { F[j] = F[j - 1]; if (F[j]) F[j].slot = j; } F[f] = e; e.slot = f; } x.add([e], { dp: -2, hp: -2 }); };   // 첫 유닛 자리로 감(앞의 마법보다 앞이 아님)
-P.M01795 = x => { if (x.B.length < 3) return; const c = ALLAT.map(a => x.B.filter(u => x.d(u).at === a).length); if (c.every(n => n === c[0])) return; let p = 0, q = 0, m = 0; c.forEach((n, i) => { if (n > m) { m = n; p = i; } else if (m > 0 && n === m) q = i; }); const keep = [ALLAT[p], ALLAT[q]]; for (const u of x.B) if (!keep.includes(x.d(u).at)) x.kill([u]); };   // 동점이 없으면 암흑도 남음(원작)
+P.M01795 = x => { if (x.B.length < 3) return; const c = ALLAT.map(a => x.B.filter(u => x.d(u).at === a).length); if (c.every(n => n === c[0])) return; let p = 0, q = 0, m = 0; c.forEach((n, i) => { if (n > m) { m = n; p = i; } else if (m > 0 && n === m) q = i; }); const keep = q ? [ALLAT[p], ALLAT[q]] : [ALLAT[p]]; for (const u of x.B) if (!keep.includes(x.d(u).at)) x.kill([u]); };
 P.M01994 = P.M00153;
 P.M02002 = x => { const s = x.me.soul, n = s.a.불 || 0, m = x.magics(x.foe).find(q => q.lv <= n); if (!m || n <= 0) return; const lv = m.lv, F = x.foe.field; F[m.slot] = null; x.foe.grave.push(m.card); s.t = Math.max(0, s.t - lv); if (s.t > 0 && x.empty(x.me)) x.putAt(x.me, next(x), x.idOf(s.t % 2 ? '파이어애로우' : '파이어볼', 'M')); };   // 무소울이 모자라도 전체에서 줄어듦
 P.M01868 = x => { const a = x.A[0], it = a?.item?.id, st = (a?.st || []).map(s => ({ ...s })), had = new Set(x.A); CA.M01868(x); for (const u of x.S.players[x.me.i].field) if (u?.kind === 'U' && !had.has(u)) { if (it) x.equip(u, it, { noStat: true }); u.st = st.map(s => ({ ...s })); } };   // 상태까지 복사

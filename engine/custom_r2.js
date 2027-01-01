@@ -586,6 +586,7 @@ M.M03525 = x => {
   for (const c of ht(x, x.me, 'I')) {
     const v = nlen(x, c) + 1, level = lv(x, c), cost = costOf(x, c);
     x.me.hand[x.me.hand.indexOf(c)] = newCard(x, find(x, '리빙캐논'), { lvOv: level, lvPerm: true, costOv: cost, hset: { ap: v, dp: 0, hp: v }, hsym: { ap: '★', dp: '★', hp: '' } });
+    for (const h of ht(x, x.me, 'U')) if (h.costOv === cost) x.setHandUp(h, Math.max(0, (cost.t ?? level) - Object.values(cost.a || {}).reduce((p, q) => p + q, 0)));   // 유지비 = 원래 카드의 무소울
   }
 };
 // 불의노래
