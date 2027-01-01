@@ -3,14 +3,14 @@
  "source_commit": "9aa0f98950b8f261e29dedd281415e89ee354518",
  "source_path": "assets/cards/{card_id}.webp",
  "total_source_cards": 15382,
- "ocr_card_count": 669,
- "ocr_remaining": 14713,
+ "ocr_card_count": 2029,
+ "ocr_remaining": 13353,
  "manual_verified_count": 12,
  "review_status_counts_for_ocr_cards": {
-  "missing_delimiter_review": 353,
-  "ocr_review": 291,
-  "unsegmented_review": 13,
-  "unreadable_review": 8,
+  "ocr_review": 893,
+  "missing_delimiter_review": 980,
+  "unsegmented_review": 130,
+  "unreadable_review": 22,
   "manually_verified": 4
  },
  "source_card_type_counts": {
@@ -21,11 +21,11 @@
   "U": 8658
  },
  "ocr_card_type_counts": {
-  "I": 140,
-  "L": 120,
-  "U": 140,
-  "E": 129,
-  "M": 140
+  "I": 438,
+  "L": 291,
+  "U": 440,
+  "E": 420,
+  "M": 440
  },
  "current_processing_errors": {},
  "complete": false,
@@ -57,6 +57,62 @@
   {
    "file": "batch_0007.json",
    "count": 69
+  },
+  {
+   "file": "batch_0008.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0009.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0010.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0011.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0012.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0013.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0014.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0015.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0016.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0017.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0018.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0019.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0020.json",
+   "count": 100
+  },
+  {
+   "file": "batch_0021.json",
+   "count": 60
   }
  ],
  "verification": "OCR candidates are NOT verified original text. Only verified_text.json or verified_original_text fields are visually checked; originals are unchanged."
