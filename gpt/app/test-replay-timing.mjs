@@ -552,6 +552,15 @@ for(const side of [0,1])for(const speed of [1,2]){
   assert.equal(done.clock-hit.clock,720/speed);
   assert.equal(fly.targets,1);
   assert.deepEqual(timeline.filter(x=>x.kind==='magic'&&x.type==='sound'&&x.cue!=='mov').map(x=>x.cue),['spellfire']);
+  const result=timeline.find(x=>x.kind==='spell-result'&&x.type==='wait');
+  const after=s.frames.find(x=>x.kind==='spell-result');
+  assert.ok(result&&after,'spell stat result displayed before next turn');
+  assert.equal(result.board,after.board);
+  assert.ok(result.clock>=hit.clock,'no result before spell contact');
+  assert.equal(result.ms,700/speed);
+  assert.ok(result.vacant.some(x=>x.p===side&&x.slot===0),'caster slot remains vacant');
+  assert.equal(result.centralFX,0,'no duplicate impact visual');
+  assert.ok(!timeline.some(x=>x.kind==='spell-result'&&x.type==='sound'),'no duplicate spell sound');
   const skip=await runLoop(speed,'magic',s,true);
   assert.ok(!skip.some(x=>x.type==='spell-impact'));
 }
