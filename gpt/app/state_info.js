@@ -316,7 +316,7 @@ function rowsForName(rows,name,allowImplicit){
 }
 export function describeState(S,u,display,notes){
   const name=normal(display.name), state=u?.st?.find(x=>normal(x.name)===name);
-  const duration=display.left===1||display.left==null&&Number.isFinite(state?.left)&&state.left<=0?'이번 턴까지':display.left!=null?'남은 '+display.left+'턴':'지속';
+  const duration=name==='기술봉쇄'&&u?.sealed==='turn'?'이번 턴까지':display.left===1||display.left==null&&Number.isFinite(state?.left)&&state.left<=0?'이번 턴까지':display.left!=null?'남은 '+display.left+'턴':'지속';
   const source=state?.src||u?.card?.id, sourceRows=S?.effects?.[source]||[];
   const group=state?.src&&state.eid?sourceRows.filter(r=>r[6]===state.eid):[];
   const linked=rowsForName(group,name,true).map(r=>formatStatusRow(r,name));

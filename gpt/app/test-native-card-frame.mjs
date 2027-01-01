@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {NATIVE_ATLASES,nativeFrameSamples,chooseNativeBlank,nativeSurfaceBoxes} from './native_card_frame.js';
+import {NATIVE_ATLASES,nativeFrameSamples,chooseNativeBlank,chooseNativeUnitBlank,unitCapsulePatch,nativeSurfaceBoxes} from './native_card_frame.js';
 // Match the real native material, not card type/attribute. Simulate different
 // classic/modern frame colours, printed glyphs, artwork and right-side icons.
 const W=285,H=405;
@@ -23,6 +23,17 @@ for(const target of candidates){
  }
  assert.equal(chooseNativeBlank(source,candidates).id,target.id);
 }
+// Row 1 of the classic atlas contains extra icon boxes. Never pick it for units,
+// even if its paint samples score higher than the real unit rail.
+const base=candidates[0],row0={...base,file:'030',row:0,col:1};
+const itemBox={...base,file:'030',row:1,col:1};
+const newAttr={...candidates[2],file:'030',row:0,col:6};
+assert.equal(chooseNativeUnitBlank(base.pixels,[itemBox,newAttr,row0]),row0);
+assert.equal(chooseNativeUnitBlank(base.pixels,[itemBox,newAttr,row0],6),newAttr);
+const capsule=unitCapsulePatch(base.pixels);
+assert.equal(capsule[(321*W+264)*4+3],255);
+for(const [x,y] of [[241,321],[280,321],[255,309],[255,335],[255,300],[255,391],[50,320]])
+ assert.equal(capsule[(y*W+x)*4+3],0,'preserve original capsule edge');
 assert.equal(NATIVE_ATLASES.length,4);
 for(const g of ['classic','modern'])for(const t of ['I','L','M','E']){
  const {title,body,stats}=nativeSurfaceBoxes(g,t);
@@ -32,7 +43,8 @@ for(const g of ['classic','modern'])for(const t of ['I','L','M','E']){
 }
 const src=fs.readFileSync(new URL('./app.js',import.meta.url),'utf8');
 const css=fs.readFileSync(new URL('./style.css',import.meta.url),'utf8');
-assert.match(src,/if\(d\.t==='U'\)nativeFramePresentation/);
+assert.match(src,/if\(d\.t==='U'\)\{nativeFramePresentation/);
+assert.match(src,/renderNativeUnitSurface\(face,picture,artId/);
 assert.match(src,/else renderNativeNonUnit\(face,picture,d\.t/);
 assert.match(css,/\[data-native-surface\] \.frame-lower\{display:none\}/);
 assert.match(css,/background:var\(--card-body-texture\) center\/100% 100% no-repeat/);
