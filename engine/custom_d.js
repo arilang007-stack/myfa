@@ -273,7 +273,7 @@ const PART = {
   E00619: { on: x => { const u = x.su; if (u && symNow(u, 'ap')) grant(x, u, '자폭공격', 1); } },
   E00621: { on: x => { const m = mg(x); if (m) x.foe.lp += m.lv; } },
   E00625: { on: x => { const u = x.su; if (!u) return; const n = x.st(u, 'hp'); if (n <= 5) x.add(x.A.slice(-1), eqv(-n, AH)); } },
-  E00628: { on: x => { const u = x.su; if (!u || !u.st?.some(s => !/(에카마엘|포춘|오오라|트라이브|리더쉽|리더십|유니온|레전드오라)$/.test(s.name))) return; const n = x.colored(u); clearSt(u); x.hp([u], n); } },
+  E00628: { on: x => { const u = x.su; if (!u || !u.st?.length) return; const n = x.colored(u); clearSt(u); x.hp([u], n); } },
   E00630: { on: x => { const u = x.su; if (!u) return; if (x.d(u).race !== '머메이드') u.raceOv = '머메이드'; else x.add([u], { ap: 2 }); sync(x); } },
   E00631: { on: x => { const u = x.su; if (!u || x.d(u).at !== '숲') return; const n = x.coins(u); if (n) x.add(x.B.slice(0, 1), eqv(-n, AH)); x.status([u], '하급저주', 3); } },
   E00632: { on: x => { const u = x.su, n = x.back(x.me, '꽃밭'); if (u && n) x.add([u], { ap: n }); } },

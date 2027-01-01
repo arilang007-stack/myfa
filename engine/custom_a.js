@@ -320,7 +320,7 @@ Object.assign(P_, {
   M01549: x => { const t = Math.floor(x.turn / 10) % 10, n = x.turn % 10; if (t && n) x.phys(x.B.slice(0, t), n); const c = x.me.hand[0]; if (c && isT(x, c, 'M')) turn(x, c, self(x)); },
   M01550: x => { const lv = x.srcLv(), m = x.B.find(u => u.lv === lv && x.eq(u, '마법')); if (m && gone(x, m)) born(x, '리치', 'last', 1, true); else regenHand(x, Math.max(1, lv - 1)); },
   M01551: x => { const n = x.me.soul.a.암흑 || 0; if (n) born(x, n % 2 ? '사신짝수베기' : '사신홀수베기'); },
-  M01553: x => { const lv = x.srcLv(); x.add(x.B.slice(0, lv), { hp: -2 }); if (lv === 1 && !x.me.hand[0] && x.mu(x.me)) x.setHand(x.me, 0, mk(x, self(x), { lv: x.mu(x.me) })); },
+  M01553: x => { const lv = x.srcLv(); x.add(x.B.slice(0, lv), { hp: -2 }); if (lv === 1 && !x.me.hand[0] && x.mu(x.me)) x.setHand(x.me, 0, mk(x, self(x), { lv: Math.min(10, x.mu(x.me)) })); },
 });
 Object.assign(P_, {
   M01566: x => { const lv = x.srcLv(), t = x.B.find(u => u.lv === lv); if (t) { const n = swapU(x, t, self(x)); if (n && n !== t) { n.lv = lv; n.card = mk(x, self(x), { lv }); n.acted = true; return; } } regenHand(x, lv + 1); },
@@ -476,7 +476,7 @@ Object.assign(P_, {
   M02163: x => { const lv = hcards(x.me).length + 1, t = x.B.find(u => u.lv === lv); if (t) { x.phys(x.B, t.slot + 1); if (x.live(t)) x.toDeck([t]); }
     const art = d => d.race === '아티팩트'; if (hcards(x.me).some(c => art(x.card(c))) && x.A.some(u => art(x.d(u)))) regenHand(x, x.srcLv() + 1); },
   M02169: x => { const e = x.handEmpty(x.me); if (e < 2) return; const id = nid(x, e <= 3 ? '키리코카나코' : '제젱글드', 'U'); for (const u of x.A.filter(u => u.lv <= 2 && x.d(u).at === '물' && x.eq(u, '야수')).slice(0, 3)) swapU(x, u, id); },
-  M02200: x => { const t = x.foe.field.find(Boolean); if (!t) return; const lv = x.srcLv(); if (lv >= 6) { x.kill([t]); return; } let n = t; if (t.kind === 'U') n = swapU(x, t, self(x)); if (!n) return; n.card = mk(x, self(x), { lv: lv + 1 }); n.lv = lv + 1; n.acted = true; x.toBack([n]); },
+  M02200: x => { const t = x.foe.field.find(Boolean); if (!t) return; const lv = x.srcLv(); if (lv >= 6) { x.kill([t]); return; } let n = t; if (t.kind === 'U') n = swapU(x, t, self(x)); else x.foe.grave.push(t.card); if (!n) return; n.card = mk(x, self(x), { lv: lv + 1 }); n.lv = lv + 1; n.acted = true; x.toBack([n]); },
   M02202: x => { const a = x.A[0]; if (!a) return; const lv = x.srcLv(), n = Math.abs(lv - a.lv); if (n) x.add([a], { ap: n, hp: n }); if (n === lv) regenField(x, lv + 1); },
   M02207: x => { for (let i = x.me.ench.length - 1; i >= 0; i--) { const e = x.me.ench[i].at(-1); if (!e) continue; x.me.ench[i].pop(); x.S.players[e.owner].grave.push(e.card); const lv = x.card(e.card).lv || 0, [u] = born(x, '지니'); if (u) setBase(u, { ap: lv, hp: lv }); return; } },
   M02209: x => { const [a, b] = x.A; if (!a || !b) return; const at_ = x.d(a).at === x.d(b).at, lv = a.lv === b.lv, ab = x.kind(a) === x.kind(b);
@@ -490,7 +490,7 @@ Object.assign(P_, {
   M02258: x => { const n = x.back(x.me, '농장'); if (n) x.add(x.A.slice(0, 2), { ap: n, hp: n }); const h = x.me.hand[0]; if (h) { x.me.grave.push(h); x.me.hand[0] = mk(x, self(x), { lv: x.srcLv() + 1 }); } },
   M02261: x => { const id = nid(x, '엔젤솔져', 'U'), L = x.A.filter(u => u.lv <= 3 && x.d(u).at === '암흑').map(u => swapU(x, u, id)); x.status(L.filter(Boolean), '중급강화', 2); },
   M02262: x => { const a = x.A[0]; if (!a) return; const hp = x.st(a, 'hp'), m = x.magics(x.foe).find(u => u.lv < hp); if (!m) return; const lv = m.lv; if (graveList(x, x.me, () => true).length < lv * 2) return; takeTop(x, x.me, () => true, lv * 2); x.kill([m]); if (!lv) return;
-    const name = lv <= 2 ? '좀비' : lv <= 4 ? '억척스런좀비' : '자이언트좀비'; born(x, name); born(x, name, 'empty', 1, false, x.foe.i); },
+    const name = lv <= 2 ? '좀비' : lv <= 4 ? '억척스런좀비' : '자이언트좀비'; born(x, name); if (x.foe.field.some(u => !u || u.kind === 'X')) x.putAt(x.foe, x.mslot, x.idOf(name, 'U')); },
   M02264: x => { const c = hcards(x.me).find(c => !isT(x, c, 'L')); if (c && toss(x, x.me, c)) born(x, '인퍼널라이더'); },
   M02266: x => { const a = x.A.find(u => x.skill(u).includes('흡혈공격')); if (!a || !die(x, a)) return; const [u] = born(x, '레드코브라'); if (u) grantPerm(x, u, '흡혈공격'); },
   M02269: x => { const c = hcards(x.foe).find(c => isT(x, c, 'M') || isT(x, c, 'E')); if (c) { const lv = lvOf(x, c), t = costOf(x, c).t; toss(x, x.foe, c); x.addHand(x.me, mk(x, c.id, { lv, cost: { a: { 물: t }, t } })); x.me.nextSoul.t -= Math.ceil(lv / 2); } else if (x.srcLv() < 3) regenHand(x, x.srcLv() + 1); },

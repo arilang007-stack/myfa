@@ -142,7 +142,7 @@ Object.assign(P_, {
   M02167: x => { const a = race(x, '데몬')[0]; if (!a) return; const lv = a.lv; x.kill([a]); if (x.live(a)) return; const k = cnt(x, '탐욕의대가'), v = half(lv) + k;
     for (const u of born(x, '템트리스', 'next', k + 1)) { u.base.ap = v; u.base.hp = v; u.dmg = 0; } },
   M02168: x => { const n = cnt(x, '블러드플레임') + 1; x.status(race(x, '데몬').slice(0, n), '중급분노', n); },
-  M02170: x => { const n = aff(x, '미스트캐슬').length + 1, turns = half([...HC(x.me).map(c => x.card(c)), ...x.A.map(u => x.d(u))].filter(d => d.aff === '미스트캐슬').length);
+  M02170: x => { const n = aff(x, '미스트캐슬').length + 1, turns = Math.max(1, half([...HC(x.me).map(c => x.card(c)), ...x.A.map(u => x.d(u))].filter(d => d.aff === '미스트캐슬').length));
     for (const u of x.B.slice(0, n)) { if (x.has(u, '상급빙결')) x.add([u], { ap: -4, hp: -4 }); else if (turns) x.status([u], '중급빙결', turns); } },
   M02171: x => { const u = aff(x, '미스트캐슬')[0]; if (!u) return; stun(x, [u]); const v = half(x.len(u)), L = x.B.slice(0, cnt(x, '칠링커터') + 1); x.add(L, { ap: -v, dp: -v }); x.grant(L, '일반공격'); },
   M02174: x => { const n = cnt(x, '포이즌레인') + 1, L = race(x, '버그'); x.status(L, '훈련', n); grantPerm(x, L.filter(u => x.skill(u) === '일반공격').slice(0, n), '중급중독공격'); },
@@ -267,7 +267,7 @@ Object.assign(P_, {
   M02367: x => { const m = x.magics(x.foe)[0]; if (!m) return; const n = FC(x.me).filter(o => x.card(o.card).at === '금속' && x.card(o.card).n !== '성문열기').length + x.empty(x.foe); if (x.nlen(x.card(m.card)) > n) return;
     const c = m.card, d = x.card(c), k = costOf(x, c); setCost(c, m.lv + 2, { ...k.a, [d.at]: (k.a?.[d.at] || 0) + 2 }, k.t + 2); x.foe.field[m.slot] = null; x.foe.deck.splice(Math.floor(x.S.rng.next() * (x.foe.deck.length + 1)), 0, c); },
   M02377: x => {},
-  M02379: x => { const a = attr(x, '불')[0]; if (!a) return; const n = x.up(a), busy = a.acted || x.stun(a); x.add(x.B.slice(0, busy ? 2 : 1), all3(-n)); x.toBack([a]); a.acted = false; if (a.st) a.st = a.st.filter(s => s.name !== '행동불능'); },
+  M02379: x => { const a = x.A[0]; if (!a || x.d(a).at !== '불') return; const n = x.up(a), busy = a.acted || x.stun(a); x.add(x.B.slice(0, busy ? 2 : 1), all3(-n)); x.toBack([a]); a.acted = false; if (a.st) a.st = a.st.filter(s => s.name !== '행동불능'); },
   M02382: x => { const a = maxBy(x.A, u => u.lv); if (!a) return; x.status([a], '하급빙결', 3); x.status([...new Set([x.B[0], x.B.at(-1)].filter(Boolean))], '상급빙결', 2); },
   M02383: x => { const c = HC(x.me).find(c => x.card(c).t === 'U' && x.card(c).at === '물' && (x.card(c).eq || []).includes('야수')); if (!c) return; const lv = lvOf(x, c); x.me.hand[x.me.hand.indexOf(c)] = null; nextSoul(x.me, lv, '물'); x.foe.lp += 1; },
   M02386: x => { const L = race(x, '독'), n = Math.floor(L.length / 2); if (!n) return; stun(x, x.B.slice(0, n)); x.status([L[0]], '중급강화', 2); },

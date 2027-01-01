@@ -214,7 +214,7 @@ M.M01582 = x => {
 };
 M.M01576 = x => {
   const adj = (c, d) => { const k = costOf(x, c), a = { ...k.a }; let t = k.t + d; if (d < 0 && colored(k) >= k.t) { const at = Object.keys(a).find(v => a[v] > 0); if (at) a[at]--; }
-    const n = { ...c, k: x.S.uid++, made: true, lvOv: Math.max(0, lv(x, c) + d), lvPerm: true, costOv: { a, t: Math.max(0, t) } }; return n; };
+    const n = { ...c, k: x.S.uid++, made: true, lvOv: Math.max(1, lv(x, c) + d), lvPerm: true, costOv: lv(x, c) + d < 1 ? k : { a, t: Math.max(0, t) } }; return n; };
   const a = HC(x.me)[0], b = HC(x.foe)[0];
   if (a && cd(x, a).t !== 'L' && emptyHand(x.me) >= 0) x.setHand(x.me, emptyHand(x.me), adj(a, -1));
   if (b && cd(x, b).t !== 'L' && emptyHand(x.foe) >= 0) x.setHand(x.foe, emptyHand(x.foe), adj(b, 1));
@@ -250,7 +250,7 @@ M.M01776 = x => {
   const T = x.B.filter(u => x.len(u) === n).slice(0, Math.max(0, x.S.opt.backfield - x.foe.back.length));   // 빈칸이 있는 만큼 앞에서부터
   for (const u of T) {
     const d = x.d(u), id = token(x, 'T_EARTH_' + u.card.id, { t: 'L', n: d.n, at: '대지', lp: 1, lv: 1, prod: { a: { 대지: 1 }, t: 1 }, cost: null, img: u.card.id });
-    x.foe.field[u.slot] = null; if (u.item) x.foe.grave.push(u.item); x.foe.back.push({ id, k: x.S.uid++, made: true });
+    x.foe.field[u.slot] = null; if (u.item) x.foe.grave.push(u.item); x.foe.grave.push(u.card); x.foe.back.push({ id, k: x.S.uid++, made: true });
   }
 };
 // 용암분사: '볼케터' = 볼케터틀
@@ -406,7 +406,7 @@ M.M02579 = x => {
   const id = token(x, `T_M02579_${fu}_${hand}_${half}`, { n: merlin ? '이서리얼샷' : '이서리얼', at: '빛', lv: total, st: `${fu + half} / ${hand} / ${fu + half}`, coin, sk: '기선제압', cost: { a: { 빛: fu }, t: total } });
   x.S.effects[id] = x.S.effects[id] || (x.skillEntry('기선제압')?.rows || []);
   const u = x.summonAt(id, 'next'); if (!u) return; if (!merlin) return;
-  x.status([u], '그로잉', Infinity);
+  x.statusQuiet(u, '그로잉', Infinity);   // 그 자리에서는 아직 자라지 않음
   const i = x.me.grave.findLastIndex(c => cd(x, c).n === '메를린' && cd(x, c).t === 'U'), F = x.me.field;
   if (i >= 0 && F.findLastIndex(Boolean) + 1 < F.length) { const [c] = x.me.grave.splice(i, 1); x.summonAt(c.id, 'last', { card: c }); }
 };

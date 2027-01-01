@@ -196,7 +196,7 @@ const CARDS = {
     for (const c of L) x.setHand(x.me, x.me.hand.indexOf(c), { id: to, k: x.S.uid++, made: true });
     const e = hi(x.B); if (!e) return; const u = x.clone(e, x.me, 99); if (!u) return; u.affOv = '오나라'; keep(x, [u], { ap: units, hp: L.length - units }); },
   M02686: x => { const n = x.A.filter(u => u.lv <= 2 && x.d(u).at === '숲').length; if (n) x.dmg(x.B.slice(0, 3), n, 'DP→HP'); if (cut(x, x.me, d => d.n === '거대화', 1)) x.make('그로잉사이즈', 'next', 1); },
-  M02694: x => { const a = x.A[0]; if (!a) return; const n = x.A.length + x.B.length, bonus = ['데스핸드', '다크핸드'].includes(x.d(a).n), at = a.slot;
+  M02694: x => { const a = x.A[0]; if (!a) return; const n = x.A.length + x.B.length, bonus = ['U00002', 'U01199'].includes(a.card.id), at = a.slot;
     x.morphTo(a, idU(x, '제피엘의손')); const u = x.me.field[at]; setBase(u, { ap: n, hp: n }); if (bonus) keep(x, [u], { ap: 1, dp: 1, hp: 1 }); },
   M02704: x => { const n = x.me.soul.a.숲 || 0; if (n) x.pool(x.B.slice(0, 2), n, 'AP→DP→HP'); swapL(x, x.me, d => d.lp === 1, '푸른초원'); },
   M02705: x => { if (!x.pureSoul('금속') || x.B.some(u => u.item)) return; x.kill(x.B.slice(-1)); const id = x.idOf('병사의수통', 'I'); x.addHand(x.foe, x.cardAt(id, x.S.cards[id].lv, true)); },

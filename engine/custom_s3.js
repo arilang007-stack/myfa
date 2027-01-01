@@ -441,7 +441,7 @@ P.M02881 = x => { const c = hu(x, x.me)[0]; if (!c || !x.B.length) return; const
 P.M02892 = { activated: x => x.status(x.A.filter(u => u.lv <= 2), '중급연합', 2), statuses: { 중급연합: { on: x => { const k = x.kind(x.self), n = x.A.filter(u => x.kind(u) === k).length; smod(x.self, 'ap', n); smod(x.self, 'hp', n); } } } };
 // 암살독구매
 P.M02928 = {
-  activated: x => { for (const u of x.B.slice(0, x.A.filter(u => x.d(u).aff === '로그').length + 1)) if (x.has(u, '약점부여')) x.add([u], { ap: -4, hp: -4 }); else x.status([u], '약점부여', 3); },
+  activated: x => { const k = x.A.filter(u => x.d(u).aff === '로그').length; if (!k) return; for (const u of x.B.slice(0, k + 1)) if (x.has(u, '약점부여')) x.add([u], { ap: -4, hp: -4 }); else x.status([u], '약점부여', 3); },
   statuses: { 약점부여: { on: x => x.grantOwn([x.self], '약점노출', false, x.state.n === 1 ? 1 : 2) } },
   skills: { 약점노출: { on_defend: x => x.add([x.self], all(-2)) } },
 };

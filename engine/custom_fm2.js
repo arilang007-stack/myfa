@@ -63,7 +63,7 @@ export default {
   M01601: x => { const n = Math.floor(x.back(x.me, '바닷속풍경') / 2); if (!n) return; const k = x.make('폭풍우', 'last', n); if (k > 0) x.swapLand(x.me, '바닷속풍경', '파도지대', k); },
   M01632: x => { const a = x.A[0], e = x.B.at(-1); if (!a || !e) return; stun(x, [a, e]); const n = Math.abs(a.lv - e.lv); if (n) x.dmg(x.B, n); },
   M01672: x => { const n = sum([...x.A, ...x.B], u => u.kills || 0), made = [];
-    for (const c of hf(x, x.me, d => unit(d) && d.race === '엔젤').filter(c => lvOf(x, c) <= n)) { const u = fromHand(x, c); if (u) made.push(u); } ordered(x, made);
+    for (const c of hf(x, x.me, d => unit(d) && d.race === '엔젤').filter(c => lvOf(x, c) <= n)) { const u = fromHand(x, c); if (u) made.push(u); }
     for (let i = 0; i < made.length && hc(x.me).length < x.S.opt.hand; i++) { const j = x.me.grave.findLastIndex(c => c !== x.src && unit(x.card(c))); if (j < 0) break; const [c] = x.me.grave.splice(j, 1); x.addHand(x.me, c); } },
   M01769: x => { const L = x.me.back[0]; if (!L) return; const n = Object.values(x.prod(L).a || {}).reduce((s, v) => s + v, 0); x.dropLands(x.me, l => l === L, 1); if (n) x.hp(x.B, n); },
   M01821: x => { const a = best(x.A, u => u.lv); if (!a) return; x.toFront(a); const L = x.me.field.filter(u => u && u.kind === 'U' && u !== a); stun(x, L); const n = L.length; if (n) { x.add(x.B, { ap: -n, hp: -n }); x.add([a], { ap: n, hp: n }); } },

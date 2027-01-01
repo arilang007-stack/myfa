@@ -183,7 +183,7 @@ Object.assign(M, {
     if (x.A.length >= 2 && x.A.every(u => x.d(u).aff === '군웅') && x.srcLv() < 3 && x.me.soul.t >= x.handEmpty(x.foe)) { const old = new Set(x.me.field); x.make(selfId(x), 'last', 1, true);
       for (const o of x.me.field) if (o && !old.has(o)) { const c = x.cardAt(selfId(x), 3); o.card = c; o.lv = c.lvOv ?? 3; } } },
   M02849: x => { const a = hu(x, x.me)[0], b = hu(x, x.foe)[0]; if (!a || !b) return; gear(x, a, '저주과'); gear(x, b, '저주과'); x.grant(x.B.filter(u => u.lv <= lv(x, b)), '자폭공격'); },
-  M02897: x => { const c = x.A.find(u => ['리빙코인', '리빙골드코인'].includes(x.d(u).n)); if (!c) return; c.coin = {}; c.coinEff = null; coinT(x, x.B, o => (o ? { op: 'x', per: 1, n: 1 } : undefined)); },
+  M02897: x => { const T = ['리빙코인', '리빙골드코인'].map(n => x.A.find(u => x.d(u).n === n)).filter(Boolean); if (!T.length) return; for (const c of T) { c.coin = {}; c.coinEff = null; } coinT(x, x.B, o => (o ? { op: 'x', per: 1, n: 1 } : undefined)); },
   M02925: x => { const jk = x.A.filter(u => x.d(u).aff === '조커'), two = jk.length >= 2, v = two ? 3 : 4, T = x.B.slice(0, x.A.length); x.set(T, { ap: v, dp: v, hp: v }); coinT(x, T, () => ({ op: '-', per: 1, n: 3 })); if (two && T.length) x.status(jk, '망각', 1); },
   M02930: x => { const n = x.me.back.filter(l => x.card(l).n === '물의근원지').length; for (const u of x.A.filter(u => x.d(u).race === '마린' && !u.item).slice(0, n)) equip(x, u, '상어지느러미'); },
   M02933: x => { const L = x.A.filter(u => ['브로커', '콜렉터'].includes(x.d(u).aff)); if (!L.length) return; coinT(x, L, o => (o ? { ...o, op: '+', n: Math.min(5, o.n + L.length) } : undefined));

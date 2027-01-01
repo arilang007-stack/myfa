@@ -287,7 +287,7 @@ export const CUSTOM = {
   M02440: x => { if (x.only(d => d.aff === '리빙')) x.pool(x.B, Math.ceil(sum(x.A, u => x.st(u, 'ap')) / 2), 'AP→DP→HP'); },
   M02445: x => x.set(x.A.filter(u => /무기봉쇄|무기제압|장비숙련/.test(x.skill(u))), { ap: x.S.opt.backfield - x.me.back.length + 1, hp: x.me.back.length + 1 }),
   M02497: x => { const lost = u => (u.dmg || 0) + (u.mods || []).reduce((s, m) => s + (m.s === 'hp' && m.d < 0 ? -m.d : 0), 0); x.add(x.B.filter(u => lost(u) > 0), { hp: u => -lost(u) }); },
-  M02503: x => { if (x.A.length && x.A.every(u => x.d(u).at === '암흑' && x.eq(u, '야수'))) { const t = x.A.reduce((m, u) => u.lv > m.lv ? u : m); x.dmg(x.B.slice(0, x.d(t).cost?.a?.암흑 || 0), u => x.neutral(u), 'DP→HP'); } },
+  M02503: x => { if (x.A.length && x.A.every(u => x.d(u).at === '암흑' && x.eq(u, '야수'))) { const t = x.A.reduce((m, u) => u.lv > m.lv ? u : m); x.dmg(x.B.slice(0, x.d(t).cost?.a?.암흑 || 0), x.neutral(t), 'DP→HP'); } },
   M02519: x => { const n = x.back(x.me, '모래언덕'), m = x.A.filter(u => x.d(u).race === '미어캣').length, v = m + 1; if (!m) return; x.add(x.B.slice(0, n), { ap: -v, hp: -v }); },
   M02520: x => { const n = x.hand(x.me).length; x.symbol(x.B.filter(u => u.lv <= n), 'ap=★0;hp=★1'); },
   M02559: x => { const a = x.A[0]; if (a && x.only(d => d.aff === '위자드')) x.dmg(x.B.slice(0, x.empty(x.me)), a.lv + x.len(a), 'DP→HP'); },
