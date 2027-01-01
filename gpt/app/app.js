@@ -10,7 +10,7 @@ import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20261231-item107';
-import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-spellimpact125';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-spellresult127';
 import { appActions, appAIAction } from './placement.js';
 import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270101-ux126';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
@@ -1780,10 +1780,11 @@ async function playReplay(events,id){
       const removed=f.kind==='destroy';
       const oldOrigins=removed?new Map(f.cards.map(v=>[v,replaySource(v).origin?.getBoundingClientRect?.()])):new Map();
       showReplayBoard(initialBoard);
+      if(f.spellSource)vacateReplaySource(replaySource(f.spellSource).dim);
       const eventIndex=eventByBoard.get(f.board);
       if(eventIndex!=null)replayLogLimit=logStart+eventIndex+(deferred||casting||f.kind==='magic-pair'?0:1);
       updateBattleLog();
-      if(!toss&&!striking&&!casting&&f.kind!=='magic-pair'&&f.kind!=='enchant')window.battleMedia?.effect(f.kind==='coin'?{...f,coinStage:'result'}:f,frameSpeed);
+      if(!toss&&!striking&&!casting&&f.kind!=='magic-pair'&&f.kind!=='enchant'&&f.kind!=='spell-result')window.battleMedia?.effect(f.kind==='coin'?{...f,coinStage:'result'}:f,frameSpeed);
       // An enchant remains attached to its physical slot; a spell is shown only at the clash.
 
       const cards=f.cards.slice().sort((a,b)=>a.p-b.p);
