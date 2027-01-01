@@ -11,7 +11,15 @@ export function statusDurationView(view,u){
   });
   return {...view,statuses};
 }
-export function unitDisplay(u,S){return statusDurationView(publicUnitDisplay(u,S),u);}
+// Read the engine instance, not its original printed definition or soul cost.
+// An absent override must show the original frame again.
+export function attributeView(view,S,c,u=null){
+  if(!view||!c)return view;
+  const original=S.cards[c.id]?.at||'없음';
+  const current=u?.atOv||c.atOv||original;
+  return {...view,attribute:current};
+}
+export function unitDisplay(u,S){return attributeView(statusDurationView(publicUnitDisplay(u,S),u),S,u?.card,u);}
 // Called synchronously at each engine snapshot; store only the duration view
 // of already public unit instances, never private hand or hidden card data.
 export function captureStatusViews(S,board,views){
@@ -19,7 +27,7 @@ export function captureStatusViews(S,board,views){
     if(shown?.kind!=='U'||!shown.view)continue;
     const u=S.players[P.p]?.field[shown.engineSlot];
     if(u?.kind==='U'&&u.card.k===shown.key&&u.card.id===shown.id)
-      views.set(shown.view,statusDurationView(shown.view,u));
+      views.set(shown.view,attributeView(statusDurationView(shown.view,u),S,u.card,u));
   }
 }
 

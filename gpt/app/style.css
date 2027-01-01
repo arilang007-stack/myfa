@@ -1814,3 +1814,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   #combat-replay .destroy-local-fx{display:none}
   #combat-replay .replay-card[data-action=destroy]{visibility:hidden}
 }
+
+/* A changed attribute recolours the native frame beneath live stats, never the illustration or zoom. */
+.card-face>.attribute-frame-pixels{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
+.card-face>.attribute-frame-pixels[hidden]{display:none}

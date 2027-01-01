@@ -10,11 +10,12 @@ import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engin
 import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
-import { unitDisplay, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-statusblink128';
+import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-attribute134';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-destroy132';
 import { appActions, appAIAction } from './placement.js';
 import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270101-clashstats131';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
+import { attributePalette, changedAttribute, tintAttributePixels, decorateAttributeFrame } from './attribute_frame.js?v=20270101-attribute134';
 
 // Optional decoration must never be required to load the battle engine.
 let spriteModule;
@@ -139,11 +140,11 @@ function rememberHand(board,hand){
   localHands.set(board,hand);
   captureStatusViews(S,board,replayStatusViews);
   publicHandCounts.set(board,S.players[1].hand.filter(Boolean).length);
-  for(const c of hand)if(c)replayViews.set(c,localHandUnitDisplay(S,c));
+  for(const c of hand)if(c)replayViews.set(c,attributeView(localHandUnitDisplay(S,c),S,c));
 }
 function cardView(ref,c,u){
   if(ref.zone!=='hand'||ref.p!==0)return unitDisplay(u,S);
-  return replayViews.has(c)?replayViews.get(c):localHandUnitDisplay(S,c);
+  return replayViews.has(c)?replayViews.get(c):attributeView(localHandUnitDisplay(S,c),S,c);
 }
 function recordedAct(a,replay){
   const before=S.log.length,side=actor(S);
@@ -365,10 +366,12 @@ function attachSouls(frame,art,id,marks){
   blendSouls(art,column,S.cards[cardArtId(S.cards,id)]||S.cards[id]);
 }
 function costFace(c,cls,marks=liveSoulMarks(S,c),note=''){
-  if(!marks&&!note)return img(c.id,cls);
+  const changed=changedAttribute(c.atOv,S.cards[c.id]?.at||'없음');
+  if(!marks&&!note&&!changed)return img(c.id,cls);
   const frame=mk('span','card-face hand-face '+cls+'-frame');
   const art=img(c.id,cls);art.loading='eager';
   put(frame,art,mk('span','art-fallback',name(c.id)));
+  if(changed)decorateAttributeFrame(frame,art,c.id,changed,nativeFrameGeometry);
   if(marks)attachSouls(frame,art,c.id,marks);
   if(note)put(frame,mk('span','unit-changes',note));
   return frame;
@@ -386,7 +389,10 @@ function overlayFace(c,view,cls='art') {
   const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
   const art=img(view.artId||c.id,cls);
   if(cls==='detail-image')art.loading='eager';
-  put(frame,art,mk('span','art-fallback',name(c.id)),valueOverlay(view));
+  put(frame,art,mk('span','art-fallback',name(c.id)));
+  const changed=changedAttribute(view.attribute,S.cards[view.artId||c.id]?.at||'없음');
+  if(changed)decorateAttributeFrame(frame,art,view.artId||c.id,changed,nativeFrameGeometry);
+  put(frame,valueOverlay(view));
   if(view.souls)attachSouls(frame,art,view.artId||c.id,view.souls);
   const printedId=view.artId||cardArtId(S.cards,c.id)||c.id;
   const printedSkills=view.skills&&S.cards[printedId]?.t==='U'
@@ -515,8 +521,8 @@ function nativeTitleBox(geometry,type){
   return geometry==='classic'?{x:38,y:3,w:223,h:25}:
     {x:72,y:5,w:type==='U'?151:193,h:33};
 }
-function nativeFramePresentation(face,picture,heading,artId,title,printedName,type){
-  const cacheKey=artId+'|'+type+'|'+(title===printedName?'printed':'custom');
+function nativeFramePresentation(face,picture,heading,artId,title,printedName,type,changed=null){
+  const cacheKey=artId+'|'+type+'|'+(title===printedName?'printed':'custom')+(changed?'|'+changed:'');
   const apply=info=>{
     face.dataset.nativeFrame=info.geometry;face.dataset.ink=info.ink;
     if(info.geometry==='classic')face.dataset.frame='old';else delete face.dataset.frame;
@@ -534,6 +540,7 @@ function nativeFramePresentation(face,picture,heading,artId,title,printedName,ty
       ctx.drawImage(picture,0,0,285,405);
       const all=ctx.getImageData(0,0,285,405).data;
       const geometry=nativeFrameGeometry(all),classic=geometry==='classic';
+      if(changed){const tinted=ctx.getImageData(0,0,285,405);tintAttributePixels(tinted.data,changed,classic);ctx.putImageData(tinted,0,0);}
       const box=nativeTitleBox(geometry,type),ink=nativeFrameInk(all,box,classic,type);
       // Items often have very thin or near-background printed glyphs. Refit
       // the actual DB name on their own native strip instead of hiding it.
@@ -755,20 +762,24 @@ function coinRows(d,view){
 }
 function simpleFace(c,view,marks,note='',replay=false){
   const d=S.cards[c.id];if(!d)return mk('span','simple-face',name(c.id));
-  const face=mk('span','simple-face framed-face card-face');face.dataset.type=d.t;face.dataset.attr=d.at||'';
+  const face=mk('span','simple-face framed-face card-face');face.dataset.type=d.t;
+  const actual=view?.attribute||c.atOv||d.at||'없음';
+  const changed=changedAttribute(actual,S.cards[view?.artId||c.id]?.at||'없음');
+  face.dataset.attr=actual;
   const old=d.t==='U'&&!d.rk;
   if(old)face.dataset.frame='old';
-  const idx=frameIndex[d.at]??(d.t==='L'?9:d.rk?8:7);
+  const idx=changed?attributePalette[changed].index:frameIndex[d.at]??(d.t==='L'?9:d.rk?8:7);
   applyFramePalette(face,idx);
   const picture=img(view?.artId||c.id,'frame-picture');picture.loading='eager';
   put(face,picture,mk('span','frame-fallback',cardTypes[d.t]||'카드'));
-  if(!Object.hasOwn(frameIndex,d.at))sourceFrameTone(face,picture,view?.artId||c.id,idx,old);
+  if(changed)decorateAttributeFrame(face,picture,view?.artId||c.id,changed,nativeFrameGeometry);
+  else if(!Object.hasOwn(frameIndex,d.at))sourceFrameTone(face,picture,view?.artId||c.id,idx,old);
   const title=c.nameOv||d.n;
   const heading=mk('span','frame-name',title);fitText(heading,1.5,9,title,63);
   heading.title=title;put(face,heading);
   const id=view?.artId||c.id,artId=typeof cardArtId==='function'?cardArtId(S.cards,id):id;
   const printed=S.cards[artId]?.n;
-  nativeFramePresentation(face,picture,heading,artId||id,title,printed,d.t);
+  nativeFramePresentation(face,picture,heading,artId||id,title,printed,d.t,changed);
   if(marks)attachSouls(face,picture,view?.artId||c.id,marks);
   if(d.t==='U'){
     const panel=mk('span','frame-lower');put(face,panel);
