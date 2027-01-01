@@ -11,14 +11,14 @@ import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-statusblink128';
-import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-spellresult127';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-destroy132';
 import { appActions, appAIAction } from './placement.js';
 import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270101-clashstats131';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
 // Optional decoration must never be required to load the battle engine.
 let spriteModule;
-const optionalSprites=()=>spriteModule??=import('./battle_sprites.js?v=20270101-spellimpact125').catch(()=>null);
+const optionalSprites=()=>spriteModule??=import('./battle_sprites.js?v=20270101-destroy132').catch(()=>null);
 const $ = id => document.getElementById(id);
 const mk = (tag, cls, content) => {
   const e = document.createElement(tag);
@@ -1757,7 +1757,7 @@ async function playReplay(events,id){
       const eventIndex=eventByBoard.get(f.board);
       if(eventIndex!=null)replayLogLimit=logStart+eventIndex+(deferred||casting||f.kind==='magic-pair'?0:1);
       updateBattleLog();
-      if(!toss&&!striking&&!casting&&f.kind!=='magic-pair'&&f.kind!=='enchant'&&f.kind!=='spell-result')window.battleMedia?.effect(f.kind==='coin'?{...f,coinStage:'result'}:f,frameSpeed);
+      if(!removed&&!toss&&!striking&&!casting&&f.kind!=='magic-pair'&&f.kind!=='enchant'&&f.kind!=='spell-result')window.battleMedia?.effect(f.kind==='coin'?{...f,coinStage:'result'}:f,frameSpeed);
       // An enchant remains attached to its physical slot; a spell is shown only at the clash.
 
       const cards=f.cards.slice().sort((a,b)=>a.p-b.p);
@@ -1784,7 +1784,14 @@ async function playReplay(events,id){
         effect.classList.add('slot-enchant-fx');effect.dataset.slotEffect='1';
         effect.setAttribute('aria-hidden','true');put(slotOrigin,effect);replaySources.push(effect);
       }
-      effects?.replaceChildren(...(!striking&&!casting&&!f.slotCast&&effect?[effect]:[]));
+      // Keep the destruction sprite attached to the dying actor, not the
+      // approximate centre of the clash. The live face and one effect share
+      // the same rectangle; the actor remains in place until the frame ends.
+      const destroyedActor=removed?actors.find(a=>a.v.action==='destroy'):null;
+      if(destroyedActor&&effect){
+        effect.classList.add('destroy-local-fx');put(destroyedActor.el,effect);
+      }
+      effects?.replaceChildren(...(!striking&&!casting&&!f.slotCast&&!destroyedActor&&effect?[effect]:[]));
       if(f.kind==='enchant')window.battleMedia?.effect(f,frameSpeed);
       // Update the whole public board and the central readouts together at the reveal point.
       // Retain the animated actor and coin nodes: replacing them would restart the lunge/roll.
@@ -1852,7 +1859,12 @@ async function playReplay(events,id){
         await pauseReplay(impact/frameSpeed);
         spellVisual.remove();spellVisual=null;
       };
-      if(!striking&&!casting)playEffect();
+      if(removed){
+        // A late sprite would start mid-burst. Use only a ready sprite, or
+        // the single CSS fallback already attached, and play de once.
+        try{if(effect)void spellSpriteAPI?.playSprite?.(effect,f,duration/frameSpeed)?.catch(()=>{});}catch{/* CSS fallback */}
+        window.battleMedia?.effect(f,frameSpeed);
+      }else if(!striking&&!casting)playEffect();
       if(toss){
         // Newly arriving cards land first. Then every freshly rolled coin starts;
         // the actual result stays visible briefly before the next engine event.
