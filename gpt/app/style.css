@@ -1219,7 +1219,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* Keep the native header ornament, stat-column icon and source illustration. */
 .framed-face::before{content:"";position:absolute;inset:0;background:url("../../assets/ui/Global/094_2850x405.webp") var(--frame-position) 0/1000% 100%;clip-path:inset(1% 17% 90.9% 20%);z-index:1;pointer-events:none}
 .framed-face .frame-name{background:transparent}
-.framed-face .frame-lower{clip-path:inset(66.5% 15.4% 1% 8.5%)}
+.framed-face .frame-lower{clip-path:inset(66.9% 15.4% 1% 8.5%)}
 .framed-face .frame-coin-value{font-size:.92em}
 .framed-face .frame-states[data-count="5"]{grid-template-columns:repeat(3,9.7cqw)}
 /* Shadow/attachment and enchant are distinct sibling controls, not nested cards. */
@@ -1304,7 +1304,9 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .framed-face .frame-effect{background:none;color:#fff;top:67.6%;bottom:2.8%;padding:.5cqw 1cqw;font-size:var(--effect-fit,6cqw);line-height:1.08}
 .framed-face .frame-terrain{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0}
 .framed-face[data-frame=old] .frame-stat-bg{background-image:url("../../assets/ui/Global/031_1000x284.webp");background-size:1000% 200%;background-position:var(--frame-position) 100%}
-.framed-face[data-frame=old] .frame-skill{background-image:url("../../assets/ui/Global/031_1000x284.webp");background-size:1358.6957% 5555.5556%;background-position:var(--frame-strip-x,76%) 83.16%}
+/* Classic unit race/affiliation band sits slightly lower than the modern one. */
+.framed-face[data-frame=old][data-type=U] .frame-lower{clip-path:inset(68% 15.4% 1% 8.5%)}
+.framed-face[data-frame=old] .frame-skill{top:68%;height:7.5%;background-image:url("../../assets/ui/Global/031_1000x284.webp");background-size:1358.6957% 5555.5556%;background-position:var(--frame-strip-x,76%) 83.16%}
 .framed-face[data-frame=old][data-frame-tone="7"] :is(.frame-name,.frame-skill,.frame-coins,.frame-stats,.frame-kill){color:#2d1c07;text-shadow:0 0 1px #fdf2ad;font-weight:900}
 .framed-face[data-frame=old][data-frame-tone="7"] .frame-stat[data-tone=up]{color:#125e2a}
 .framed-face[data-frame=old][data-frame-tone="7"] .frame-stat[data-tone=down]{color:#a31913}
@@ -1437,7 +1439,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   color:transparent!important;text-shadow:none!important;font-size:0!important
 }
 .framed-face[data-native-title=custom] .frame-name{
-  display:block;text-align:left;padding-inline:1cqw;align-content:center;
+  display:block;text-align:left;padding-inline:1cqw;align-content:center;font-weight:700;
   color:#f4f0dd;text-shadow:0 1px 1px #151617;
 }
 .framed-face[data-native-title=custom][data-ink=dark] .frame-name{
@@ -1818,3 +1820,6 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* A changed attribute recolours the native frame beneath live stats, never the illustration or zoom. */
 .card-face>.attribute-frame-pixels{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
 .card-face>.attribute-frame-pixels[hidden]{display:none}
+
+/* Native glyph-only clarity patch: original race/affiliation band, no new labels. */
+.framed-face[data-type=U] .frame-identity-band{position:absolute;left:0;right:0;top:var(--identity-top,0%);height:var(--identity-height,0%);background-image:var(--native-identity,none);background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;z-index:1}
