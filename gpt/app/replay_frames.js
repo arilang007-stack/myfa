@@ -39,6 +39,33 @@ function handChanges(events,definitions,localHands){
 export const COIN_TIMING=Object.freeze({spin:2000,stagger:0,hold:820,arrival:360,settle:100,static:650});
 export const IMPACT_TIMING=Object.freeze({contact:289,reduced:180}); // 34% of the 850 ms duel lunge
 export const freshCoinRoll=frame=>frame.kind==='coin'&&frame.cards.some(v=>v.rolled!==false&&v.f?.length);
+// Capture only effective coin counts from the exact public unit instances
+// at the engine snapshot callback. Never derive them from printed card text:
+// equipment, aura, status and temporary changes can alter every count.
+const coinScopesByBoard=new WeakMap();
+const coinScopeKeys=['ap','dp','hp'];
+const coinScopeKey=v=>v.p+':'+v.key+':'+v.id;
+export function captureReplayCoinScopes(S,board) {
+  if(!board||!S?.players)return;
+  const scopes=new Map();
+  for(const P of board)for(const shown of P.field||[]){
+    if(shown?.kind!=='U'||shown.key==null)continue;
+    const u=S.players[P.p]?.field[shown.engineSlot];
+    if(u?.kind!=='U'||u.card?.k!==shown.key||u.card?.id!==shown.id)continue;
+    const effective=u.coinEff||u.coin;
+    if(!effective)continue;
+    scopes.set(coinScopeKey({p:P.p,key:shown.key,id:shown.id}),coinScopeKeys.map(k=>Math.max(0,Number(effective[k]?.n)||0)));
+  }
+  coinScopesByBoard.set(board,scopes);
+}
+function withCoinScope(v,board){
+  const counts=coinScopesByBoard.get(board)?.get(coinScopeKey(v));
+  if(!counts||!Array.isArray(v.f))return v;
+  // The engine consumes the first n flips for every stat. A single coin can
+  // therefore belong to multiple stats. Labels describe the formula, not the
+  // resulting delta (symbols, multiplication and failed coins may change it).
+  return {...v,coinScopes:v.f.map((_,i)=>coinScopeKeys.filter((k,j)=>counts[j]>i))};
+}
 const phaseLabels={enchant:'인챈트 준비',battle:'전투 시작'};
 const who=p=>p===0?'나':p===1?'상대':'';
 const cardPair=e=>[e.source,e.target].filter(Boolean);
@@ -123,7 +150,7 @@ export function replayFrames(events,definitions,localHands) {
         if(!phaseLabels[e.phase])continue;
         title=phaseLabels[e.phase];kind='phase-'+e.phase;previousPair=[];if(e.phase==='battle'){fx={type:'start'};ms=650;}break;
       case 'coin':
-        cards=[e.a,e.d].filter(Boolean);
+        cards=[e.a,e.d].filter(Boolean).map(v=>withCoinScope(v,e.board));
         title=cards.some(v=>v.rolled!==false)?'코인 판정':'전투 대치';
         info=cards.some(v=>v.rolled===false)?'이미 판정한 코인은 이번 턴 유지':'';
         ms=freshCoinRoll({kind,cards})?COIN_TIMING.spin+COIN_TIMING.stagger+COIN_TIMING.hold:COIN_TIMING.static;

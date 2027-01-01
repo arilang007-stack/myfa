@@ -30,23 +30,9 @@ for(const [style,panel,minTop] of [
   }
 }
 assert.equal(clipTop(block('.framed-face .frame-lower.effect-panel')),67,'non-unit effect panel unchanged');
-// Both atlas strips are taken only from the interior, so stretching the strip
-// never stretches an outer corner or stat icon notch into the skill label.
-const app=fs.readFileSync(new URL('./app.js',import.meta.url),'utf8');
-const apply=new Function(app.slice(app.indexOf('function applyFramePalette('),app.indexOf('function sourceFrameTone('))+';return applyFramePalette')();
-for(const index of Array.from({length:10},(_,i)=>i)){
-  const vars={};apply({style:{setProperty(k,v){vars[k]=v}},dataset:{}},index);
-  for(const [body,key,W,H,x,y,w,h] of [
-    [modern,'--frame-strip-x',2850,405,index*285+23,254,210,11],
-    [classic,'--frame-strip-old-x',1000,284,index*100+12,234,69,4]
-  ]){
-    const [sx,sy]=body.match(/background-size:([\d.]+)% ([\d.]+)%/).slice(1).map(Number);
-    const py=Number(body.match(/background-position:var\([^)]*\) ([\d.]+)%/)[1]);
-    const sw=W/(sx/100),sh=H/(sy/100);
-    assert.ok(Math.abs(sw-w)<.01&&Math.abs(sh-h)<.01);
-    assert.ok(Math.abs((W-sw)*parseFloat(vars[key])/100-x)<.01);
-    assert.ok(Math.abs((H-sh)*py/100-y)<.01);
-  }
+for(const style of [modern,classic]){
+  assert.match(style,/background:none/,'skill text must share the lower panel background');
+  assert.doesNotMatch(style,/background-image|background-size|background-position/,'no pasted strip');
 }
-console.log('PASS: 20 clean divider texture crops, unchanged palette selection');
+console.log('PASS: seamless native lower texture, no separate skill stripe');
 console.log('PASS: classic and modern unit race band, skill bounds, coin separation, 10 card-size geometry cases (CSS contract only)');
