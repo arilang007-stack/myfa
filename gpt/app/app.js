@@ -1,3 +1,4 @@
+import {heroInfo,heroSnapshot,charged} from './hero_info.js?v=hero138';
 import { describeState, statePopupPosition } from './state_info.js?v=20270101-enhcount133';
 import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
 import { describeShadows, shadowCostLabel, shadowAvailability } from './shadow_info.js?v=20261231-shadowinfo104';
@@ -51,11 +52,12 @@ function closeBoardPanel(){
   if(d)for(const panel of Array.from($('board-content').children))$('battle-tools').append(panel);
 }
 function showBoardPanel(id,title,force=false){
-  if((!boardMode()&&!force)||(replaying&&id!=='log-panel'))return;
+  if((!boardMode()&&!force)||(replaying&&id!=='log-panel'&&id!=='hero-panel'))return;
   closeBoardPanel();
   $('board-title').textContent=title;
   $('board-content').append($(id));
   if(id==='log-panel'){logFilter='전체';uxLogSelection=null;updateBattleLog();}
+  if(id==='hero-panel')abilityList();
   $('board-panel').showModal();
 }
 $('board-close')?.addEventListener('click',closeBoardPanel);
@@ -137,7 +139,9 @@ function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
 }
 const localHands=new WeakMap(), replayViews=new WeakMap(), replayStatusViews=new WeakMap(), publicHandCounts=new WeakMap();
+const replayHeroes=new WeakMap();
 function rememberHand(board,hand){
+  replayHeroes.set(board,heroSnapshot(S.players));
   localHands.set(board,hand);
   captureStatusViews(S,board,replayStatusViews);
   publicHandCounts.set(board,S.players[1].hand.filter(Boolean).length);
@@ -1340,17 +1344,46 @@ function side(i) {
     put(root,footer);
   }
 }
-function abilityList() {
-  const P=S.players[0], heroes=$('heroes');
-  heroes.replaceChildren();
-  for(const [i,h] of P.hero.entries()) {
-    const row=mk('div','ability');put(row,mk('span','',h.n+' · '+h.c+'/'+(h.need??'미정')));
-    const a=available.find(a=>a.t==='hero'&&a.k===i);
-    if(a){const b=actionButton(a);b.setAttribute('aria-label',h.n+' 히어로 발동');put(row,b);}
-    else put(row,mk('span','muted',h.need&&h.c<h.need?'충전 중':'사용 불가'));put(heroes,row);
+function abilityList(){
+  const heroes=$('heroes');
+  const sides=replaying?replayHeroes.get(replayBoard):S.players.map(p=>p.hero);
+  if(!sides)return;
+  const rail=$('status').querySelector?.('.open-hero');
+  if(rail){
+    rail.dataset.ready=sides[0].some(charged)?'1':'0';
+    rail.dataset.enemy=sides[1].some(charged)?'1':'0';
+    rail.setAttribute('aria-label','히어로 능력 · 내 충전 완료 '+sides[0].filter(charged).length+'개 · 상대 충전 완료 '+sides[1].filter(charged).length+'개');
   }
-  if(!P.hero.length)put(heroes,mk('p','muted','획득한 능력 없음'));
-
+  heroes.replaceChildren();
+  for(const [side,skills] of sides.entries()){
+    const column=mk('section','hero-side');
+    column.dataset.side=side;
+    put(column,mk('h3','',side?'상대 히어로':'내 히어로'));
+    if(!skills.length)put(column,mk('p','muted','획득한 능력 없음'));
+    for(const [i,h] of skills.entries()){
+      const info=heroInfo(h,S.cards,cardNotes);
+      const row=mk('div','hero-skill'),icon=mk('span','hero-icon'),body=mk('div','hero-body');
+      icon.dataset.icon=info.icon;icon.dataset.element=info.element||'';
+      icon.setAttribute('aria-hidden','true');
+      const heading=mk('div','hero-heading');
+      put(heading,mk('strong','',h.n),mk('span','hero-count',h.c+' / '+(h.need??'–')));
+      const meter=mk('div','hero-meter');
+      meter.setAttribute('aria-hidden','true');
+      for(let j=0;j<h.need;j++)put(meter,mk('span',j<h.c?'filled':''));
+      put(body,heading,meter);
+      put(row,icon,body);
+      const action=!side&&!replaying&&available.find(a=>a.t==='hero'&&a.k===i);
+      if(action){
+        const b=btn('발동',()=>{
+          if(!replaying&&S.players[0].hero[i]===h&&available.includes(action))humanAction(action);
+        },'hero-use');
+        b.dataset.action='hero';b.dataset.ability=i;
+        b.setAttribute('aria-label',h.n+' 히어로 발동');put(row,b);
+      }else if(charged(h))put(row,mk('span','hero-full','충전 완료'));
+      put(row,mk('p','hero-effect',info.text));put(column,row);
+    }
+    put(heroes,column);
+  }
 }
 function shadowEntries(u,slot){
   return shadowsOf(S,u).flatMap((sh,k)=>{
@@ -1551,6 +1584,7 @@ function showReplayBoard(board){
   if(!board)return;
   const feedback=captureFeedback($('battle'));
   replayBoard=board;
+  if(replayHeroes.has(board))abilityList();
   showLocalHand(board);
   const enemyCount=publicHandCounts.get(board);
   const enemyRow=Array.from($('enemy').children).find(el=>el.className==='opponent-hand-row');
@@ -1650,9 +1684,9 @@ function replayInert(on){
   }
   for(const el of $('status').children){
     if(!el.classList.contains('status-controls')){lock(el);continue;}
-    for(const child of el.children)if(!child.matches('.media-settings,.open-log,.mini-map'))lock(child);
+    for(const child of el.children)if(!child.matches('.media-settings,.open-log,.mini-map,.open-hero'))lock(child);
   }
-  for(const el of $('battle-tools').children)if(el.id!=='log-panel')lock(el);
+  for(const el of $('battle-tools').children)if(el.id!=='log-panel'&&el.id!=='hero-panel')lock(el);
 }
 function hideReplay(){
   clearReplaySources();replayInert(false);
@@ -2143,7 +2177,6 @@ function render(feedback={}) {
   if(!board)put(controls,mini);
   if(board){
     const hero=btn('히어로 능력',()=>showBoardPanel('hero-panel','히어로 능력'),'open-hero');
-    hero.dataset.ready=available.some(a=>a.t==='hero')?'1':'0';
     put(controls,hero,$('turn-actions'));
   }else if($('turn-actions').parentElement&&$('turn-actions').parentElement!==$('battle'))$('battle').append($('turn-actions'));
   $('status').replaceChildren(primary,controls);
