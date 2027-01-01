@@ -444,8 +444,8 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @keyframes arena-impact{0%,100%{transform:none;filter:none}35%{transform:translateX(-3%);filter:brightness(1.8) saturate(.55)}48%{transform:translateX(3%);filter:brightness(.72)}60%{transform:translateX(-2%)}}
 @keyframes arena-cast{0%{opacity:.4;transform:scale(.9)}40%{opacity:1;filter:brightness(1.65);box-shadow:0 0 35px #72ddff99}100%{transform:none;filter:none}}
 @keyframes arena-enchant{0%{opacity:.45;transform:scale(.9)}45%{opacity:1;filter:brightness(1.5);box-shadow:0 0 35px #b591ffbb}100%{transform:none;filter:none}}
-/* Keep the card at its original size until the destruction FX covers it. */
-@keyframes arena-destroy-cut{0%{visibility:visible}50%,100%{visibility:hidden}}
+/* The one CSS fallback covers the unchanged card at its bright point. */
+@keyframes arena-destroy-cut{0%{visibility:visible}36%,100%{visibility:hidden}}
 @keyframes arena-damage{0%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
 @media(max-width:420px){#combat-replay{padding:7px}.replay-controls{gap:3px}.replay-controls button{padding:4px 6px;font-size:11px}.replay-card{flex-basis:47%;padding:3px}.replay-card strong{font-size:11px}#replay-cards{gap:7px}}
 @media(prefers-reduced-motion:reduce){#combat-replay[data-coin-phase="arrival"] .replay-coins.rolling .coin{visibility:visible}#combat-replay *,#combat-replay *::before,#combat-replay *::after{animation:none!important;transition:none!important}}
@@ -1797,4 +1797,20 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 }
 @media(prefers-reduced-motion:reduce){
   #combat-replay :is(.frame-stat,.unit-value):is(.ux-up,.ux-down) :is(.frame-stat-number,.unit-number,[data-sign=minus]){animation:none}
+}
+
+/* One destruction visual, precisely over the dying card, never a second card
+   turning/shrinking on top. The ready sprite is the only visible layer. */
+#combat-replay .destroy-local-fx{inset:0;--focus:50%;z-index:8;pointer-events:none;overflow:visible}
+#combat-replay .destroy-local-fx :is(.fx-burst,.fx-sparks){left:50%;top:50%}
+#combat-replay .destroy-local-fx .fx-burst{width:88%}
+#combat-replay .destroy-local-fx .fx-sprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#combat-replay .destroy-local-fx .fx-sprite[hidden]{display:none}
+#combat-replay .destroy-local-fx[data-sprite-active] :is(.fx-burst,.fx-sparks){visibility:hidden}
+#combat-replay .replay-actor:has(>.destroy-local-fx[data-sprite-active])>.replay-card[data-action=destroy]{
+  animation:none;visibility:hidden
+}
+@media(prefers-reduced-motion:reduce){
+  #combat-replay .destroy-local-fx{display:none}
+  #combat-replay .replay-card[data-action=destroy]{visibility:hidden}
 }
