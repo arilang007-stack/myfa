@@ -223,7 +223,7 @@ const coinToss = {
   U08513: x => { const mine = KS3.filter(k => x.self.coin?.[k]).length; const t = handUnits(x, x.foe).find(([h]) => { const n = KS3.filter(k => hc(x, h)[k]).length; return n && n < mine; }); if (!t) return;
     const c = hc(x, t[0]); t[0].hcoin = { ...t[0].hcoin, ...Object.fromEntries(KS3.filter(k => c[k]).map(k => [k, { op: 'x', per: 1, n: 1 }])) }; },
 };
-for (const [id, f] of Object.entries(coinToss)) M[id] = { drop: ['on_attack'], on_summon: trick, atkSeal: x => { if (x.ap >= 1) f(x); } };
+for (const id of Object.keys(coinToss)) M[id] = { drop: ['on_attack'], on_summon: trick };   // 코인토스 본체는 custom_gr1.js(두 군데에 있어 두 번 발동하던 것 정리)
 // 뫼비우스 / 소울익스플로 + 소각장소환형 섀도우오라
 const graveSummon = x => { const g = x.me.grave; if (g.length < 5) return; for (let i = 0; i < 5; i++) g.splice(Math.floor(x.S.rng.next() * g.length), 1);
   const L = g.filter(c => ['U', 'M'].includes(cd(x, c).t) && !['ikazen', 'unique'].includes(gr(c))); if (!L.length || !HC(x.me).length) return;

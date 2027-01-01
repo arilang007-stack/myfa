@@ -1431,7 +1431,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
       if (striker) return { phase: 'pre', run: (c, u) => mod(null, u, 'ap', c.fx.lost.get(u) || 0, false, dur) };              // 광분
       return { phase: 'post', run: (c, u) => mod(null, u, 'ap', c.fx.hpDmg, false, dur) };                                       // 맞은 만큼
     }
-    if (value === 'ap=+(자신 DP)') return { phase: 'pre', run: (c, u, H) => { c.fx.bonus += Math.max(0, H.stat(c.me, 'dp')); } };   // 돌진: 추가데미지
+    if (value === 'ap=+(자신 DP)') return { phase: 'pre', run: (c, u, H) => { c.fx.bonus += H.stat(c.me, 'dp'); } };   // 돌진: 추가데미지
     if (value === 'hp=기존 AP') return { phase: 'pre', run: (c, u, H) => mod(null, u, 'hp', H.stat(u, 'ap'), true, dur) };
     if (value === 'AP-1 후 AP×2로 공격') return { phase: 'pre', run: (c, u, H) => { c.fx.power = (H.stat(c.me, 'ap') - 1) * 2; } };
     if (value === 'hp=+(상대에게 준 HP 데미지의 50%, 올림)' || value === 'hp=+ceil(상대에게 준 HP 데미지×50%)' || value === 'hp=+(준 HP 데미지의 50%(올림))' || value === 'hp=+(준 HP 데미지×50%, 올림)') return { phase: 'post', run: (c, u) => mod(null, u, 'hp', Math.ceil(c.fx.hpDmg / 2), false, dur) };
@@ -1490,7 +1490,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (value === '자신 AP+상대 유닛 무소울 수') f = (c, H) => H.stat(c.me, 'ap') + soulsOf(c, c.foe).w;                             // 3-9
     else if (/^AP\+(준비턴 잔여 무소울|\(아군·적군 남은 무소울 합\))$/.test(value)) { const q = qty(value.replace(/^AP\+\(?|\)$/g, '').replace(/\s+/g, '')); if (!q) return 'value'; f = (c, H) => H.stat(c.me, 'ap') + q(c, H); }   // 3-15
     else if (op==='set_attack_power'&&/^(?:자신)?AP\+(?:자신)?DP[×*]2$/.test(value.replace(/\s+/g,''))) f=(c,H)=>H.stat(c.me,'ap')+2*Math.max(0,H.stat(c.me,'dp'));
-    else if (/^(?:자신 )?AP\+(?:자신 )?DP$/.test(value)) f = (c, H) => H.stat(c.me, 'ap') + Math.max(0, H.stat(c.me, 'dp'));
+    else if (/^(?:자신 )?AP\+(?:자신 )?DP$/.test(value)) f = (c, H) => H.stat(c.me, 'ap') + H.stat(c.me, 'dp');
     else return 'value';
     return { phase: 'pre', run: (c, u, H) => { c.fx.power = f(c, H); } };
   }

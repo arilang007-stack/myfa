@@ -80,6 +80,7 @@ const trickSight = x => {
 };
 const trick = (id, toss) => reg(id, { on_summon: trickCard, on_attack: toss, on_defend: trickSight });
 const handCoins = (x, h) => x.handCoin(h);
+const coinMax = c => Math.max(0, ...STATS.map(k => c[k]?.n || 0));
 const coinTotal = c => STATS.reduce((n, k) => n + (c[k]?.n || 0), 0);
 // 블랙코인토스
 trick('08507', x => { const n = coinsOf(x.self).ap?.op === '-' ? coinsOf(x.self).ap.n : 0, h = handUnit(x, x.foe); if (n && h) { h.lvOv = (h.lvOv ?? x.card(h).lv) + n; h.hup = (h.hup || 0) + n; } });
@@ -90,19 +91,19 @@ trick('08508', x => {
   const c = handCoins(x, h).dp; if (c) h.hcoin = { ...h.hcoin, dp: { ...c, op: '-' } };
 });
 // 블루코인토스: 자신보다 코인 수가 많은 적 핸드 유닛 1
-trick('08509', x => {
-  const mine = coinTotal(coinsOf(x.self)), h = handUnit(x, x.foe, (d, h) => coinTotal(handCoins(x, h)) > mine); if (!h) return;
-  const c = handCoins(x, h), next = { ...h.hcoin };
-  for (const k of STATS) if (c[k] && ['+', 'x', '×'].includes(c[k].op)) next[k] = null;
-  h.hcoin = next;
+trick('08509', x => {   // 공·방·체 코인 가운데 가장 많은 수로 비교(원작)
+  const mine = coinMax(coinsOf(x.self)), h = handUnit(x, x.foe, (d, h) => coinMax(handCoins(x, h)) > mine); if (!h) return;
+  const c = handCoins(x, h); h.hcoin = { ...h.hcoin, ...Object.fromEntries(STATS.filter(k => c[k] && ['+', 'x', '×'].includes(c[k].op)).map(k => [k, null])) };
 });
+// 핸드 유닛 수치를 깎음: ★·▲가 붙은 수치도 깎임(원작)
+const cutHand = (x, h, o) => { for (const k in o) h.hm = [...(h.hm || []), { s: k, d: -o[k], force: true, perm: true }]; };
 // 그린코인토스
 trick('08510', x => {
   const h = handUnit(x, x.foe, (d, h) => !!handCoins(x, h).hp?.n); if (!h) return;
-  const n = handCoins(x, h).hp.n; h.hm = [...(h.hm || []), { s: 'ap', d: -n, perm: true }, { s: 'dp', d: -n, perm: true }];
+  const n = handCoins(x, h).hp.n; cutHand(x, h, { ap: n, dp: n });
 });
 // 메탈코인토스
-trick('08511', x => { const n = coinsOf(x.self).ap?.n || 0, h = handUnit(x, x.foe); if (n && h) h.hm = [...(h.hm || []), { s: 'ap', d: -n, perm: true }]; });
+trick('08511', x => { const n = coinsOf(x.self).ap?.n || 0, h = handUnit(x, x.foe); if (n && h) cutHand(x, h, { ap: n }); });
 // 랜드코인토스
 trick('08512', x => {
   const h = handUnit(x, x.foe, (d, h) => coinTotal(handCoins(x, h)) > 0); if (!h) return;
@@ -114,12 +115,9 @@ trick('08512', x => {
   h.hcoin = next;
 });
 // 빔코인토스: 영구 표기가 없어 그 카드를 필드에 올린 턴까지(12-10 확정 규칙)
-trick('08513', x => {
-  const mine = coinTotal(coinsOf(x.self));
-  const h = handUnit(x, x.foe, (d, h) => { const n = coinTotal(handCoins(x, h)); return n > 0 && n < mine; }); if (!h) return;
-  const c = handCoins(x, h), next = { ...h.hcoin };
-  for (const k of STATS) if (c[k]) next[k] = { ...c[k], op: 'x', n: 1 };
-  h.hcoin = next; h.handTurn = true;
+trick('08513', x => {   // 코인 수가 자신보다 적은 유닛의 코인을 x1C1로(원작)
+  const mine = coinMax(coinsOf(x.self)), h = handUnit(x, x.foe, (d, h) => { const n = coinMax(handCoins(x, h)); return n && n < mine; }); if (!h) return;
+  const c = handCoins(x, h); h.hcoin = { ...h.hcoin, ...Object.fromEntries(STATS.filter(k => c[k]?.n).map(k => [k, { op: 'x', per: 1, n: 1 }])) };
 });
 
 // ======================= 매직체이서 (공격 기술은 카드 행) =======================

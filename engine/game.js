@@ -974,6 +974,7 @@ function strike0(S, P, s, Q, t, kind) {
   const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
   const equipment = attackEquipment(H), attackH = equipment.H;
   if (t.card.id === 'U06794' && !t.noAbility && !t.sealed && !t.st?.some(v => v.name === '망각')) s.sealed = s.sealed || 'turn';   // 균형의수호자: 어떤 공격특기(기술파괴 포함)보다 먼저 일반공격으로
+  if (!s.sealed && !t.sealed && !t.noAbility) { const d = publicSkillNames(S, t)?.defense; if (d === '기술방어' && publicSkillNames(S, s)?.attack === '기술봉쇄') s.sealed = 'turn'; }   // 기술방어는 기술봉쇄보다 먼저(원작)
   runSkills(S, attackH, s, t, AT, 'seal', fx);
   if (S.effects && skillName(S, t, false) === '켄드헬스다운' && stat(s, 'hp') > 0) fx.hpLag = 1;   // 방어기술이 깎은 HP 1은 공격기술의 계산에는 안 들어감(원작)
   const late = lateSeal(S, t); let was;   // 기술제거·전략예측: 공격 쪽 기술이 다 발동한 뒤, 데미지가 들어가기 직전에 걸림(원작 0x4ca530·0x4cff82)

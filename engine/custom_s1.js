@@ -190,7 +190,7 @@ const rob = x => {
   if (!keys.length) return;
   x.self.stolen = o.card.id;
   x.self.gsk.rows = x.self.gsk.rows.filter(r => !keys.includes(r[0]));
-  x.addOwn([x.self], '강탈방어');
+  x.addOwn([x.self], '강탈방어'); for (const s of x.self.xsk) if (s.name === '강탈방어') s.add = true;   // 공격기술(방어강탈)은 남음
 };
 const robber = { drop: ['on_attack'], atkSeal: rob, skills: { 강탈방어: {
   on_defend: stolen('on_defend'), on_damaged_post: stolen('on_damaged'),

@@ -275,7 +275,7 @@ ATK.미스틱더스트 = always(k => {
 // 공격받은 유닛은 DP가 두 번 깎임(원작)
 ATK.태양의일격 = k => { if (k.ap < 1) return; const d = ['★', '▲'].includes(k.sym('dp')) ? 0 : 1; if (d) k.x.add([k.foe], { dp: -2 }); k.x.add(k.B.filter(u => u !== k.foe), { dp: -1 }); for (const h of k.Q.hand) if (h && k.x.hd(h).t === 'U') gainHand(h, { dp: -1 }); k.hit(k.n() + d); };
 ATK.야생의해방 = always(k => { const u = k.B.filter(u => u !== k.foe).at(-1) || k.foe; if (u) k.x.status([u], '와일드니스', Infinity); });
-ATK.랜덤어택 = k => { if (k.ap < 1) return; k.hit(k.n()); const v = k.Q.field.filter(Boolean).length + k.Q.back.length + hc(k.P) + k.P.grave.length + fieldNo(k, k.P) + fieldNo(k, k.Q); if (k.x.kind(k.foe) === ['장비', '마법', '야수'][v % 3]) k.x.status([k.foe], '스턴', 2); };
+ATK.랜덤어택 = k => { if (k.ap < 1) return; k.hit(k.n()); const v = k.Q.field.filter(Boolean).length + k.Q.back.length + hc(k.P) + k.P.grave.length + fieldNo(k, k.P) + fieldNo(k, k.Q); const e = ['장비', '마법', '야수'][v % 3]; k.me.eqOv = [e]; if (k.x.kind(k.foe) === e) k.x.status([k.foe], '스턴', 2); };   // 자신의 능력도 그것으로 바뀜
 ATK.대지의신념 = onWin(k => {
   const H = k.Q.hand; if (H.filter(c => c?.id === 'L00025').length < 2) { const i = H.findIndex(c => c && c.id !== 'L00025'); if (i >= 0) { k.Q.grave.push(H[i]); H[i] = { id: 'L00025', k: k.x.S.uid++, made: true }; } }
   const a = H.filter(c => c && k.x.card(c).t === 'L').length + 1; k.self({ ap: ['+', a], hp: ['+', a] });
@@ -502,7 +502,7 @@ for (const n of '06071 06072 06073 06074 06075 06076 06077 06078 06079 06080 060
   // This direct attack replaces the row dispatcher. Apply only an explicit attack counter.
   if (!k.me.noAbility && k.x.S.effects['U'+n]?.some(r=>r[0]==='on_attack'&&r[3]==='modify_hero_point')) k.x.heroUp();
   if (n >= 8633 && n <= 8639 && !k.me.noAbility) k.x.hero(k.x.S.cards['U0' + (+n)].n);   // 아레아 7종은 카드 글(효과 행)이 없음
-  k.hit(k.n());
+  if (k.ap > 0) k.hit(k.n());
 };
 ATK.진로변경 = k => { if (k.ap < 1) return; const n = k.n(), B = k.x.me.back, i = k.foe && k.x.raw(k.foe, 'ap') >= k.x.st(k.me, 'hp') ? B.findIndex(L => k.x.card(L).n === '파도지대') : -1;
   if (i >= 0) { k.x.me.grave.push(B[i]); B[i] = { id: k.x.idOf('바닷속풍경', 'L'), k: k.x.S.uid++, made: true }; k.t.ap = ['=', 0]; k.t.dp = ['=', 0]; } k.hit(n); };   // 바꿀 파도지대가 있을 때만
@@ -522,7 +522,8 @@ MID.마스터콜링 = die(k => {   // 무작위가 아니라 자신 속성과 �
 MID.데스미로잉 = die(k => { if (k.me.lv < k.foe.lv && room(k, k.Q) > 0) { const n = k.x.putAt(k.Q, k.foe.slot + 1, k.me.card.id); if (n) k.x.cloneOn(n, k.me, false, true); } });   // 능력치·상태·아이템·코인까지 그대로 복사(원작)
 MID.영혼의사슬 = die(k => { for (let n = 0; n < 2; n++) { const G = k.Q.grave, i = G.findLastIndex(c => k.x.card(c).t === 'U'), e = k.Q.hand.findIndex(h => !h); if (i < 0 || e < 0) return; k.x.setHand(k.Q, e, G.splice(i, 1)[0]); } });   // 자신은 아직 소각장에 없음
 MID.리플렉션실드 = k => { if (k.dead) return; const n = k.Q.hand.filter(h => h && k.x.hd(h).t === 'M').length; if (n) onTop(k, { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); if (k.foe.gsk) k.foe.gsk.solo = true; };   // 핸드 마법 수. 이 공격으로 파괴될 때는 못 막음
-MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { k.x.grant([k.foe], '재생능력'); return; } onTop(k, { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); };   // 이 공격으로 파괴될 때는 못 막음
+const toRegen = k => { k.x.grant([k.foe], '재생능력'); if (k.foe.gsk?.name === '재생능력') k.foe.gsk.solo = true; };   // 방어기술은 없어지고 재생능력만 남음
+MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { toRegen(k); return; } onTop(k, { ap: n, hp: n }); toRegen(k); };   // 이 공격으로 파괴될 때는 못 막음
 MID.평화의상징 = die(k => k.x.morphTo(k.me, 'U00689'));   // 자신을 파괴한 유닛을 평화의비둘기로
 DEF.U06720 = k => { const g = k.B.find(u => u !== k.foe && k.x.d(u).race === '골렘'); if (!g || !(k.ap > 0)) return; k.fx.bonus -= 999; wound(k, g, k.ap); };   // 창조물의복종: 자신의 방어와 상관없이 공격력 전부를 골렘이 받음
 MID.강한격노 = k => { if (k.dead) return; onTop(k, { ap: k.lost, hp: T(k.x.colored(k.me) / 2) }); };   // 이 공격으로 파괴될 때는 못 막음
@@ -550,6 +551,10 @@ ATK.환상훔치기 = always(k => { const s = k.foe.st?.[0]; if (!s) return; k.f
   k.x.statusQuiet(k.me, s.name, k.x.mu(k.P)); });   // 훔친 상태는 그 자리에서 발동하지 않음
 DEF.U06637 = k => { const u = k.foe; if (u.heroDef) return; u.heroDef = true; k.x.heroAll(1); k.x.grant([u], '기선제압', 'permanent'); if (u.gsk) { u.gsk.add = true; u.gsk.fresh = k.x.S.fightNo ?? k.x.S.turn; } };   // 영웅적위업: 공격기술은 그대로
 SAME('06499', '환상제어');
+// 무기·야수·마법제압: 이미 0보다 낮은 수치는 그대로, AP 0은 상대의 격노(맞고 AP 상승)보다 나중
+const subdue = E => k => { if (k.ap < 1) return; const n = k.n(); if (!k.eq(k.foe, E)) return void k.hit(n); if (k.AP > 0) k.t.ap = ['=', 0]; if (k.DP > 0) k.t.dp = ['=', 0]; if (n < k.HP) k.t.hp = ['=', 1]; else k.hit(n);
+  const t = k.foe; k.x.afterAttack(() => { if (k.x.live(t) && k.x.raw(t, 'ap') > 0) k.x.set([t], { ap: 0 }); }); };
+ATK.무기제압 = subdue('장비'); ATK.야수제압 = subdue('야수'); ATK.주문제압 = subdue('마법');
 ATK.심판 = always(k => { const u = nx(k, free), n = k.foe.kills || 0; if (u && n) k.x.add([u], { ap: -n, dp: -n, hp: -n }); });   // 맨 앞에서부터 행동 가능한 유닛
 MID.워킹우드 = die(k => { if (born(k, 100052)) k.x.dropLands(k.Q, () => true, 1); });   // 자리가 없어 못 나오면 지형도 그대로(원작)
 ATK.적성자 = always(k => { const it = k.me.item; if (!it) return; const n = k.x.card(it).n === '탈렌티움' ? 4 : Math.ceil(k.x.nlen(k.x.card(it)) / 2); k.self({ ap: ['+', n], hp: ['+', n] }); });   // 늘어난 AP는 이번 데미지에 안 들어감(원작)
