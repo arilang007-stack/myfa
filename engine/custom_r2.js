@@ -119,7 +119,7 @@ M.M00773 = x => {
 // 뒤엉킨무기: 핸드에서 붙어 있는 유닛 수로 각 유닛의 공방체를 나눔(내림)
 M.M00901 = x => { const H = x.foe.hand, isU = c => c && cd(x, c).t === 'U';
   for (let i = 0; i < H.length;) { if (!isU(H[i])) { i++; continue; } let j = i; while (isU(H[j])) j++; const n = j - i;
-    if (n > 1) for (let k = i; k < j; k++) { const c = H[k]; c.hm = [...(c.hm || []), ...KS.map(s => ({ s, d: Math.floor(hstat(x, c, s) / n) - hstat(x, c, s), perm: true })).filter(m => m.d)]; }
+    if (n > 1 && j < 6) for (let k = i; k < j; k++) { const c = H[k]; c.hm = [...(c.hm || []), ...KS.map(s => ({ s, d: Math.floor(hstat(x, c, s) / n) - hstat(x, c, s), perm: true })).filter(m => m.d)]; }
     i = j; } };
 M.M00991 = x => { const u = x.A.find(v => x.eq(v, '장비') || x.eq(v, '마법')); if (u) mutate(x, u, 3, true); };   // 글에 턴이 없어 마법의 유지턴 3(12-12 확정)
 // 스컬스트럭쳐: 스켈톤류 = 이름에 '스켈톤'이 든 유닛 중 무작위

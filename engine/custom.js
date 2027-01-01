@@ -223,7 +223,7 @@ export const CUSTOM = {
   M01423: x => { const h = x.hand(x.me).find(d => d.t === 'U' && (d.eq || []).includes('야수')); if (h) x.add(x.A.filter(u => x.eq(u, '장비') || x.eq(u, '마법')), { ap: x.base(h).ap }); },
   M01426: x => x.add(x.B.filter(u => u.lv <= 5 && x.neutral(u) > x.colored(u)), all(u => -u.lv)),
   M01433: x => x.add(x.B.filter(u => x.raw(u, 'ap') <= u.lv), all(-2)),
-  M01457: x => x.hp(x.B.slice(0, x.A.filter(u => x.d(u).n.includes('에카마엘') || x.d(u).aff === '에카마엘' || x.d(u).race === '에카마엘').length), 5),
+  M01457: x => x.hp(x.B.slice(0, x.A.filter(u => x.d(u).race === '에카마엘').length), 5),   // 종족만 봄
   M01467: x => { if (x.A.length) { const t = x.A.reduce((m, u) => u.lv > m.lv ? u : m); x.pool(x.B, x.neutral(t) * (x.d(t).cost?.a?.불 || 0), 'AP→DP→HP'); } },
   M01488: x => { const n = x.A.length; x.hp([...x.A, ...x.B.slice(0, n)], 5); },
   M01491: x => { const n = x.hand(x.me).filter(d => d.t === 'U').length; x.kill(x.B.filter(u => u.lv < n)); },
@@ -455,7 +455,7 @@ export const CUSTOM = {
   M01124: x => { const a = x.A[0]; if (a) { const n = x.st(a, 'hp'); x.kill([a]); x.add(x.B.slice(0, 3), { ap: -n }); } },
   M01125: x => { const a = x.A[0], e = x.B[0]; if (a && e) { x.set([a], { ap: x.raw(e, 'ap') }); x.set([e], { ap: 0 }); } },
   M01130: x => { for (const [k, n] of [['장비', 3], ['마법', 2], ['야수', 1]]) x.add(x.B.filter(u => x.eq(u, k)), { hp: -n }); },
-  M01180: x => { const n = sum(x.B, u => x.st(u, 'dp')), last = x.B.length ? x.st(x.B[x.B.length - 1], 'dp') : 0; if (!n) return; x.set(x.B, { dp: 0 }); x.add(x.A, { ap: last, hp: last }); },
+  M01180: x => { const n = sum(x.B, u => x.st(u, 'dp')), L = x.B[x.B.length - 1]; if (!n) return; let last = x.st(L, 'dp'); x.set(x.B, { dp: 0 }); last -= x.st(L, 'dp'); x.add(x.A, { ap: last, hp: last }); },   // ★·▲ DP는 안 내려가므로 준 만큼만
   M01182: x => { if (x.A.length) x.status([x.A.reduce((m, u) => x.raw(u, 'ap') < x.raw(m, 'ap') ? u : m)], '행동불능', 1); if (x.B.length) x.status([x.B.reduce((m, u) => x.raw(u, 'ap') > x.raw(m, 'ap') ? u : m)], '행동불능', 1); },
   M01216: x => { if (x.A.length + x.B.length === 5) x.add([...x.A, ...x.B], { hp: -5 }); },
   M01230: x => { const e = x.B[0]; if (!e) return; if (e.lv <= 5) x.vanish([e]); else x.kill(x.A.filter(u => u.lv <= 5).slice(0, 1)); },
@@ -609,10 +609,10 @@ export const CUSTOM = {
   M00599: x => { const e = x.B[x.B.length - 1]; if (e && e.lv >= 5) x.morph([e], '순수한영혼'); },
   M00633: x => { const L = [...x.A, ...x.B], k = Math.max(0, ...L.map(u => u.kills || 0)); if (k) x.morph(L.filter(u => u.kills === k), '지옥행인'); },
   M00652: x => { const h = x.hand(x.foe).find(d => d.t === 'U'); if (h) x.morph(x.B.filter(u => x.len(u) === x.nlen(h)), '어덜트베이비'); },
-  M00660: x => { if (x.B.length < 2) return; const hi = x.B.reduce((m, u) => u.lv > m.lv ? u : m), lo = x.B.reduce((m, u) => u.lv < m.lv ? u : m); if (hi.lv - lo.lv >= 4) x.morphTo(hi, lo.card.id); },
+  M00660: x => { if (x.B.length < 2) return; const hi = x.B.reduce((m, u) => u.lv > m.lv ? u : m), lo = x.B.reduce((m, u) => u.lv < m.lv ? u : m); if (hi.lv - lo.lv >= 4) x.cloneOn(hi, lo); },   // 상태까지 그대로 복사
   M00671: x => { const L = []; for (const a of x.A) { const e = x.facing(a); if (e && x.len(a) === x.len(e)) L.push(a, e); } x.morph(L, '순수한영혼'); },
   M00689: x => { if (x.B.length < 2) return; const hi = x.B.reduce((m, u) => x.len(u) > x.len(m) ? u : m), lo = x.B.reduce((m, u) => x.len(u) < x.len(m) ? u : m); if (x.len(hi) > x.len(lo)) x.morphTo(hi, lo.card.id); },
-  M00823: x => { if (!x.A.length) return; const n = sum(x.A, u => u.lv), e = x.B.find(u => u.lv === n); if (e) x.morphTo(e, x.A.reduce((m, u) => u.lv > m.lv ? u : m).card.id); },
+  M00823: x => { if (!x.A.length) return; const n = sum(x.A, u => u.lv), e = x.B.find(u => u.lv === n); if (e) x.cloneOn(e, x.A.reduce((m, u) => u.lv > m.lv ? u : m)); },   // 상태까지 그대로 복사
   M00872: x => { const a = x.A[0], e = x.B[0]; if (a && e && x.kind(a) !== x.kind(e)) x.morphTo(e, a.card.id); },
   M00985: x => { const e = x.B.find(u => x.len(u) === 4); if (!e) return; x.kill([e]); if (!x.live(e)) x.make('하프데드바디', 'next', 1); },
   M01034: x => { const n = x.B.length; if (n > 2) x.make('해적선장', 'next', 1); else if (n) x.make('해적단원', 'empty', n); },

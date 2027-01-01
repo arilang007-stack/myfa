@@ -136,7 +136,7 @@ Object.assign(P_, {
   M00204: x => { if (!x.A.length) return; const big = x.srcLv() >= 4; for (const u of x.B) x.hp([u], [4, 3, 2, 3, 4][u.slot] || 0);
     const R = {}; for (const d of [...hcards(x.me).map(c => x.card(c)).filter(d => d.t === 'U'), ...x.me.field.filter(u => u?.kind === 'U').map(u => x.d(u))]) R[d.race] = (R[d.race] || 0) + 1;
     if (big && R['골렘'] && Object.entries(R).every(([k, v]) => k === '골렘' || v <= R['골렘'])) { const c = mk(x, self(x), { lv: 2 }); c.tmOv = '공방'; x.me.deck.unshift(c); } },
-  M00222: x => { const t = x.foe.field[2]; if (!(t && gone(x, t))) regenHand(x, x.srcLv() + 1); if (x.A.some(u => ['루도비쿠스', '레스베르크'].includes(x.d(u).n))) x.status(x.B, '추락', 2); },
+  M00222: x => { const t = x.foe.field[2]; if (!(t && gone(x, t))) regenHand(x, x.srcLv() + 1); if (t && x.A.some(u => ['루도비쿠스', '레스베르크'].includes(x.d(u).n))) x.status(x.B, '추락', 2); },
   M00234: x => { const u = x.A[0]; if (!u) return; const n = Math.ceil(x.st(u, 'hp') / 2); if (!gone(x, u)) return; const L = born(x, '자이언트스웜', 'next', n); if (L.length && x.only(d => d.race === '버그')) x.status(L, '중급생명회복', 3); },
   M00285: x => { if (!killLand(x, x.me, d => d.at === '숲')) return; const up = inAlly(x, '포레스트웜'); x.status(born(x, '주니어웜'), up ? '상급생명회복' : '중급생명회복', 2); },
   M00309: x => { const u = x.B[0]; if (!u || x.handEmpty(x.foe) < 1) return; const c = u.card, n = swapU(x, u, nid(x, '퓨리울프', 'U')); if (!n || n === u) return; n.acted = true; c.hm = [...(c.hm || []), { s: 'hp', set: 1, perm: true }]; x.addHand(x.foe, c); },

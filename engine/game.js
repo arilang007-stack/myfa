@@ -915,6 +915,14 @@ function fight(S, A, u, D, d, rate) {
   };
   const before=replayBefore(S), a = verdict(u), b = verdict(d);
   ev(S, { e: 'coin', a, d: b },before);
+  // 코인 결과 HP가 0 이하가 된 유닛은 서로 공격하기 전에 바로 파괴(2027-01-01 사용자, 원작 설명서 '슬라임 0/0/0 소멸').
+  // 유닛에게 파괴된 것이 아니므로 '자신 파괴시' 기술과 상대 킬은 없음. 남은 공격 유닛은 이번 공격 기회를 쓴 것으로 봄
+  const fell = [u, d].filter(x => stat(x, 'hp') <= 0 && !hpProt(x));
+  if (fell.length) {
+    for (const x of fell) destroy(S, S.players[x.owner], x, 'effect');
+    S.window = alive(S, d) ? d : null; S.windowSlot = d.slot;
+    return;
+  }
   const r = strike(S, A, u, D, d, 'attack');
   if (!r.gone && alive(S, u) && alive(S, d) && !r.noCounter) strike(S, D, d, A, u, 'counter');
   S.window = alive(S, d) ? d : null; S.windowSlot = d.slot;   // 살아남은 방어 유닛은 전투창에 남음

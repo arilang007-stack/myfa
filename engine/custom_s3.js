@@ -46,7 +46,7 @@ P.M00719 = x => { const G = x.me.grave, i = G.findLastIndex(c => x.card(c).t ===
 // 다크블라인드: 두 핸드 마법의 효과(카드)를 바꾸고 레벨·비용·발동시점은 그대로
 P.M00835 = x => { const a = ht(x, x.me, 'M')[0], b = ht(x, x.foe, 'M')[0]; if (!a || !b) return;
   const keep = c => { const d = x.card(c); return { lvOv: c.lvOv ?? d.lv, lvPerm: true, costOv: c.costOv || d.cost, tmOv: c.tmOv || d.tm }; };
-  const ka = keep(a), kb = keep(b), id = a.id; a.id = b.id; b.id = id; Object.assign(a, ka); Object.assign(b, kb); };
+  const ka = keep(a), kb = keep(b), id = a.id; a.id = b.id; b.id = id; Object.assign(a, ka); Object.assign(b, kb); a.gone = b.gone = true; };
 // 코인배니싱
 P.M00875 = x => { if (sum(x.B.map(x.coins)) % 2) { for (const u of x.B) if (x.coins(u)) minusCoin(x, u, x.coins(u)); } else x.coinTurn(x.B, o => (o ? null : undefined)); };
 // 전투혼란

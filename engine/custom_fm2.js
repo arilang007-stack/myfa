@@ -50,7 +50,7 @@ export default {
   M01428: x => { const m = x.magics(x.foe)[0]; if (m && m.lv <= x.me.lp * 2) { x.kill([m]); x.me.lp = 0; } },
   M01453: x => { stun(x, [...x.A.filter((u, i) => i % 2 === 1), ...x.B.filter((u, i) => i % 2 === 0)]); },
   M01487: x => { const a = x.A.find(u => !stunned(x, u)); if (!a) return; stun(x, [a]); const e = x.B.find(u => stunned(x, u)); if (e) x.kill([e]); },
-  M01492: x => { const made = []; for (const c of hf(x, x.me, unit).filter(c => [3, 4].includes(lvOf(x, c)))) { const u = fromHand(x, c); if (u) made.push(u); } ordered(x, made); if (made.length) next(x.me, '물', -made.length); },
+  M01492: x => { const made = []; for (const c of hf(x, x.me, unit).filter(c => [3, 4].includes(lvOf(x, c)))) { const u = fromHand(x, c); if (u) made.push(u); } if (made.length) next(x.me, '물', -made.length); },   // 앞쪽에 차례로 끼워 넣어 핸드 뒤쪽 유닛이 먼저 섬
   M01515: x => { const a = x.A[0]; if (!x.pureSoul('금속') || !a) return; const lv = a.lv, meta = x.both(x.me, '메탈마스터') > 0, made = [];
     for (let i = x.me.grave.length - 1; i >= 0; i--) { const c = x.me.grave[i]; if (c === x.src || x.card(c).t !== 'U' || x.card(c).lv <= lv) continue; const u = put(x, c); if (!u) break; x.me.grave.splice(x.me.grave.indexOf(c), 1); made.push(u); }
     ordered(x, made); if (made.length === 1) x.status(made, '금욕', meta ? Infinity : 1); else if (meta) x.status(made, '금욕', 1); },

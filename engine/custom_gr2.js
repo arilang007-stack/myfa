@@ -66,7 +66,7 @@ M.E00701 = { on: x => { const m = x.side.field[x.slot]; if (!m || m.kind !== 'M'
   if (!x.addHand(x.me, m.card)) return; x.side.field[x.slot] = null; x.me.deck.unshift(newCard(x, m.card.id)); } };
 
 // ---------- 마법 ----------
-M.M00568 = act(x => { if (!x.A.length) return; const max = sum(x.A.slice(0, 2).map(u => u.lv));
+M.M00568 = act(x => { if (x.A.length < 2) return; const max = sum(x.A.slice(0, 2).map(u => u.lv));
   const h = hu(x, x.me).find(c => lv(x, c) <= max && !G(c, 'unique', 'secret') && !['C', 'B', 'A', 'S'].includes(cd(x, c).rk));
   if (!h) return; const c = { ...structuredClone(h), k: x.S.uid++, made: true }, u = x.summonAt(c.id, 'last', { card: c });
   if (u) x.handExtras(u, c); });

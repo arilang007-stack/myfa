@@ -57,7 +57,7 @@ M.M00583 = x => { let n = sum(x.A.map(x.coins)); for (let i = x.foe.grave.length
 M.M00638 = x => { const n = sum(x.A.map(u => (u.coinUp?.t === x.S.turn ? u.coinUp.n : 0))); if (n) x.add(x.B, { ap: -n, dp: -n, hp: -n }); };
 M.M00998 = x => { const L = [...x.A, ...x.B].filter(u => (u.acted || x.stun(u)) && !(u.coinUp?.t === x.S.turn && u.coinUp.n > 0)); x.kill(L); };
 M.M00642 = x => { const n = HC(x.me).length + HC(x.foe).length + x.me.back.length;
-  if (x.me.magicMode?.석병팔진 ? n < 8 : n !== 8) return; x.kill([...x.A, ...x.B]); for (const c of ht(x, x.me, 'L')) toGraveHand(x.me, c); };
+  const h = HC(x.me).length + HC(x.foe).length, b = x.me.back.length; if (x.me.magicMode?.석병팔진 ? n < 8 : !(h === 8 && b === 8)) return; x.kill([...x.A, ...x.B]); for (const c of ht(x, x.me, 'L')) toGraveHand(x.me, c); };
 M.U06110 = { hero: x => { x.me.magicMode = { ...x.me.magicMode, 석병팔진: true }; } };   // 에반스 히어로: 석병팔진 마법 효과 교체
 
 // ---------- 2 ----------

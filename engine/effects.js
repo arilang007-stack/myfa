@@ -488,6 +488,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     mu: P => Math.max(0, P.soul.t),   // 남은 무소울 = 총 소울(확정 규칙, 묶음 85 정정)
     kill: L => { for (const u of L) if (live(u)) { const P = S.players[u.owner]; if (u.kind === 'M') { P.field[u.slot] = S.casting ? { kind: 'X', card: u.card, owner: P.i, slot: u.slot, lv: 0, base: { ap: 0, dp: 0, hp: 0 }, sym: {}, st: [], mods: [], acted: true } : null; P.grave.push(u.card); H.ev({ e: 'magicGone', p: P.i, id: u.card.id, slot: u.slot }); } else if (!hpProtected(u)) H.destroy(P, u, 'effect'); } },
     vanish: L => { for (const u of L) if (live(u)) H.destroy(S.players[u.owner], u, 'effect'); },   // 소멸: ★·▲ HP도 사라짐
+    reap: L => { for (const u of L) if (live(u) && u.kind === 'U' && H.stat(u, 'hp') <= 0 && !hpProtected(u)) H.destroy(S.players[u.owner], u, 'effect'); },   // HP 0 이하인 유닛만 파괴
     // 'N번부터 단계별' 합계 피해: 앞 대상이 받고 남은 만큼 다음 대상으로
     pool: (L, n, o) => {
       const order = Array.isArray(o) ? o.map(k => k.toUpperCase()).join('→') : o || 'AP→DP→HP';
@@ -641,7 +642,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 마주보는 유닛 = 칸 번호가 아니라 유닛끼리 센 순서가 같은 상대 유닛(마법 카드는 세지 않음, 12-25 원작 확인)
     facing: u => fieldU(S.players[1 - u.owner])[fieldU(S.players[u.owner]).indexOf(u)] || null,
     // 유소울 합(NCS 포함) = 레벨 - 유지비
-    own: u => Math.max(0, u.lv - upkeepOf(S, u)),
+    own: u => paintOf(S, u) || u.ncs ? Math.max(0, u.lv - upkeepOf(S, u)) : 0,
     neutral: u => Math.max(0, u.lv - soulsOf(c, u).a + dualBead(S, u)),   // 무소울 구슬 + NCS. 유지비만 쓰는 카드는 up
     grave: (P, n) => P.grave.filter(x => S.cards[x.id].n === n).length,
     phys1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },

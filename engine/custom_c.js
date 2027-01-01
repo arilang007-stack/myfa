@@ -295,7 +295,7 @@ Object.assign(P_, {
   E00123: { on: x => { const u = x.su; if (!u || lastMove(x)) return; x.dmg([u], 6, ['dp', 'hp']); if (!x.live(u)) return; const h = x.st(u, 'hp'); if (h >= 1) moveSelf(x, x.foe, h - 1); } },
   E00124: { on: x => { const m = mg(x); if (!m) return; m.lv += 3; const v = x.A.find(v => v.lv === m.lv); if (v) x.kill([v]); } },
   E00125: { on: x => { const u = x.su; if (!u || x.d(u).n === '리빙일루젼') return; const lv = u.lv, n = become(x, u, '리빙일루젼'); if (n && n !== u) { setBase(n, { ap: lv, hp: lv }); setLv(n, lv); } } },
-  E00126: { on: x => { const u = x.su; if (!u) return; const n = Math.max(0, x.st(u, 'ap') - 1) + Math.max(0, x.st(u, 'hp') - 1); x.set([u], { ap: 1, hp: 1 }); x.pool(x.B.filter(v => v !== u).slice(0, 3), n, 'AP→DP→HP'); } },
+  E00126: { on: x => { const u = x.su; if (!u) return; const s0 = x.st(u, 'ap') + x.st(u, 'hp'); x.set([u], { ap: 1, hp: 1 }); const n = Math.max(0, s0 - x.st(u, 'ap') - x.st(u, 'hp')); x.pool(x.B.filter(v => v !== u).slice(0, 3), n, 'AP→DP→HP'); } },
   E00127: { on: x => { const u = x.su; if (!u || !u.item || x.card(u.item).at !== '숲' || freeHand(x.me) < 1) return; const it = u.item, n = x.card(it).lv || 0; x.takeOff(u); x.addHand(x.me, it); x.hp([...x.A, ...x.B], n); } },
   E00128: { end: x => { const n = 5 - (x.su ? x.st(x.su, 'dp') : 0); if (n > 0) x.dmg(x.A.slice(0, 2), n, ['dp', 'hp']); } },
   E00131: { on: x => { const u = x.su; if (!u || x.d(u).race !== '자이언트') return; const v = x.B.find(v => v.lv >= 4); if (!v) return; const n = v.lv - 1; if (v.lvBack == null) v.lvBack = v.lv; v.lv = 1; x.add([v], { ap: -n, hp: -n }); } },

@@ -139,7 +139,7 @@ P.M03733 = x => { const c = handU(x, x.me).find(c => cd(x, c).race === '버드')
   const n = x.me.field.filter(u => u?.kind === "U" && x.d(u).race === "버드").length + handU(x, x.me).filter(c => cd(x, c).race === '버드').length; if (x.B[0]) x.add([x.B[0]], { ap: -n, hp: -n }); };
 P.M00869 = x => { const n = x.empty(x.me) + x.empty(x.foe), h = handU(x, x.foe)[0]; if (!h || n <= 0) return; for (let i = 0; i < 5; i++) for (const Q of [x.me, x.foe]) { const u = Q.field[i]; if (u?.kind === 'U' && u.lv === n) x.morphTo(u, h.id); } };
 const BASE = { 암흑: '묘지', 불: '용암폭포', 물: '폭포', 숲: '요정의숲', 금속: '요새', 대지: '모래언덕', 빛: '창공' }, hlv = (x, c) => c.lvOv ?? cd(x, c).lv ?? 0;
-P.M00709 = x => { const c = handU(x, x.foe).reduce((m, v) => (!m || hlv(x, v) < hlv(x, m) ? v : m), null); if (!c) return; const id = x.idOf(BASE[cd(x, c).at] || '꽃밭', 'L'); for (const k of Object.keys(c)) if (k !== 'k') delete c[k]; c.id = id; };   // 카드가 그대로 지형으로 바뀜(소각장에 안 감)
+P.M00709 = x => { const c = handU(x, x.foe).reduce((m, v) => (!m || hlv(x, v) < hlv(x, m) ? v : m), null); if (!c) return; const id = x.idOf(BASE[cd(x, c).at] || '꽃밭', 'L'); for (const k of Object.keys(c)) if (k !== 'k') delete c[k]; c.id = id; c.gone = true; };   // 카드가 그대로 지형으로 바뀜(소각장에 안 감)
 P.M03712 = x => { const a = x.A.find(u => x.d(u).race === '버드'), H = x.me.hand, i = H.findIndex(c => c && cd(x, c).t === 'U' && cd(x, c).race === '버드'); if (!a || i < 0 || !topRace(x, '버드')) return; const c = H[i], at = a.slot, old = a.card;
   H[i] = null; x.me.field[at] = null; const u = x.putAt(x.me, at, c); if (!u) return; H[i] = old; x.me.grave.push({ ...old, k: x.S.uid++ }); if (a.item) x.me.grave.push(a.item); x.foe.nextSoul.t += Math.ceil(Object.values(x.colors(u)).reduce((p, q) => p + q, 0) / 2); };
 for (const k of Object.keys(P)) if (k.endsWith('_')) delete P[k];
@@ -239,4 +239,7 @@ P.M03470 = x => { const u = x.A.at(-1); if (!u || !u.item) return CW.M03470(x); 
 P.M03484 = x => { if (x.empty(x.me)) return CB.M03484(x); const G = x.me.grave, i = G.findLastIndex(c => cd(x, c).n === '부유방패'); if (i >= 0) G.splice(i, 1); };   // 빈칸이 없으면 소각만 하고 끝
 P.M03242 = x => { const D = x.A.filter(u => x.d(u).aff === '다크로어'), id = x.idOf('탈렌티움', 'I'); if (!D.length) return; if (!D[0].item) { x.equip(D[0], id); return; } const u = D.find(u => !u.item); if (u) x.equip(u, id); const c = handU(x, x.me).find(c => cd(x, c).aff === '다크로어' && !c.gear); if (c) c.gear = id; };
 P.M03452 = x => { if (!x.pureSoul('불')) return; const F = x.foe.field.filter(Boolean), L = [2, 1, 0].map(i => F[i]).filter(u => u?.kind === 'U'); for (const u of L) x.add([u], { hp: -4 }); if (L.length === 3 && x.me.life > 5) x.me.life -= 1; };   // 앞에서 세 칸(마법이 있는 칸은 건너뜀)
+P.M00177 = x => { const T = x.B.slice(0, 2); for (const u of T) { x.set([u], { ap: 0 }); x.add([u], { hp: -2 }); } };   // 처음 본 두 유닛에게 차례로(앞 유닛이 죽어도 당겨 세지 않음)
+P.M00226 = x => { const n = Math.min(x.foe.deck.length - x.me.deck.length, x.B.length), id = x.idOf('호크파이터', 'U'); for (let i = 0; i < n; i++) if (!x.summonAt(id, 'last')) break; };   // 덱 차이와 적 유닛 수 중 적은 쪽
+P.M00758 = x => { const k = x.me.field.filter(u => !u).length; let n = 0; for (const u of x.B.slice(0, k)) n += x.nlen(x.d(u)); if (n) x.pool(x.B, n, 'DP→HP'); };
 export default P;

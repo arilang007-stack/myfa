@@ -291,7 +291,7 @@ Z.E00715 = { on: x => { const u = x.su; if (u && hasEq(x, u, '장비')) x.grantO
 Z.E00725 = { on: x => {
   const u = x.su, a = x.me.field[0]; if (!u || !a || a === u) return;
   if (a.kind === 'M') x.grantOwn([u], '일루전디펜스', false);
-  else if (u.lv > a.lv) x.morphTo(u, a.card.id);
+  else if (u.lv > a.lv) x.cloneOn(u, a);
 }, skills: { 일루전디펜스: { on_defend: x => exile(x, x.self) } } };
 const dual = d => Object.values(d.cost?.a || {}).filter(v => v > 0).length >= 2;
 Z.E00764 = { on: x => {

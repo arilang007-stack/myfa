@@ -14,7 +14,7 @@ const unsym = (x, L, syms) => { for (const u of L) for (const k of KS) if (syms.
 
 // ---------- 마법 ----------
 // 슬라임빙의: '에피소드 슬라임' = 이름이 슬라임인 유닛으로 봄(추정). 코인 변경은 그 턴만
-M.M00306 = x => { if (!x.A.some(u => x.d(u).n === '슬라임')) return; x.coinTurn(x.B, () => ({ op: 'x', per: 1, n: 2 })); };
+M.M00306 = x => { if (!x.A.some(u => u.card.id === 'U00019')) return; x.coinTurn(x.B, () => ({ op: 'x', per: 1, n: 2 })); };
 M.M01229 = x => x.grant(x.A, '제압공격');
 M.M01537 = x => { const a = x.A.slice().sort((p, q) => q.lv - p.lv)[0], e = x.B[0]; if (!a || !e) return;
   const d = Math.abs(a.lv - e.lv), at = x.d(e).at; e.lv = a.lv; e.soulOv = { a: at && at !== '무' && at !== '없음' ? { [at]: a.lv } : {}, t: a.lv }; x.me.nextSoul.t += d; };

@@ -5710,4 +5710,12 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const S = C.scene({ F: [['U03926', C.byName('리틀람히르')[0]], [C.dummy({})]] }), v = C.unit(S, S.players[0].field[0]);
   eq('람히르 상성', [v.ap, v.hp], [8, 8]); }
 
+// 코인 결과 HP 0: 공격 전에 파괴, 상대는 킬·피해 없음
+{ const { newGame: NG, hooks: HK, act: AC } = await import('../game.js'), fs = await import('fs'), rd = n => JSON.parse(fs.readFileSync(new URL('../data/' + n + '.json', import.meta.url)));
+  const cs = rd('cards'), fx = rd('effects'), D0 = { n: '시험', t: 'U', at: '불', lv: 1, up: 0, cost: { t: 0, a: {} }, st: '2 / 0 / 10', coin: '0 / 0 / 0', sk: '일반공격' };
+  for (const p of [0, 1]) { const S = NG({ cards: { U99001: D0, U07813: cs.U07813 }, effects: { U07813: fx.U07813 || [] }, decks: [Array(30).fill('U99001'), Array(30).fill('U99001')], seed: 1, options: { coinRate: 0 } });
+    S.attacker = 0; const H = HK(S); H.summon(S.players[p], 'U07813', 0, {}); const o = H.summon(S.players[1 - p], 'U99001', 0, {}); AC(S, { t: 'ready' }); const e = AC(S, { t: 'ready' });
+    const i = e.findIndex(v => v.e === 'destroy' && v.id === 'U07813');
+    eq('코인 HP0은 공격 전 파괴 ' + p, [i >= 0, e.slice(0, i).some(v => v.e === 'hit'), o.kills || 0], [true, false, 0]); } }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
