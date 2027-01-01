@@ -438,10 +438,9 @@ P.U07049 = {
 // ---------- 오블리비언 · 혼의정수 ----------
 const essence = x => x.self.st?.find(s => s.name === '혼의정수');
 reg('07082 07084 07086', {
-  on_summon: x => { x.status([x.self], '혼의정수', 1); x.addOwn([x.self], '혼의정수'); },
+  on_summon: x => { x.status([x.self], '혼의정수', 1); },
   on_status_start: x => x.stName === '중급망각' ? 'table' : x.stName === '혼의정수' ? undefined : false,
   on_soul_cost: x => { if (essence(x)?.left > 0) x.me.nextSoul.t += 1; },
-  skills: { 혼의정수: { on_defend: x => { const s = essence(x), n = s ? s.left : 0; if (x.other) x.fx.reduce += x.other.lv <= n ? 2 : 1; } } },
   shadow: [x => { const s = essence(x); if (s) { s.left++; s.total++; } else x.status([x.self], '혼의정수', 2); }],
 });
 

@@ -23,7 +23,9 @@ const lvTurn = (u, n) => { if (u.lvBack == null) u.lvBack = u.lv; u.lv = Math.ma
 // 아이템 카드의 능력치(장착 때 붙는 값). 핸드 아이템용
 const itemStats = (x, c) => { const o = { ap: 0, dp: 0, hp: 0 }; for (const r of x.S.effects?.[c.id] || []) if (r[0] === 'passive' && !r[1] && r[2] === 'equipped_unit' && /^(modify|set)_stats$/.test(r[3])) for (const m of String(r[4]).matchAll(/(ap|dp|hp)=([+-]?\d+)/g)) o[m[1]] += +m[2]; for (const k of KS) o[k] += c.plus?.[k] || 0; return o; };
 // 장착 중인 아이템이 지금 주고 있는 값
-const wornStats = u => { const o = { ap: 0, dp: 0, hp: 0 }; for (const m of u.mods) if (u.item && m.src === u.item.id && o[m.s] != null) o[m.s] += m.set != null ? m.set - u.base[m.s] : m.d; return o; };
+const wornStats = u => { const o = { ap: 0, dp: 0, hp: 0 }; for (const m of u.mods) if (u.item && m.src === u.item.id && o[m.s] != null) o[m.s] = m.set != null ? m.set : o[m.s] + m.d; if (u.item) for (const m of u.mods) if (m.src === u.item.id && /^sym:/.test(m.s) && m.v != null && !o[m.s.slice(4)] && itemSymVal(u, m.s.slice(4))) o[m.s.slice(4)] = m.v; return o; };
+// 아이템의 ★·▲·▼에 숫자가 붙어 있으면 그 숫자
+const itemSymVal = () => true;
 // 그 턴만 코인 칸을 '-n' 코인으로
 const minusCoin = (x, u, n) => x.coinTurn([u], () => ({ op: '-', per: 1, n: Math.min(5, n) }));
 

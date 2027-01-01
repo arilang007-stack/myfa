@@ -1,3 +1,4 @@
+import { dualItemUp } from './item-mag.js';
 import { stN } from './stn.js';
 import { ST_YES, ST_NO } from './stshadow.js';
 import { mostOf } from './most.js';
@@ -211,7 +212,7 @@ const anyDual = x => hc(x.me).some(c => isDual(x.card(c))) || fieldDual(x);
 function dualBonus(x, at) {
   const ok = c => { const d = x.card(c); return isDual(d) && d.cost.a[at] > 0; };
   const u = F(x.me).find(v => ok(v.card)); if (u) perm(x, [u], AH(1));
-  const w = F(x.me).find(v => v.item && ok(v.item)); if (w) for (const s of ['ap', 'hp']) w.mods.push({ s, d: 1, until: 'equip', src: w.item.id });
+  const w = F(x.me).find(v => v.item && ok(v.item)); if (w) dualItemUp(x, w);
 }
 const humans = x => [...hc(x.me).map(c => ({ d: x.card(c), lv: lvOf(x, c) })), ...x.A.map(u => ({ d: x.d(u), lv: u.lv }))].filter(o => o.d.t === 'U' && o.d.race === '휴먼');
 Object.assign(P_, {

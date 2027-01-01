@@ -186,7 +186,7 @@ ATK.영혼의강화 = k => {
 ATK.킬어설트 = first((k, u) => { const v = (k.me.kills || 0) + 1; if (u) k.x.add([u], { dp: -v, hp: -v }); });
 ATK.리버스어택 = k => {
   if (k.ap < 1) return; const low = s => k.sym(s) === '▼', d = low('dp') ? 2 : 0, L = {};
-  for (const s of ['ap', 'dp', 'hp']) { if (low(s)) L[s] = -2; else if (['★', '▲'].includes(k.sym(s))) k.x.symbol([k.foe], s + '=▼'); }
+  for (const s of ['ap', 'dp', 'hp']) { if (low(s)) L[s] = -2; else if (['★', '▲'].includes(k.sym(s))) { const u = k.foe, v = k.x.raw(u, s); u.sym = { ...u.sym, [s]: '' }; u.mods = u.mods.filter(m => m.s !== 'sym:' + s && m.s !== 'symrm:' + s); u.mods.push({ s: 'sym:' + s, sym: '▼', v, until: 'perm' }); } }
   if (Object.keys(L).length) k.x.add([k.foe], L); k.hit(k.base() - (k.DP - d));
 };
 ATK.소울크로스 = k => { if (k.ap < 1) return; k.hit(k.n()); const u = nx(k, free), b = k.x.blank(k.foe); if (u) wound(k, u, Math.abs(k.x.up(k.foe) - (k.LV - b))); };   // 무소울(유지비)과 유소울의 차이, NCS는 어느 쪽에도 안 셈(원작)
@@ -376,7 +376,7 @@ DEF.켄드헬스다운 = k => { if (k.HP > 1) k.x.addT([k.foe], { hp: -1 }, 'per
 ATK.애시드브레스 = k => { if (k.ap < 1) return; const n = k.n(); k.hit(n); if (n < k.HP || k.safe) return; const d = k.DP; if (d) k.x.add(k.B.filter(u => u !== k.foe), { ap: -d, dp: -d, hp: -d }); };   // 파괴될 유닛의 파괴시 효과(소환 등)보다 먼저
 DEF.짝수저주 = k => { if (k.ap % 2) return; k.o.mul = 0; k.dp0 = Math.max(0, k.DP); };   // 기본 데미지만 0, 추가 데미지는 받음(원작 0x4d3b43)
 // 아래 둘은 공격 쪽 기술의 결과와 합쳐짐: 상대가 내 AP를 0으로 만들어도 그 위에 적용(원작 0x4c266e, 0x4cfc96)
-MID.쏜즈소울 = k => { if (k.x.raw(k.foe, 'ap') > 4) return; if (k.fx.res) delete k.fx.res.t.ap; k.x.set([k.foe], { ap: 8 }); };
+MID.쏜즈소울 = k => { if (k.x.raw(k.foe, 'ap') > 4) return; if (k.fx.res) delete k.fx.res.t.ap; k.x.set([k.foe], { ap: 8 }); if (!k.x.symOf(k.foe, 'ap')) k.x.symbol([k.foe], 'ap=★'); };
 MID.소녀의장난감 = die(k => { const u = own(k)[0]; if (u && bare(u)) equipAs(k, u, 'I01400', String(k.x.d(u).sk).includes('소녀의장난감') ? [0, 0, 0] : [1, 0, 2]); });
 MID.학살의춤 = die(k => {
   if (k.foe.card.id !== 'U08149') return; const i = k.Q.hand.findIndex(Boolean); if (i < 0) return; k.Q.grave.push(k.Q.hand[i]); k.Q.hand[i] = null;
@@ -563,3 +563,5 @@ MID.스포트라이트 = die(k => { if (!k.A.some(u => k.x.has(u, '표적'))) k.
 ATK.킬스매쉬 = always(k => { const u = nx(k, free), v = u ? (k.me.kills || 0) - k.x.raw(u, 'dp') : 0; if (v > 0) wound(k, u, v); });
 // 방어자세: 스턴은 붙기만 하고 그 자리에서는 발동하지 않음(능력치는 다음 소울코스트부터, 원작)
 DEF.방어자세 = k => { if ((k.x.d(k.me).dp || 0) >= 60) k.x.statusQuiet(k.me, '스턴', 2); };
+// 혼의정수: 상대 레벨이 혼의정수 상태 유지턴 이하면 2, 아니면 1 덜 받음(상태가 없어도 1, 어떻게 나온 유닛이든)
+DEF.혼의정수 = k => { const s = k.me.st?.find(s => s.name === '혼의정수'); k.fx.bonus -= s && k.foe.lv <= s.left ? 2 : 1; };

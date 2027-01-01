@@ -86,7 +86,7 @@ import CUSTOM_O1 from './custom_o1.js';
 import CUSTOM_O2, { AFTER } from './custom_o2.js';
 import CUSTOM_XS from './custom_xs.js';
 import CUSTOM_X3, { SHADOW_ADD, SAME, FORBID_ALL, FORBID_ENH, forbidAll, forbidEnh } from './custom_x3.js';
-import { EN, EN_END, EN_STATES, EN_M, EN_U } from './custom_en.js';
+import { EN, EN_END, EN_STATES, EN_M, EN_U, EN_CRY } from './custom_en.js';
 
 export const CUSTOM = {
   M00035: x => x.set(x.A, { dp: x.mu(x.me) }),
@@ -846,6 +846,7 @@ for (const [k, f] of Object.entries(EN)) { const old = CUSTOM[k]?.on || (() => {
 for (const [k, f] of Object.entries(EN_END)) { const old = CUSTOM[k]?.end || (() => {}); CUSTOM[k] = { ...CUSTOM[k], end: x => f(x, old) }; }
 for (const [k, f] of Object.entries(EN_M)) { const c = CUSTOM[k], o = typeof c === 'function' ? c : c?.activated || c?.on; if (!o && f.length > 1) throw new Error('EN_M ' + k); CUSTOM[k] = !c || typeof c === 'function' ? x => f(x, o) : { ...c, [c.activated ? 'activated' : 'on']: x => f(x, o) }; }
 for (const k of ['U03340', 'U05632']) CUSTOM[k] = { ...CUSTOM[k], ...EN_U };
+for (const k of ['U05431', 'U06341']) CUSTOM[k] = { ...CUSTOM[k], ...EN_CRY };
 CUSTOM.U07329 = { ...CUSTOM.U07329, atkKill: CUSTOM.U07322.on_kill };   // 사기고취: x·= 코인은 안 바뀜
 delete CUSTOM.E00758.end;   // 0턴 발동은 on 안에서 처리함(두 번 소환되던 것)
 for (const [k, o] of Object.entries(EN_STATES)) CUSTOM[k] = { ...CUSTOM[k], states: { ...CUSTOM[k]?.states, ...o } };

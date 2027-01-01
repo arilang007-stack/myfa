@@ -98,6 +98,7 @@ const stealDefense = x => {
   x.self.gsk = s && (s.atk || s.both)
     ? { name: s.name, rows: [...s.rows.filter(r => ATK.includes(r[0])), ...rows], atk: true, both: true, left: s.left, src: null }
     : { name, rows: [...rows], atk: false, left: Infinity, src: null };
+  x.self.gsk.add = o.gsk.add = true;   // 공격기술은 둘 다 그대로
 };
 // 플라잉샷(레아·루티): 앞면 수로 기술이 영구히 바뀜
 const flyShot = x => { if (!att(x)) return 0; if (!x.self.flyShot) { const n = Math.min(3, heads(x)); if (n) x.self.flyShot = n; } return x.self.flyShot || 0; };

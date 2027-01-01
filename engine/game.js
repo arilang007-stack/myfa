@@ -964,7 +964,7 @@ function strike(S, P, s, Q, t, kind) {
   S.striking = (S.striking || 0) + 1; const aim = S.target; S.target = t;
   try { return strike0(S, P, s, Q, t, kind); }
   finally { S.striking--; if (aim) S.target = aim; else delete S.target; [s, t].forEach((u, i) => { if (u.acted === 2) u.acted = was[i]; });
-            for (const p of S.players) for (const u of p.field) if (u?.acted === 2) u.acted = was[u.owner === P.i ? 0 : 1]; }   // 싸우다 다른 카드로 바뀐 유닛
+            for (const p of S.players) for (const u of p.field) if (u?.acted === 2) { u.acted = u.owner === P.i ? kind === 'attack' || was[0] : was[1]; if (u.owner === P.i && S.cards[s.card.id]?.sk === '파인드코어') u.kills = 0; } }   // 싸우다 다른 카드로 바뀐 유닛
 }
 function strike0(S, P, s, Q, t, kind) {
   const before=replayBefore(S);

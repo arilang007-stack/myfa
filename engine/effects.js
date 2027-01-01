@@ -1,6 +1,8 @@
 import { DEFSK } from './data/def-skills.js';
 import { ITEM_SKILL } from './data/item-skills.js';
 import { LATE, FLASH } from './data/summon-status.js';
+// 이름이 같은 새 번호 지형: 지형 이름을 보는 카드는 처음 번호만 셈(원작은 번호로 봄)
+const LAND2 = new Set(['L00262', 'L00166', 'L00167', 'L00168', 'L00169', 'L00170', 'L00171', 'L00172']);
 import { NOFIRE } from './data/late-status.js';
 import { AFF, AFF_KEEP } from './data/affinity.js';
 import { BY_ITEM, BY_UNIT } from './data/item-affinity.js';
@@ -562,7 +564,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     give: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (id && !handFull(P)) { handAdd(P, { id, k: S.uid++, made: true }); H.ev({ e: 'toHand', p: P.i, id }); } },
     discard: (P, f) => { const h = handCards(P).find(c => f(cdOf({ S }, c))); if (!h) return null; const d = cdOf({ S }, h); handRemove(P, h); P.grave.push(h); return d; },
     swapHand: (P, f, name, n = 99) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (!id) return 0; let k = 0; for (const h of handCards(P)) { if (k >= n) break; if (f(cdOf({ S }, h))) { h.id = id; h.made = true; k++; } } return k; },
-    swapLand: (P, from, to, n = 1) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === to); if (!id) return; let k = 0; for (const L of P.back) { if (k >= n) break; if (S.cards[L.id].n === from) { L.id = id; k++; } } if (k) synergy(S, null); },
+    swapLand: (P, from, to, n = 1) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === to); if (!id) return; let k = 0; for (const L of P.back) { if (k >= n) break; if (S.cards[L.id].n === from && !LAND2.has(L.id)) { L.id = id; k++; } } if (k) synergy(S, null); },
     coin: (L, n) => { n = Math.max(-9, Math.min(9, n | 0)); if (!n) return; for (const u of L) if (live(u)) apply(S, H, u, 'modify_coin', ['ap', 'dp', 'hp'].map(k => `${k}_coin=${n > 0 ? '+' : ''}${n}`).join(';'), 'n_turns:1', {}); },
     coinSet: (L, n) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_stats', `coin=${n}`, 'n_turns:1', {}); },
     // 3-81: 히어로 포인트·NCS 교체·재생성·지형 생성
@@ -674,7 +676,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     toFront: u => { const F = S.players[u.owner].field; if (!live(u) || !u.slot) return; for (let i = u.slot; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = u; u.slot = 0; synergy(S, null); },
     magics: P => P.field.filter(x => x && x.kind === 'M'), has: (u, n) => { n = n.replace('스트랭스', '스트렝스'); return !!u.st?.some(s => s.name.replace('스트랭스', '스트렝스') === n); },
     only: f => { const L = [...handCd(c, me).filter(x => x.t === 'U'), ...fieldU(me).map(d)]; return L.length > 0 && L.every(f); },
-    back: (P, n) => P.back.filter(x => S.cards[x.id].n === n).length,
+    back: (P, n) => P.back.filter(x => S.cards[x.id].n === n && !LAND2.has(x.id)).length,
     coinN: (u, k) => (u.coinEff || u.coin || {})[k]?.n || 0,
     pureSoul: at => { const a = prodOf(c, me); return (a[at] || 0) > 0 && Object.entries(a).every(([k, v]) => k === at || !(v > 0)); },   // 백필드 '생성' 유소울
     land: P => { const L = P.back.shift(); if (L) { P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
@@ -3225,6 +3227,15 @@ export function statusArg(value, dur) {
 }
 // 상태 걸기 (src = 건 카드 ID, eid = 건 효과 ID)
 export function giveStatus(...a) { const S = a[0]; S.stTick = (S.stTick || 0) + 1; try { return giveStatus0(...a); } finally { S.stTick--; } }
+// 원작: '유닛 N장에게' 거는 마법은 더 높은 등급이 걸려 못 받는 유닛을 세지 않고 다음 유닛에게 넘어감. 카드 → [장수, 대상 조건]
+const PASSN = { M01274: [3], M01275: [3], M02231: [2], M02691: [2], M02692: [3], M03077: [2], M03087: [2, c => c.aff === '크룩스교국'], M03138: [3], M03164: [(S, o) => S.players[1 - o].field.filter(v => v?.kind === 'U').length + 1], M03308: [2, c => c.race === '비스트'], M03350: [3], M03375: [2, c => c.race === '슬라임'], M03305: [3, c => c.race === '머메이드'] };
+function passStatus(S, H, u, name, turns, src, eid) {
+  const sc = src || S.stFrom, P = PASSN[sc], N = typeof P?.[0] === 'function' ? P[0](S, u.owner) : P?.[0]; if (!N) return;
+  const L = S.players[u.owner].field.filter(v => v?.kind === 'U' && !v.dead && (!P[1] || P[1](S.cards[v.card.id]))), i = L.indexOf(u), k = sc + name + S.turn;
+  if (i < 0 || i >= N && S.passAt?.k !== k) return;
+  if (S.passAt?.k !== k || S.passAt.i >= i) S.passAt = { k, i, n: N - 1 };
+  S.passAt.i = i; const v = L[++S.passAt.n]; if (v) giveStatus(S, H, v, name, turns, src, eid);
+}
 function giveStatus0(S, H, u, name, turns, src, eid) {
   name = name.replace('스트랭스', '스트렝스');                 // 카드 글마다 표기가 달라 하나로
   if (!u || u.kind !== 'U' || S.players[u.owner].field[u.slot] !== u || (S.stDepth || 0) > 4) return;
@@ -3237,7 +3248,7 @@ function giveStatus0(S, H, u, name, turns, src, eid) {
   }
   // 원작(12-31): 같은 계열(하급·중급·상급 강화처럼)은 하나만. 더 높은 등급이 걸려 있으면 새 상태는 걸리지 않고(즉시 발동도 없음), 아니면 옛 것을 새 것으로 교체(해제 효과 없음)
   { const fam = n => n.replace(/^(하급|중급|상급)/, ''), gr = n => ({ 중급: 2, 상급: 3 })[n.slice(0, 2)] || 1, f = fam(name);
-    if ((u.st || []).some(x => fam(x.name) === f && gr(x.name) > gr(name) && x.left > 0)) return;
+    if ((u.st || []).some(x => fam(x.name) === f && gr(x.name) > gr(name) && x.left > 0)) { passStatus(S, H, u, name, turns, src, eid); return; }
     u.st = (u.st || []).filter(x => fam(x.name) !== f); }
   if (u.st.length >= 3) { const old = u.st.shift(); H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: old.name, why: 'max3' }); }
   const s = { name, left: turns, src, eid, n: 0, total: turns };
@@ -6465,7 +6476,7 @@ function symDo(H, u, op, value, dur, src) {
     const g = v0 - H.stat(u, k); if (g) u.mods.push({ ...base, s: k, d: g }); };   // 기호에 막혀 있던 변화는 기호를 지워도 돌아오지 않음(원작)
   if (a.set) for (const x of a.set) set(x.k, x.sym, x.v);
   if (a.rm) for (const k of a.ks) rm(k, a.rm);
-  if (a.flip) for (const k of a.ks) { const cur = symOf(u, k), nw = a.flip[cur]; if (nw) { rm(k, [cur]); set(k, nw, null); } }
+  if (a.flip) for (const k of a.ks) { const cur = symOf(u, k), nw = a.flip[cur]; if (nw) { rm(k, [cur]); if (d.until === 'perm') { u.sym = { ...u.sym, [k]: '' }; u.mods = u.mods.filter(m => m.s !== 'symrm:' + k); } set(k, nw, null); } }
   H.ev({ e: 'symbol', p: u.owner, slot: u.slot, op, value });
 }
 

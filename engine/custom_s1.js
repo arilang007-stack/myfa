@@ -184,6 +184,7 @@ const rob = x => {
   const before = o.gsk;
   pick(N, 'U05946').on_attack(x);
   if (o.gsk === before) return;
+  if (x.self.gsk) x.self.gsk.add = true; if (o.gsk) o.gsk.add = true;   // 옮겨 간 것은 방어기술뿐, 양쪽 공격기술은 그대로
   const cu = CUSTOM[o.card.id];
   const keys = [...DEF_KEYS.filter(k => cu?.[k]), ...(cu?.selfDie ? ['on_destroy'] : [])];
   if (!keys.length) return;

@@ -1271,7 +1271,7 @@ P.M00526 = x => { const L = x.A.filter(u => x.d(u).at === '숲').map(u => [u, x.
 P.M00687 = x => { const n = x.me.soul.t; if (n <= 0 || !x.pureSoul('대지')) return; const L = x.B.filter(u => x.len(u) === n); if (!L.length) return; x.kill(L); const l = x.me.back.shift(); if (l) x.me.grave.push(l); };
 P.M00770 = x => {
   const T = [[x.me, x.hands(x.me).find(h => cd(x, h).t === 'M'), next(x)], [x.foe, x.hands(x.foe).find(h => cd(x, h).t === 'M'), 0]], out = [];
-  for (const [Q, h, at] of T) { if (!h || !room(x, Q)) continue; x.takeHand(Q, h); const m = x.putAt(Q, at, h); if (m) out.push([m, lvH(x, h), Q.soul.t]); }
+  for (const [Q, h, at] of T) { if (!h || !room(x, Q)) continue; x.takeHand(Q, h); const m = x.putAt(Q, at, h); if (m) out.push([m, lvH(x, h), x.foe.soul.t]); }
   for (const [m, lv, n] of out) if (n > 0 && lv % 2 === n % 2) x.kill([m]);   // 각자 남은 소울과 홀짝이 같으면 파괴
 };
 P.M00819 = x => { const i = x.me.hand.findIndex(c => c && cd(x, c).t === 'I'), h = i >= 0 && x.foe.hand[i]; if (!h || cd(x, h).t !== 'U' || h.gear) return; const it = x.me.hand[i]; x.takeHand(x.foe, h); x.takeHand(x.me, it); if (!room(x, x.me)) return; const u = x.putAt(x.me, end(x.me), h); if (u) x.equip(u, it.id); };

@@ -1,3 +1,4 @@
+import { dualItemUp } from './item-mag.js';
 import { stN } from './stn.js';
 import { mostOf } from './most.js';
 import { symNow } from './custom_d.js';
@@ -83,7 +84,7 @@ const hasDual = x => x.me.hand.some(c => c && isDual(x.card(c))) || x.A.some(u =
 function dualBonus(x, at) {
   const ok = c => { const d = x.card(c); return isDual(d) && d.cost.a[at] > 0; };
   const u = x.A.find(v => x.live(v) && ok(v.card)); if (u) keep(x, [u], { ap: 1, hp: 1 });
-  const w = x.A.find(v => x.live(v) && v.item && ok(v.item)); if (w) for (const s of ['ap', 'hp']) w.mods.push({ s, d: 1, until: 'equip', src: w.item.id });
+  const w = x.A.find(v => x.live(v) && v.item && ok(v.item)); if (w) dualItemUp(x, w);
 }
 const EKA = x => Object.keys(x.S.cards).filter(k => x.S.cards[k].t === 'L' && x.S.cards[k].race === '에카마엘');
 // 지형 1(맨 앞)을 무작위 에카마엘 지형으로. 바꾼 지형 데이터

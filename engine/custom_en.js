@@ -182,10 +182,10 @@ export const EN_M = {
   M00836: (x, old) => { old(x); soft(x, x.A, { ap: '★' }); },
   M00149: (x, old) => { old(x); soft(x, x.A, { ap: '★', dp: '★' }); },
   M01198: (x, old) => { const sy = x.symbol; x.symbol = () => {}; try { old(x); } finally { x.symbol = sy; } soft(x, x.B, { dp: '▼', hp: '▼' }); },   // 폭포가 없어도 기호는 걸림
-  M02520: x => { const n = x.hand(x.me).length; for (const u of x.B.filter(u => u.lv <= n)) { x.set([u], { ap: 0, hp: 1 }); u.sym = { ...u.sym, ap: '★', hp: '★' }; u.mods = u.mods.filter(m => m.s !== 'symrm:ap' && m.s !== 'symrm:hp'); } },
-  M02541: (x, old) => { const u = x.B[0]; old(x); if (u && x.live(u)) u.sym = { ...u.sym, ap: '▲' }; },
+  M02520: x => { const n = x.hand(x.me).length; for (const u of x.B.filter(u => u.lv <= n)) { const f = (k, v) => (['▲', '★'].includes(x.symOf(u, k)) ? x.raw(u, k) : v), a = f('ap', 0), h = f('hp', 1); hard(x, u, 'ap', '★', a); hard(x, u, 'hp', '★', h); } },   // 이미 ▲·★면 숫자는 그대로
+  M02541: (x, old) => { const u = x.B[0]; old(x); if (u && x.live(u)) hard(x, u, 'ap', '▲'); },
   M03262: (x, old) => { const eq = x.equip, a = x.A[0]; x.equip = (u, id) => { if (a && !a.item) eq(a, id); }; try { old(x); } finally { x.equip = eq; } },   // 1번 유닛만
-  M02632: (x, old) => { old(x); for (const u of x.B) u.sym = { ...u.sym, ap: '▼', dp: '▼', hp: '▼' }; },
+  M02632: x => { for (const u of x.B) for (const k of ['ap', 'dp', 'hp']) { const v = x.raw(u, k); hard(x, u, k, '▼', ['★', '▲'].includes(x.symOf(u, k)) ? v : v - 1); } },
   // 킬
   M01164: (x, old) => { const k = x.A.map(u => u.kills); old(x); x.A.forEach((u, i) => { u.kills = i ? k[i] : 0; }); },
   M01741: (x, old) => { const k = x.A.map(u => u.kills || 0), n = x.B.filter(u => !['★', '▲'].includes(u.sym?.dp)).length; old(x); x.A.forEach((u, i) => { if ((u.kills || 0) > k[i]) u.kills = k[i] + n; }); },   // DP를 못 줄이는 적은 세지 않음
@@ -207,6 +207,24 @@ export const EN_M = {
   M03366: (x, old) => { const a = x.A.find(u => x.has(u, '라이즈업')), i = a?.slot; old(x); const u = a && x.me.field[i]; if (u?.kind === 'U' && x.me.field.every(v => v?.kind !== 'U' || x.d(v).aff === '연합국') && !x.has(u, '하급스트렝스') && !x.has(u, '하급스트랭스')) x.status([u], '하급스트렝스', 7); },   // 교체한 뒤의 필드로 봄
   M03604: x => x.status(x.A.filter(u => u.lv <= 2 && !u.st?.some(s => /스트[렝랭]스$/.test(s.name))), '하급스트렝스', 3),
   M03434: (x, old) => { const t = new Set(x.A.flatMap(u => u.st || [])); old(x); for (const u of x.A) if (u.st?.some(s => !t.has(s) && /스트[렝랭]스$/.test(s.name))) u.st = u.st.filter(s => !t.has(s) || !/스트[렝랭]스$/.test(s.name)); },
+  // 그 밖
+  M02486: x => { for (const l of x.me.back.filter(l => l.id === 'L00117')) { const p = x.prod(l), t = Math.min(9, p.t + 1); x.setProd(l, p.a, t); x.pool(x.B, t, 'DP→HP'); } },   // 크루네의숲 전부
+  M02772: x => { const a = x.A[0]; if (!a) return; a.raceOv = '라이칸스롭'; const n = x.back(x.me, '만월의밤'); if (n) x.add(x.A.slice(0, 2), { hp: n }); },   // 종족은 안 봄
+  M03021: x => { const n = x.back(x.foe, '농장'), id = nid(x, '메뚜기떼', 'M'); for (let i = 0; i < n && x.empty(x.me) > 0; i++) x.putAt(x.me, 1, { id, k: x.S.uid++, made: true }); if (n > 3) return;   // 언제나 2번 슬롯에
+    const l = x.foe.back.find(l => x.card(l).n !== '농장' && x.card(l).lp >= 1); if (l) x.swapLand(x.foe, x.card(l).n, '농장'); },
+  M03402: x => { const F = x.A.filter(u => x.d(u).at === '불'); if (F.length) { x.dmg(x.B, 5, 'HP'); const u = F.at(-1); if (u && !u.dead) u.acted = true; } const L = x.me.back.shift(); if (L) x.me.grave.push(L); },   // 행동불능은 불속성 맨 뒤 유닛
+  M02316: (x, old) => { const H = x.me.hand, L = H.map((c, i) => [c, i]).filter(([c]) => c && x.card(c).t === 'L'), no = L.length && (x.me.grave.length < x.srcLv() || !(x.handEmpty(x.me) > 0)); if (!no) return old(x); for (const [, i] of L) H[i] = null; try { old(x); } finally { for (const [c, i] of L) H[i] = c; } },   // 소각장이 이 마법 레벨보다 적거나 핸드가 가득 차면 바꾸지 않음
+  M02735: (x, old) => { const n = x.back(x.me, '곡창지대'); if (n && !x.A.some(u => x.d(u).aff === '솔져')) x.swapLand(x.me, '곡창지대', '경계초소'); else old(x); },
+  M02959: x => { const F = x.foe.field, m = F.find(v => v?.kind === 'M'); if (!m) return; m.acted = true; const L = F.filter(v => v && v !== m); L.push(m); F.fill(null); L.forEach((v, i) => { F[i] = v; v.slot = i; }); if (L.length === 5 && x.B[0]) x.kill([x.B[0]]); },
+  M03512: x => { const n = x.back(x.me, '펜터론의방'); if (!n) return; const u = x.foe.field.filter(Boolean)[n - 1], t = u?.kind === 'U' ? x.up(u) + 1 : 0; if (t) x.vanish([u]);
+    const i = x.me.hand.findIndex(c => c && x.card(c).t === 'U'); if (i >= 0) { x.me.grave.push(x.me.hand[i]); x.me.hand[i] = null; } const v = x.summonAt(nid(x, '루베릭', 'U'), 'next'); if (v && t) x.status([v], '하급강화', t); },   // 해당 슬롯에 유닛이 없어도 소환은 됨
+  M03575: (x, old) => { if (x.me.back.length >= 10) { const k = x.kill; x.kill = () => {}; try { old(x); } finally { x.kill = k; } return; } const mu = x.mu; x.mu = P => P.soul.t; try { old(x); } finally { x.mu = mu; } },
+  M03819: x => { const it = c => c && x.card(c).t === 'I', n = Math.ceil([x.me, x.foe].reduce((s, P) => s + P.hand.filter(it).length + P.grave.filter(it).length, 0) / 2); if (!n) return; x.add(x.A, { ap: n, hp: n });
+    for (const u of x.B.filter(u => u.item)) { const c = u.item, lv = lvOf(x, c); if (x.handEmpty(x.me) > 0) { x.takeOff(u); const t = (c.costOv || x.card(c).cost || { t: lv }).t; c.costOv = { a: { 금속: t }, t }; x.addHand(x.me, c); } if (lv && x.live(u)) x.add([u], { ap: -lv, dp: -lv, hp: -lv }); } x.me.grave.push({ id: 'M03819', k: x.S.uid++, made: true }); },   // 핸드가 가득 차면 아이템은 남고 수치만 깎임
+  M03833: x => { const H = x.me.hand, out = t => { const i = H.findIndex(c => c && x.card(c).t === t); if (i < 0) return 0; x.me.grave.push(H[i]); H[i] = null; return 1; }, n = out('I') + out('L'); if (n) { const T = x.A.filter(u => x.d(u).at === '금속').slice(0, 2); x.addT(T, { ap: n * 2, hp: n * 2 }, 'permanent'); x.grant(T, '리크리에이트', 'permanent'); }
+    if (!H[0]) x.setHand(x.me, 0, x.cardAt(nid(x, '씨앗', 'U') || nid(x, '씨앗', 'M') || nid(x, '씨앗', 'I'), x.card(nid(x, '씨앗', 'U') || nid(x, '씨앗', 'M') || nid(x, '씨앗', 'I')).lv)); },   // 지형은 속성을 안 봄
+  M02389: (x, old) => { const H = new Set(x.me.hand); old(x); for (const c of x.me.hand) if (c && x.card(c).n === '아이언골렘' && c.hm?.some(m => m.s === 'ap' && m.set != null) && !c.hm.some(m => m.s === 'hp')) c.hm.push({ s: 'hp', set: c.hm.find(m => m.s === 'ap').set, perm: true }); void H; },
+  M00197: (x, old) => { if (x.empty(x.me) > 0) old(x); },
   // 기술: 공격·방어를 함께 가진 유닛은 둘 다 옮김
   M00160: (x, old) => { const s = x.A.find(u => x.eq(u, '장비') || x.eq(u, '마법')), L = s ? x.A.filter(u => u !== s && x.eq(u, '야수')) : [], k = s && unitSk(x, s); old(x); for (const u of L) if (x.live(u)) setSk(x, u, k, 1); },
   M02380: (x, old) => { const e = x.B[0], a = x.A[0], k = e && a && unitSk(x, e); old(x); if (k && (k[0] !== '일반공격' || k[1] !== '일반방어')) { setSk(x, a, k, Infinity); e.gsk = null; e.xsk = []; e.sealed = 'perm'; e.noDef = true; } },
@@ -230,7 +248,9 @@ export const EN_M = {
 };
 
 const turns = (x, old, f) => { const st = x.status; x.status = (L, s, t) => st(L, s, f(t)); try { old(x); } finally { x.status = st; } };
-const star = (x, old) => { const sy = x.symbol; x.symbol = (L, v) => { if (v !== 'ap=★') return sy(L, v); for (const u of L) { const v = x.raw(u, 'ap'); u.mods = u.mods.filter(m => m.s !== 'sym:ap'); u.sym = { ...u.sym, ap: '★' }; void v; } }; try { old(x); } finally { x.symbol = sy; } };
+const star = (x, old) => { const sy = x.symbol; x.symbol = (L, v) => { if (v !== 'ap=★') return sy(L, v); for (const u of L) hard(x, u, 'ap', '★'); }; try { old(x); } finally { x.symbol = sy; } };
+// 기호를 무엇이 있든 덮어씀(영구)
+const hard = (x, u, k, sym, v = x.raw(u, k)) => { u.sym = { ...u.sym, [k]: '' }; u.mods = u.mods.filter(m => m.s !== 'sym:' + k && m.s !== 'symrm:' + k); u.mods.push({ s: 'sym:' + k, sym, v, until: 'perm', src: x.src?.id }); };
 const soft = (x, L, s) => { for (const u of L) for (const k in s) if (!x.symOf(u, k)) u.mods.push({ s: 'sym:' + k, sym: s[k], v: x.raw(u, k), until: 'turn', src: x.src?.id }); };   // 기호가 이미 있으면 그대로
 const skl = (x, u) => unitSk(x, u);
 const hv = (x, c, k) => { let v = (c.hset?.[k] ?? x.base(x.card(c))[k]) + (c.hadd?.[k] || 0); for (const m of c.hm || []) if (m.s === k) v = m.set != null ? m.set : v + m.d; return v; };
@@ -244,3 +264,6 @@ const uni = x => [...x.A.map(u => x.d(u)), ...x.me.hand.filter(Boolean).map(c =>
 // 변이를 걸되 바뀌는 것은 다음 턴 시작
 function later(u) { u.st = (u.st || []).filter(s => s.name !== '변이'); if (u.st.length >= 3) u.st.shift(); u.st.push({ name: '변이', left: 1, n: 0, total: 1 }); }
 export const EN_U = { drop: ['on_destroy'], selfDie: x => { if (x.killer && x.live(x.killer)) later(x.killer); } };   // 유전자변이
+// 히어로크라잉: 이번에 올린 킬은 빼고 홀짝을 봄. 홀수면 적 다음 유닛 ▼, 짝수면 아군 다음 유닛 ▲(AP·DP), 기호가 없는 곳만
+export const EN_CRY = { on_kill: x => { const k = Math.max(0, (x.self.kills || 0) - 1), F = k % 2 ? x.foe.field : x.me.field, from = k % 2 ? x.other?.slot ?? -1 : x.self.slot, u = F.find((v, i) => v?.kind === 'U' && v !== x.other && i > from && !v.acted); if (!u) return;
+  for (const s of k % 2 ? ['ap', 'dp', 'hp'] : ['ap', 'dp']) if (!x.symOf(u, s)) hard(x, u, s, k % 2 ? '▼' : '▲'); } };

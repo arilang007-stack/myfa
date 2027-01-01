@@ -81,8 +81,8 @@ M.M00958 = x => { const L = x.B, i = L.findIndex(u => u.lv <= 2); if (i < 0) ret
 M.M00960 = x => { const A = x.A; x.B.forEach((u, i) => { const take = Math.min(4, x.st(u, 'ap')); if (take) x.add([u], { ap: -take }); if (4 - take > 0 && A[i]) x.dmg([A[i]], 4 - take, 'DP→HP'); }); };
 M.M00984 = x => { if (!breakLand(x, x.me, '만월의밤')) return;
   for (const u of x.B.filter(u => !x.eq(u, '야수'))) { x.morphTo(u, 'U00345'); const w = x.foe.field[u.slot]; if (w && w !== u) w.base.ap = 0; }
-  if (!x.A.some(u => x.d(u).n === '라오') || !x.A.some(u => x.d(u).n === '라오스크')) return;
-  const n = x.B.filter(u => x.d(u).n === '웨어울프').length - 1; if (n <= 0) return; x.burn(x.me, () => true, n); x.dmg(x.B, n, 'DP→HP'); };
+  if (!x.A.some(u => ['라오', '라오스크'].includes(x.d(u).n))) return;   // 둘 중 하나만 있어도(원작)
+  const B = x.foe.field.filter(u => u?.kind === 'U'), n = B.filter(u => x.d(u).n === '웨어울프').length - 1; if (n <= 0) return; x.burn(x.me, () => true, n); x.dmg(B, n, 'DP→HP'); };
 M.M01032 = x => { const u = x.A[0]; if (!u) return; const n = x.coins(u); if (!n || n !== x.foe.field.filter(Boolean).length) return; x.coinSet(x.A, 0); x.dmg(x.B, Math.ceil(n * 1.5), 'DP→HP'); };
 M.M01058 = x => { const c = hu(x, x.me)[0]; if (!c) return; const n = lv(x, c); toGraveHand(x.me, c);
   x.coin(x.A.filter(u => ['암흑', '불'].includes(x.d(u).at)), n); x.coin(x.A.filter(u => ['빛', '금속'].includes(x.d(u).at)), -n); };
