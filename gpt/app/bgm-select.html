@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BGM 선곡</title>
+<style>
+:root{color-scheme:dark;font:15px/1.45 system-ui,-apple-system,sans-serif;color:#f1e9db;background:#07111d;--gold:#b79a63;--mint:#a4eadb;--muted:#a3b0c0;--panel:#101f2d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#243242,#07111d 70%)}button,select,a{font:inherit}button,select{color:inherit;border:1px solid #415268;background:#182b3e;border-radius:7px;padding:7px 10px;min-height:38px}button{cursor:pointer}button[aria-pressed=true]{border-color:var(--gold);background:#3a3024;color:#ffe8ad}button:focus-visible,select:focus-visible{outline:2px solid var(--mint)}a{color:var(--mint)}main{max-width:1160px;margin:auto;padding:clamp(10px,2.5vw,24px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--gold);padding-bottom:10px}h1{font-size:clamp(20px,3vw,28px);margin:0}h2{font-size:16px;margin:0;color:#efd19a}h3{font-size:14px;margin:0;color:var(--gold)}p{margin:4px 0}.note{font-size:12px;color:var(--muted)}
+.player{position:sticky;top:0;z-index:2;background:#0c1928f5;border:1px solid var(--gold);border-radius:9px;padding:12px;margin:13px 0;box-shadow:0 5px 16px #0008}.now{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.now strong{font-size:17px}.now .transport{display:flex;gap:6px;align-items:center}audio{width:100%;height:44px;margin-top:5px}.status{min-height:1.2em;color:#e9bb9d;font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,30%);gap:14px}.group{padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid #69594044}.tracks{display:grid;gap:5px;margin-top:7px}.track{display:grid;grid-template-columns:minmax(0,1fr) 39px minmax(100px,25%);gap:8px;align-items:center;border:1px solid #344758;border-radius:8px;background:var(--panel);padding:7px 9px}.track.playing{border-color:var(--gold);background:#1c2b36}.track strong{display:block;overflow-wrap:anywhere}.track .filename{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.play{padding:4px;width:39px;font-size:15px}.role{width:100%;padding:6px 4px}.summary{border:1px solid var(--gold);border-radius:8px;padding:13px;background:var(--panel);align-self:start;position:sticky;top:150px}.summary ul{list-style:none;margin:4px 0 10px;padding-left:0;font-size:13px;color:#dee9f0;overflow-wrap:anywhere}.summary li{padding:2px 0}.summary .none{color:var(--muted)}textarea{width:100%;min-height:85px;color:#eee;background:#091522;border:1px solid #506177;border-radius:6px;padding:8px;font:12px/1.5 system-ui;resize:vertical}.primary{width:100%;background:#a4eadb;color:#102821;border-color:#7edac6;font-weight:bold;margin-top:8px}.footer-note{margin-top:10px;color:var(--muted);font-size:12px}#copy-status{color:var(--mint);font-size:12px;min-height:1em}.summary button:disabled{opacity:.45}
+@media(max-width:600px){.layout{grid-template-columns:1fr}.summary{position:static}.track{grid-template-columns:minmax(0,1fr) 38px minmax(92px,28%)}.player{padding:9px}.now strong{font-size:15px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>BGM 선곡</h1><p class="note">기존 음원 16곡 · 선곡용 시험 화면</p></div><a href="./">게임으로</a></header>
+<section class="player" aria-label="음악 미리 듣기">
+<div class="now"><div><span class="note">현재 선택</span><p><strong id="now">곡을 선택해 주세요</strong></p></div>
+<div class="transport"><button id="prev" aria-label="이전 곡">◀</button><button id="next" aria-label="다음 곡">▶</button><button id="loop" aria-pressed="false">반복</button></div></div>
+<audio id="audio" controls preload="none"></audio><p id="play-status" class="status" aria-live="polite"></p>
+</section>
+<div class="layout"><section aria-label="곡 목록"><div id="list"></div><p class="footer-note">초기 분류는 파일명 기준입니다. 미리 듣고 각 곡의 용도를 지정하세요. 선곡 결과는 이 기기에 저장되며 게임 설정은 변경하지 않습니다.</p></section>
+<aside class="summary"><h2>내 선곡표</h2><p class="note">직접 고른 곡만 표시</p><div id="summary"></div>
+<textarea id="export" readonly aria-label="선곡 결과"></textarea><button class="primary" id="copy">선곡 결과 복사</button><p id="copy-status" aria-live="polite"></p></aside></div>
+</main>
+<script>
+"use strict";
+const groups=[
+ ["대전 후보", [["bgm-3rdBattle","전투 3rd"],["bgm-GamePlay1","대전 1"],["bgm-GamePlay2","대전 2"],["bgm-battle","전투"]]],
+ ["로비 · 로그인 후보", [["bgm-3rdLobby","로비 3rd"],["bgm-NewLobby","새 로비"],["bgm-lobby","로비"],["bgm-NewLogin","새 로그인"],["bgm-login","로그인"]]],
+ ["덱 · 준비 · 기타 후보", [["bgm-NewDeck","새 덱"],["bgm-deck","덱"],["bgm-ready","준비"],["bgm-tutorialquest","튜토리얼 퀘스트"],["bgm-result","결과"]]],
+ ["시즌 음악", [["carol","캐럴 1"],["carol2","캐럴 2"]]]
+];
+const roles=["미선택","대기실","덱 편집","일반 대전","승리","패배","제외"];
+const tracks=groups.flatMap(g=>g[1]),byId=new Map(tracks);
+const key="myfa.bgm.audition.v1";
+const $=id=>document.getElementById(id),audio=$("audio"),list=$("list");
+let choices={},current=-1,serial=0;
+try{const raw=JSON.parse(localStorage.getItem(key)||"{}");for(const [id,role] of Object.entries(raw))if(byId.has(id)&&roles.includes(role)&&role!==roles[0])choices[id]=role}catch{}
+const mk=(tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el};
+function updateRows(){
+ for(const row of list.querySelectorAll(".track")){
+  const playing=tracks[current]?.[0]===row.dataset.id;
+  row.classList.toggle("playing",playing);
+  const button=row.querySelector(".play");button.textContent=playing&&!audio.paused?"Ⅱ":"▶";button.setAttribute("aria-label",byId.get(row.dataset.id)+(playing&&!audio.paused?" 정지":" 재생"));
+ }
+}
+async function play(i){
+ if(i<0||i>=tracks.length)return;
+ const [id,title]=tracks[i];const token=++serial;
+ $("play-status").textContent="";
+ if(current===i&&!audio.paused){audio.pause();return}
+ if(current!==i){audio.pause();current=i;audio.src="../../assets/sound/"+id+".mp3";$("now").textContent=title+" · "+id;updateRows()}
+ try{await audio.play()}catch{if(token===serial)$("play-status").textContent="재생할 수 없습니다. 다시 재생 버튼을 눌러 주세요."}finally{updateRows()}
+}
+for(const [name,items] of groups){
+ const section=mk("section",null,"group");section.append(mk("h2",name));const rows=mk("div",null,"tracks");
+ for(const [id,title] of items){
+  const row=mk("div",null,"track");row.dataset.id=id;
+  const text=mk("div");text.append(mk("strong",title),mk("span",id+".mp3","filename"));
+  const button=mk("button","▶","play");button.type="button";button.setAttribute("aria-label",title+" 재생");button.onclick=()=>play(tracks.findIndex(t=>t[0]===id));
+  const select=mk("select",null,"role");select.setAttribute("aria-label",title+" 용도 선택");
+  for(const role of roles)select.append(new Option(role,role));
+  select.value=choices[id]||roles[0];select.onchange=()=>{if(select.value===roles[0])delete choices[id];else choices[id]=select.value;try{localStorage.setItem(key,JSON.stringify(choices))}catch{$("copy-status").textContent="기기에 저장하지 못했습니다. 결과를 복사해 주세요."}updateSummary()};
+  row.append(text,button,select);rows.append(row);
+ }section.append(rows);list.append(section);
+}
+function updateSummary(){
+ const entries=[],$sum=$("summary");$sum.replaceChildren();
+ for(const role of roles.slice(1)){
+  const selected=tracks.filter(([id])=>choices[id]===role);
+  const header=mk("h3",role+" ("+selected.length+")");const ul=mk("ul");
+  if(!selected.length)ul.append(mk("li","미선택","none"));
+  else for(const [id,title] of selected)ul.append(mk("li",title+" · "+id));
+  $sum.append(header,ul);
+  if(selected.length)entries.push(role+": "+selected.map(([id])=>id).join(", "));
+ }
+ $("export").value=entries.length?"BGM 선곡\n"+entries.join("\n"):"곡의 용도를 선택하면 여기에 선곡표가 표시됩니다.";
+ $("copy").disabled=!entries.length;
+}
+$("prev").onclick=()=>play((current-1+tracks.length+(current<0?1:0))%tracks.length);
+$("next").onclick=()=>play((current+1)%tracks.length);
+$("loop").onclick=()=>{audio.loop=!audio.loop;$("loop").setAttribute("aria-pressed",String(audio.loop))};
+audio.addEventListener("play",updateRows);audio.addEventListener("pause",updateRows);audio.addEventListener("ended",updateRows);audio.addEventListener("error",()=>{$("play-status").textContent="음원 파일을 재생하지 못했습니다.";updateRows()});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("export").value);$("copy-status").textContent="선곡 결과를 복사했습니다."}catch{$("export").focus();$("export").select();$("copy-status").textContent="선택된 내용을 복사해 주세요."}};
+updateSummary();
+</script>
+</body></html>
