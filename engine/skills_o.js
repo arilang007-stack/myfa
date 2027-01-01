@@ -8,7 +8,7 @@ export function mkK(x, fx, atkSide) {
   const me = atkSide ? x.self : x.other, foe = atkSide ? x.other : x.self, r = x.raw;
   const o = fx.o ||= { mul: 1, div: 1 };
   const k = {
-    x, fx, o, me, foe, ap: r(me, 'ap'), dp: r(me, 'dp'), hp: r(me, 'hp') + (atkSide && fx.hpLag || 0), AP: r(foe, 'ap'), DP: o.DP ?? r(foe, 'dp'), HP: r(foe, 'hp'), lv: me.lv, LV: foe.lv, t: {},
+    x, fx, o, me, foe, ap: r(me, 'ap'), dp: r(me, 'dp'), hp: r(me, 'hp') + (atkSide && fx.hpLag || 0), AP: r(foe, 'ap'), DP: o.DP ?? r(foe, 'dp'), HP: r(foe, 'hp') + (atkSide && fx.defLag ? 1 : 0), lv: me.lv, LV: foe.lv, t: {},
     A: atkSide ? x.A : x.B, B: atkSide ? x.B : x.A, P: atkSide ? x.me : x.foe, Q: atkSide ? x.foe : x.me,
     sym: s => x.symOf(foe, s), get safe() { const s = x.symOf(foe, 'hp'); return s === '★' || s === '▲'; },
     eq: (u, e) => x.eq(u, e),
@@ -299,8 +299,8 @@ ATK.U08346 = k => { if (k.ap < 1) return; const n = k.n(), m = k.x.eq(k.foe, '�
 ATK.포인트배리어 = k => { if (k.ap > 0) return void k.hit(k.n()); k.x.grant([k.foe], '일반공격', 'permanent'); k.x.addT([k.foe], { ap: -3, hp: -3 }, 'permanent'); };
 ATK.칠흑의저주 = k => { if (k.ap < 1) return; k.x.addT([k.foe], { ap: -2, dp: -2 }, 'permanent'); k.hit(k.n()); };   // 데미지는 깎기 전 DP로
 ATK.U06706 = k => {   // 초콜릿: 최고 레벨 유닛. 그 유닛이 이번 공격으로 파괴되면 나머지 중 최고 레벨
-  if (k.ap < 1) return; const n = k.n(), L = [...k.B.filter(u => u !== k.foe && free(u)), k.foe], top = L => L.reduce((m, u) => !m || u.lv >= m.lv ? u : m, null); let u = top(L);
-  if (u === k.foe && k.HP <= n) { const M = L.filter(v => v !== k.foe), l = Math.max(0, ...M.map(v => v.lv)); u = M.find(v => v.lv === l); }
+  if (k.ap < 1) return; const n = k.n(), L = [...k.B.filter(u => u !== k.foe && free(u)), k.foe], top = L => L.reduce((m, u) => !m || u.lv > m.lv || u === k.foe && u.lv === m.lv ? u : m, null); let u = top(L);
+  if (k.HP <= n) { const M = L.filter(v => v !== k.foe), l = Math.max(0, ...M.map(v => v.lv)); u = M.find(v => v.lv === l); }
   if (u && !u.item) give(k, u, 200655); k.hit(n); };
 ATK.U06717 = k => {
   if (k.ap < 1) return; const n = k.n(), s = k.foe.st?.find(s => s.name === '상급빙결');
@@ -375,7 +375,7 @@ ATK.U07184 = ATK.U06564 = k => { if (k.ap < 1) return; const n = k.n(); if (!k.P
 DEF.일곱개의총신 = k => { const s = k.foe.st?.find(s => s.name === '세븐즈소울'); if (s) k.fx.bonus -= half(Math.min(7, s.left === Infinity ? 7 : s.left + 1)); };
 MID.데스메모리 = k => later(k, k.me, '데스', 1);   // 공격한 유닛 하나에게만, 1턴(원작)
 ATK.함정발동 = onWin(k => { const u = k.B.find(u => u !== k.foe && free(u)); if (u) k.x.set([u], { hp: 1 }); });   // 앞에서부터 행동 가능한 첫 유닛(원작 0x4dc985)
-DEF.켄드헬스다운 = k => { if (k.HP > 1) k.x.addT([k.foe], { hp: -1 }, 'permanent'); k.x.add([k.me], { hp: -1 }); };   // 데미지보다 먼저(원작 0x4d5a7a)
+DEF.켄드헬스다운 = k => { if (k.HP > 1) { k.x.addT([k.foe], { hp: -1 }, 'permanent'); } k.x.add([k.me], { hp: -1 }); };   // 데미지보다 먼저(원작 0x4d5a7a). 공격기술의 '살아남았나·쓰러뜨렸나' 셈은 줄기 전 HP로
 ATK.애시드브레스 = k => { if (k.ap < 1) return; const n = k.n(); k.hit(n); if (n < k.HP || k.safe) return; const d = k.DP; if (d) k.x.add(k.B.filter(u => u !== k.foe), { ap: -d, dp: -d, hp: -d }); };   // 파괴될 유닛의 파괴시 효과(소환 등)보다 먼저
 DEF.짝수저주 = k => { if (k.ap % 2) return; k.o.mul = 0; k.dp0 = Math.max(0, k.DP); };   // 기본 데미지만 0, 추가 데미지는 받음(원작 0x4d3b43)
 // 아래 둘은 공격 쪽 기술의 결과와 합쳐짐: 상대가 내 AP를 0으로 만들어도 그 위에 적용(원작 0x4c266e, 0x4cfc96)

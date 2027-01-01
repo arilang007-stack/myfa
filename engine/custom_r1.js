@@ -326,7 +326,7 @@ full('08564 08672', {
     const n = hcards(x.foe).length, L = units(x.foe); if (!L.length) return;
     const hi = L.reduce((a, b) => (b.lv > a.lv ? b : a)), lo = L.reduce((a, b) => (b.lv < a.lv ? b : a)), T = [...new Set([hi, lo])];
     if (n) { x.add(T, all(-n)); x.slay(T); }
-    if (T.every(u => x.live(u))) { const i = x.foe.hand.findIndex(Boolean); if (i >= 0) { x.foe.grave.push(x.foe.hand[i]); x.foe.hand[i] = null; } }
+    if (T.some(u => x.live(u))) { const i = x.foe.hand.findIndex(Boolean); if (i >= 0) { x.foe.grave.push(x.foe.hand[i]); x.foe.hand[i] = null; } }
   },
   shadow: [x => { const t = x.A[0]; if (!t) return false; for (const k of ['raceOv', 'affOv']) t.card[k] = t[k] = '없음'; x.grant([t], '기술봉쇄'); x.symOp([t], 'remove_symbol', 'symbol=▼,★,▲'); x.set([t], { ap: 7, dp: 1, hp: 1 }); x.symbol([t], '★'); dropShadows(x, x.self); }],
 });
