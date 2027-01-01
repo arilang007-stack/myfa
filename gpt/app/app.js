@@ -2196,6 +2196,7 @@ function render(feedback={}) {
   }
   const result=$('result');result.hidden=S.phase!=='over';
   if(!result.hidden){
+    window.battleMedia?.finish?.();
     const facts=resultFacts(S);
     const reason={life:'라이프 판정',nodraw:'덱 보충 판정'}[[...S.log].reverse().find(e=>e.e==='end')?.why]||'엔진 종료 판정';
     result.dataset.outcome=S.winner===0?'win':S.winner===1?'loss':'draw';

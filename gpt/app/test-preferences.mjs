@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
+import vm from 'node:vm';
+const read=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8');
+const html=read('index.html'),source=read('preferences.js').replace(/^import .*$/gm,'');
 class El{
  children=[];dataset={};style={setProperty(k,v){this[k]=v},removeProperty(k){delete this[k]}};
  append(...nodes){this.children.push(...nodes)}
@@ -10,37 +12,51 @@ class El{
  showModal(){this.open=true}
  close(){this.open=false}
 }
-const nodes=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new El()]));
-globalThis.document={getElementById:id=>nodes[id],createElement:()=>new El()};
-globalThis.window={};
-globalThis.Option=class{constructor(title,id){this.value=id}};
-const sounds=[];
-globalThis.Audio=class{
- constructor(){sounds.push(this)}
- pause(){this.paused=true}
- async play(){this.paused=false}
-};
-globalThis.Image=class{set src(v){this.source=v;this.onload()}get src(){return this.source}};
-let value='{"track":"../bad","scene":"bad","fx":250}';
-globalThis.localStorage={getItem:()=>value,setItem:(k,v)=>value=v};
-const el=k=>nodes['media-'+k],click=k=>el(k).onclick();
-await import('./preferences.js');
-const m=window.battleMedia;
-m.start();assert.equal(sounds[0].paused,true);assert.ok(nodes.battle.dataset.scene);
-m.open();assert.equal(el('choices').children.length,12);assert.equal(el('portrait').children.length,26);assert.equal(el('track').children.length,18);
-assert.equal(el('fx').value,100);
-el('choices').children[11].onclick();el('portrait').value='BG23';el('portrait').onchange();el('track').value='bgm-GamePlay1';el('track').onchange();
-click('listen');assert.match(sounds[0].src,/bgm-GamePlay1.mp3$/);
-el('music').value='25';el('music').oninput();assert.equal(sounds[0].volume,.25);
-el('enable').checked=true;el('enable').onchange();click('apply');
-assert.equal(nodes.battle.dataset.scene,'aurora');assert.match(nodes.battle.style['--scene'],/field-aurora.webp/);
-m.effect('coin');assert.match(sounds[1].src,/coin.mp3$/);
-m.open();click('reset');click('close');assert.equal(sounds[0].paused,false);assert.equal(nodes.battle.dataset.scene,'aurora');
-m.stop();assert.equal(sounds[0].paused,true);assert.equal(nodes.battle.dataset.scene,undefined);
-await import('./preferences.js?restore');
-const mod=window.battleMedia;mod.start();assert.equal(sounds[2].volume,.25);assert.equal(nodes.battle.dataset.scene,'aurora');
-mod.open();el('track').value='random';el('track').onchange();el('choices').children[1].onclick();click('apply');mod.stop();mod.start();
-assert.match(nodes.battle.dataset.scene,/^(fire|water|forest|earth|metal|light|dark|neutral|galaxy|aurora)$/);assert.match(sounds[2].src,/sound\/.+\.mp3$/);
-mod.open();click('reset');click('apply');assert.equal(sounds[2].paused,true);assert.ok(nodes.battle.dataset.scene);
-console.log('Media settings: defaults, preview, cancel, save, restore, random, effect and reset passed (mock DOM/audio).')
-
+function init(raw,rand=.01){
+ const nodes=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new El()]));
+ const sounds=[],handlers={},window={};let value=JSON.stringify(raw);
+ class Audio{
+  constructor(){sounds.push(this);this.paused=true;this.listeners={};this.loads=0;this.plays=0}
+  set src(v){this.path=v;this.loads++}
+  get src(){return this.path}
+  pause(){this.paused=true}
+  async play(){this.paused=false;this.plays++}
+  addEventListener(k,fn){this.listeners[k]=fn}
+  end(){this.paused=true;this.listeners.ended()}
+ }
+ class Image{set src(v){this.source=v;this.onload()}get src(){return this.source}}
+ const sandbox={window,document:{getElementById:id=>nodes[id],createElement:()=>new El(),addEventListener:(k,f)=>handlers[k]=f},Option:class{constructor(title,id){this.value=id}},Audio,Image,localStorage:{getItem:()=>value,setItem:(k,v)=>value=v},Math:Object.assign(Object.create(Math),{random:()=>rand}),performance:{now:()=>500},loadCardFx:async()=>({}),frameSound:f=>f.kind==='coin'?'coin':null,actionSound:()=>null};
+ vm.runInNewContext(source,sandbox);
+ const el=k=>nodes['media-'+k],click=k=>el(k).onclick();
+ return {m:window.battleMedia,nodes,el,click,audio:sounds[0],sounds,firstClick:()=>handlers.click({target:{closest:()=>null}}),saved:()=>JSON.parse(value)};
+}
+const lobby=['bgm-3rdLobby','bgm-NewLobby','bgm-lobby','bgm-NewLogin','bgm-tutorialquest','carol','carol2'];
+const battle=['bgm-3rdBattle','bgm-GamePlay1','bgm-GamePlay2','bgm-battle','bgm-login','bgm-ready'];
+const id=a=>a.src.split('/').at(-1).replace('.mp3','');
+for(let i=0;i<84;i++){
+ const x=init({track:'random'},(i+.25)/84);
+ assert.equal(x.audio.paused,true);
+ x.firstClick();assert.ok(lobby.includes(id(x.audio)));assert.equal(x.audio.loop,true);
+ x.m.start();assert.ok(battle.includes(id(x.audio)));
+ const chosen=x.audio.src,loads=x.audio.loads;
+ x.m.open();x.click('close');assert.equal(x.audio.src,chosen);assert.equal(x.audio.loads,loads);
+ x.m.finish();assert.equal(id(x.audio),'bgm-result');assert.equal(x.audio.loop,false);
+ const plays=x.audio.plays;x.m.finish();assert.equal(x.audio.plays,plays);
+ x.audio.end();assert.equal(x.audio.paused,true);x.m.open();x.click('close');assert.equal(x.audio.plays,plays);
+ x.m.stop();assert.ok(lobby.includes(id(x.audio)));assert.equal(x.audio.loop,true);
+}
+const x=init({track:'bgm-NewLogin',scene:'bad',fx:250});x.m.start();
+assert.ok(battle.includes(id(x.audio)));
+x.m.open();assert.equal(x.el('track').children.length,8);assert.equal(x.el('fx').value,100);
+x.el('choices').children[11].onclick();x.el('portrait').value='BG23';x.el('portrait').onchange();
+x.el('track').value='bgm-GamePlay1';x.el('track').onchange();x.click('listen');assert.equal(id(x.audio),'bgm-GamePlay1');
+x.el('music').value='25';x.el('music').oninput();assert.equal(x.audio.volume,.25);
+x.el('enable').checked=true;x.el('enable').onchange();x.click('apply');
+assert.equal(x.nodes.battle.dataset.scene,'aurora');assert.equal(x.saved().playlistVersion,1);assert.equal(id(x.audio),'bgm-GamePlay1');
+x.m.effect({kind:'coin'});assert.ok(x.sounds.some(a=>a.src?.endsWith('/coin.mp3')));
+x.m.open();x.click('reset');x.click('close');assert.equal(id(x.audio),'bgm-GamePlay1');
+const restored=init(x.saved());restored.m.start();assert.equal(id(restored.audio),'bgm-GamePlay1');assert.equal(restored.audio.volume,.25);
+const off=init({track:'off'});off.firstClick();off.m.start();off.m.finish();off.m.stop();assert.equal(off.audio.plays,0);
+assert.match(source,/deck:\['bgm-NewDeck','bgm-deck'\]/);
+assert.match(read('app.js'),/if\(!result.hidden\)\{\s*window.battleMedia\?\.finish\?\.\(\)/);
+console.log('PASS: 84 playlist samples, stage separation, result one-shot, settings, volume, fixed track, migration, muted mode, deck reservation, and result wiring');
