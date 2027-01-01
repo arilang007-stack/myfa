@@ -1176,9 +1176,6 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .framed-face .frame-states[data-count="5"]{grid-template-columns:repeat(3,9.3cqw)}
 .framed-face .frame-states[data-count="5"] .frame-state{font-size:4.1cqw}
 .framed-face .frame-state-turn{position:absolute;right:-.4cqw;bottom:-.3cqw;border-radius:2px;background:#0a1828;color:#fff3ae;font-size:4.2cqw;padding:.35cqw .6cqw}
-.framed-face .frame-state[data-last=true]{animation:state-last-turn 1.6s ease-in-out infinite}
-@keyframes state-last-turn{0%,100%{opacity:1}50%{opacity:.38}}
-@media(prefers-reduced-motion:reduce){.framed-face .frame-state[data-last=true]{animation:none;outline:1px solid #ffe6a0}}
 .framed-face .frame-effect{position:absolute;left:8.6%;right:16%;top:67%;bottom:3%;background:#1b2024ed;color:#fff;padding:1.4cqw;font-size:7.8cqw;font-weight:700;line-height:1.16;overflow:hidden;display:block;overflow-wrap:anywhere;text-shadow:0 1px 2px #000}
 .framed-face .frame-terrain{position:absolute;left:9%;right:15%;top:67%;background:#172828df;padding:1.2cqw;font-size:7.4cqw;font-weight:800;color:white;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .framed-face .simple-change{top:55%;bottom:auto;left:10%;right:3%;width:auto;font-size:5.6cqw;line-height:1.15;z-index:3}
@@ -1251,10 +1248,8 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .unit-badge.state[data-icon=true]::before{display:none}
 .unit-badge.state>.status-art{width:9cqw;min-width:9px;max-width:24px}
 .unit-badge.state,.unit-badge.state-more{pointer-events:auto;cursor:pointer}
-.unit-badge.state[data-last=true]{animation:state-last-turn 1.6s ease-in-out infinite}
 .state-info-row{display:flex;align-items:center;gap:9px;margin:0;min-height:40px}
 .state-info-row>.status-art{width:27px;height:27px}
-@media(prefers-reduced-motion:reduce){.unit-badge.state[data-last=true]{animation:none;outline:1px solid #ffe6a0}}
 
 /* Approved compact status information: anchored to selected card, no backdrop. */
 #state-info{position:fixed;z-index:10000;box-sizing:border-box;width:min(330px,calc(100vw - 18px));max-height:min(45svh,360px);margin:0;padding:12px 15px;overflow:visible;background:#192e3b;border:1px solid #7193a8;border-radius:13px;box-shadow:4px 5px 0 #03070bbb;color:#edf5fd;text-align:left}
@@ -1785,3 +1780,12 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @media(max-width:440px){.ux-log-grid:has(.ux-log-detail:not([hidden])){grid-template-columns:1fr}.ux-log-detail{max-height:26svh}.ux-log-grid>ol{max-height:25svh!important}}
 @media(prefers-reduced-motion:reduce){.ux-turn-sweep{animation:ux-turn-quiet 1.25s linear both}@keyframes ux-turn-quiet{0%,100%{opacity:0}15%,85%{opacity:1}}}
 #board-panel:has(#log-panel),#overview:has(#overview-spell-detail:not([hidden])){width:min(94vw,780px)}
+
+/* Gameplay warning: a slow, discrete blink with no movement. Keep it visible even
+   when the device reduces motion; other battle animations still respect that setting. */
+:is(.framed-face .frame-state,.unit-badge.state,.unit-badge.state-more)[data-last="true"],
+#combat-replay :is(.frame-state,.unit-badge.state,.unit-badge.state-more)[data-last="true"]{
+  animation:state-last-turn 1.4s steps(1,end) infinite!important;
+  animation-delay:var(--status-blink-delay,0ms)!important;
+}
+@keyframes state-last-turn{0%,100%{opacity:1}50%{opacity:.22}}
