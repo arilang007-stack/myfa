@@ -207,3 +207,10 @@
  #heroes .hero-icon{width:1.45em;height:1.45em}
  #heroes .hero-effect{grid-column:1/-1}
 }
+ 
+/* Ambient scene layer: same containing block as the existing scene pseudo-element.
+   ::before paints first at z=-1; this canvas paints next, under every card/control. */
+#battle>#field-atmosphere{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none;user-select:none}
+#battle[data-layout=b]>#field-atmosphere{position:absolute;grid-area:2/2/4/3;inset:0}
+#battle:not([data-scene])>#field-atmosphere,#battle>#field-atmosphere[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#battle>#field-atmosphere{display:none!important}}
