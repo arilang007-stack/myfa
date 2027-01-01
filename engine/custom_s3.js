@@ -686,9 +686,9 @@ P.M03281 = {
 // 전리품분배
 const MERC = '머시너리';
 P.M03283 = x => { if (!x.A.length || !x.A.every(u => x.d(u).aff === MERC)) return;
+  for (const u of x.A.filter(u => !u.item).slice(0, 2)) x.equip(u, 'I00561');   // 장착이 먼저(▼ DP에는 아이템 DP가 안 붙음)
   for (const u of x.A) { u.sym = { ...u.sym }; for (const k of KS) if (u.sym[k] === '▼') u.sym[k] = ''; }
   for (const c of hu(x, x.me)) { const f = String(x.card(c).st || '').split('/'); KS.forEach((k, i) => { if (String(f[i]).trim().startsWith('▼')) c.hsym = { ...c.hsym, [k]: '' }; }); }
-  for (const u of x.A.filter(u => !u.item).slice(0, 2)) x.equip(u, 'I00561');
   for (const c of ht(x, x.me, 'I').slice(0, 2)) c.plus = { ...c.plus, ap: (c.plus?.ap || 0) + 1, hp: (c.plus?.hp || 0) + 1 }; };
 // 웜의습격
 P.M03297 = {
@@ -936,7 +936,7 @@ P.M03809 = {
 const blaze = P.M03281.statuses.화염;
 const fix = (x, u, k, sym) => u.mods.push({ s: 'sym:' + k, sym, v: x.raw(u, k), until: 'turn' });
 P.M03816 = {
-  activated: x => { const L = x.A.filter(u => x.d(u).at === '불'); for (const u of L) fix(x, u, 'ap', '▲'); const T = x.B.slice(0, L.length); for (const u of T) { fix(x, u, 'ap', '▼'); fix(x, u, 'dp', '▼'); } x.status(T, '화염', 1); },
+  activated: x => { const L = x.A.filter(u => x.d(u).at === '불'); for (const u of L) fix(x, u, 'ap', '▲'); const T = x.B.slice(0, L.length); for (const u of T) for (const k of ['ap', 'dp']) { const o = x.symOf(u, k); if (o && o !== '▼') { u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'symrm:' + k, syms: o, until: 'turn' }); } fix(x, u, k, '▼'); } x.status(T, '화염', 1); },
   statuses: { 화염: blaze },
 };
 // 끝없는시련

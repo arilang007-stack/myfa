@@ -309,7 +309,7 @@ Object.assign(M, {
   M03598: x => { const c = hu(x, x.me).find(c => !c.gear); if (c) gear(x, c, '신록의악기'); const n = items(x, x.me, '신록의악기') * 2, f = x.foe.field.find(c => c && c.lv <= n); if (f) x.vanish([f]); },   // 원작: 조건에 맞는 첫 카드
   M03599: x => { const n = items(x, x.me, '플레이트아머') + 1; let k = 0; for (let i = 0; i < n; i++) if (born(x, '퀵실버')) k++; if (k <= 2) { const c = hu(x, x.me).find(c => !c.gear); if (c) gear(x, c, '플레이트아머'); } },
   M03609: x => { const F = x.A.filter(u => x.d(u).race === '머메이드'); if (!F.length) return; const b = x.B[0]; if (b) { const n = Math.min(6, Math.abs(sum(F.map(u => u.lv)) - b.lv)); if (n) x.dmg(x.B.slice(0, 2), n, 'DP→HP'); } for (const c of hu(x, x.foe).slice(0, 2)) hst(c, '참', 2); },
-  M03610: x => { const u = x.A.find(u => x.d(u).race === '마린'); if (!u) return; if (x.handEmpty(x.me)) { equip(x, u, '거대문어발'); const c = u.card, it = u.item; if (it) { c.gear = it.id; u.item = null; } x.toHand([u]); }
+  M03610: x => { const u = x.A.find(u => x.d(u).race === '마린'); if (!u) return; equip(x, u, '거대문어발'); if (x.handEmpty(x.me)) { const c = u.card, it = u.item; if (it) { c.gear = it.id; u.item = null; } x.toHand([u]); }
     const o = born(x, '시옥토퍼스', 'last'); if (o) x.status([o], '스피시즈', Infinity); },
   M03614: x => { const u = x.A.find(u => x.d(u).aff === '브로커' && !u.item); if (!u) return; equip(x, u, '일만sp'); const n = hc(x.foe).length + 1; x.hp(x.B.filter(b => b.lv <= u.lv), n); },
   M03629: x => { if (Object.keys(attrMade(x)).length > 1) return; const c = hc(x.foe).find(c => ['U', 'M'].includes(x.card(c).t)); if (!c) return; const G = x.foe.field, i = G.findLastIndex(Boolean) + 1; if (i >= G.length) return;

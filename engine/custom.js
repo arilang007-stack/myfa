@@ -718,14 +718,14 @@ export const CUSTOM = {
   M03344: x => manaOdd(x, '대지', '샌드베리어'),
   M03345: x => manaOdd(x, '빛', '헤븐더스트'),
   M03352: x => { const n = Math.min(2, x.A.filter(u => x.d(u).at === '빛' && (x.raw(u, 'ap') === 7 || x.st(u, 'hp') === 7)).length); if (!n) return; const k = x.B.slice(0, n); x.morph(k, '샤먼캣'); if (k.length) x.add(x.A, all(k.length, ['ap', 'hp'])); },
-  M03359: x => { stepHp(x, 3); const ok = c => ['크레바스', '탈렌티움'].includes(x.card(c).n) && (c.lvOv ?? x.card(c).lv) > 1;
+  M03359: x => { stepHp(x, 3); const ok = c => ['크레바스', '탈렌티움'].includes(x.card(c).n) && x.card(c).t !== 'E' && (c.lvOv ?? x.card(c).lv) > 1;
     const c = x.me.hand.find(c => c && ok(c)) || x.A.map(u => u.item).find(i => i && ok(i)); if (!c) return;
     const lv = x.attacking() ? 1 : Math.max(1, (c.lvOv ?? x.card(c).lv) - 2); Object.assign(c, (({ lvOv, lvPerm, costOv }) => ({ lvOv, lvPerm, costOv }))(x.cardAt(c.id, lv)), { lvPerm: true }); x.make('백경러쉬', 'next', 1); },
   M03389: x => { if (!x.onlyField(d => d.aff === '위나라')) return; const h = x.hand(x.foe).find(d => d.t === 'U'); if (!h) return; const n = Math.min(12, x.base(h).hp * 2); stepHp(x, n);
     const lv = x.srcLv() - 1; if (n <= 6 && lv >= 1) x.addHand(x.me, x.cardAt(x.idOf('헌제의밀서', 'M'), lv)); },
   M03409: x => { let k = 0; for (const n of ['컨트롤러', '키뇨엘', '다키엘', '카르디엘'].slice(0, x.B.length).reverse()) k += x.make(n, 'next', 1); x.me.life = Math.max(Math.min(1, x.me.life), x.me.life - Math.floor(k / 2)); },
   M03432: x => { if (x.A.some(u => x.d(u).aff === '위자드')) { const old = new Set(x.me.field); x.make('리빙소드', 'next', x.handEmpty(x.foe)); for (const u of x.me.field) if (u && !old.has(u)) { x.grant([u], '자폭공격'); u.affOv = '위자드'; u.atOv = '불'; } } },
-  M03437: x => { if (mine(x, '빅뱅') || x.me.grave.some(c => x.card(c).n === '빅뱅')) return; if (x.swapHand(x.me, d => d.n === '시그마캐논포' || d.n === '파이널퓨전', '베타', 1) > 0 && x.A[0]) x.morph([x.A[0]], '울티밋퓨전'); },
+  M03437: x => { if (x.A.some(u => x.d(u).n === '베타') && x.hand(x.me).find(d => d.n === '시그마캐논포' || d.n === '파이널퓨전')?.n === '시그마캐논포' || mine(x, '빅뱅') || x.me.grave.some(c => x.card(c).n === '빅뱅')) return; if (x.swapHand(x.me, d => d.n === '시그마캐논포' || d.n === '파이널퓨전', '베타', 1) > 0 && x.A[0]) x.morph([x.A[0]], '울티밋퓨전'); },
   M03448: x => { if (x.magics(x.me).length === 0 && x.empty(x.foe) === 0) return x.kill(x.B); if (x.src?.tmOv === '공격') return;
     const i = x.me.hand.findIndex(Boolean), id = x.idOf('벼랑끝버티기', 'M'); if (i >= 0) x.setHand(x.me, i, { ...x.cardAt(id, x.S.cards[id].lv), tmOv: '공격' }); },
   M03458: x => burnMagic(x, '해골던지기'),

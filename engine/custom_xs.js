@@ -140,7 +140,7 @@ P.M03733 = x => { const c = handU(x, x.me).find(c => cd(x, c).race === '버드')
 P.M00869 = x => { const n = x.empty(x.me) + x.empty(x.foe), h = handU(x, x.foe)[0]; if (!h || n <= 0) return; for (let i = 0; i < 5; i++) for (const Q of [x.me, x.foe]) { const u = Q.field[i]; if (u?.kind === 'U' && u.lv === n) x.morphTo(u, h.id); } };
 const BASE = { 암흑: '묘지', 불: '용암폭포', 물: '폭포', 숲: '요정의숲', 금속: '요새', 대지: '모래언덕', 빛: '창공' }, hlv = (x, c) => c.lvOv ?? cd(x, c).lv ?? 0;
 P.M00709 = x => { const c = handU(x, x.foe).reduce((m, v) => (!m || hlv(x, v) < hlv(x, m) ? v : m), null); if (!c) return; const id = x.idOf(BASE[cd(x, c).at] || '꽃밭', 'L'); for (const k of Object.keys(c)) if (k !== 'k') delete c[k]; c.id = id; c.gone = true; };   // 카드가 그대로 지형으로 바뀜(소각장에 안 감)
-P.M03712 = x => { const a = x.A.find(u => x.d(u).race === '버드'), H = x.me.hand, i = H.findIndex(c => c && cd(x, c).t === 'U' && cd(x, c).race === '버드'); if (!a || i < 0 || !topRace(x, '버드')) return; const c = H[i], at = a.slot, old = a.card;
+P.M03712 = x => { const a = x.A[0], H = x.me.hand, i = H.findIndex(c => c && cd(x, c).t === 'U');   /* 원작: 종족과 상관없이 맨 앞 유닛끼리 바뀜 */ if (!a || i < 0 || !topRace(x, '버드')) return; const c = H[i], at = a.slot, old = a.card;
   H[i] = null; x.me.field[at] = null; const u = x.putAt(x.me, at, c); if (!u) return; H[i] = old; x.me.grave.push({ ...old, k: x.S.uid++ }); if (a.item) x.me.grave.push(a.item); x.foe.nextSoul.t += Math.ceil(Object.values(x.colors(u)).reduce((p, q) => p + q, 0) / 2); };
 for (const k of Object.keys(P)) if (k.endsWith('_')) delete P[k];
 P.M02848 = x => { const G = x.me.grave, n0 = G.length; x.me.grave = G.filter(c => cd(x, c).n !== '스켈톤스크림'); const n = n0 - x.me.grave.length; for (const u of x.A) if (u.lv < n) x.equip(u, x.idOf('스컬스크롤', 'I')); const t = x.B.find(u => u.lv > n); if (t) x.equip(t, x.idOf('본소드', 'I')); };
@@ -242,4 +242,5 @@ P.M03452 = x => { if (!x.pureSoul('불')) return; const F = x.foe.field.filter(B
 P.M00177 = x => { const T = x.B.slice(0, 2); for (const u of T) { x.set([u], { ap: 0 }); x.add([u], { hp: -2 }); } };   // 처음 본 두 유닛에게 차례로(앞 유닛이 죽어도 당겨 세지 않음)
 P.M00226 = x => { const n = Math.min(x.foe.deck.length - x.me.deck.length, x.B.length), id = x.idOf('호크파이터', 'U'); for (let i = 0; i < n; i++) if (!x.summonAt(id, 'last')) break; };   // 덱 차이와 적 유닛 수 중 적은 쪽
 P.M00758 = x => { const k = x.me.field.filter(u => !u).length; let n = 0; for (const u of x.B.slice(0, k)) n += x.nlen(x.d(u)); if (n) x.pool(x.B, n, 'DP→HP'); };
+{ const go = CB.M03237; P.M03237 = x => { const old = new Set(x.me.field); go(x); if (!x.me.field.some(u => u && !old.has(u))) return; const G = x.me.grave; let n = 0; for (let i = G.length - 1; i >= 0; i--) if (x.card(G[i]).n === '균형') { G.splice(i, 1); n++; } x.me.nextSoul.t += n; }; }   // 소환했을 때만 소각장의 균형 제거
 export default P;
