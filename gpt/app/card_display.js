@@ -1,5 +1,27 @@
-// The engine supplies the same public unit view for normal and replay boards.
-export { publicUnitDisplay as unitDisplay } from '../../engine/game.js';
+// The engine's left counter is future status firings, not the active turn.
+// A finite zero is still active until the next status tick removes it.
+import { publicUnitDisplay } from '../../engine/game.js';
+export function statusDurationView(view,u){
+  if(!view?.statuses?.length||u?.kind!=='U')return view;
+  const raw=(u.st||[]).filter(s=>s.name);
+  const statuses=view.statuses.map((s,i)=>{
+    const actual=raw[i];
+    return actual?.name===s.name&&Number.isFinite(actual.left)
+      ?{...s,left:Math.max(1,actual.left+(actual.n===0&&!actual.late?0:1))}:s;
+  });
+  return {...view,statuses};
+}
+export function unitDisplay(u,S){return statusDurationView(publicUnitDisplay(u,S),u);}
+// Called synchronously at each engine snapshot; store only the duration view
+// of already public unit instances, never private hand or hidden card data.
+export function captureStatusViews(S,board,views){
+  for(const P of board)for(const shown of P.field){
+    if(shown?.kind!=='U'||!shown.view)continue;
+    const u=S.players[P.p]?.field[shown.engineSlot];
+    if(u?.kind==='U'&&u.card.k===shown.key&&u.card.id===shown.id)
+      views.set(shown.view,statusDurationView(shown.view,u));
+  }
+}
 
 // Generated cards have synthetic engine IDs. Their definition can reference
 // an existing card image; the engine stats/name remain those of the token.

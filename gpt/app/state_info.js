@@ -220,8 +220,7 @@ export function formatStatusRow(r,name=''){
 }
 export function describeState(S,u,display){
   const name=normal(display.name), state=u?.st?.find(x=>normal(x.name)===name);
-  const left=state?.left;
-  const duration=Number.isFinite(left)?left>0?'남은 '+left+'턴':'이번 턴까지':display.left!=null?'남은 '+display.left+'턴':'지속';
+  const duration=display.left===1?'이번 턴까지':display.left!=null?'남은 '+display.left+'턴':'지속';
   // A source group can define several different statuses; do not attach a row
   // to the wrong status merely because it belongs to the same effect group.
   const group=state?.src&&state.eid?(S?.effects?.[state.src]||[]).filter(r=>r[6]===state.eid):[];
