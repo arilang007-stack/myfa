@@ -954,11 +954,12 @@ function detailSoulLabel(marks){
   return ['현재 소울: 총 '+marks.total,...parts].join(' · ');
 }
 function openDetail(ref) {
-  closeStateInfo();
-  detailRef={...ref}; detailKey=cardAt(ref)?.k??null;
   const c=cardAt(ref), u=ref.zone==='field'&&S.players[ref.p].field[ref.i], d=c&&S.cards[c.id];
   const ench=ref.zone==='enchant'?enchantAt(ref):null;
-  $('detail-title').textContent=d?.n||(ench?'비공개 인챈트':'빈 카드 칸');
+  if(!d&&!ench)return; // A genuinely empty slot has no inspector.
+  closeStateInfo();
+  detailRef={...ref}; detailKey=c?.k??null;
+  $('detail-title').textContent=d?.n||'비공개 인챈트';
   const body=$('detail-body');body.replaceChildren();
   if(c&&d){
     const view=cardView(ref,c,u),cost=ref.zone==='hand'?changedHandCost(S,c):null;
@@ -1079,7 +1080,10 @@ function cardTile(ref,c,u=null) {
     bindCardDrag({element:p,source:ref,targets:own?()=>dragTargets(ref):()=>[],actions:()=>available,
       execute:humanAction,onTap:()=>tapCard(ref),onLongPress:()=>openDetail(ref),
       onDoubleTap:quick?()=>{const a=quickPlacementAction(available,ref);if(a)humanAction(a);else openDetail(ref);}:undefined});
-  } else p.addEventListener('click',()=>tapCard(ref));
+  } else if(ref.p===0&&ref.zone==='field'&&swapSource!=null&&dropAction(available,{p:0,zone:'field',i:swapSource},ref)){
+    // Only an explicitly selected, legal exchange may activate an empty slot.
+    p.addEventListener('click',()=>tapCard(ref));
+  }
   if(ref.p===0&&(ref.zone==='hand'||ref.zone==='field'))dropTarget(p,ref);
   if(ref.p===0&&ref.zone==='field'){
     if(swapSource!=null){
