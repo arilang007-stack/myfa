@@ -358,7 +358,7 @@ const CARDS = {
     const e = x.B[0], n = x.handEmpty(x.foe); if (e && n) x.set([e], { ap: x.part(e, 'ap', n, Math.floor), hp: Math.floor(x.st(e, 'hp') / n) }); },
   M03384: x => { const L = x.foe.back.at(-1); if (!L) return; const len = x.nlen(x.card(L)); for (const s of [len, 6 - len]) { const c = s > 0 && x.foe.hand[s - 1]; if (c) { x.foe.hand[s - 1] = null; x.foe.grave.push(c); } }
     L.id = x.idOf('균열의경계', 'L'); resync(x); },
-  M03392: x => { const h = x.me.hand.find(Boolean); if (h) { unhand(x.me, h); x.me.grave.push(h); } const a = x.A[0]; if (!a) return;
+  M03392: x => { const h = x.me.hand.find(Boolean); if (!h) return; { unhand(x.me, h); x.me.grave.push(h); } const a = x.A[0]; if (!a) return;
     const c = gv(x, x.me, d => d.t === 'U' && d.aff === '촉나라').reverse().reduce((m, v) => !m || x.card(v).lv > x.card(m).lv ? v : m, null); if (!c) return; const at = a.slot; x.morphTo(a, c.id); takeGrave(x.me, c);
     const n = x.up(x.me.field[at]); if (n) mod(x, fieldOf(x.me).filter(u => x.d(u).aff === '촉나라'), { ap: n, hp: n }); },
   M03394: x => { const n = x.A.filter(u => x.d(u).aff === '촉나라').length, f = u => x.raw(u, 'ap') + x.raw(u, 'dp') + x.st(u, 'hp'), e = hi(x.B.filter(u => u.item), f);
@@ -530,7 +530,7 @@ const CARDS = {
   M03803: x => { const L = [...hu(x), ...x.hand(x.foe).filter(d => d.t === 'U'), ...x.A.map(x.d), ...x.B.map(x.d)], k = new Set(L.map(d => [...(d.eq || [])].sort().join())).size; if (!k) return;
     x.set(x.B, { ap: u => x.part(u, 'ap', k, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / k) }); const u = bornN(x, '거북요리사', 'last'); if (!u) return; setBase(u, { ap: k, dp: 1, hp: k }); u.lv = k; u.soulOv = { a: { 물: k }, t: k }; },
   M03804: x => { const n = new Set([...x.hand(x.me).map(d => d.t), ...x.me.field.filter(Boolean).map(v => x.card(v.card).t), ...(x.selfOut() ? ['M'] : [])]).size; if (!n) return; mod(x, x.A, { ap: n, hp: n });
-    const k = Math.min(n, x.handEmpty(x.me), x.empty(x.me)), id = idU(x, '신록의무녀'); for (let i = 0; i < k; i++) { born(x, id, 'empty'); x.addHand(x.me, { id, k: x.S.uid++, made: true }); } },
+    const k = Math.min(x.handEmpty(x.me), x.empty(x.me)), id = idU(x, '신록의무녀'); for (let i = 0; i < k; i++) { born(x, id, 'empty'); x.addHand(x.me, { id, k: x.S.uid++, made: true }); } },
   M03807: x => { const L = [...x.hand(x.me), ...x.me.field.filter(Boolean).map(v => x.card(v.card)), ...(x.selfOut() ? [{ ...x.card(x.src), lv: x.srcLv() }] : [])].filter(d => d.t !== 'L'), g = new Map(); for (const d of L) g.set(d.lv, (g.get(d.lv) || 0) + 1); if (!g.size) return;
     const [lv, c] = [...g.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0], n = Math.min(12, lv * c); x.pool(x.B.slice(0, g.size), n, 'HP');
     if (n < 12) { const u = bornN(x, '은혜의신관', 'last'); setBase(u, { ap: 12 - n, hp: 12 - n }); } swapTop(x, '은혜의기운'); },
@@ -650,9 +650,9 @@ const CARDS = {
     const e = x.foe.hand.find(c => c && x.card(c).t === 'U' && x.card(c).sk === '일반공격'); if (e) { unhand(x.foe, e); x.foe.grave.push(e); } },
   M03719: x => { const P = HF(x), n = P.filter(d => d.race === '버드').length; const h = x.me.hand.find(c => c && x.card(c).t === 'U' && x.card(c).race === '버드'); if (!h) return;
     const u = born(x, h.id, 'next'); if (u) grantP(x, [u], '용맹공격'); const k = Math.floor(n / 2); if (k) mod(x, fieldOf(x.me).filter(v => x.d(v).race === '버드'), { ap: k, hp: k }); },
-  M03720: x => { const used = []; for (const name of ['스니치', '터스트', '게프']) { const a = x.A.find(u => x.d(u).n === name); if (!a) continue; const e = x.B.find(v => v.lv >= a.lv && !used.includes(v)); if (!e) continue; used.push(e); x.morphTo(a, e.card.id); }
-    for (const e of x.B.slice(0, used.length)) mod(x, [e], { ap: -Math.floor(x.st(e, 'ap') / 2) }); },
-  M03728: x => { const m = d => d.race === '몬스터', n = HF(x).filter(d => m(d)).length; if (n) mod(x, x.A.filter(u => m(x.d(u))).slice(0, 1), { ap: n, hp: n });
+  M03720: x => { let n = 0; for (const a of [...x.A]) { if (!['스니치', '터스트', '게프'].includes(x.d(a).n)) continue; const e = x.B.find(v => v.lv >= a.lv); if (e) { x.morphTo(a, e.card.id); n++; } }   // 이름이 같은 유닛이 여럿이면 모두, 적은 겹쳐도 됨(원작 0x5dc7d0)
+    for (const e of x.B.slice(0, n)) mod(x, [e], { ap: -Math.floor(x.st(e, 'ap') / 2) }); },
+  M03728: x => { const m = d => d.race === '몬스터', n = HF(x).filter(d => m(d)).length; if (!x.A.some(u => m(x.d(u)))) return; mod(x, x.A.filter(u => m(x.d(u))).slice(0, 1), { ap: n, hp: n });   // 필드에 몬스터가 없으면 핸드도 안 바뀜(원작 0x5dd5c9)
     const h = slot1(x); if (h && x.card(h).t === 'U' && m(x.card(h))) { x.me.hand[0] = null; regen(x, 'M03728', x.srcLv()); } },
   M03730: x => { const P = HF(x); if (!mostOf(P, d => d.race === '캣')) return; const c = x.A.find(u => x.d(u).race === '캣'); if (!c) return; c.acted = true;
     const e = x.B.find(v => v.lv > c.lv); if (e) x.morph([e], '카투칸'); const o = fieldOf(x.foe).find(v => x.d(v).n !== '카투칸'); if (o) o.acted = true; },

@@ -365,7 +365,7 @@ P.M02584 = x => { let n = 0; x.me.hand.forEach((c, i) => { if (!c || !FIRE_ITEMS
   if (n) { x.me.nextSoul.a.불 = (x.me.nextSoul.a.불 || 0) + n; x.me.nextSoul.t += n; } };
 // 리빙어택
 const arrow = { on_kill: x => x.make('리빙애로우', 'next', 1) };
-P.M02593 = { activated: x => { x.hp(x.B.slice(0, 3), x.A.filter(u => x.d(u).aff === '리빙').length + 1); const c = hu(x, x.me)[0]; if (c) c.gsk = { name: '서먼애로우', rows: [], atk: true, left: Infinity, src: null, from: 'M02593' }; }, skills: { 서먼애로우: arrow } };
+P.M02593 = { activated: x => { const k = x.A.filter(u => x.d(u).aff === '리빙').length; if (k) x.hp(x.B.slice(0, 3), k + 1);   /* 리빙이 없으면 데미지 없음(원작 0x69424b) */ const c = hu(x, x.me)[0]; if (c) c.gsk = { name: '서먼애로우', rows: [], atk: true, left: Infinity, src: null, from: 'M02593' }; }, skills: { 서먼애로우: arrow } };
 // 범인지목: AP 1 이상 공격 때 상대 이름수가 레벨 이상이면 마법학교 소속으로 바꿔 아군 필드로(행동불능)
 const accuse = { on_attack: x => { const t = x.other; if (x.ap < 1 || !t || !x.live(t) || x.len(t) < t.lv || !x.me.field.includes(null)) return; t.affOv = '마법학교'; if (capture(x, t)) t.acted = true; } };
 const school = d => d.aff === '마법학교';

@@ -490,8 +490,8 @@ Object.assign(P_, {
     if (put(x, a, 'last', x.foe.i)) x.me.hand[x.me.hand.indexOf(a)] = null; if (put(x, b, 'last')) x.foe.hand[x.foe.hand.indexOf(b)] = null; },
   M02818: x => { const a = attr(x, '빛').find(u => u.lv <= 4), e = x.B[0]; if (!a || !e) return; x.vanish([e.lv <= 4 ? e : a]); },
   M02819: x => { const L = attr(x, '암흑'); if (!L.length) return; const v = L.length + 1 + (x.A.every(u => EP12.has(u.card.id) && x.d(u).at === '암흑') ? 1 : 0); x.add(L, { ap: -1, hp: -1 }); x.dmg(x.B, v, ['dp', 'hp']); },
-  M02821: x => { const H = HC(x.me).filter(c => x.card(c).t === 'U'); if (!H.length) return; const k = [...(x.card(H[0]).eq || [])].sort().join(), L = x.B.filter(u => x.kind(u) !== k);
-    const T = H.every(c => EP12.has(c.id) && x.card(c).at === '물') ? L : [maxBy(L, u => u.lv)].filter(Boolean); x.hp1(T, u => x.st(u, 'ap')); },
+  M02821: x => { const H = HC(x.me).filter(c => x.card(c).t === 'U'); if (!H.length) return; const q = x.card(H[0]).eq || [], k = [...q].sort().join(), L = x.B.filter(u => x.kind(u) !== k), M = L.filter(u => !(x.d(u).eq || []).some(e => e === '만능' || q.includes(e)));   // 최고 레벨 쪽은 능력이 하나도 안 겹치는 유닛만(원작 0x6a7bc1)
+    const top = maxBy(M, u => u.lv), T = [top, ...(H.every(c => EP12.has(c.id) && x.card(c).at === '물') ? L.filter(u => u !== top) : [])].filter(Boolean); x.hp1(T, u => x.st(u, 'ap')); },
   M02822: x => { for (const u of x.A) u.eqOv = ['야수']; const L = attr(x, '숲'); x.set(L.filter(u => !EP12.has(u.card.id)), { ap: 5, hp: 5 }); x.add(L.filter(u => EP12.has(u.card.id)), { ap: 5, hp: 5 }); },
   M02823: x => { const L = attr(x, '금속').filter(u => x.eq(u, '장비')).slice(0, 2); if (L.length < 2) return; if (L.every(u => EP12.has(u.card.id))) { x.set(L, { ap: 6 }); x.symbol(L, 'ap=▲'); } else x.symbol(L, 'ap=★3'); x.kill(x.B.slice(0, 1)); },
   M02825: x => { const L = attr(x, '빛'); if (!L.length) return; const v = x.A.every(u => EP2.has(u.card.id) && x.d(u).at === '빛') ? 5 : 3; x.add(x.B.slice(0, L.length), { ap: -v, hp: -v }); },
@@ -534,7 +534,7 @@ Object.assign(P_, {
   M02887: x => { const a = aff(x, '로그')[0], t = maxBy(x.B, u => u.lv); if (!a || !t) return; const v = x.st(a, 'ap'); if (v) x.add([t], { ap: -v, hp: -v }); const r = x.live(t) ? x.st(t, 'hp') : 0; if (r) x.dmg(U(x, x.foe).filter(u => u !== t), r, ['dp', 'hp']); },
   M02896: x => { if (!hasUnit(x, '린') && !hasUnit(x, '자크더애로우')) return; const n = x.handEmpty(x.me); if (n) grantPerm(x, born(x, '리빙애로우', 'empty', n), '자폭공격'); },
   M02899: x => { const v = sum(x.A.filter(u => hasRevenge(x, u)), u => x.st(u, 'ap')); if (!v) return; x.pool(x.B, v); lvDown(x, '결사의전투'); },
-  M02903: x => { if (!hasUnit(x, '마리안')) return; const n = HC(x.me).filter(c => x.card(c).t === 'U').length, e = x.B.find(u => x.eq(u, '야수') && u.lv <= n), i = x.me.field.findIndex(o => !o); if (e && i >= 0) { relocate(x, e, x.me.i, i); wake(e); } },
+  M02903: x => { if (!hasUnit(x, '마리안')) return; const n = HC(x.me).length, e = x.B.find(u => x.eq(u, '야수') && u.lv <= n), i = x.me.field.findIndex(o => !o); if (e && i >= 0) { relocate(x, e, x.me.i, i); wake(e); } },
   M02904: x => { const F = x.foe.field; if (FC(x.foe).length >= 2) { F.reverse(); F.forEach((o, i) => { if (o) o.slot = i; }); }
     if (!x.A.length || !x.A.every(u => x.d(u).race === '고스트')) return; const L = FC(x.foe); if (L.length < 2) return; const a = L[0], b = L.at(-1), ty = o => x.card(o.card).t;
     if (ty(a) === ty(b)) { for (const o of [a, b]) if (o.kind === 'U') stun(x, [o]); else o.acted = true; } else x.kill(a.lv === b.lv ? [a, b] : [a.lv < b.lv ? a : b]); },

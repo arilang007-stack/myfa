@@ -31,7 +31,7 @@ const put = (parent, ...nodes) => parent.append(...nodes);
 const btn = (label, fn, cls = '') => {
   const b = mk('button', cls, label); b.type = 'button'; b.addEventListener('click', fn); return b;
 };
-const dataUrl = name => new URL('../../engine/data/' + name + '.json' + (name==='cards'?'?v=20270101-enhcount':''), import.meta.url);
+const dataUrl = name => new URL('../../engine/data/' + name + '.json' + (name==='cards'?'?v=20270101-coin9':''), import.meta.url);
 const asset = path => new URL('../../assets/' + path, import.meta.url).href;
 
 const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};

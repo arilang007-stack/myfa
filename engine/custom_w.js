@@ -110,8 +110,9 @@ Object.assign(M, {
   M01882: x => { const n = ht(x, x.me, 'I').length; for (let i = 0; i < n; i++) enchantOn(x, x.foe, i, '워블림프', 3); },
   M01894: x => { const L = ht(x, x.me, 'L'), n = L.length; x.add(x.B.slice(0, n), { ap: -2, hp: -2 }); x.add(x.A.slice(0, n), { ap: 2, hp: 2 });
     if (n >= 2) { const i = x.me.hand.indexOf(L[0]), c = { id: x.idOf('이', 'U'), k: x.S.uid++, made: true }; gear(x, c, '사막의별'); x.me.grave.push(L[0]); x.setHand(x.me, i, c); x.make(selfId(x), 'next', 1); } },
-  M01911: x => { const c = hc(x.me).find(c => ['M', 'E'].includes(x.card(c).t) && x.card(c).at === '대지'), T = ht(x, x.me, 'L').find(l => x.card(l).at === '대지' && neu(x, l) >= 1); if (!c || !T) return;
-    const k = c.costOv || x.card(c).cost, col = sum(Object.values(k.a || {})), n = k.t - Math.max(col, 1); if (n <= 0) return; c.costOv = { a: { ...k.a }, t: k.t - n }; setNeu(x, T, neu(x, T) + n); },
+  M01911: x => { const free = c => { const k = c.costOv || x.card(c).cost || { a: {}, t: 0 }, col = sum(Object.values(k.a || {})); return [k, k.t - Math.max(col, 1)]; };
+    const c = hc(x.me).find(c => ['M', 'E'].includes(x.card(c).t) && x.card(c).at === '대지' && free(c)[1] > 0); if (!c) return;   // 무소울이 있는 첫 카드, 지형이 없어도 레벨은 내려감(원작 0x657a59)
+    const T = ht(x, x.me, 'L').find(l => x.card(l).at === '대지' && neu(x, l) >= 1), [k, n] = free(c); c.costOv = { a: { ...k.a }, t: k.t - n }; c.lvOv = k.t - n; c.lvPerm = true; if (T) setNeu(x, T, Math.min(9, neu(x, T) + n)); },
   M01948: x => { if (x.A[0]) x.grant([x.A[0]], '혼란공격'); onCoin(x, x.B.slice(0, 2), ['ap'], o => ({ ...o, op: 'x', per: 1, n: 1 })); },
   M01975: x => { const u = x.idOf('용기사지망생', 'U'); for (const c of ht(x, x.me, 'I').filter(c => x.card(c).at === '금속' && lv(x, c) <= 5)) x.me.hand[x.me.hand.indexOf(c)] = { id: u, k: x.S.uid++, made: true, gear: c.id }; },
   M01977: x => { for (const c of hu(x, x.foe)) gear(x, c, '오만sp'); for (const u of x.A) equip(x, u, '십만sp'); for (const [P, L] of [[x.me, x.A], [x.foe, x.B]]) P.lp += L.filter(u => u.item).length; },

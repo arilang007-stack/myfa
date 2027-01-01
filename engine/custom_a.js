@@ -411,7 +411,7 @@ Object.assign(P_, {
   M01844: x => { x.pool(x.B, 3, ['dp', 'hp']); const n = x.me.soul.a.금속 || 0; if (!n) return; const k = born(x, '기사단돌격', 'next', n, true).length; if (!k) return; x.me.deck.splice(0, k); x.me.soul.a.금속 = 0; x.me.soul.t = Math.max(0, x.me.soul.t - n); },
 });
 Object.assign(P_, {
-  M01852: x => { const c = hcards(x.me).find(c => isT(x, c, 'M') && x.card(c).at === '빛'); if (!c) return; const [m] = born(x, x.card(c).n, 'empty', 1, false, x.foe.i); if (!m) return; m.card = c; m.lv = lvOf(x, c); x.me.hand[x.me.hand.indexOf(c)] = null; x.toFront(m);
+  M01852: x => { const c = hcards(x.me).find(c => isT(x, c, 'M') && x.card(c).at === '빛'); if (!c) return; const [m] = born(x, x.card(c).n, 'empty', 1, false, x.foe.i); if (!m) return; m.card = c; m.lv = lvOf(x, c); x.me.hand[x.me.hand.indexOf(c)] = null;   // 적 필드 맨 뒤(원작 0x653021)
     let n = Math.min(2, x.A.filter(u => x.d(u).aff === '마법학교').length); for (const t of x.foe.field.filter(t => t && t !== m)) { if (n-- <= 0) break; if (t.kind === 'U') swapU(x, t, c.id); else { x.foe.grave.push(t.card); t.card = mk(x, c.id); t.lv = x.card(c).lv; } } },
   M01856: x => { const n = x.A.filter(u => x.d(u).race === '고블린').length; if (n) born(x, ['피닉스', '비슐로피닉스', '피닉스로드'][Math.min(3, n) - 1]); },
   M01857: x => { const n = x.A.filter(u => x.d(u).aff === '위자드').length; if (n) born(x, ['블리자드스톰', '차원의이동', '마인드컨트롤'][Math.min(3, n) - 1]); },

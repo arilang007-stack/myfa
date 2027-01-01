@@ -183,7 +183,8 @@ Object.assign(P_, {
   M03089: x => { const L = gc(x, x.foe, d => d.t === 'U' && d.lv <= 6); if (!L.length) return; const c = maxBy([...L].reverse(), c => x.card(c).lv), n = x.A.filter(u => x.d(u).aff === '네크로멘서').length;
     const at = x.foe.grave.indexOf(c); x.foe.grave.splice(at, 1); const u = put(x, c, 'next'); if (u) x.status([u], '데스', 2 + n); else x.foe.grave.splice(at, 0, c); },
   M03091: x => { const all = [...hc(x.me).map(c => x.card(c)).filter(d => d.t === 'U').map(d => ({ eq: d.eq, lv: d.lv })), ...x.A.map(u => ({ eq: x.d(u).eq, lv: u.lv }))].filter(o => (o.eq || []).includes('야수'));
-    const n = all.length + (all.some(o => o.lv >= 6) ? 1 : 0); if (all.length && x.B.length) x.hp([...new Set([x.B[0], x.B.at(-1)])], n); },
+    const big = [...hc(x.me).filter(c => x.card(c).t === 'U').map(c => c.lvOv ?? x.card(c).lv), ...x.A.map(u => u.lv)].some(v => v >= 6), n = all.length + (big ? 1 : 0);   // 6레벨 이상은 능력을 가리지 않고, 적 유닛이 1이면 두 번 맞음(원작 0x6c0a8a)
+    if (n && x.B.length) { const L = [x.B[0], x.B.at(-1)]; x.hp([L[0]], n); if (x.live(L[1])) x.hp([L[1]], n); } },
   M03100: x => { const a = x.A[0]; if (!a) return; grantP(x, [a], '치명공격'); const L = x.A.filter(u => x.skill(u).split('/').includes('치명공격')); perm(x, L, { ap: 3 }); const f = named('치명독분사', '스네이크폴링'); if (gc(x, x.me, f).length >= 2) { take(x, x.me, f, 2); perm(x, L, { hp: 3 }); } },
   M03103: x => { const d = x.A.filter(u => x.d(u).race === '드래곤'); if (d.length) { const n = half(maxBy(d, u => u.lv).lv); if (n) { add(x, x.A.slice(0, 2), AH(n)); add(x, x.B.slice(0, 2), AH(-n)); } }
     const c = hc(x.me).find(c => x.card(c).n === '계약'); if (c) { const lv = Math.max(0, lvOf(x, c) - 2), t = mk(x, c.id, lv); Object.assign(c, { lvOv: t.lvOv, lvPerm: true, costOv: t.costOv }); }

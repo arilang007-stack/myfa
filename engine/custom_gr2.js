@@ -116,9 +116,11 @@ M.M02418 = act(x => {
 M.M02442 = act(x => { const low = u => G(u, 'free', 'common'), v = u => G(u, 'free') ? 4 : G(u, 'common') ? 2 : 0;
   x.add(x.A.slice(0, 2), { ap: v, hp: v }); const n = x.A.filter(low).length; if (n) x.add(x.B.slice(0, 2).filter(u => !low(u)), { ap: -n }); });
 
+const METAL = x => Object.keys(x.S.cards).filter(k => /^I\d{5}$/.test(k) && k <= 'I01221' && x.S.cards[k].at === '금속' && gradeOf(k) === 'common').sort();
 M.M02459 = act(x => { const n = HC(x.me).filter(c => cd(x, c).at === '금속').length; if (!n) return;
   const u = x.B.find(e => e.lv >= n); if (!u || u.item) return;
-  const id = pick(x, Object.keys(x.S.cards).filter(k => { const d = x.S.cards[k]; return d.t === 'I' && d.at === '금속' && gradeOf(k) === 'common' && equippable(x, u, k); }));
+  const no = c => (c ? { L: 0, U: 1, I: 2, M: 3, E: 4 }[c.id[0]] * 100000 + Number(c.id.slice(1)) : 0), first = F => no(F.find(Boolean)?.card);
+  const L = METAL(x), id = L[(first(x.me.field) + first(x.foe.field) + x.foe.field.filter(Boolean).indexOf(u) * 3) % L.length];   // 무작위가 아니라 카드 번호로 정해진 식(원작 0x687fbd), 장착 능력도 안 가림
   if (!id) return; x.equip(u, id); const it = u.item; if (!it) return;
   if (!x.handEmpty(x.foe)) { moveLast(x, u, x.me.i, false); return; }
   const c = u.card; x.toHand([u]); if (x.live(u)) return; x.ungrave(it); c.gear = id; x.phys(x.B, x.S.cards[id].lv || 0); });

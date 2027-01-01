@@ -163,7 +163,7 @@ export default {
   M00230: x => { const L = topG(x, x.foe, d => d.t === 'U', 10).reverse(); for (const c of L) { unG(x.foe, c); x.me.grave.push(c); } },
   M00231: x => { const [a, b] = x.A.filter(u => x.eq(u, '장비') || x.eq(u, '마법')); if (a) set(x, [a], { hp: 1 }); if (b) equipN(x, [b], '심장관통단검'); },
   M00233: x => { const n = Math.min(x.A.length, x.empty(x.foe)), L = hands(x, x.foe, d => d.t === 'M').slice(0, n), F = x.foe.field;
-    for (const c of L.reverse()) { const at = F.findIndex(v => !v); if (at < 0) break; unhand(x.foe, c); for (let i = at; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = { kind: 'M', card: c, owner: x.foe.i, slot: 0, lv: lvOf(x, c), acted: false, placedTurn: x.turn }; } sync(x); },
+    for (const c of L) { const at = F.findIndex(v => !v); if (at < 0) break; unhand(x.foe, c); for (let i = at; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = { kind: 'M', card: c, owner: x.foe.i, slot: 0, lv: lvOf(x, c), acted: false, placedTurn: x.turn }; } sync(x); },
   M00242: x => { add(x, x.A, { ap: 1, hp: 1 }); coinAdd(x, x.A, 1); rate(x, x.A, 0.1); },
   M00252: x => { const a = x.A[0]; if (!a) return; const lv = a.lv; x.kill([a]); if (x.live(a)) return; const e = B(x).find(u => u.lv === lv); if (e && move(x, e, x.me, lastSlot(x.me))) stun(x, [e]); },
   M00257: x => { const n = x.me.back.slice(5, 10).length; if (!n) return; rate(x, x.A, 0.05 * n); nx(x.me, n, '물'); },
@@ -415,7 +415,7 @@ export default {
   M01026: x => x.status([...x.A, ...x.B].filter(u => x.eq(u, '장비') || x.eq(u, '마법')), '야수화', 3),
   M01030: x => { const P = x.A.map(a => [a, x.B.find(e => e.slot === a.slot)]).filter(p => p[1]).map(([a, e]) => [a, Object.fromEntries(S3.map(k => [k, x.raw(e, k)])), x.skill(e), e.lv]); for (const [a, v, sk, lv] of P) { set(x, [a], v); if (x.live(a)) { x.grant([a], sk); setLv(a, lv); } } },
   M01031: x => { const H = hU(x, x.me); if (H.length < 2) return; for (const c of H) toss(x, x.me, c); x.kill([...x.A, ...x.B]); },
-  M01033: x => { const a = x.A.at(-1); if (!a) return; let n = 0; for (const e of x.B) { const k = x.up(e); n += k; e.upd = (e.upd || 0) - k; } a.upd = (a.upd || 0) + n; },
+  M01033: x => { const a = x.A.at(-1); if (!a) return; let n = 0; for (const e of x.B) { const u = x.up(e), k = u && u === e.lv ? u - 1 : u; n += k; e.upd = (e.upd || 0) - k; } a.upd = (a.upd || 0) + Math.max(0, Math.min(n, 10 - a.lv)); },   // 유지비뿐인 유닛은 1을 남기고, 받는 유닛은 10레벨까지(원작 0x616056)
   M01035: x => { for (const u of x.B) { const n = x.neutral(u); if (n) add(x, [u], { ap: -n }); sym(x, [u], ['ap'], '▼'); } },
   M01038: x => { const n = Math.ceil(x.me.back.filter(L => x.card(L).at === '숲').length / 2); if (!n) return; add(x, x.A.slice(0, n), { hp: 2 }); if (x.B[0]) add(x, [x.B[0]], { ap: -n }); },
   M01041: x => nx(x.me, 2 * (hands(x, x.me, d => d.t === 'I').length + x.A.filter(u => u.item).length)),

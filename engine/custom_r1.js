@@ -908,12 +908,12 @@ const sacrifice = x => { const k = x.killer || x.other; if (!k || !x.live(k) || 
 const evolve = x => x.status([x.self], '차원의진화', 3);
 const evolveSt = { end: x => { x.self.upd = (x.self.upd || 0) + 1; x.addT([x.self], AH(2), 'permanent'); x.addOwn([x.self], '새크리파이스'); } };
 full('07377', {
-  atkSeal: control, selfDie: sacrifice, shadow: [evolve], skills: { 새크리파이스: { on_destroy: sacrifice } },
+  atkSeal: control, shadow: [evolve], skills: { 새크리파이스: { on_destroy: sacrifice } },
   on_summon: x => { colorSelf(x); x.status([x.self], '체인징컬러', 1); },
   statuses: { 차원의진화: evolveSt, 체인징컬러: { on: colorSelf, end: colorSelf } },
 });
 full('08673', {
-  atkSeal: control, selfDie: sacrifice, shadow: [evolve], skills: { 새크리파이스: { on_destroy: sacrifice } },
+  atkSeal: control, shadow: [evolve], skills: { 새크리파이스: { on_destroy: sacrifice } },
   statuses: { 차원의진화: evolveSt },
   on_summon: x => { for (let n = 0; n < 2 && freeHand(x.me) >= 0 && x.me.deck.length; n++) x.addHand(x.me, x.me.deck.shift()); },
 });
