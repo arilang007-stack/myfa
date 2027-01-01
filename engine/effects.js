@@ -642,7 +642,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 마주보는 유닛 = 칸 번호가 아니라 유닛끼리 센 순서가 같은 상대 유닛(마법 카드는 세지 않음, 12-25 원작 확인)
     facing: u => fieldU(S.players[1 - u.owner])[fieldU(S.players[u.owner]).indexOf(u)] || null,
     // 유소울 합(NCS 포함) = 레벨 - 유지비
-    own: u => paintOf(S, u) || u.ncs ? Math.max(0, u.lv - upkeepOf(S, u)) : 0,
+    own: u => Math.max(0, u.lv - upkeepOf(S, u)),   // 무속성 유닛도 셈(용맹·트랜스폼). 카드마다 다르면 그 카드에서 따로
     neutral: u => Math.max(0, u.lv - soulsOf(c, u).a + dualBead(S, u)),   // 무소울 구슬 + NCS. 유지비만 쓰는 카드는 up
     grave: (P, n) => P.grave.filter(x => S.cards[x.id].n === n).length,
     phys1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },
