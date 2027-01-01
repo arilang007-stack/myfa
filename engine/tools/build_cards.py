@@ -51,7 +51,9 @@ for r in csv.DictReader(open(src, encoding='utf-8-sig')):
     if r['유지턴']: c['keep'] = r['유지턴']
     # 디스인첸트 마법(필드에 있으면 인첸트 발동 때 양 진영 첫 인첸트 파괴): 특수=디스인첸트 / 효과문 "◇ 디스인첸트 카드" / 설명 "▶ 디스인첸트 카드"
     if c['t'] == 'M' and (r['특수'] == '디스인첸트' or re.search(r'◇\s*디스인첸트\s*카드', r['효과문']) or '▶ 디스인첸트 카드' in r['능력_규칙설명']): c['de'] = 1
-    if r['구슬표식']: c['mark'] = r['구슬표식']
+    if r['구슬표식']:                                        # '1x3' = 1차 강화 표시 3개(라리슈어)
+        m = r['구슬표식'].split('x'); c['mark'] = m[0]
+        if len(m) > 1: c['markN'] = int(m[1])
     out[r['카드ID']] = c
 # 12-24: DB '특수기술' 칸에는 섀도우로 받는 기술도 적혀 있다 → 카드 그림에 적힌 기술(sk)과 따로 둔다(skx = 둘 다)
 innate = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../data/card_innate_skills.csv')

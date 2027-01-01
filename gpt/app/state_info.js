@@ -1,7 +1,7 @@
 // Display only: descriptions of common engine statuses, never a second rule engine.
 // Prefer an unambiguously linked DB effect row or explicit DB state definition.
 import {stripHistoricalNotices} from './card_notes.js';
-import {extraStateTexts} from './state_texts.js?v=20270101-statetext1';
+import {extraStateTexts} from './state_texts.js?v=20270101-statetext2';
 const normal = s => String(s||'').replace(/\s+/g,'').replace(/상태$/,'');
 const common = Object.freeze({
   ...extraStateTexts,

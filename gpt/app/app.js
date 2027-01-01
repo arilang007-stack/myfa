@@ -1,4 +1,4 @@
-import { describeState, statePopupPosition } from './state_info.js?v=20270101-statetext130';
+import { describeState, statePopupPosition } from './state_info.js?v=20270101-enhcount133';
 import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
 import { describeShadows, shadowCostLabel, shadowAvailability } from './shadow_info.js?v=20261231-shadowinfo104';
 import { blendSouls } from './soul_art.js?v=20270101-detail124';
@@ -30,7 +30,7 @@ const put = (parent, ...nodes) => parent.append(...nodes);
 const btn = (label, fn, cls = '') => {
   const b = mk('button', cls, label); b.type = 'button'; b.addEventListener('click', fn); return b;
 };
-const dataUrl = name => new URL('../../engine/data/' + name + '.json' + (name==='cards'?'?v=20261229-landcost67':''), import.meta.url);
+const dataUrl = name => new URL('../../engine/data/' + name + '.json' + (name==='cards'?'?v=20270101-enhcount':''), import.meta.url);
 const asset = path => new URL('../../assets/' + path, import.meta.url).href;
 
 const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};

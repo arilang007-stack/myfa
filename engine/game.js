@@ -526,7 +526,9 @@ function act0(S, a) {
     }
     case 'burn': {                                              // 그 칸만 빔. 6장이 그대로가 아니므로 이후 셔플 불가
       const c = handTake(P, a.h); P.grave.push(c); P.placed = true;
-      if (((cd.mark === '1' || c.boost1) && !c.noEnh) || c.enh1) P.soul.t += 1;                     // 1차 강화 카드 버리면 무소울 +1
+      // 1차 강화 카드를 버리면 표시 개수만큼 무소울(원작 0x4523fe, 카드 자료의 값). 표시가 3개인 카드는 라리슈어뿐이고 5차 강화에도 지워지지 않음(0x462185)
+      P.soul.t += Math.max(c.enh1 || c.boost1 && !c.noEnh ? 1 : 0, cd.mark === '1' && (!c.noEnh || cd.markN) ? cd.markN || 1 : 0);
+      if (cd.markN && !c.noEnh) c.gsk = { name: '일반공격', rows: [], atk: true, both: true, left: Infinity, src: null };   // 라리슈어는 버리면 공격·방어기술이 일반으로 바뀜(0x452409)
       if ((cd.t === 'U' || cd.t === 'I') && cd.cost && Object.keys(cd.cost.a || {}).length >= 2)   // 듀얼 유닛·아이템(소환 소울 속성 2개 이상)을 버리면 구성 속성별 유소울 1씩 바로(사용자 확정 12-11). 속성 소울 1 = 속성 1 + 총 1
         for (const k of Object.keys(cd.cost.a)) { P.soul.a[k] = (P.soul.a[k] || 0) + 1; P.soul.t += 1; }
       ev(S, { e: 'burn', p: P.i, id: c.id });

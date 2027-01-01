@@ -5718,4 +5718,16 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     const i = e.findIndex(v => v.e === 'destroy' && v.id === 'U07813');
     eq('코인 HP0은 공격 전 파괴 ' + p, [i >= 0, e.slice(0, i).some(v => v.e === 'hit'), o.kills || 0], [true, false, 0]); } }
 
+// 1차 강화: 버리면 표시 개수만큼 무소울(원작 카드 자료의 값과 카드 그림). 라리슈어만 3개
+{
+  const rd = n => JSON.parse(fs.readFileSync(new URL('../data/' + n + '.json', import.meta.url))), cs = rd('cards'), fx = rd('effects');
+  const burn = (id, p, set = {}) => { const S = newGame({ cards: cs, effects: fx, decks: [Array(30).fill('L00007'), Array(30).fill('L00007')], seed: 1 }); S.attacker = p; S.phase = 'atk';
+    const P = S.players[p], c = Object.assign(card(id), set); P.hand = [c, null, null, null, null, null]; P.soul = { a: {}, t: 6 }; act(S, { t: 'burn', h: 0 }); return [P.soul.t - 6, c]; };
+  const dual = id => { const d = cs[id], n = Object.keys(d.cost?.a || {}).length; return 'UI'.includes(d.t) && n > 1 ? n : 0; }, M = Object.keys(cs).filter(k => cs[k].mark === '1');
+  eq('1차 강화 장수', [M.length, M.filter(k => cs[k].markN).join()], [440, 'U06794']);
+  eq('1차 강화 소각', M.filter(k => [0, 1].some(p => burn(k, p)[0] !== (k === 'U06794' ? 3 : 1) + dual(k))), []);
+  eq('표시 없는 카드 소각', ['U04111', 'U05322', 'U05324', 'U05563', 'M02911', 'U07813'].map(k => burn(k, 0)[0]), [0, 0, 0, 0, 0, 0]);
+  eq('1차 강화 부여·제거', [burn('U07813', 0, { boost1: true })[0], burn('U06794', 0, { boost1: true })[0], burn(M.find(k => k !== 'U06794' && !dual(k)), 0, { noEnh: true })[0], burn('U06794', 0, { noEnh: true })[0], burn('U06794', 1)[1].gsk?.name], [1, 3, 0, 3, '일반공격']);
+}
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
