@@ -183,6 +183,8 @@ function finish(){
 }
 // Keep the settings dialog compact and show one image chooser at a time.
 const mediaPanels=['lobby','battle','portrait'];
+const choiceButtons=(kind,grid)=>[...el(kind+'-modes').children,...el(grid).children];
+for(const [kind,count] of [['lobby',LOBBIES.length],['battle',scenes.length],['portrait',portraits.length]])el(kind+'-count').textContent=count+'종';
 let expandedMedia=null;
 function setExpandedMedia(key){
  expandedMedia=mediaPanels.includes(key)?key:null;
@@ -222,7 +224,7 @@ function syncPortraitSummary(){
 function preview(){
  const color='rgba(3,10,23,'+((100-draft.light)*.003)+')';
  el('preview').style.backgroundImage=sample==='off'?'linear-gradient(120deg,#040818,#19427c)':'linear-gradient('+color+','+color+'),url("'+image(sample)+'")';
- for(const b of el('choices').children)b.setAttribute('aria-pressed',String(b.dataset.scene===draft.scene));
+ for(const b of choiceButtons('battle','choices'))b.setAttribute('aria-pressed',String(b.dataset.scene===draft.scene));
  el('light').disabled=sample==='off';syncBattleSummary();
 }
 function updateTrack(){
@@ -231,11 +233,11 @@ function updateTrack(){
 }
 let draftSong;
 function syncLobbyChoices(){
- for(const b of el('lobby-choices').children)b.setAttribute('aria-pressed',String(b.dataset.lobbyScene===draft.lobbyScene));
+ for(const b of choiceButtons('lobby','lobby-choices'))b.setAttribute('aria-pressed',String(b.dataset.lobbyScene===draft.lobbyScene));
  syncLobbySummary();
 }
 function syncPortraitChoices(){
- for(const b of el('portrait-choices').children)b.setAttribute('aria-pressed',String(b.dataset.portrait===draft.portrait));
+ for(const b of choiceButtons('portrait','portrait-choices'))b.setAttribute('aria-pressed',String(b.dataset.portrait===draft.portrait));
  syncPortraitSummary();
 }
 function sync(){
@@ -273,11 +275,11 @@ for(const t of [{id:'random',label:'무작위'},...LOBBIES]){
   if(t.live){const badge=document.createElement('small');badge.className='lobby-live-badge';badge.textContent='LIVE';b.append(badge);}
  }
  b.onclick=()=>{draft.lobbyScene=t.id;syncLobbyChoices();};
- el('lobby-choices').append(b);
+ el(t.id==='random'?'lobby-modes':'lobby-choices').append(b);
 }
-for(const id of ['off','random',...scenes]){
+for(const id of ['random','off',...scenes]){
  const b=document.createElement('button');b.type='button';b.dataset.scene=id;
- if(id==='off'||id==='random')b.textContent=id==='off'?'기본':'무작위';
+ if(id==='off'||id==='random'){b.textContent=id==='off'?'기본 배경':'무작위';b.setAttribute('aria-label','대전 배경 '+b.textContent);}
  else{
   const pic=document.createElement('img'),label=document.createElement('span');
   pic.alt='';pic.loading='lazy';pic.src=image(id);label.textContent=sceneLabels[id];
@@ -286,9 +288,9 @@ for(const id of ['off','random',...scenes]){
   b.append(pic,label);
  }
  b.onclick=()=>{draft.scene=id;sample=resolve(id,scenes);preview()};
- el('choices').append(b);
+ el(scenes.includes(id)?'choices':'battle-modes').append(b);
 }
-for(const id of ['off','random',...portraits]){
+for(const id of ['random','off',...portraits]){
  const title=id==='off'?'끄기':id==='random'?'무작위':'캐릭터 '+(Number(id.slice(2))+1);
  el('portrait').append(new Option(title,id));
  const b=document.createElement('button');b.type='button';b.dataset.portrait=id;
@@ -306,7 +308,7 @@ for(const id of ['off','random',...portraits]){
   b.append(crop,label);
  }else b.textContent=title;
  b.onclick=()=>{el('portrait').value=id;el('portrait').onchange();};
- el('portrait-choices').append(b);
+ el(portraits.includes(id)?'portrait-choices':'portrait-modes').append(b);
 }
 el('portrait').onchange=()=>{draft.portrait=el('portrait').value;samplePortrait=resolve(draft.portrait,portraits);syncPortraitChoices();};
 el('track').onchange=()=>{pauseMusic();feedback('');draft.track=el('track').value;draftSong=resolve(draft.track,musicKeys);updateTrack()};

@@ -52,7 +52,7 @@ for(let i=0;i<98;i++){
 const x=init({track:'bgm-NewLogin',scene:'bad',fx:250});x.m.start();
 assert.ok(battle.includes(id(x.audio)));
 x.m.open();assert.equal(x.el('track').children.length,9);assert.equal(x.el('fx').value,100);
-x.el('choices').children[11].onclick();x.el('portrait').value='BG23';x.el('portrait').onchange();
+x.el('choices').children.find(b=>b.dataset.scene==='aurora').onclick();x.el('portrait').value='BG23';x.el('portrait').onchange();
 x.el('track').value='bgm-GamePlay1';x.el('track').onchange();x.click('listen');assert.equal(id(x.audio),'bgm-GamePlay1');
 x.el('music').value='25';x.el('music').oninput();assert.equal(x.audio.volume,.25);
 x.el('enable').checked=true;x.el('enable').onchange();x.click('apply');
@@ -139,19 +139,19 @@ const lobbyChoice=init({lobbyScene:'bad',scene:'aurora'});
 let applied=null;lobbyChoice.window.lobbyBackground={setPreference:value=>applied=value};
 lobbyChoice.m.open();
 const options=lobbyChoice.el('lobby-choices').children;
-assert.equal(options.length,23);assert.equal(options.filter(b=>b['aria-pressed']==='true')[0].dataset.lobbyScene,'random');
+assert.equal(options.length,22);assert.equal(lobbyChoice.el('lobby-modes').children[0]['aria-pressed'],'true');
 options.find(b=>b.dataset.lobbyScene==='dark-wild').onclick();
 assert.equal(applied,null);lobbyChoice.click('apply');
 assert.equal(applied,'dark-wild');assert.equal(lobbyChoice.saved().lobbyScene,'dark-wild');assert.equal(lobbyChoice.saved().scene,'aurora');
 const lobbyRestored=init(lobbyChoice.saved());lobbyRestored.m.open();
 assert.equal(lobbyRestored.el('lobby-choices').children.find(b=>b['aria-pressed']==='true').dataset.lobbyScene,'dark-wild');
-lobbyRestored.click('reset');assert.equal(lobbyRestored.el('lobby-choices').children.find(b=>b['aria-pressed']==='true').dataset.lobbyScene,'random');
+lobbyRestored.click('reset');assert.equal(lobbyRestored.el('lobby-modes').children.find(b=>b['aria-pressed']==='true').dataset.lobbyScene,'random');
 console.log('PASS: lobby background choices, persistence, independence from battle background, reset');
 
 const portraits=init({portrait:'BG17',lobbyScene:'ice-wild',scene:'aurora'});
 portraits.m.open();
 const tiles=portraits.el('portrait-choices').children;
-assert.equal(tiles.length,26);
+assert.equal(tiles.length,24);
 assert.equal(tiles.filter(b=>b.children.length===2).length,24);
 for(let i=0;i<24;i++){
  const b=tiles.find(b=>b.dataset.portrait==='BG'+i);
@@ -170,7 +170,7 @@ assert.equal(portraits.saved().lobbyScene,'ice-wild');
 assert.equal(portraits.saved().scene,'aurora');
 const pRestored=init(portraits.saved());pRestored.m.open();
 assert.equal(pRestored.el('portrait-choices').children.find(b=>b['aria-pressed']==='true').dataset.portrait,'BG23');
-pRestored.el('portrait-choices').children[0].onclick();pRestored.click('apply');assert.equal(pRestored.saved().portrait,'off');
+pRestored.el('portrait-modes').children.find(b=>b.dataset.portrait==='off').onclick();pRestored.click('apply');assert.equal(pRestored.saved().portrait,'off');
 console.log('PASS: 24 exact backfield image crops, off/random/fixed, draft, persistence and independent background settings');
 
 const compact=init({lobbyScene:'ice-wild',scene:'water',portrait:'BG17'});
@@ -189,7 +189,7 @@ compact.el('lobby-choices').children.find(b=>b.dataset.lobbyScene==='fire-realm'
 assert.equal(compact.el('lobby-value').textContent,'화산의 불꽃 성채');
 assert.match(compact.el('lobby-thumb').src,/fire-realm.webp$/);
 compact.click('battle-toggle');assert.deepEqual(openSections(),['battle']);
-compact.el('choices').children.find(b=>b.dataset.scene==='off').onclick();
+compact.el('battle-modes').children.find(b=>b.dataset.scene==='off').onclick();
 assert.equal(compact.el('battle-value').textContent,'기본');assert.equal(compact.el('battle-thumb').hidden,true);
 compact.click('portrait-toggle');assert.deepEqual(openSections(),['portrait']);
 compact.el('portrait-choices').children.find(b=>b.dataset.portrait==='BG23').onclick();
@@ -201,3 +201,25 @@ compact.m.open();assert.deepEqual(openSections(),[]);compact.click('portrait-tog
 assert.equal(compact.el('lobby-value').textContent,'무작위');
 assert.match(read('lobby.css'),/max-aspect-ratio:3\/2[\s\S]*?padding-top:max\(26px,env\(safe-area-inset-top\)\)/);
 console.log('PASS: all settings initially collapsed; only one expands; selected image summaries update; save/reset; Fold landscape top clearance');
+
+// Mode buttons share a fixed row, independent of the scrollable image grid.
+const modeDefault=init(null);modeDefault.m.open();
+for(const [kind,grid,prop,count,modes] of [
+ ['lobby','lobby-choices','lobbyScene',22,['random']],
+ ['battle','choices','scene',10,['random','off']],
+ ['portrait','portrait-choices','portrait',24,['random','off']]
+]){
+ const bar=modeDefault.el(kind+'-modes').children,images=modeDefault.el(grid).children;
+ assert.deepEqual(bar.map(b=>b.dataset[prop]),modes);
+ assert.equal(images.length,count);
+ assert.equal(modeDefault.el(kind+'-count').textContent,count+'종');
+ assert.ok(images.every(b=>!modes.includes(b.dataset[prop])));
+ assert.equal(bar[0]['aria-pressed'],'true');
+ assert.ok(images.every(b=>b['aria-pressed']==='false'));
+ images[0].onclick();assert.equal(bar[0]['aria-pressed'],'false');assert.equal(images[0]['aria-pressed'],'true');
+ if(bar[1]){bar[1].onclick();assert.equal(bar[1]['aria-pressed'],'true');assert.equal(images[0]['aria-pressed'],'false');}
+ bar[0].onclick();assert.equal(bar[0]['aria-pressed'],'true');assert.ok(images.every(b=>b['aria-pressed']==='false'));
+}
+modeDefault.click('apply');
+for(const k of ['lobbyScene','scene','portrait'])assert.equal(modeDefault.saved()[k],'random');
+console.log('PASS: uniform separate mode bars, counts, default random, fixed/off/random selection and persistence');
