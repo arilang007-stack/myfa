@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL} from './battle_audio.js';
+import {frameSound,actionSound,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL} from './battle_audio.js';
 const read=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8');
 const html=read('index.html'),source=read('preferences.js').replace(/^import .*$/gm,'');
 class El{
@@ -19,16 +19,16 @@ function init(raw,rand=.01){
  const schedule=(fn,delay)=>{const id=++timerId;timers.set(id,{fn,at:now+delay});return id};
  const flush=()=>{for(const [id,t] of [...timers].sort((a,b)=>a[1].at-b[1].at)){if(timers.delete(id)){now=t.at;t.fn()}}};
  class Audio{
-  constructor(){sounds.push(this);this.paused=true;this.listeners={};this.loads=0;this.plays=0}
+  constructor(){sounds.push(this);this.paused=true;this.listeners={};this.loads=0;this.plays=0;this.playedAt=[]}
   set src(v){this.path=v;this.loads++}
   get src(){return this.path}
   pause(){this.paused=true}
-  async play(){this.paused=false;this.plays++}
+  async play(){this.paused=false;this.plays++;this.playedAt.push(now)}
   addEventListener(k,fn){this.listeners[k]=fn}
   end(){this.paused=true;this.listeners.ended()}
  }
  class Image{set src(v){this.source=v;this.onload()}get src(){return this.source}}
- const sandbox={window,document:{getElementById:id=>nodes[id],createElement:()=>new El(),addEventListener:(k,f)=>handlers[k]=f},Option:class{constructor(title,id){this.value=id}},Audio,Image,localStorage:{getItem:()=>value,setItem:(k,v)=>value=v},Math:Object.assign(Object.create(Math),{random:()=>rand}),performance:{now:()=>now},loadCardFx:async()=>({}),frameSound:f=>f.kind==='coin'?(f.coinStage==='result'?'coin2':'coin'):null,actionSound:()=>null,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL,setTimeout:schedule,clearTimeout:id=>timers.delete(id)};
+ const sandbox={window,document:{getElementById:id=>nodes[id],createElement:()=>new El(),addEventListener:(k,f)=>handlers[k]=f},Option:class{constructor(title,id){this.value=id}},Audio,Image,localStorage:{getItem:()=>value,setItem:(k,v)=>value=v},Math:Object.assign(Object.create(Math),{random:()=>rand}),performance:{now:()=>now},loadCardFx:async()=>({}),frameSound,actionSound,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL,setTimeout:schedule,clearTimeout:id=>timers.delete(id)};
  vm.runInNewContext(source,sandbox);
  const el=k=>nodes['media-'+k],click=k=>el(k).onclick();
  return {m:window.battleMedia,nodes,el,click,audio:sounds[0],sounds,flush,firstClick:()=>handlers.click({target:{closest:()=>null}}),saved:()=>JSON.parse(value)};
@@ -56,10 +56,10 @@ x.el('track').value='bgm-GamePlay1';x.el('track').onchange();x.click('listen');a
 x.el('music').value='25';x.el('music').oninput();assert.equal(x.audio.volume,.25);
 x.el('enable').checked=true;x.el('enable').onchange();x.click('apply');
 assert.equal(x.nodes.battle.dataset.scene,'aurora');assert.equal(x.saved().playlistVersion,1);assert.equal(id(x.audio),'bgm-GamePlay1');
-x.m.effect({kind:'coin'},2);
+x.m.effect({kind:'coin',cards:[{f:[true,false,true]}]},2);
 const toss=x.sounds.find(a=>a.src?.endsWith('/coin.mp3'));
 assert.ok(toss&&!toss.paused);assert.equal(toss.playbackRate,2);
-x.m.effect({kind:'coin',coinStage:'result'},2);
+x.m.effect({kind:'coin',coinStage:'result',cards:[{f:[true,false,true]}]},2);
 const landing=x.sounds.find(a=>a.src?.endsWith('/coin2.mp3'));
 assert.ok(toss.paused&&landing&&!landing.paused);assert.equal(landing.playbackRate,2);
 x.m.open();x.click('reset');x.click('close');assert.equal(id(x.audio),'bgm-GamePlay1');
@@ -74,3 +74,34 @@ assert.equal(drawPlays(),0);draw.flush();assert.equal(drawPlays(),3,'one cue per
 draw.m.action([{e:'draw',p:0,n:2}],{},false);draw.m.stop();draw.flush();assert.equal(drawPlays(),3,'no stale cues after exiting');
 assert.equal(ownDrawCount([{e:'draw',p:0,n:0},{e:'draw',p:1,n:3}]),0);
 console.log('PASS: 84 playlist samples, stage separation, result one-shot, settings, volume, fixed track, migration, muted mode, deck reservation, and result wiring');
+
+// Confirm actual event-to-audio wiring, rather than stubbing actionSound.
+for(const side of [0,1]){
+ for(const [event,cue,folder] of [
+  ['summon','cas','assets/sound'],['fieldSwap','cas','assets/sound'],
+  ['handSwap','cas','assets/sound'],['equip','placement-equip','media'],
+  ['terrain','placement-terrain','media'],['magicSet','cas','assets/sound'],
+  ['enchantSet','cas','assets/sound'],['burn','ct','assets/sound'],
+  ['burnField','ct','assets/sound'],['burnTerrain','ct','assets/sound'],
+  ['destroy','de','assets/sound'],['turn','turnstart','assets/sound']
+ ]){
+  const t=init({enable:true,fx:45});t.m.start();
+  t.m.action([{e:event,p:side,owner:side}],{},false);
+  assert.ok(t.sounds.some(a=>a.src?.endsWith('/'+folder+'/'+cue+'.mp3')&&a.plays===1),event+' side '+side);
+ }
+}
+const rapid=init({enable:true,fx:45});rapid.m.start();
+rapid.m.action([{e:'draw',p:0,n:2}],{},false);
+rapid.m.action([{e:'draw',p:0,n:2}],{},false);
+rapid.flush();
+assert.equal(rapid.sounds.filter(a=>a.src?.endsWith('/dec.mp3')).reduce((n,a)=>n+a.plays,0),4,'rapid replenishments must not suppress individual draw cues');
+const timestamps=rapid.sounds.filter(a=>a.src?.endsWith('/dec.mp3')).flatMap(a=>a.playedAt).sort((a,b)=>a-b);
+assert.deepEqual(timestamps,[500+DRAW_CUE_START,500+DRAW_CUE_START+DRAW_CUE_INTERVAL,500+DRAW_CUE_START+2*DRAW_CUE_INTERVAL,500+DRAW_CUE_START+3*DRAW_CUE_INTERVAL]);
+rapid.m.action([{e:'draw',p:0,n:2}],{},false);rapid.m.silence();rapid.m.action([{e:'draw',p:0,n:1}],{},false);rapid.flush();
+assert.equal(rapid.sounds.filter(a=>a.src?.endsWith('/dec.mp3')).reduce((n,a)=>n+a.plays,0),5,'silence cancels queued draws and resets the sequence');
+for(const kind of ['magic','enchant']){
+ const cast={kind,fx:{type:kind==='magic'?'cast':'enchant',attribute:'불'},cards:[],hidden:true};
+ assert.equal(frameSound(cast,null),null);
+ assert.equal(frameSound({...cast,hidden:false},null),'spellfire');
+}
+console.log('PASS: approved placement and action cues for both sides, overlapping replenishments');
