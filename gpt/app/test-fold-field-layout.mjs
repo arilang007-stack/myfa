@@ -29,7 +29,7 @@ for(const [w,h] of [[640,390],[760,390],[640,480],[768,540],[840,630],[1224,924]
   const middle=w*(1-.1816-.1342),shift=clamp(10,.021*w,34),edge=clamp(4,.0055*w,9),peek=clamp(2,.0036*w,6);
   for(const mode of ['large','compact','replay']){
     const gap=mode==='large'?clamp(3,.009*w,14):clamp(3,.0065*w,10);
-    const width=mode==='large'?Math.min(middle-shift-edge,.636*w,.904*h):Math.min(middle-2*shift-edge,middle*(mode==='compact'?.92:.98),h*(mode==='compact'?.75:.53));
+    const width=mode==='large'?Math.min(middle-shift-edge,.636*w,.904*h):Math.min(middle-2*shift-edge,middle*(mode==='compact'?.92:.98),h*(mode==='compact'?.75:.50));
     const x=mode==='large'?shift:(middle-width)/2+shift;
     const track=(width-4*gap)/5;
     assert.ok(track>0&&gap>=peek&&x-peek>0&&middle-x-width>=edge/2-1e-8);
@@ -39,24 +39,26 @@ for(const [w,h] of [[640,390],[760,390],[640,480],[768,540],[840,630],[1224,924]
 }
 console.log('PASS: Fold B CSS contracts and 27 geometry cases (not browser rendering)');
 
-assert.match(css,/--duel-card:min\(22vw,15svh,150px\)/);
-assert.match(css,/@media\(max-height:500px\).*--duel-card:min\(22vw,14svh,140px\)/);
-assert.match(css,/@media\(max-height:430px\).*--duel-card:min\(22vw,13svh,130px\)/);
+assert.match(css,/--duel-card:min\(22vw,19\.5svh,195px\)/);
+assert.match(css,/@media\(max-height:500px\).*--duel-card:min\(22vw,18.2svh,182px\)/);
+assert.match(css,/@media\(max-height:430px\).*--duel-card:min\(22vw,16.9svh,169px\)/);
 for(const [w,h] of [[640,390],[760,390],[640,480],[768,540],[840,630],[1224,924],[1536,1080],[2448,1848],[1920,1080]]){
-  const middle=w*(1-.1816-.1342),gap=Math.min(.05*w,.06*h);
-  const scale=h<=430?.13:h<=500?.14:.15;
-  const size=Math.min(.22*w,scale*h,scale*1000),before=Math.min(.2*w,.125*h,125);
-  assert.ok(size>=before*(h<=430?1.039:h<=500?1.119:1.199),'central card must grow within safe short-viewport limits');
+  const middle=w*(1-.1816-.1342),gap=Math.min(.059*w,.078*h);
+  const scale=h<=430?.169:h<=500?.182:.195;
+  const size=Math.min(.22*w,scale*h,scale*1000),before=Math.min(.22*w,(h<=430?.13:h<=500?.14:.15)*h,(h<=430?130:h<=500?140:150));
+  assert.ok(size>=before*1.3-1e-7,'central card 1.3×');
   const coinRail=Math.max(0,Math.min(.25*w,.34*h,(middle-2*size-gap)/2-4));
   assert.ok(2*size+gap+2*coinRail<=middle+1e-8,'coins remain inside middle column');
   const fieldGap=clamp(3,.0065*w,10),shift=clamp(10,.021*w,34),edge=clamp(4,.0055*w,9);
-  const fieldWidth=Math.min(middle-2*shift-edge,.98*middle,.53*h);
+  const fieldWidth=Math.min(middle-2*shift-edge,.98*middle,.50*h);
   const fieldHeight=(fieldWidth-4*fieldGap)/5*1.42;
   const between=.59*h-2*fieldHeight-.02*h;
-  const stageHeight=1.42*size+18+clamp(24,.032*h,32);
+  const stageHeight=1.42*size; // controls dock outside stage
   assert.ok(stageHeight<=between+1,'central card and controls must fit between fields: '+w+'×'+h);
 }
-console.log('PASS: enlarged stage and coin rails within 9 Fold landscape geometries (not browser rendering)');
+assert.match(css,/\.replay-controls\[data-docked\] button\{[^}]*min-height:44px/);
+assert.match(css,/\.replay-card\[data-player="0"\] \.replay-coins\{[^}]*right:calc\(100% \+ 4px\)/);
+console.log('PASS: 1.3× balanced stage, coin rails and outer touch controls within 9 geometries');
 
 /* Both scores use one geometry; player/role labels sit on opposite outer edges.
    Test the layout contract and estimated camera exclusion (not actual device). */

@@ -270,7 +270,7 @@ for(const side of [0,1]){
   assert.ok(timeline.some(x=>x.kind==='enchant'&&x.type==='wait'&&x.actions.length===0&&x.centralFX===0));
   assert.ok(timeline.some(x=>x.kind==='magic'&&x.type==='wait'&&x.players.join(',')==='0,1'));
 }
-assert.match(css,/--duel-card:min\(22vw,15svh,150px\)/);
+assert.match(css,/--duel-card:min\(22vw,19\.5svh,195px\)/);
 assert.match(css,/\.replay-actor\{\s*flex:0 0 var\(--duel-card\);width:var\(--duel-card\)/);
 assert.match(css,/\.replay-message\{\s*position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset\(50%\)/);
 assert.match(css,/\.battle-fx\[data-type=cast\]\[data-paired=true\]\[data-source="0"\]/);
