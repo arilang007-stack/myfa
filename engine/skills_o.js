@@ -284,7 +284,7 @@ ATK.대지의신념 = onWin(k => {
   const a = H.filter(c => c && k.x.card(c).t === 'L').length + 1; k.self({ ap: ['+', a], hp: ['+', a] });
 });
 ATK.전투경험 = onWin(k => colorUp(k, k.me));
-ATK.용술사의권능 = k => { const u = nx(k, free); if (u) u.acted = true; k.hit(k.n(k.fx.cut || 0)); };   // 데미지 감소를 무시(원작)
+ATK.용술사의권능 = k => { const u = nx(k, free); if (u) u.acted = true; const d = k.o.div; if (k.o.mul) k.o.div = 1; k.hit(k.n(k.fx.cut || 0)); k.o.div = d; };   // 데미지 감소를 무시(원작)
 ATK.본질의힘 = k => { const d = Math.abs(k.DP); k.x.grant([k.foe], '일반공격'); k.hit(k.n() + d); k.fx.noCounter = true; };
 ATK.켄드드레인 = k => { if (k.ap < 1) return; const a = [...k.P.hand, ...k.Q.hand].filter(c => c && k.x.card(c).t === 'L').length; k.self({ ap: ['+', a], hp: ['+', a] }); k.hit(k.n(0, k.x.raw(k.me, 'ap'))); };
 ATK.U08312 = k => { if (k.ap >= 4) {   /* 감전·낙뢰는 바로 발동 */ const u = k.A.find(u => u.slot > k.me.slot && free(u)), e = k.B.at(-1); if (u) k.x.status([u], '낙뢰', 1); if (e === k.foe) { k.x.statusQuiet(e, '감전', 0); k.x.grant([e], '일반공격'); } else if (e) k.x.bestow([e], '감전', 1, null);   /* 맞고 있는 상대에게 걸린 감전은 그 자리에서 발동하지 않음(원작) */ } if (k.ap > 0) k.hit(k.n()); };
@@ -486,8 +486,8 @@ MID.서먼슬라임 = k => { const n = k.fx.slime || 0; if (n <= 0 || room(k, k.
 MID.코인플레어 = k => { const n = k.x.coins(k.me); for (const u of k.A) if (u !== k.me) hurt(k, u, Math.min(n, Math.max(0, k.x.raw(u, 'hp')))); };
 MID.파워트렌스 = die(k => { const u = k.B.find(u => u !== k.foe && attr(k, u) === '금속' && bare(u) && free(u)); if (u) give(k, u, 200924); });
 MID['#371'] = die(k => { const u = k.B.find(u => u !== k.foe && bare(u) && free(u)); if (u) give(k, u, 201712); });
-MID.헌신방어 = die(k => { const u = k.B.find(u => u.slot > k.foe.slot); if (u && k.x.raw(u, 'hp') > 0) k.x.add([u], { ap: 1, dp: 1, hp: 1 }); });
-MID.글리터윈드 = die(k => { const h = k.P.hand.find(Boolean), at = h && attr(k, { card: h }); if (!COLORS.includes(at)) return;   // 핸드 첫 카드가 없거나 무속성이면 아무 일도 없음
+MID.헌신방어 = die(k => { const u = k.B.find(u => u.slot > k.foe.slot && k.x.raw(u, 'hp') > 0); if (u) k.x.add([u], { ap: 1, dp: 1, hp: 1 }); });
+MID.글리터윈드 = die(k => { const h = k.P.hand.find(Boolean), at = h && attr(k, { card: h }); if (!h) return;   // 핸드가 비면 아무 일도 없음. 무속성 카드는 빛·숲·금속처럼 빛의무녀(원작)
   born(k, ['암흑', '불', '물', '대지'].includes(at) ? 104097 : 100887); });
 MID['#327'] = die(k => { if (room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.Q.field.filter(Boolean).length, { ...k.foe.card, k: k.x.S.uid++, made: true }, { stun: true }); if (u) { u.acted = true; k.x.grant([u], '일반공격', 'permanent'); } });
 DEF['#258'] = k => {

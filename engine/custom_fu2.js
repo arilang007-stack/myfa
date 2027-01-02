@@ -95,7 +95,7 @@ for (const id of ['U07070', 'U07124']) put(id, { skipRow: itemDesc });
 // 탈렌적성자: 아이템 없이 +3이 붙고, 공격기술이 '적성자'로 바뀌지 않았음
 put('U07160', {
   skipRow: r => r[0] === 'passive' && r[2] === 'equipped_unit',
-  on_kill: x => { const u = x.self; if (!x.live(u)) return; if (!u.item) x.equip(u, x.idOf('탈렌티움', 'I')); x.grantOwn([u], '적성자', true, Infinity); },
+  on_kill: x => { const u = x.self; if (!x.live(u)) return; if (!u.item) x.equip(u, x.idOf('탈렌티움', 'I')); const f = () => { if (x.live(u) && u.gsk?.name !== '일반공격' && !u.sealed) x.grantOwn([u], '적성자', true, Infinity); }; if (x.fx) x.fx.last = f; else f(); },   // 상대 방어기술이 일반공격으로 바꿨으면 그대로(원작)
   skills: { 적성자: { on_attack: adept } },
 });
 // 전의상실: ▲ 기호가 있는 적의 ▲만 제거(카드 행은 적 1번의 ▼★▲ 전부)

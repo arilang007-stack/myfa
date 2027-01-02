@@ -204,7 +204,7 @@ export default {
       let n = 0; if (x.me.grave.length < 3) return;
       x.burn(x.me, d => { n += x.nlen(d); return true; }, 3);
       const from = x.killer && x.B.includes(x.killer) ? x.killer.slot : 0;
-      x.pool(x.B.filter(u => x.live(u) && u.slot >= from), n, 'AP→DP→HP');   // 공격한 유닛부터 뒤로(원작)
+      const L = x.B.filter(u => x.live(u)); x.pool([...L.filter(u => u.slot >= from), ...L.filter(u => u.slot < from)], n, 'AP→DP→HP');   // 공격한 유닛부터 뒤로, 남으면 맨 앞부터(원작)
     },
   },
   U05122: { on_attack: moebius, on_destroy: soulExplo },

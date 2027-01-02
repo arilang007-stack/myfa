@@ -571,7 +571,7 @@ full('06900', {
 });
 full('06901', {
   atkSeal: x => { const n = Math.min(3, x.coinN(x.self, 'hp')); if (n) x.add([x.self], { hp: n }); },
-  selfDie: x => { for (const u of x.A.filter(u => u !== x.self && u.slot > x.self.slot && !u.acted && u.lv <= 2).slice(0, 2)) { const slot = u.slot, lv = u.lv, cost = costOfC(x, u.card), up = x.up(u); x.morphTo(u, 'U03597'); const n = x.me.field[slot]; if (n && n !== u) { Object.assign(n.base, { ap: 5, dp: 0, hp: 7 }); Object.assign(n.card, { lvOv: lv, lvPerm: true, costOv: cost }); n.lv = lv; n.upd = (n.upd || 0) + up - x.up(n); } } },   // 유지비도 원래 유닛 것(원작)
+  selfDie: x => { for (const u of x.A.filter(u => u !== x.self && u.slot > x.self.slot && !u.acted && u.lv <= 2).slice(0, 2)) { const slot = u.slot, lv = u.lv, cost = costOfC(x, u.card), up = x.up(u); x.morphTo(u, 'U03597'); const n = x.me.field[slot]; if (n && n !== u) { Object.assign(n.base, { ap: 5, dp: 0, hp: 7 }); Object.assign(n.card, { lvOv: lv, lvPerm: true, costOv: cost }); n.lv = lv; n.upd = (n.upd || 0) + up - x.up(n); x.grant([n], '연합공격', 'permanent'); } } },   // 유지비도 원래 유닛 것(원작)
   shadow: [x => {
     const i = firstHand(x, x.me); if (i < 0) return false;
     const k = Math.ceil(x.me.back.filter(L => x.card(L).n.includes('숲')).length / 2) || 1;

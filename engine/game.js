@@ -987,8 +987,10 @@ function strike0(S, P, s, Q, t, kind) {
   S.oblit = S.effects && stat(s, 'ap') > 0 && (/^오블리비언$/.test(skillName(S, s, true) || '') || skillName(S, s, true) === '기억소멸' && !/^(기술흡수|리플렉션아머|강한격노|힘의원천|영웅적위업|슬픈자의영광|근원의지혜|신념의관철|천상의지휘)$/.test(publicSkillNames(S, t)?.defense || '')) ? t : null;
   const LD0 = S.laterDeath, LD = S.laterDeath = { u: t }, field0 = S.players[t.owner].field.slice(), lastSkill = () => { S.laterDeath = LD0; const f = LD?.run; if (f) { LD.run = null; if (t.dead && t.card.id !== 'U05043') t.mods = t.mods.filter(m => !m.late);   /* 핸드로 돌아가는 기술은 그 전 수치를 가져감(원작) */ const n = s.counted; if (n) s.kills--;
       // 같은 공격에 쓰러진 다른 유닛도 이때까지는 자리를 차지함(원작): 빈자리 수와 끼워 넣는 칸을 셀 때만
-      const F = S.players[t.owner].field, hold = []; if (F.every((u, i) => !u || u === field0[i])) field0.forEach((u, i) => { if (u && u !== t && u.dead && !F[i]) hold.push(F[i] = { kind: 'hold', dead: true, card: u.card, owner: u.owner, slot: i, lv: u.lv, mods: [], base: {} }); });
-      f(); for (const h of hold) { const i = F.indexOf(h); if (i >= 0) F[i] = null; }
+      // 효과도 이 유닛들을 고를 수 있어서, 첫 유닛·다음 유닛에게 주는 효과는 이미 쓰러진 유닛에게 헛나감. 카드는 아직 소각장에 없음
+      const TP = S.players[t.owner], F = TP.field, hold = []; if (F.every((u, i) => !u || u === field0[i])) field0.forEach((u, i) => { if (!u || u === t || !u.dead || F[i] || u.kind !== 'U') return;
+        const g = TP.grave.lastIndexOf(u.card), it = u.item ? TP.grave.lastIndexOf(u.item) : -1; if (g < 0) return; if (it >= 0) TP.grave.splice(it, 1); TP.grave.splice(TP.grave.lastIndexOf(u.card), 1); u.dead = false; F[i] = u; hold.push([u, i, g, it >= 0 ? u.item : null]); });
+      f(); for (const [u, i, g, item] of hold) { const at = F.indexOf(u); if (at < 0) { if (!F[i] || F[i].card === u.card) continue; TP.grave.push(u.card); continue; } F[at] = null; u.dead = true; TP.grave.splice(Math.min(g, TP.grave.length), 0, u.card); if (item) TP.grave.push(item); }
       if (n && S.noKill !== t) s.kills++; } delete s.counted; };   // 이번 킬은 '자신 파괴시'가 끝난 뒤에 세어짐(원작)
   const equipment = attackEquipment(H), attackH = equipment.H;
   if (t.card.id === 'U06794' && !t.noAbility && !t.sealed && !t.st?.some(v => v.name === '망각')) s.sealed = s.sealed || 'turn';   // 균형의수호자: 어떤 공격특기(기술파괴 포함)보다 먼저 일반공격으로

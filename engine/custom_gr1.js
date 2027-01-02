@@ -359,7 +359,7 @@ reg('06326', {
 const seal = (x) => {                                                // 공주의하사품(자신 파괴시)
   if (!x.A.length || x.A.every(u => x.d(u).n === '공주마마')) return;
   const t = [...x.A].sort((a, b) => b.lv - a.lv)[0], id = x.killer?.card.id;
-  const n = !id ? 0 : isEvent(id) || isUniq(id) ? 1 : ['21', '22', '9'].includes(rar(id)) ? 2 : 0;
+  const n = !id ? 0 : isEvent(id) || rar(id) === '4' ? 1 : ['21', '22', '9'].includes(rar(id)) ? 2 : 0;
   x.equip(t, x.idOf('용의인장', 'I'), n ? { plus: { ap: n, hp: n } } : {});
 };
 reg('06626', {

@@ -230,7 +230,7 @@ P.U06899 = {
   },
 };
 const NCS = { 암흑: '커즈드리치', 불: '이프리트로드', 물: '실버레아', 숲: '벨리타', 금속: '필살의검사', 대지: '달론의키메라', 빛: '달론의수녀', 무: '영광의티아라' };
-P.U06897 = { on_kill: x => { if (!x.other || x.me.hand[0]) return; const name = NCS[x.d(x.other).at], id = name && (x.idOf(name, 'U') || x.idOf(name, 'I')); if (id) x.setHand(x.me, 0, x.cardAt(id, x.S.cards[id].lv || 0, true)); } };
+P.U06897 = { on_kill: x => { if (!x.other || x.me.hand[0]) return; const at = x.d(x.other).at, name = NCS[at] || (at === '없음' ? NCS.무 : null), id = name && (x.idOf(name, 'U') || x.idOf(name, 'I')); if (id) x.setHand(x.me, 0, x.cardAt(id, x.S.cards[id].lv || 0, true)); } };
 P.U06872 = { on_defend: x => { if (x.other?.kills) x.fx.reduce += x.other.kills; } };
 P.U06827 = {
   on_attack: x => { if (x.ap >= 1) { const n = x.neutral(x.self); if (n) x.add([x.self], { ap: n }); } },
