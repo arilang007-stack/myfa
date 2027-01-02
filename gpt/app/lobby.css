@@ -56,3 +56,12 @@ body[data-lobby=c] .shell #setup:not([hidden]){margin-left:1%;margin-right:auto;
 body[data-lobby=c] .shell:has(#setup:not([hidden])) #setup:not([hidden]){margin-left:1%;margin-right:auto;width:clamp(320px,39vw,500px)}
 @media(max-width:680px) and (orientation:portrait){body[data-lobby=c] .shell:has(#setup:not([hidden])) #setup:not([hidden]){margin:auto;width:min(100%,480px)}}
 @media(max-height:520px) and (orientation:landscape){body[data-lobby=c] .shell:has(#setup:not([hidden])) #setup:not([hidden]){width:44vw}}
+
+
+/* 20 approved additional scenes; existing A/C positions and art are unchanged. */
+body[data-lobby-theme] #lobby-art .scene{background-image:var(--lobby-image)}
+body[data-lobby-theme] #lobby-art .scene:before{background:linear-gradient(90deg,#060d1800 22%,#060d1814 47%,#060d184c 69%,#060d18b3 100%)}
+body[data-lobby-theme] #lobby-art .glow{display:none}
+#lobby-art .lobby-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+#lobby-art .lobby-fx[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#lobby-art .lobby-fx{display:none}}
