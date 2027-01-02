@@ -1030,7 +1030,8 @@ function strike0(S, P, s, Q, t, kind) {
     const fatal = !safe && (e0 && e0[0] === '=' ? e0[1] <= 0 : hp > 0 && hp >= h0); S.midHit = { u: t, dead: fatal, fx };
     fx.s0 = { u: s, mods: new Set(s.mods), st: new Set(s.st || []) };
     if (fatal && skillName(S, s, true) === '기억조작') S.oblit = t;   // 쓰러지면서 기술도 지워짐(원작)
-    const M = S.oblit === t ? null : midSkill(S, attackH, t, s, fx, { lost, dead: fatal });   // 방어기술: 데미지가 들어가기 직전
+    const an1 = skillName(S, s, true) || '', pen = safe || stat(s, 'ap') < 1 || hp < 1 ? 0 : /^빙결공격(\/|$)/.test(an1) ? (t.st?.some(x => /^(중급|상급)빙결$/.test(x.name)) ? 1 : t.st?.some(x => x.name === '하급빙결') ? 1 : 2) : /^하급중독공격(\/|$)/.test(an1) ? 1 : /^중급중독공격(\/|$)/.test(an1) ? 3 : 0;   // 빙결·중독공격은 상태로 깎일 HP까지 먼저 셈(원작)
+    const M = S.oblit === t ? null : midSkill(S, attackH, t, s, fx, pen && h0 > 0 ? { lost: Math.min(lost, Math.max(0, h0 - pen)), dead: fatal || hp + pen >= h0 } : { lost, dead: fatal });   // 방어기술: 데미지가 들어가기 직전
     const mBefore = new Set(t.mods);
     if (K) { for (const k of ['ap', 'dp', 'hp']) { const r = K.t[k]; if (!r || k === 'hp' && r[0] === '-') continue; if (r[0] === '=') K.x.set([t], { [k]: k === 'hp' && fx.defLag && r[1] > 0 ? r[1] + 1 : r[1] }); else K.x.add([t], { [k]: r[0] === '-' ? -r[1] : r[1] }); } }
     for (const m of t.mods) if (!mBefore.has(m)) m.late = true;   // 공격기술이 데미지와 함께 바꾼 수치

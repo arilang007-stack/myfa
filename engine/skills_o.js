@@ -162,7 +162,7 @@ ATK.클리브 = k => { if (k.ap < 1 || k.DP >= k.ap) return; const n = k.n(); if
 ATK.소울퓨리 = always(k => { const a = Math.abs(k.lv - k.LV); if (a) k.self({ ap: ['+', a], hp: ['+', a] }); });
 ATK.흡혈확산 = k => { if (k.ap < 1 || k.DP >= k.ap) return; const n = k.n(); if (!k.safe) { const a = T((Math.min(n, k.HP) + 1) / 2); k.self({ ap: ['+', a], hp: ['+', a] }); } k.hit(n); };
 ATK.장비강타 = plus1(k => k.x.kind(k.foe) === '장비' ? hc(k.P) : 0);
-ATK.집단약화 = k => { if (k.ap < 1) return; for (const u of k.B) if (u !== k.foe) k.x.add([u], { ap: -1, dp: -1 }); const n = k.n(); if (n <= 0) return; k.t.ap = ['-', 1]; k.t.dp = ['-', 1]; k.hit(n); };
+ATK.집단약화 = k => { if (k.ap < 1) return; for (const u of k.B) if (u !== k.foe) k.x.add([u], { ap: -1, dp: -1 }); const n = k.n(); if (n <= 0 && k.o.mul !== 0) return; k.t.ap = ['-', 1]; k.t.dp = ['-', 1]; k.hit(n); };
 ATK.아이언클래드 = k => { if (k.ap > 1) { const v = T(hc(k.P) / 2); k.self({ ap: ['-', 2], dp: ['+', v], hp: ['+', v] }); } if (k.ap > 0) k.hit(k.n()); };
 ATK.포인트블랭크 = k => { if (k.ap < 1) return; if (k.ap === 1) return void k.hit(k.n()); if (k.DP >= k.ap || k.safe) return; k.t.dp = ['-', k.base()]; k.hit(k.n()); k.fx.noCounter = true; };
 ATK.소울컨퓨젼 = always(k => { const u = k.B.find(u => u.slot >= k.foe.slot && free(u) && Math.abs(k.x.raw(u, 'ap') % 2) === k.P.soul.t % 2); if (u && u !== k.foe) k.x.add([u], { ap: -k.x.raw(u, 'ap') }); });
@@ -218,7 +218,7 @@ ATK.강한방어이용 = k => { if (k.ap < 1) return; k.x.set([k.foe], { dp: 0 }
 ATK.하울링 = always(k => { const f = c => k.x.kind(c) === '야수'; k.x.add(k.A.filter(u => u !== k.me && f(u)), { ap: 1, hp: 1 }); for (const h of k.P.hand) if (h && k.x.hd(h).t === 'U' && [...(k.x.hd(h).eq || [])].sort().join() === '야수') gainHand(h, { ap: 1, hp: 1 }); });
 ATK.인피닛슬래시 = k => { if (k.ap < 1) return; k.self({ ap: ['-', 1] }); const a = k.ap * 2 - 2, n = a > 0 ? k.n(0, a) : 0; if (a > 0) k.hit(n); if (n >= k.HP) { const u = k.B.find(u => u.slot > k.foe.slot); if (u) k.x.dmg([u], 3, 'DP→HP'); } };
 // ---------- 12-25 저녁 대조 ----------
-ATK.공격흡수 = k => { if (k.AP > 1 && (k.foe.base?.ap ?? 0) + (k.foe.mods || []).reduce((n, m) => n + (m.s === 'ap' && m.until === 'perm' ? m.d || 0 : 0), 0) > 1) k.x.addT([k.foe], { ap: -1 }, 'permanent'); let a = k.ap; if (k.lv > k.LV) { k.x.addT([k.me], { ap: 1 }, 'permanent'); a++; } if (a > 0) k.hit(k.n(a - k.ap)); };
+ATK.공격흡수 = k => { if (k.AP > 1 && (k.foe.base?.ap ?? 0) + (k.foe.mods || []).reduce((n, m) => n + (m.s === 'ap' && m.until === 'perm' ? m.d || 0 : 0), 0) > 1) k.x.addT([k.foe], { ap: -1 }, 'permanent'); let a = k.ap; if (k.lv > k.LV) { k.x.addT([k.me], { ap: 1 }, 'permanent'); a++; } if (a > 0) k.hit(k.n(k.o.mul === 0 ? 0 : a - k.ap)); };
 // 웨폰세일: 상대가 아이템을 끼고 있으면 파괴, 아니면 살아남은 상대와 아이템 없는 첫 핸드 유닛에게 모조단검(-3/-3)
 ATK.웨폰세일 = k => {
   if (k.ap < 1) return; const n = k.n(); k.hit(n); if (win(k, n)) return; if (k.foe.item) { k.t.hp = ['=', 0]; return; }
@@ -303,7 +303,9 @@ ATK.칠흑의저주 = k => { if (k.ap < 1) return; k.x.addT([k.foe], { ap: -2, d
 ATK.U06706 = k => {   // 초콜릿: 최고 레벨 유닛. 그 유닛이 이번 공격으로 파괴되면 나머지 중 최고 레벨
   if (k.ap < 1) return; const n = k.n(), L = [...k.B.filter(u => u !== k.foe && free(u)), k.foe], top = L => L.reduce((m, u) => !m || u.lv > m.lv || u === k.foe && u.lv === m.lv ? u : m, null); let u = top(L);
   if (k.HP <= n) { const M = L.filter(v => v !== k.foe), l = Math.max(0, ...M.map(v => v.lv)); u = M.find(v => v.lv === l); }
-  if (u && !u.item) give(k, u, 200655); k.hit(n); };
+  if (u && !u.item) { give(k, u, 200655); const m0 = new Set(u.mods);   // 방어기술이 올린 AP는 초콜릿(AP 0) 위에 더해짐(원작)
+    (k.fx.tail ||= []).push(() => { if (!k.x.live(u) || u.item?.id !== 'I00655') return; const d = u.mods.reduce((a, m) => a + (!m0.has(m) && m.s === 'ap' && m.d > 0 && !m.late ? m.d : 0), 0); if (d && k.x.raw(u, 'ap') < d) k.x.add([u], { ap: d }); }); }
+  k.hit(n); };
 ATK.U06717 = k => {
   if (k.ap < 1) return; const n = k.n(), s = k.foe.st?.find(s => s.name === '상급빙결');
   if (s) s.left += 1; else k.x.status([k.foe], '중급빙결', 2); k.hit(n); };
@@ -483,7 +485,7 @@ MID['#17'] = die(k => { const G = k.Q.grave, n = G.filter(c => k.x.card(c).t ===
 MID['#18'] = die(k => born(k, 300007));
 MID['#19'] = die(k => { const u = k.A.find(u => u.slot > k.me.slot); if (u) u.acted = true; });
 DEF.서먼슬라임 = k => { k.fx.slime = k.A.length - 1; };
-MID.서먼슬라임 = k => { const n = Math.max(k.fx.slime || 0, k.A.length - 1); if (n <= 0 || room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.Q.field.filter(Boolean).length, k.x.idOf('슬라임', 'U')); if (u) { u.base = { ...u.base, ap: n, dp: n, hp: n }; u.lv = n; } };   // 수는 공격 전에 세고, 공격기술 계산 뒤에 나와서 그 공격의 광역 효과는 안 받음(원작)
+MID.서먼슬라임 = k => { const n = Math.max(k.fx.slime || 0, k.A.length - 1); if (n <= 0 || room(k, k.Q) < 1) return; const x = k.x, Q = k.Q; (k.fx.tail ||= []).push(() => { if (Q.field.filter(Boolean).length >= 5) return; const u = x.putAt(Q, Q.field.filter(Boolean).length, x.idOf('슬라임', 'U')); if (u) { u.base = { ...u.base, ap: n, dp: n, hp: n }; u.lv = n; } }); };   // 수는 공격 전에 세고, 공격기술 계산 뒤에 나와서 그 공격의 광역 효과는 안 받음(원작)
 MID.코인플레어 = k => { const x = k.x, me = k.me; (k.fx.tail ||= []).push(() => { const n = x.coins(me); for (const u of x.S.players[me.owner].field.filter(u => u && u.kind !== 'M' && u !== me)) hurt(k, u, Math.min(n, Math.max(0, x.raw(u, 'hp')))); }); };   // 공격 쪽 효과가 다 끝난 뒤(새로 소환된 유닛도 맞음, 원작)
 MID.파워트렌스 = die(k => { const u = k.B.find(u => u !== k.foe && attr(k, u) === '금속' && bare(u) && free(u)); if (u) give(k, u, 200924); });
 MID['#371'] = die(k => { const u = k.B.find(u => u !== k.foe && bare(u) && free(u)); if (u) give(k, u, 201712); });

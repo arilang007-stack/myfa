@@ -219,7 +219,7 @@ export default {
     on_defend: x => {
       const a = x.other; if (!a) return;
       const n = Math.min(x.pureSoul('빛') ? 6 : 3, Math.abs(x.st(a, 'ap') - x.hand(x.me).length));
-      if (n > 0) x.hp([a], n);                                // 상대가 죽으면 그 공격 데미지는 들어오지 않음
+      if (n > 0) { if (x.fx && x.st(a, 'hp') > n) x.fx.hpLag = n; x.hp([a], n); }   // 공격기술은 줄기 전 HP로 계산(원작). 상대가 죽으면 그 공격 데미지는 들어오지 않음
     },
   },
   U03264: {

@@ -242,7 +242,7 @@ export default {
   U05028: {
     on_summon: venomStates,
     on_soul_cost: venomStates,
-    on_destroy: x => { const n = x.foe.field.reduce((a, c) => a + (c ? x.nlen(x.card(c.card)) : 0), 0); const k = x.killer; x.pool(k && x.B.includes(k) ? [k, ...x.B.filter(u => u !== k)] : x.B, n, 'AP→DP→HP'); },   // 공격한 유닛부터, 남으면 앞에서부터
+    on_destroy: x => { const n = x.foe.field.reduce((a, c) => a + (c ? x.nlen(x.card(c.card)) : 0), 0); const k = x.killer; x.pool(k && /^자폭공격/.test(x.skill(k) || '') ? x.B.filter(u => u !== k) : k && x.B.includes(k) ? [k, ...x.B.filter(u => u !== k)] : x.B, n, 'AP→DP→HP'); },   // 공격한 유닛부터, 남으면 앞에서부터
   },
   U05123: { on_attack: mobius, on_destroy: soulExplo },
   U05127: { on_attack: mobius, on_destroy: soulExplo },
