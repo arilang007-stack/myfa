@@ -43,6 +43,13 @@ export function stripHistoricalNotices(raw=''){
 export function cardNoteLines(card, entry) {
   const [ability='', partner='', affinity='']=entry||[];
   let note=stripHistoricalNotices(ability);
+  // Legacy DB tutorial text described a PC double-click and the old HUD.
+  // Preserve source notes; adapt only the known terrain tutorial sentences.
+  if(card?.t==='L'){
+    note=note
+      .replace(/1LP가 있는 경우 핸드에 있는 해당지형을 더블클릭하여 소울을 확보할 수 있습니다\./g,'배치에 필요한 LP·소울 조건을 충족하면 핸드에서 두 번 터치하거나 내 지형 영역으로 끌어 배치할 수 있습니다.')
+      .replace(/보유LP는 게임 내 자신의 아이디 밑의 정보창에서 확인할 수 있습니다\./g,'보유 LP는 대전 화면 상단의 내 정보에서 확인할 수 있습니다.');
+  }
   // The supplied terrain notes spell out a rainbow and omit the metal numeral.
   // Only normalize the known seven-colour expression when the printed DB agrees.
   const colors=['암흑','불','물','숲','금속','대지','빛'];

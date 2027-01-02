@@ -92,23 +92,30 @@ function loadDeck(){D.forEach((c,i)=>c.q=backup[0][i]);$('title').textContent=ba
 function fresh(){if(!confirm("새 덱을 만들까요? 저장하지 않은 편집 내용은 사라집니다."))return;no=null;D.forEach(c=>c.q=0);$('title').textContent='새 덱';limit=false;backup=snap();resetAll()}
 function mode(x){limit=x;render()}
 function detail(){openF=!openF;$('grid').hidden=openF;$('filters').hidden=$('apply').hidden=!openF;$('toggle').className=openF?'on':'';$('toggle').textContent=openF?'×　닫기':'상세 검색';render()}
-const fields=[['에피소드','ep'],['종족','race'],['소속','aff'],['능력','ability'],['희귀도','rar'],['랭크','rk'],['마법 발동 시점','time'],['발동 턴','tm'],['듀얼소울','dual']];
+const fields=[['에피소드','ep'],['종족','race'],['소속','aff'],['능력','ability'],['희귀도','rar'],['랭크','rk'],['특수능력','specialQuery'],['특수능력 보유','specialPresence'],['발동 턴','tm'],['듀얼소울','dual']];
 D.forEach(c=>{const colors=Object.keys(c.cost?.a||{}).filter(k=>c.cost.a[k]>0).sort();c.dual=c.cost?(colors.length>1?['듀얼',colors.join(' + ')]:['단일']):[];})
-const opts=a=>a.map(x=>'<option>'+x+'</option>').join('');
+const safe=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const opts=a=>a.map(x=>'<option>'+safe(x)+'</option>').join('');
 
 $('attr').innerHTML='<option value="">모든 속성</option>'+opts([...new Set(D.map(c=>c.at))]);
 $('level').innerHTML+=opts([...new Set(D.map(c=>c.lv).filter(x=>x!=null))].sort((a,b)=>a-b));
 function populate(){
-$('filters').innerHTML='<div class=sub>카드 정보</div>'+fields.map(([n,k],i)=>{let vals=[...new Set(D.flatMap(c=>c[k]).filter(Boolean))].sort(new Intl.Collator("ko",{numeric:true}).compare);if(k==='ability')vals=abilityNames.filter(v=>vals.includes(v));if(k==='ep')vals=[...Object.values(episodeNames),'미분류'].filter(v=>vals.includes(v));if(k==='rar')vals=Object.values(gradeNames).filter(v=>vals.includes(v));if(k==='rk')vals=['N','C','B','A','S'];if(k==='tm')vals=['공격','방어','공방'];return (i===6?'<div class=sub>발동 조건과 소울</div>':'')+'<label>'+n+'<select id="'+k+'" onchange="render()"><option value="">'+(vals.length?'전체':'미연결')+'</option>'+opts(vals)+'</select></label>'}).join('')+'<div class=sub>수치 범위</div>'+['덱포','소울 비용','레벨'].map((n,i)=>'<label>'+n+'<div class=range><input id=min'+i+' type=number min=0 placeholder=최소 oninput="render()">–<input id=max'+i+' type=number min=0 placeholder=최대 oninput="render()"></div></label>').join('')+'<label class=check style="grid-column:1/-1"><input id=possible type=checkbox onchange="render()">추가 가능한 카드만 보기</label>';
+$('filters').innerHTML='<div class=sub>카드 정보</div>'+fields.map(([n,k])=>{
+if(k==='specialQuery'){
+ const suggestions=[...new Set(D.flatMap(c=>c.specialNames))].sort(new Intl.Collator('ko').compare);
+ return '<label style="grid-column:span 2">특수능력<input id=specialQuery list=specialSuggestions placeholder="특수능력명 · 효과 설명" oninput="render()" autocomplete=off><datalist id=specialSuggestions>'+suggestions.map(v=>'<option value="'+safe(v)+'"></option>').join('')+'</datalist></label>';
+}
+if(k==='specialPresence')return '<label>특수능력 보유<select id="specialPresence" onchange="render()"><option value="">전체</option><option value="있음">있음</option><option value="없음">없음</option></select></label>';
+let vals=[...new Set(D.flatMap(c=>c[k]).filter(Boolean))].sort(new Intl.Collator("ko",{numeric:true}).compare);if(k==='ability')vals=abilityNames.filter(v=>vals.includes(v));if(k==='ep')vals=[...Object.values(episodeNames),'미분류'].filter(v=>vals.includes(v));if(k==='rar')vals=Object.values(gradeNames).filter(v=>vals.includes(v));if(k==='rk')vals=['N','C','B','A','S'];if(k==='tm')vals=['공격','방어','공방'];return (k==='tm'?'<div class=sub>발동 조건과 소울</div>':'')+'<label>'+n+'<select id="'+k+'" onchange="render()"><option value="">'+(vals.length?'전체':'미연결')+'</option>'+opts(vals)+'</select></label>'}).join('')+'<div class=sub>수치 범위</div>'+['덱포','소울 비용','레벨'].map((n,i)=>'<label>'+n+'<div class=range><input id=min'+i+' type=number min=0 placeholder=최소 oninput="render()">–<input id=max'+i+' type=number min=0 placeholder=최대 oninput="render()"></div></label>').join('')+'<label class=check style="grid-column:1/-1"><input id=possible type=checkbox onchange="render()">추가 가능한 카드만 보기</label>';
 }
 function resetAll(){document.querySelectorAll('input,select').forEach(e=>{if(e.type==='checkbox')e.checked=false;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});tab='A';render()}
 // Names synchronized from data/episode_names.csv; never display the raw series codes.
 const episodeNames={"1":"에피소드 1","2":"에피소드 2","3":"에피소드 3","4":"에피소드 4","5":"에피소드 5","6":"에피소드 6","7":"에피소드 7","8":"에피소드 8","9":"에피소드 9","10":"에피소드 10","11":"에피소드 11","12":"에피소드 12","13":"에피소드 13","14":"에피소드 14","15":"에피소드 15","101":"챕터 1","102":"챕터 2","103":"챕터 3","104":"챕터 4","105":"챕터 5","106":"챕터 6","107":"챕터 7","108":"챕터 8","109":"챕터 9","110":"챕터 10","111":"챕터 11","112":"챕터 12","113":"챕터 13","114":"챕터 14","115":"챕터 15","301":"에피소드 EX1","401":"에피소드 EX2","501":"챕터 EX1","502":"챕터 SG","601":"킹덤스 1","602":"챕터 EX2"};
 const episodeLabel=code=>code==null||code===''?'':episodeNames[String(code)]||'미분류';
-const abilityNames=['장비','야수','만능','마법'];
+const abilityNames=['장비','야수','마법','만능'];
 const gradeNames={free:'프리',common:'커먼',uncommon:'언커먼',rare:'레어',special:'스페셜',unique:'유니크',event:'이벤트',ikazen:'이카젠',legend:'레전드',secret:'시크릿',epic:'에픽'};
 const attrColors={암흑:'#a366de',불:'#f35639',물:'#4aabff',숲:'#4abe72',금속:'#ccd1de',대지:'#c18a4a',빛:'#ffde62',무:'#8e9fae',무속성:'#8e9fae',무소울:'#101e2a'};
-const safe=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
 const shownValue=v=>v==null||v===''||v==='없음'?'—':Array.isArray(v)?v.filter(Boolean).join(' · ')||'—':String(v);
 const orb=(k)=>'<i class=detail-orb data-soul="'+safe(k)+'" style="--orb:'+(attrColors[k]||attrColors.무)+'" aria-hidden=true></i>';
 let inspected=null;
@@ -181,10 +188,10 @@ function add(i,n){let c=D[i];if(c.q+n<0||n>0&&!can(c))return;c.q+=n;render(true)
 function can(c){return c.q<c.dl&&total<50&&(!limit||points+c.dp<=1000)}
 function render(keep=false){if(!keep){shown=48;$('grid').scrollTop=0}
 let q=total=sum(c=>c.q),p=points=sum(c=>c.dp*c.q),tags=fields.filter(([n,k])=>$(k).value).map(([n,k])=>[k,$(k).value]);for(let i=0;i<3;i++)for(let z of ['min','max'])if($(z+i).value)tags.push([z+i,['덱포','비용','레벨'][i]+(z==='min'?' ≥ ':' ≤ ')+$(z+i).value]);if($('possible').checked)tags.push(['possible','추가 가능']);
-$('active').hidden=openF||!tags.length;$('active').innerHTML=tags.slice(0,4).map(([k,n])=>'<button onclick="clearTag(\''+k+'\')">'+n+' ×</button>').join('')+(tags.length>4?'+'+(tags.length-4):'');
+$('active').hidden=openF||!tags.length;$('active').innerHTML=tags.slice(0,4).map(([k,n])=>'<button onclick="clearTag(\''+k+'\')">'+safe(n)+' ×</button>').join('')+(tags.length>4?'+'+(tags.length-4):'');
 $('tabs').innerHTML=Object.entries(types).map(([k,n])=>'<button class="'+(tab===k?'on':'')+'" onclick="tab=\''+k+'\';render()">'+n+'</button>').join('');
-const conditions=fields.filter(([,k])=>$(k).value).map(([,k])=>[k,$(k).value]),term=$('search').value.replace(/\s/g,'').toLowerCase();
-let a=D.filter(c=>(tab==='A'||tab===c.t)&&(!$('only').checked||c.q)&&(!$('attr').value||c.at===$('attr').value)&&(!$('level').value||c.lv==$('level').value)&&(!term||c.search.includes(term))&&conditions.every(([k,v])=>Array.isArray(c[k])?c[k].includes(v):c[k]===v)&&(!$('possible').checked||can(c))&&[c.dp,c.cost?.t,c.lv].every((v,i)=>(!$('min'+i).value||v!=null&&v>=+$('min'+i).value)&&(!$('max'+i).value||v!=null&&v<=+$('max'+i).value)));
+const conditions=fields.filter(([,k])=>$(k).value).map(([,k])=>[k,$(k).value]),term=normalizeSearch($('search').value);
+let a=D.filter(c=>(tab==='A'||tab===c.t)&&(!$('only').checked||c.q)&&(!$('attr').value||c.at===$('attr').value)&&(!$('level').value||c.lv==$('level').value)&&(!term||c.search.includes(term))&&conditions.every(([k,v])=>matchField(c,k,v))&&(!$('possible').checked||can(c))&&[c.dp,c.cost?.t,c.lv].every((v,i)=>(!$('min'+i).value||v!=null&&v>=+$('min'+i).value)&&(!$('max'+i).value||v!=null&&v<=+$('max'+i).value)));
 a.sort([(x,y)=>'UMLIE'.indexOf(x.t)-'UMLIE'.indexOf(y.t),(x,y)=>x.dp-y.dp,(x,y)=>y.dp-x.dp,(x,y)=>x.n.localeCompare(y.n,'ko')][$('sort').selectedIndex]);
 $('count').textContent=a.length+'종';$('result').textContent=a.length+'종 보기';
 function step(c,v){return '<button class=step '+((v>0?!can(c):!c.q)?'disabled':'')+' onclick="add('+D.indexOf(c)+','+v+')">'+(v>0?'＋':'−')+'</button>'}
@@ -206,14 +213,28 @@ function clearTag(k){if(k==='possible')$(k).checked=false;else $(k).value='';ren
 $('title').textContent=src.name;
 $('title').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
 backup=snap();
+const normalizeSearch=v=>String(v??'').replace(/\s/g,'').toLowerCase();
+const isSpecialName=v=>v&&!['일반공격','일반방어','일반방어 효과','이름 미등록','없음','일반','-'].includes(v)&&!/^#\d+$/.test(v);
+const specialNoteNames=lines=>lines.map(v=>/^★+\s*([^:：]{1,26})\s*[:：]/.exec(v)?.[1]?.trim()).filter(v=>v&&!/상성|특징|공지|오류|설명|참고|효과안내|카드명/.test(v));
+function matchField(c,k,v){
+ if(k==='specialQuery')return v.trim().split(/\s+/).every(part=>c.specialSearch.includes(normalizeSearch(part)));
+ if(k==='specialPresence')return (c.specialNames.length?'있음':'없음')===v;
+ return Array.isArray(c[k])?c[k].includes(v):c[k]===v;
+}
 function enrich(meta={}){
  for(const c of D){
   const [episodeCode,special]=meta[c.id]||[];
   c.ep=episodeLabel(episodeCode);c.special=special;
   c.rar=gradeNames[api.gradeOf(c.id)]||'';
   c.ability=abilityNames.filter(v=>(c.eq||[]).includes(v));
-  c.skills=[...new Set([api.cards[c.id].sk,c.skx,c.special].filter(Boolean))];
-  c.search=[c.n,c.skills,c.ability,c.race,c.aff,c.desc,c.id,c.rar,c.ep].join(' ').replace(/\s/g,'').toLowerCase();
+  const publicNames=c.t==='U'?(api.skillNames?.(c.id)||{}):{};
+  const publicSkills=[publicNames.attack,publicNames.defense].filter(Boolean);
+  c.skills=[...new Set([...(publicSkills.length?publicSkills:[api.cards[c.id].sk]),c.skx,c.special].filter(Boolean).flatMap(v=>String(v).split('/')).map(v=>v.trim()).filter(Boolean))];
+  const noteLines=api.noteLines?.(c)||[];
+  c.specialNames=[...new Set([...c.skills,...specialNoteNames(noteLines)].filter(isSpecialName))];
+  const notes=noteLines.join(' ');
+  c.specialSearch=normalizeSearch([c.specialNames,c.desc,notes].join(' '));
+  c.search=normalizeSearch([c.n,c.skills,c.ability,c.race,c.aff,c.desc,notes,c.id,c.rar,c.ep].join(' '));
  }
  populate();render()
 }

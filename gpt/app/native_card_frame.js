@@ -183,6 +183,15 @@ export function unitCapsulePatch(source){
   return out;
 }
 
+// Native title and identity ink stay within small, disjoint frame boxes.
+export const unitLabelBoxes={
+  classic:{title:{x:38,y:3,w:223,h:25},race:{x:35,y:259,w:107,h:14},aff:{x:143,y:259,w:125,h:14}},
+  modern:{title:{x:72,y:5,w:151,h:33},race:{x:26,y:255,w:72,h:12},aff:{x:201,y:255,w:71,h:12}}
+};
+export function unitLabelFit(text,box,max){
+  const units=Array.from(String(text||'')).reduce((n,ch)=>n+(/\s/.test(ch)?0.4:1),0)||1;
+  return Math.min(max,(box.w-6)/285*100/units,(box.h-3)/285*100);
+}
 const unitCache=new Map(),unitPending=new Map();
 export function renderNativeUnitSurface(face,picture,artId,asset,attributeIndex=null){
   const key=artId+'|'+(attributeIndex??'original');
@@ -192,6 +201,24 @@ export function renderNativeUnitSurface(face,picture,artId,asset,attributeIndex=
     face.dataset.unitSurfaceGeometry=info.geometry;
     face.dataset.unitStatInk=info.statInk;face.dataset.unitBodyInk=info.bodyInk;
     face.dataset.unitSurfaceAtlas=info.file;
+    const heading=face.querySelector?.('.frame-name');
+    if(heading&&info.labels){
+      const title=info.labels.title;
+      face.dataset.unitTitleInk=title.ink;
+      for(const [k,v] of Object.entries(boxVars('unit-title',title.box)))face.style?.setProperty(k,v);
+      face.style?.setProperty('--unit-title-texture',title.url);
+      heading.style?.setProperty('--unit-title-fit',unitLabelFit(heading.textContent,title.box,info.geometry==='classic'?7.2:8.2)+'cqw');
+      for(const kind of ['race','aff']){
+        const node=face.querySelector?.('.frame-identity-'+kind),label=info.labels[kind];
+        if(!node||!node.textContent)continue;
+        node.dataset.ink=label.ink;
+        for(const [k,v] of Object.entries(boxVars('identity',label.box)))node.style?.setProperty(k,v);
+        node.style?.setProperty('--identity-texture',label.url);
+        node.style?.setProperty('--identity-fit',unitLabelFit(node.textContent,label.box,4.05)+'cqw');
+        node.dataset.ready='true';
+      }
+      face.dataset.unitLabels='ready';
+    }
     if(info.capsulePatch){face.dataset.unitCapsules='true';face.style?.setProperty('--unit-capsule-patch',info.capsulePatch);}
     face.style?.setProperty('--unit-blank-texture','url("'+asset('ui/Global/'+info.file)+'")');
     face.style?.setProperty('--unit-blank-size','1000% '+(info.geometry==='classic'?'200%':'100%'));
@@ -212,6 +239,9 @@ export function renderNativeUnitSurface(face,picture,artId,asset,attributeIndex=
         const info={file:blank.file,col:blank.col,geometry:blank.geometry,
           statInk:unitPatchInk(blank.pixels,244,318,278,395),
           bodyInk:unitPatchInk(blank.pixels,38,280,230,390)};
+        const boxes=unitLabelBoxes[blank.geometry];
+        // Paint over only the native text boxes, not artwork or modern rank.
+        info.labels=Object.fromEntries(Object.entries(boxes).map(([kind,box])=>[kind,{box,...cropBlank(blank,box)}]));
         if(blank.file.startsWith('058')){
           const patch=canvas(W,H),pc=patch.getContext('2d');
           if(pc){const image=pc.createImageData(W,H);image.data.set(unitCapsulePatch(source.data));pc.putImageData(image,0,0);

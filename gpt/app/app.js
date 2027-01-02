@@ -1,20 +1,21 @@
-import { attachWorkshop, validDeck } from './deck-workshop.js?v=20270102-filters3';
+import {attachLobbyDeckPicker} from './lobby-deck-picker.js?v=20270102-lobby-ux';
+import { attachWorkshop, validDeck } from './deck-workshop.js?v=20270102-lobby-ux';
 import {heroInfo,heroSnapshot,charged} from './hero_info.js?v=hero138';
 import { describeState, statePopupPosition } from './state_info.js?v=20270102-inspector';
 import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
 import { describeShadows, shadowCostLabel, shadowAvailability } from './shadow_info.js?v=20261231-shadowinfo104';
 import { blendSouls } from './soul_art.js?v=20270101-detail124';
-import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
+import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20270102-local-history';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
 import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination, canPay, publicSoul, publicTerrainSoul } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen, skillLabels as publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
-import { cardNoteLines } from './card_notes.js?v=20270102-skillname';
+import { cardNoteLines } from './card_notes.js?v=20270102-terrain-help';
 import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270102-detail-meta';
 import { detailMetadata, unitCoinFormulas } from './detail_metadata.js?v=20270102-unit-ability';
-import { renderNativeNonUnit, renderNativeUnitSurface } from './native_card_frame.js?v=20270102-inspector';
+import { renderNativeNonUnit, renderNativeUnitSurface } from './native_card_frame.js?v=20270102-combat-balance';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore, captureReplayCoinScopes } from './replay_frames.js?v=20270102-coin-scope';
 import { appActions, appAIAction } from './placement.js';
 import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270102-placement-sfx';
@@ -140,6 +141,38 @@ let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
 const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261231-status95'});
 archiveStatus(archive.state());
+function showMatchHistory(){
+  const list=$('records-list'),stats=$('records-stats');if(!list||!stats)return;
+  const rows=archive.history(),counts={win:0,loss:0,draw:0,interrupted:0};
+  for(const r of rows)counts[r.result]++;
+  stats.replaceChildren();
+  for(const [k,caption] of [['win','승리'],['loss','패배'],['draw','무승부'],['interrupted','중단']]){
+    const chip=mk('span','record-stat');chip.dataset.result=k;
+    put(chip,mk('strong','',counts[k]),mk('small','',caption));put(stats,chip);
+  }
+  list.replaceChildren();
+  const deckLabel=n=>(decks||[]).find(d=>String(d.no)===String(n))?.name||(!n?'미확인':'덱 '+n);
+  const outcomes={win:'승리',loss:'패배',draw:'무승부',interrupted:'중단'};
+  for(const r of rows){
+    const row=mk('article','record-row'),outcome=mk('span','record-outcome',outcomes[r.result]);outcome.dataset.result=r.result;
+    const body=mk('div','record-body'),date=Number.isFinite(Date.parse(r.endedAt))?new Date(r.endedAt).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'날짜 미확인';
+    const meta=[date,r.turn!=null?r.turn+'턴':null,(r.life?.length===2?'LIFE '+r.life.join(' : '):null),levels[r.level]].filter(Boolean).join(' · ');
+    put(body,mk('strong','','상대 · '+deckLabel(r.deckNumbers?.[1])),mk('span','record-mine','내 덱 · '+deckLabel(r.deckNumbers?.[0])),mk('small','record-meta',meta));
+    put(row,outcome,body);put(list,row);
+  }
+  if(!rows.length)put(list,mk('p','records-empty','아직 대전 기록이 없습니다. 대전을 마치면 여기에 결과가 표시됩니다.'));
+}
+$('records-open')?.addEventListener('click',()=>{
+  showMatchHistory();
+  void archive.restoreLast(async id=>{
+    const r=await fetch(new URL('../replays/'+encodeURIComponent(id)+'.json',import.meta.url),{credentials:'omit'});
+    return r.ok?r.json():null;
+  }).then(showMatchHistory);
+});
+$('records-settings')?.addEventListener('click',()=>{
+  $('lobby-records')?.close();window.battleMedia?.open();
+  const settings=$('archive-settings');if(settings){settings.open=true;settings.scrollIntoView?.({block:'start'});}
+});
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
 }
@@ -194,6 +227,7 @@ async function load() {
     }
     $('opponent').selectedIndex = Math.min(3, decks.length-1);
     attachWorkshop({decks,cards,textMap,effects,gradeOf,skillNames:id=>publicSkillNames({cards,effects,turn:0},{kind:'U',card:{id}}),noteLines:c=>cardNoteLines(cards[c.id],notes[c.id]),coinFormulas:unitCoinFormulas,effectLabel:cardEffectLabel});
+    attachLobbyDeckPicker({decks,cards,asset,cardArtId});if($('lobby-records')?.open)showMatchHistory();
     void optionalSprites().then(m=>m?.warmSprites()).catch(()=>{});
     $('start').disabled = false; $('load-status').textContent = decks.length + '종의 시험 덱 · 천포 ' + decks.filter(d=>d.rule==='천포').length + ' · 노말 ' + decks.filter(d=>d.rule==='노말').length;
   } catch (e) { $('load-status').textContent = '불러오기 실패. 새로고침 후 다시 시도하세요.'; error(e); }
@@ -766,7 +800,6 @@ function simpleFace(c,view,marks,note='',replay=false){
   const id=view?.artId||c.id,artId=typeof cardArtId==='function'?cardArtId(S.cards,id):id;
   const printed=S.cards[artId]?.n;
   if(d.t==='U'){nativeFramePresentation(face,picture,heading,artId||id,title,printed,d.t,changed);
-    renderNativeUnitSurface(face,picture,artId||id,asset,changed?idx:null);
   }
   else renderNativeNonUnit(face,picture,d.t,artId||id,asset,info=>{
     fitText(heading,1.5,info.geometry==='classic'?7.0:7.5,title,info.geometry==='classic'?77:63);
@@ -776,6 +809,13 @@ function simpleFace(c,view,marks,note='',replay=false){
   if(marks)attachSouls(face,picture,view?.artId||c.id,marks);
   if(d.t==='U'){
     const panel=mk('span','frame-lower');put(face,mk('span','frame-identity-band'),panel);
+    const identity=S.cards[artId]||d;
+    for(const kind of ['race','aff']){
+      const value=identity[kind];if(!value||value==='없음')continue;
+      const label=mk('span','frame-identity-label frame-identity-'+kind,value);
+      label.title=value;put(face,label);
+    }
+    renderNativeUnitSurface(face,picture,artId||id,asset,changed?idx:null);
     const skills=view?.skills||publicSkillNames(S,{kind:'U',card:{id:c.id}});
     const skillText=(skills?.attack||'일반공격')+' / '+(skills?.defense||'일반방어');
     const skill=mk('span','frame-skill');
@@ -1063,6 +1103,11 @@ function openDetail(ref) {
     if(u?.item)put(box,btn('장착 아이템: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
     // The image already contains printed costs, level and timing, and the
     // unit overlay contains current stats, statuses and kill count.
+    if(d.t==='L'&&ref.zone==='hand'&&ref.p===0){
+      const can=actionsFor(ref).some(action=>action.t==='terrain');
+      const hasTutorial=lines.some(line=>line.includes('두 번 터치하거나 내 지형 영역으로 끌어 배치'));
+      put(box,mk('p','terrain-placement-hint',hasTutorial?(can?'지금 배치할 수 있습니다. 아래 지형 배치 버튼도 사용할 수 있습니다.':'현재 배치 조건을 충족하지 못했습니다.'):(can?'두 번 터치하거나 내 지형 영역으로 끌어 배치하세요. 아래 지형 배치 버튼도 사용할 수 있습니다.':'배치 조건을 충족하면 두 번 터치하거나 내 지형 영역으로 끌어 배치할 수 있습니다.')));
+    }
     if(box.childElementCount)put(info,box);
   } else if(ench){put(body,mk('div','back detail-back','◆'),mk('p','muted','비공개 인챈트 · '+(ref.i+1)+'번 칸'));}
   const a=$('detail-actions');a.replaceChildren();
@@ -1704,6 +1749,14 @@ function vacateReplaySource(tile){
   put(blank,mk('span','',cell.dataset.slotNumber||''));
   tile.dataset.replaySource='1';put(cell,blank);replaySources.push(tile,blank);
 }
+function dockReplayControls(on){
+  const stage=$('combat-replay'),header=stage?.querySelector?.('.replay-header');
+  const sidebar=$('status')?.querySelector?.('.status-controls');
+  const controls=header?.querySelector?.('.replay-controls')||sidebar?.querySelector?.('.replay-controls');
+  if(!controls||!header)return;
+  if(on&&$('battle').dataset.layout==='b'&&sidebar){sidebar.append(controls);controls.dataset.docked='1';}
+  else {header.append(controls);delete controls.dataset.docked;}
+}
 const replayLocks=new Set();
 // Never inert an ancestor of an allowed control. Lock the sibling contents
 // instead, including freshly reconstructed snapshot tiles.
@@ -1719,12 +1772,12 @@ function replayInert(on){
   }
   for(const el of $('status').children){
     if(!el.classList.contains('status-controls')){lock(el);continue;}
-    for(const child of el.children)if(!child.matches('.media-settings,.open-log,.mini-map,.open-hero'))lock(child);
+    for(const child of el.children)if(!child.matches('.media-settings,.open-log,.mini-map,.open-hero,.replay-controls'))lock(child);
   }
   for(const el of $('battle-tools').children)if(el.id!=='log-panel'&&el.id!=='hero-panel')lock(el);
 }
 function hideReplay(){
-  clearReplaySources();replayInert(false);
+  clearReplaySources();replayInert(false);dockReplayControls(false);
   replayBoard=null;replayLogLimit=null;
   for(const animation of pausedReplayAnimations)if(animation.playState==='paused')animation.play();
   pausedReplayAnimations.clear();
@@ -1862,7 +1915,9 @@ async function playReplay(events,id){
   if(!frames.length){replaying=false;return;}
   closeBoardPanel();
   if($('overview')?.open)$('overview').close();
-  syncReplaySpeed();stage.hidden=false;$('battle').dataset.replaying='1';replayInert(true);
+  syncReplaySpeed();stage.hidden=false;$('battle').dataset.replaying='1';dockReplayControls(true);
+  const phase=$('status')?.querySelector?.('.phase');if(phase){phase.textContent='전투 중';phase.title='전투 연출 중';phase.setAttribute('aria-label',phase.title);}
+  replayInert(true);
   let previous=new Set(),previousBoard=null,spellVisual=null,spellSpriteAPI=null;
   void optionalSprites().then(m=>{spellSpriteAPI=m;}).catch(()=>{});
   const logStart=S.log.length-events.length, eventByBoard=new Map(events.map((e,i)=>[e.board,i]));
@@ -2196,11 +2251,15 @@ function render(feedback={}) {
   const previousTurn=uxTurn;uxTurn=S.turn;
   if($('shadow-picker')?.open)closeShadowPicker();
   if($('enchant-picker')?.open)closeEnchantPicker();
-  available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?appActions(S):[];
+  const planning=!failed&&!busy&&S.phase!=='over'&&actor(S)===0;
+  root.dataset.planning=String(planning);
+  available=planning?appActions(S):[];
   if(S.phase==='over')closeBoardPanel();
   const over=S.phase==='over', mineRole=over?'over':role(S,0);
   const turnRole=mk('strong','turn-role '+mineRole,over?'대전 종료':mineRole==='atk'?'내 공격턴':'내 방어턴');
-  const phase=mk('span','phase',over?'대전 종료':phaseNames[S.phase]+' · '+who(actor(S))+(busy?' · 컴퓨터 행동 중':failed?' · 오류로 중단':''));
+  const fullPhase=over?'대전 종료':phaseNames[S.phase]+' · '+who(actor(S))+(busy?' · 컴퓨터 행동 중':failed?' · 오류로 중단':'');
+  const phase=mk('span','phase',over?'대전 종료':failed?'오류로 중단':busy&&actor(S)===1?'상대 생각 중':boardMode()?phaseNames[S.phase]:fullPhase);
+  phase.title=fullPhase;phase.setAttribute('aria-label',fullPhase);
   const primary=mk('div','turn-banner');put(primary,mk('span','turn-number',S.turn+'턴'),turnRole,phase);
   const controls=mk('div','status-controls'),options=$('board-options'),restartButton=$('restart');
   const board=boardMode();
@@ -2330,7 +2389,7 @@ if(boardQuery!==wideDetail)boardQuery?.addEventListener('change',updateBoardLayo
 $('restart').addEventListener('click',()=>{if(S?.phase==='over'||failed||confirm('진행 중인 대전을 끝내고 새로 시작할까요?'))restart();});
 $('skip-replay')?.addEventListener('click',stopReplay);
 $('replay-speed')?.addEventListener('click',()=>{replaySpeed=replaySpeed===1?2:1;syncReplaySpeed();});
-$('combat-replay')?.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();stopReplay();}});
+$('battle')?.addEventListener('keydown',e=>{if(replaying&&e.key==='Escape'&&e.target?.closest?.('#combat-replay,.replay-controls')){e.preventDefault();stopReplay();}});
 $('archive-connect')?.addEventListener('click',()=>{
   const input=$('archive-token');const value=input?.value||'';if(input)input.value='';
   archive.connect(value);

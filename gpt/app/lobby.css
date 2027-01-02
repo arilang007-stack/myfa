@@ -65,3 +65,56 @@ body[data-lobby-theme] #lobby-art .glow{display:none}
 #lobby-art .lobby-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 #lobby-art .lobby-fx[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#lobby-art .lobby-fx{display:none}}
+
+/* Compact illustrated deck selectors. The setup panel keeps its original
+   footprint; the searchable list opens only when a deck is selected. */
+#setup .deck-select-control{display:grid;gap:8px;position:relative;min-width:0}
+#setup:not([hidden]) select[data-picker-ready]{position:absolute;inset:auto auto 0 0;width:1px;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none;clip-path:inset(50%)}
+.deck-picker-trigger,.deck-picker-option{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;
+  padding:6px 10px;border:1px solid #756d5c;border-radius:8px;background:#152136;color:#f7f2e9;text-align:left;
+}
+.deck-picker-trigger{border-color:var(--lobby-line,#8e856c);min-height:62px}
+.deck-picker-info{display:flex;align-items:center;min-width:0;flex:1;gap:10px}
+.deck-picker-art{width:42px;height:56px;display:grid;place-items:center;overflow:hidden;flex:0 0 auto;border-radius:3px;background:#0a1423;border:1px solid #8a80674f}
+.deck-picker-art img{width:100%;height:100%;object-fit:cover;object-position:center 33%}
+.deck-picker-description{display:grid;align-content:center;gap:5px;min-width:0}
+.deck-picker-description strong{display:block;min-width:0;font-size:clamp(13px,1.3vw,17px);white-space:normal;overflow-wrap:anywhere;line-height:1.22;font-weight:750}
+.deck-picker-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#b6c7d8;font-size:12px;line-height:1.1}
+.deck-picker-attribute{display:inline-flex;align-items:center;gap:4px;font-weight:750;color:var(--deck-color,#c9d3e0);white-space:nowrap}
+.deck-picker-attribute:before{content:"";display:inline-block;width:.85em;height:.85em;border-radius:50%;border:1px solid #ffffff30;background:radial-gradient(circle at 32% 24%,#fff,var(--deck-color) 42%,#1b2633);box-shadow:0 0 3px var(--deck-color);flex:none}
+.deck-picker-arrow,.deck-picker-check{color:var(--lobby-accent,#e8cd98);font-size:19px;min-width:14px;flex:none}
+#deck-picker[open]{display:flex;flex-direction:column;gap:10px;max-height:88svh;width:min(94vw,730px);padding:16px;border:1px solid #a28b67;background:#142033;overflow:hidden}
+#deck-picker .dialog-head{flex:none;margin:0}
+#deck-picker-title{font-size:clamp(20px,2.2vw,25px);color:#f3e2bf}
+#deck-picker-search{height:44px;min-height:44px;padding:8px 12px;border:1px solid #677c91;border-radius:7px;color:#f4f4f4;background:#0c1725;font:inherit;width:100%}
+#deck-picker-filters{display:flex;flex-wrap:wrap;gap:5px;flex:none}
+#deck-picker-filters .deck-filter{min-height:40px;padding:5px 10px;font-size:13px;color:#dbe4eb;background:#18263a;border:1px solid #52657d;border-radius:8px}
+#deck-picker-filters .deck-filter[aria-pressed=true]{border-color:#f2ce87;background:#4b3b28;color:#ffe6b0;box-shadow:inset 0 0 0 1px #f2ce8750}
+#deck-picker-total{font-size:12px}
+#deck-picker-list{min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:7px;padding:1px 3px 6px 1px}
+.deck-picker-option{min-height:72px;padding:7px;border-color:#4b6079}
+.deck-picker-option[aria-pressed=true]{border-color:#e4c488;box-shadow:inset 0 0 0 1px #e4c488;background:#293344}
+.deck-picker-empty{padding:24px;text-align:center;grid-column:1/-1;color:#b7c4d5}
+@media(max-width:570px){#deck-picker-list{grid-template-columns:1fr}#deck-picker[open]{padding:12px;gap:8px}#deck-picker-filters .deck-filter{min-height:38px;padding:5px 8px}.deck-picker-art{width:40px;height:54px}}
+@media(max-height:520px) and (orientation:landscape){#setup .deck-select-control{gap:4px}.deck-picker-trigger{min-height:47px;padding:3px 7px}.deck-picker-trigger .deck-picker-art{width:31px;height:42px}#deck-picker[open]{padding:10px;gap:6px}#deck-picker-search{height:36px;min-height:36px}#deck-picker-filters .deck-filter{min-height:32px;padding:3px 8px}.deck-picker-option{min-height:58px}.deck-picker-option .deck-picker-art{width:34px;height:48px}}
+/* Results remain local and visible without GitHub authentication. */
+#lobby-records[open]{display:flex;flex-direction:column;overflow:hidden;gap:10px;max-height:88svh;width:min(94vw,660px)}
+#lobby-records .dialog-head{margin:0;flex:none}
+.records-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;flex:none}
+.record-stat{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;border-radius:7px;border:1px solid #465a71;background:#0d1a29;color:#d8e4ed}
+.record-stat strong{font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.record-stat small{font-size:12px}
+.record-stat[data-result=win] strong,.record-outcome[data-result=win]{color:#9ae6bc}
+.record-stat[data-result=loss] strong,.record-outcome[data-result=loss]{color:#ffb19a}
+.record-stat[data-result=draw] strong,.record-outcome[data-result=draw]{color:#ead091}
+.records-list{min-height:0;display:grid;align-content:start;gap:8px;overflow:auto;overscroll-behavior:contain;max-height:54svh}
+.record-row{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:11px;background:#0e1b2c;border:1px solid #485c73;border-radius:8px;padding:10px}
+.record-outcome{display:grid;place-items:center;min-height:48px;border-radius:6px;background:#263749;font-weight:800;white-space:nowrap;font-size:15px}
+.record-body{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.record-body strong{font-size:14px;color:#f3ead7}.record-mine{font-size:12px;color:#c4d1df}.record-meta{font-size:11px;color:#9bafc3}
+.records-empty{text-align:center;padding:30px 8px;color:#aebdd0;line-height:1.5}
+.records-settings-link{align-self:flex-end;font-size:12px;min-height:40px;padding:5px 12px;background:#1c2c40;color:#cad4e0}
+#media-dialog .archive-settings{margin:10px 16px 16px;scroll-margin:48px}
+#media-dialog .archive-settings summary{min-height:44px;align-content:center;color:#d5e3eb}
+#media-dialog .archive-settings input{background:#0e1a27;color:#f4f4f4;border:1px solid #657d96;min-height:42px;padding:9px;border-radius:5px}

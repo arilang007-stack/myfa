@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {NATIVE_ATLASES,nativeFrameSamples,chooseNativeBlank,chooseNativeUnitBlank,unitCapsulePatch,nativeSurfaceBoxes} from './native_card_frame.js';
+import {NATIVE_ATLASES,nativeFrameSamples,chooseNativeBlank,chooseNativeUnitBlank,unitCapsulePatch,nativeSurfaceBoxes,unitLabelBoxes,unitLabelFit} from './native_card_frame.js';
 // Match the real native material, not card type/attribute. Simulate different
 // classic/modern frame colours, printed glyphs, artwork and right-side icons.
 const W=285,H=405;
@@ -50,3 +50,18 @@ assert.match(css,/\[data-native-surface\] \.frame-lower\{display:none\}/);
 assert.match(css,/background:var\(--card-body-texture\) center\/100% 100% no-repeat/);
 assert.match(css,/\[data-no-db-effect=true\]\{visibility:hidden\}/);
 console.log('PASS native blank matching with noisy artwork and printed glyphs, all four non-unit types and two frame generations, no artwork/rail/rank repaint, source fallback');
+
+// Every approved name/race/affiliation box is inside the native card and
+// never covers the modern rank. Font sizing is conservative even at 6+ chars.
+for(const [geometry,labels] of Object.entries(unitLabelBoxes)){
+ for(const [kind,box] of Object.entries(labels)){
+  for(const label of ['불뱀','위스프','헬피닉스','빛바람용병단','클레제스츄악','긴카드이름예시입니다']){
+   const size=unitLabelFit(label,box,kind==='title'?8.2:4.05);
+   assert.ok(size*2.85*Array.from(label).length<=box.w-6+1e-8);
+   assert.ok(size*2.85<=box.h-3+1e-8);
+  }
+ }
+ assert.ok(labels.race.x+labels.race.w<=labels.aff.x);
+ if(geometry==='modern')assert.ok(labels.race.x+labels.race.w<=98&&labels.aff.x>=201);
+}
+console.log('PASS: fitted title and race/affiliation in original bounds; modern rank untouched');

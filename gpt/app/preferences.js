@@ -201,7 +201,8 @@ function sync(){
  updateTrack();preview();
 }
 function open(){
- silence();draft={...saved};feedback('');el('saving').textContent='';sync();dialog.showModal();
+ silence();draft={...saved};feedback('');el('saving').textContent='';sync();
+ const archiveSettings=$('archive-settings');if(archiveSettings)archiveSettings.open=false;dialog.showModal();
  el('choices').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
 }
 function close(){

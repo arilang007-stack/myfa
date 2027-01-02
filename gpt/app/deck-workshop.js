@@ -41,9 +41,9 @@ export function attachWorkshop({decks,cards,textMap,effects,gradeOf,skillNames,n
       if(!validDeck(d,cards))return false;
       const rows=read().filter(x=>x?.no!==d.no);
       localStorage.setItem(key,JSON.stringify([...rows,d]));
-      register(d);el('deck').value=d.no;return true;
+      register(d);el('deck').value=d.no;el('deck').dispatchEvent(new Event('change',{bubbles:true}));return true;
     }};
-    frame.src='./deck-editor.html?v=20270102-filters3';
+    frame.src='./deck-editor.html?v=20270102-special-filters';
     document.body.append(frame);
   };
 }
