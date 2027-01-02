@@ -17,8 +17,8 @@ ids=sorted((i for i in data if i not in reviewed), key=lambda i:(target.index(da
 n=int(sys.argv[1]) if len(sys.argv)>1 else 8
 chosen=ids[:n] if len(sys.argv)<3 else sys.argv[2:]
 font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",22)
-width=520; height=370
-out=Image.new("RGB",(width*2,height*((len(chosen)+1)//2)), "#181818")
+width=520; height=370; cols=4
+out=Image.new("RGB",(width*cols,height*((len(chosen)+cols-1)//cols)), "#181818")
 draw=ImageDraw.Draw(out)
 for k,cid in enumerate(chosen):
  r=data[cid]; file=Path("repo/assets/cards")/(cid+".webp")
@@ -28,7 +28,7 @@ for k,cid in enumerate(chosen):
  # Show entire lower text region (including borders) at 2x native, with contrast normalization.
  # Original image available on demand, no generative enhancement.
  w,h=img.size
- x,y=((k%2)*width,(k//2)*height)
+ x,y=((k%cols)*width,(k//cols)*height)
  c=img.crop((int(w*.075),int(h*.60),int(w*.96),h-5))
  c=ImageOps.autocontrast(c,cutoff=.3)
  c=c.resize((width-12,height-42),Image.Resampling.LANCZOS)
