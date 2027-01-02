@@ -1,4 +1,4 @@
-import { attachWorkshop, validDeck } from './deck-workshop.js?v=0102a';
+import { attachWorkshop, validDeck } from './deck-workshop.js?v=20270102-detail2';
 import {heroInfo,heroSnapshot,charged} from './hero_info.js?v=hero138';
 import { describeState, statePopupPosition } from './state_info.js?v=20270102-inspector';
 import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
@@ -193,7 +193,7 @@ async function load() {
       $(id).disabled = false;
     }
     $('opponent').selectedIndex = Math.min(3, decks.length-1);
-    attachWorkshop({decks,cards,textMap,effects});
+    attachWorkshop({decks,cards,textMap,effects,gradeOf,skillNames:id=>publicSkillNames({cards,effects,turn:0},{kind:'U',card:{id}}),noteLines:c=>cardNoteLines(cards[c.id],notes[c.id]),coinFormulas:unitCoinFormulas,effectLabel:cardEffectLabel});
     void optionalSprites().then(m=>m?.warmSprites()).catch(()=>{});
     $('start').disabled = false; $('load-status').textContent = decks.length + '종의 시험 덱 · 천포 ' + decks.filter(d=>d.rule==='천포').length + ' · 노말 ' + decks.filter(d=>d.rule==='노말').length;
   } catch (e) { $('load-status').textContent = '불러오기 실패. 새로고침 후 다시 시도하세요.'; error(e); }

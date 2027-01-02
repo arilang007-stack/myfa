@@ -3,6 +3,60 @@
 *{box-sizing:border-box}body{margin:0;background:#100f0a;color:#fff6e4;font:16px "Noto Sans CJK KR",sans-serif;--g:#efd296;--l:#a58b5259;--m:#b4bfb2}main{background:linear-gradient(#070f0c20,#09140f70),url(media/deck-table.webp) center/cover;width:1224px;height:924px;overflow:hidden;transform-origin:0 0;padding:0 34px 30px}body{overflow:hidden}header,section,.row,nav,footer{display:flex;align-items:center;gap:10px}header{height:106px;justify-content:space-between;position:relative;padding:0 10px}h1{font:700 36px 'Noto Serif CJK KR';text-shadow:0 2px 10px #000;color:#fff0c6;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}h1:before,h1:after{content:"── ◇";font:19px serif;color:#dcb570;margin:0 22px;vertical-align:middle}h1:after{content:"◇ ──"}button,select,input{font:inherit;border-radius:7px;background:#14241ff5;color:inherit;border:1px solid #ab935f80;height:44px;padding:0 15px;min-width:0}button,select{cursor:pointer}button:hover:not(:disabled),.on{background:#284c40;color:#ffe7ad;border-color:#dab87c}button:disabled{opacity:.4;cursor:default}.gold{background:linear-gradient(115deg,#f8dfa1,#c79a51);color:#2f200b;font-weight:800;border:1px solid #ffdf96;padding:0 26px}.grow{flex:1}section{align-items:stretch;height:792px;gap:18px}article,aside,dialog{background:linear-gradient(145deg,#192e27fa,#0a1715fa 78%);border:1px solid #ae9060;box-shadow:inset 0 0 0 4px #0d1715,inset 0 0 0 5px #af966537,0 8px 22px #0009;border-radius:15px;padding:21px;overflow:hidden}article{width:751px;display:flex;flex-direction:column;gap:13px}aside{width:387px;display:flex;flex-direction:column;padding:16px}h2{margin:0;font:700 23px "Noto Serif CJK KR";color:#ffe7b5}input{background:#081712bf}input::placeholder{color:#a2afa6}nav{gap:0;border-bottom:1px solid var(--l)}nav button{flex:1;background:none;border:0;color:#c5cec2;border-radius:0;height:43px}nav .on{color:#ffdf9d;border-bottom:2px solid #e9c17f;background:linear-gradient(transparent,#c6a05c21)}small{color:var(--m);font-size:14px}#grid{display:grid;grid-template-columns:repeat(4,1fr);overflow:auto;gap:18px 12px;padding:2px 4px 10px 0;flex:1;align-content:start}*{scrollbar-width:thin;scrollbar-color:#9a875b #101e1a}.tile{background:#101f1bf0;border:1px solid #99865b60;border-radius:9px;padding:7px;box-shadow:0 4px 9px #0005}.tile:hover{border-color:#eab870}.tile img{width:100%;display:block;border-radius:5px;cursor:zoom-in}.name{text-align:center;margin:5px 0;font-size:16px;font-weight:bold}.tile .row{justify-content:space-between;gap:3px}.step{height:32px;width:34px;padding:0;font-size:21px;color:var(--g);background:#253b32}.hero{background:linear-gradient(90deg,#1d1511 0%,#241b14dc 43%,#4b240020),url(../../assets/cards/U02911.webp) right 35%/68% auto no-repeat;border:1px solid #b1894d99;padding:15px;border-radius:9px;min-height:96px}.hero h2{margin-top:4px;color:#fff0c8;text-shadow:0 2px 4px black}.hero small{color:#ffc38e}#stats{padding:14px 4px}.metric{display:flex;align-items:baseline;justify-content:space-between}.metric b{font-size:22px;color:var(--g)}.bar{display:flex;height:6px;border-radius:4px;background:#ffffff15;overflow:hidden;margin:10px 0}.legend{display:flex;justify-content:space-between;font-size:15px}#list{overflow:auto;flex:1}.entry{display:flex;align-items:center;gap:8px;height:49px;border-bottom:1px solid #c0b08320;padding-right:6px}.art{width:50px;height:36px;background-size:140%;background-position:50% 33%;border-radius:5px}.entry b{font-size:15px;cursor:zoom-in}.entry strong{width:22px;text-align:center}.entry small{font-size:13px}.entry button{width:32px}footer{border-top:1px solid var(--l);padding:13px 4px 0;margin-top:10px;justify-content:space-between;color:#ead09b}#filters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px}label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:#c9d3c6}label select,label input{width:100%;color:white}.sub{grid-column:1/-1;border-bottom:1px solid var(--l);color:var(--g);font-weight:bold;padding:5px 0 9px}.range{display:flex;align-items:center;gap:5px}.range input{padding:0 9px}.check{flex-direction:row;align-items:center}.check input{width:19px;height:19px;accent-color:#d9b374}dialog{color:white;text-align:center;margin:auto;max-height:95vh;overflow:auto}dialog::backdrop{background:#030904c9}dialog img{max-height:49vh;max-width:70vw}#toast{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);background:#f4db9e;color:#251907;padding:10px 23px;border-radius:10px}#active{display:flex;gap:8px;align-items:center}#active button{font-size:14px;height:32px;padding:0 10px;color:var(--g)}[hidden]{display:none!important}
 
 #filters{overflow:auto;min-height:0}#title{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:315px;font-size:20px}#active{overflow:auto;flex:none}#active button{flex:none}.legend{font-size:13px;flex-wrap:wrap}.entry b,.name{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}.entry>*:not(b){flex-shrink:0}#grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile img{aspect-ratio:285/405}#zoom p{max-width:440px}#toast{z-index:5}#filters select{max-width:223px}#filters label{min-width:0}#tabs button{padding:0 6px}#stats{padding:10px 3px}
+#zoom[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(8px,1.15vh,16px);width:min(92vw,1100px);height:min(88vh,960px);max-width:none;max-height:92vh;padding:clamp(14px,2vw,28px);text-align:left;color:#f4f4ef;background:radial-gradient(ellipse at 45% 40%,#13283b,#06121e 85%);border:1px solid #b79a63;border-radius:16px 6px;box-shadow:inset 0 0 0 5px #091622,inset 0 0 0 6px #b79a6366,0 12px 40px #0009;overflow:hidden;font-size:clamp(13px,1.55vw,20px);--detail-brass:#e5c17c;--detail-line:#a98c5e70;--detail-muted:#aebcca;--detail-pad:clamp(5px,1vh,12px)}
+#zoom .detail-main{display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);gap:clamp(12px,1.5vw,24px);min-height:0}
+#zoom .detail-art{align-self:center;min-width:0;display:flex;align-items:center;justify-content:center;min-height:0;height:100%}
+#zoom .detail-art img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+#zoom .detail-right{display:flex;flex-direction:column;gap:var(--detail-pad);min-height:0;min-width:0;overflow:hidden}
+#zoom h2{font:800 clamp(22px,2.6vw,40px)/1.15 "Noto Sans CJK KR",sans-serif;color:#f4f4ef;overflow-wrap:anywhere}
+#zoom .detail-meta{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0;padding:3px 0;border-bottom:1px solid var(--detail-line);flex:none}
+#zoom .detail-field{display:grid;align-content:start;justify-items:center;text-align:center;min-width:0;padding:3px 4px;gap:3px}
+#zoom .detail-field+.detail-field{border-left:1px solid var(--detail-line)}
+#zoom .detail-label{font-size:.8em;color:var(--detail-muted);line-height:1.25}
+#zoom .detail-value{font-weight:750;color:#e0c492;font-size:1.08em;line-height:1.3;overflow-wrap:anywhere;min-width:0}
+#zoom .detail-value[data-key=dp]{color:#f3f3ed}
+#zoom .detail-attribute{display:inline-flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
+#zoom .detail-orb{display:inline-block;width:.88em;height:.88em;border-radius:50%;flex:none;vertical-align:middle;background:radial-gradient(circle at 29% 25%,#fff 0%,var(--orb,#b9c3cf) 38%,#152533 100%);box-shadow:inset 0 0 0 1px #fff7,0 0 5px #0008}
+#zoom .detail-orb[data-soul=무소울]{background:#0a1823;box-shadow:inset 0 0 0 1px #aebcca}
+#zoom .detail-soul{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#172b3b;border:1px solid #49677c;border-radius:7px;padding:7px 10px;flex:none;line-height:1.35}
+#zoom .detail-soul .detail-level{font-weight:800;padding-right:8px;border-right:1px solid #49677c}
+#zoom .detail-orbs{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#zoom .detail-soul-label{font-weight:750;font-size:.95em;overflow-wrap:anywhere}
+#zoom .detail-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px 0 var(--detail-pad);border-bottom:1px solid var(--detail-line);flex:none}
+#zoom .detail-stat{display:grid;justify-items:center;align-content:start;gap:3px;min-width:0;text-align:center}
+#zoom .detail-stat+.detail-stat{border-left:1px solid var(--detail-line)}
+#zoom .detail-stat>strong{font-size:clamp(22px,2.7vw,36px);font-weight:800;color:#e8f5f4;line-height:1.15}
+#zoom .detail-coin{font-size:.8em;color:var(--detail-muted);min-height:1.35em}
+#zoom .detail-coin b{font-size:1.28em;color:#e0c492}
+#zoom .detail-notes{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 12px;border:1px solid #a98c5e50;border-radius:8px;background:#08182799;scrollbar-color:#9a875b #101e2a}
+#zoom .detail-note-part{display:block;flex:1 0 auto;height:auto;padding:clamp(9px,1.4vh,18px) 0;min-height:0}
+#zoom .detail-note-part+.detail-note-part{border-top:1px solid var(--detail-line)}
+#zoom .detail-note-part h3{font-size:1.06em;line-height:1.3;color:var(--detail-brass);margin:0 0 7px;font-weight:800}
+#zoom .detail-note-part h3 strong{color:#f4f4ef;margin-left:.75em}
+#zoom .detail-note-part p{font-size:.96em;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;margin:4px 0;max-width:none;color:#e0e9ef}
+#zoom .detail-note-part p.empty-note{color:var(--detail-muted)}
+#zoom .detail-footer{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin:0;padding:var(--detail-pad) 0 0;border-top:1px solid var(--detail-line);color:#f4f4ef}
+#zoom .detail-quantity{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#zoom .detail-quantity-label{margin-right:12px;display:grid;gap:2px;color:var(--detail-muted);font-size:.85em}
+#zoom .detail-quantity-label strong{color:var(--detail-brass);font-size:1.45em}
+#zoom button{background:linear-gradient(#25394c,#132b3e);border:1px solid #58748a;color:#eaf0f7;height:clamp(36px,5.8vh,58px);font-weight:750}
+#zoom button:hover:not(:disabled){background:#37536b;border-color:#b79a63;color:white}
+#zoom .detail-step{font-size:1.4em;width:clamp(38px,4.4vw,58px);padding:0}
+#zoom .detail-count{display:grid;place-items:center;border:1px solid #49677c;border-radius:7px;background:#101e2a;min-width:clamp(45px,5.5vw,75px);height:clamp(36px,5.8vh,58px);font-size:1.2em;font-weight:800}
+#zoom .detail-close{min-width:clamp(85px,16vw,240px)}
+#zoom .detail-limit{font-size:.82em;color:var(--detail-muted)}
+#zoom .detail-zoom-image{cursor:default}
+@media(max-width:639px),(max-aspect-ratio:4/5){
+ #zoom[open]{width:94vw;height:92vh;max-height:94vh;overflow:auto;display:flex;flex-direction:column}
+ #zoom .detail-main{display:flex;flex-direction:column;min-height:auto;flex:1 0 auto}
+ #zoom .detail-art{height:auto;max-height:35vh}
+ #zoom .detail-art img{width:auto;max-width:100%;max-height:35vh}
+ #zoom .detail-right{overflow:visible}
+ #zoom .detail-notes{overflow:visible;min-height:230px}
+ #zoom .detail-footer{position:sticky;bottom:0;background:#101f2e;padding-bottom:6px}
+ #zoom .detail-quantity-label{margin-right:0}
+ #zoom .detail-close{flex:1}
+}
 </style>
 <main><header><button onclick="leave()">‹ 로비</button><button style="margin-right:auto" onclick="loadDeck()">덱 복원</button><h1>덱 편집실</h1><div class=row><button onclick="fresh()">＋ 새 덱</button><button class=gold onclick="saveDeck()">덱 저장</button></div></header>
 <section><article><div class=row><h2>카드 서고</h2><small id=count></small><input class=grow id=search placeholder="카드명 · 효과 · 능력 · 종족 · 소속" oninput="render()"><button id=toggle onclick="detail()">상세 검색</button></div>
@@ -12,7 +66,7 @@
 <aside><div class=hero><small>내 덱　·　이름을 눌러 수정</small><h2 id=title contenteditable="plaintext-only" maxlength=20>피닉스스톰 덱</h2></div>
 <div class=row style="margin:12px 0 0"><small>덱포 규칙</small><span class=grow></span><button id=free onclick="mode(false)">무제한</button><button id=cap onclick="mode(true)">천포</button></div>
 <div id=stats></div><div class=row style="border-bottom:1px solid #92784a66;padding:0 4px 9px"><small class=grow id=kinds></small><small>덱포　　　편입 장수　</small></div><div id=list></div><footer id=status></footer></aside></section></main>
-<dialog id=zoom onclick="this.close()"></dialog><div hidden id=toast></div>
+<dialog id=zoom aria-labelledby=detail-title></dialog><div hidden id=toast></div>
 <script>
 
 const api=window.frameElement.workshop,src=api.src;
@@ -48,8 +102,78 @@ function populate(){
 $('filters').innerHTML='<div class=sub>카드 정보</div>'+fields.map(([n,k],i)=>{let vals=[...new Set(D.flatMap(c=>c[k]).filter(Boolean))].sort(new Intl.Collator("ko",{numeric:true}).compare);if(k==='rk')vals=['N','C','B','A','S'];if(k==='tm')vals=['공격','방어','공방'];return (i===6?'<div class=sub>발동 조건과 소울</div>':'')+'<label>'+n+'<select id="'+k+'" onchange="render()"><option value="">'+(vals.length?'전체':'미연결')+'</option>'+opts(vals)+'</select></label>'}).join('')+'<div class=sub>수치 범위</div>'+['덱포','소울 비용','레벨'].map((n,i)=>'<label>'+n+'<div class=range><input id=min'+i+' type=number min=0 placeholder=최소 oninput="render()">–<input id=max'+i+' type=number min=0 placeholder=최대 oninput="render()"></div></label>').join('')+'<label class=check style="grid-column:1/-1"><input id=possible type=checkbox onchange="render()">추가 가능한 카드만 보기</label>';
 }
 function resetAll(){document.querySelectorAll('input,select').forEach(e=>{if(e.type==='checkbox')e.checked=false;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});tab='A';render()}
-function peek(i){let c=D[i];$('zoom').innerHTML='<img src="'+art(c)+'"><h2>'+c.n+'</h2><p>'+[types[c.t],c.race,c.aff,c.sk.join(" · "),c.tm,c.rk,c.ep&&'EP '+c.ep,c.rar&&'희귀도 '+c.rar,c.dp+' 덱포','최대 '+c.dl+'장'].filter(x=>x&&x!=='없음').join(' · ')+'</p><p id=desc></p><button>닫기</button>';$('desc').textContent=c.desc;$('zoom').showModal()}
-function add(i,n){let c=D[i];if(c.q+n<0||n>0&&!can(c))return;c.q+=n;render(true)}
+const gradeNames={free:'프리',common:'커먼',uncommon:'언커먼',rare:'레어',special:'스페셜',unique:'유니크',event:'이벤트',ikazen:'이카젠',legend:'레전드',secret:'시크릿',epic:'에픽'};
+const attrColors={암흑:'#a366de',불:'#f35639',물:'#4aabff',숲:'#4abe72',금속:'#ccd1de',대지:'#c18a4a',빛:'#ffde62',무:'#8e9fae',무속성:'#8e9fae',무소울:'#101e2a'};
+const safe=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const shownValue=v=>v==null||v===''||v==='없음'?'—':Array.isArray(v)?v.filter(Boolean).join(' · ')||'—':String(v);
+const orb=(k)=>'<i class=detail-orb data-soul="'+safe(k)+'" style="--orb:'+(attrColors[k]||attrColors.무)+'" aria-hidden=true></i>';
+let inspected=null;
+function metaGrid(fields){
+ return '<div class=detail-meta style="--cols:'+fields.length+'">'+fields.map(([key,label,val])=>'<div class=detail-field><span class=detail-label>'+safe(label)+'</span><strong class="detail-value'+(key==='at'?' detail-attribute':'')+'" data-key="'+key+'">'+(key==='at'&&val?orb(val):'')+safe(shownValue(val))+'</strong></div>').join('')+'</div>';
+}
+function soulInfo(c){
+ const parts=Object.entries(c.cost?.a||{}).filter(([,n])=>Number(n)>0),used=parts.reduce((n,[,v])=>n+Number(v),0),neutral=Math.max(0,Number(c.cost?.t||0)-used);
+ if(neutral)parts.push(['무소울',neutral]);
+ const marks=parts.map(([k,n])=>Array.from({length:Math.min(30,Number(n))},()=>orb(k)).join('')).join('');
+ const values=parts.map(([k,n])=>k+' '+n).join(' · ');
+ const extra=c.t==='L'?[c.lp!=null?'LP '+c.lp:'',c.ps?'생성 '+c.ps:''].filter(Boolean).join(' · '):'';
+ const costLabel=c.cost?(values||'소울 비용 없음'):'';
+ if(c.lv==null&&!costLabel&&!extra)return '';
+ return '<div class=detail-soul>'+(c.lv!=null?'<span class=detail-level>LV '+safe(c.lv)+'</span>':'')+(marks?'<span class=detail-orbs>'+marks+'</span>':'')+(costLabel?'<span class=detail-soul-label>'+safe(costLabel)+'</span>':'')+(extra?'<span class=detail-soul-label>'+safe(extra)+'</span>':'')+'</div>';
+}
+function unitStats(c){
+ if(c.t!=='U')return '';
+ const vals=String(c.st||'').split('/'),coins=api.coinFormulas(c);
+ return '<div class=detail-stats>'+['ap','dp','hp'].map((key,i)=>'<div class=detail-stat><span>'+['공격','방어','체력'][i]+'</span><strong>'+safe(vals[i]?.trim()||'—')+'</strong><span class=detail-coin>'+(coins[key]?'코인 <b>'+safe(coins[key])+'</b>':'&nbsp;')+'</span></div>').join('')+'</div>';
+}
+const skillKey=n=>String(n||'').replace(/\([^)]*\)/g,'').replace(/\s+/g,'').replace(/(.{4,})기술$/,'$1');
+function notePart(label,heading,lines,empty=''){
+ return '<section class=detail-note-part><h3>'+safe(label)+(heading?'<strong>'+safe(heading)+'</strong>':'')+'</h3>'+(lines.length?lines.map(v=>'<p>'+safe(v)+'</p>').join(''):empty?'<p class=empty-note>'+safe(empty)+'</p>':'')+'</section>';
+}
+function cardNotesPanel(c){
+ const lines=api.noteLines(c).slice();
+ let blocks='';
+ if(c.desc)blocks+=notePart('효과','',[api.effectLabel(c.t,c.desc)]);
+ if(c.t==='U'){
+  const skills=api.skillNames(c.id)||{};
+  for(const [side,label] of [['attack','공격 기술'],['defense','방어 기술']]){
+   const name=skills[side];
+   if(!name||name==='일반공격'||name==='일반방어'||name==='없음')continue;
+   const detail=[];
+   for(let i=0;i<lines.length;){
+    const raw=lines[i].replace(/^[★☆▶◇\s]+/,'');const cut=raw.search(/[:：]/);
+    if(cut<0||skillKey(raw.slice(0,cut))!==skillKey(name)){i++;continue;}
+    detail.push(raw.slice(cut+1).trim());lines.splice(i,1);
+   }
+   blocks+=notePart(label,name,detail);
+  }
+  if(!blocks)blocks=notePart('특수능력','',[],'특수능력 없음');
+ }
+ if(!blocks)blocks=notePart('효과','',[],'등록된 효과 설명 없음');
+ blocks+=notePart('부가설명','',lines,'등록된 부가설명 없음');
+ const flavor=api.cardWords?.[c.id];
+ blocks+=notePart('카드 문구','',flavor?[String(flavor)]:[],'추후 등록 예정');
+ return '<div class=detail-notes>'+blocks+'</div>';
+}
+function detailQty(){
+ if(inspected==null)return;
+ const c=D[inspected];$('detail-current').textContent=c.q+' / '+c.dl+'장';$('detail-count').textContent=c.q;
+ $('detail-minus').disabled=c.q<=0;$('detail-plus').disabled=!can(c);
+ $('detail-limit').textContent=c.q>=c.dl?'카드별 최대 장수 도달':total>=50?'덱 50장 편성 완료':limit&&points+c.dp>1000?'덱포 한도 초과':'최대 '+c.dl+'장';
+}
+function peek(i){
+ const c=D[i],dialog=$('zoom');if(!c)return;inspected=i;
+ const basic=[['at','속성',c.at],['type','종류',types[c.t]],['race','종족',c.race],['aff','소속',c.aff],['ability','능력',c.eq]];
+ const extra=[['rk','랭크',c.rk],['dp','덱포인트',c.dp],['ep','에피소드',c.ep],['rar','희귀도',c.rar]];
+ if(c.t==='M'||c.t==='E')extra.push(['tm','발동 턴',c.tm]);
+ if(c.t==='E'&&c.keep!=null)extra.push(['keep','유지 턴',c.keep]);
+ dialog.innerHTML='<div class=detail-main><div class=detail-art><img class=detail-zoom-image src="'+safe(art(c))+'" alt="'+safe(c.n)+' 원본 카드"></div><div class=detail-right><h2 id=detail-title>'+safe(c.n)+'</h2>'+metaGrid(basic)+metaGrid(extra)+soulInfo(c)+unitStats(c)+cardNotesPanel(c)+'</div></div><div class=detail-footer><div class=detail-quantity><div class=detail-quantity-label>덱 편입 장수<strong id=detail-current></strong></div><button id=detail-minus class=detail-step aria-label="편입 장수 감소">−</button><span id=detail-count class=detail-count aria-live=polite></span><button id=detail-plus class=detail-step aria-label="편입 장수 증가">＋</button><span id=detail-limit class=detail-limit></span></div><button class=detail-close id=detail-close>닫기</button></div>';
+ $('detail-minus').onclick=()=>add(i,-1);$('detail-plus').onclick=()=>add(i,1);$('detail-close').onclick=()=>dialog.close();detailQty();
+ if(!dialog.open)dialog.showModal();
+}
+$('zoom').addEventListener('close',()=>{inspected=null});
+$('zoom').addEventListener('click',e=>{if(e.target===$('zoom')){const r=$('zoom').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('zoom').close()}});
+function add(i,n){let c=D[i];if(c.q+n<0||n>0&&!can(c))return;c.q+=n;render(true);detailQty()}
 function can(c){return c.q<c.dl&&total<50&&(!limit||points+c.dp<=1000)}
 function render(keep=false){if(!keep){shown=48;$('grid').scrollTop=0}
 let q=total=sum(c=>c.q),p=points=sum(c=>c.dp*c.q),tags=fields.filter(([n,k])=>$(k).value).map(([n,k])=>[k,$(k).value]);for(let i=0;i<3;i++)for(let z of ['min','max'])if($(z+i).value)tags.push([z+i,['덱포','비용','레벨'][i]+(z==='min'?' ≥ ':' ≤ ')+$(z+i).value]);if($('possible').checked)tags.push(['possible','추가 가능']);
@@ -78,16 +202,17 @@ function clearTag(k){if(k==='possible')$(k).checked=false;else $(k).value='';ren
 $('title').textContent=src.name;
 $('title').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
 backup=snap();
-function enrich(meta={},rarity={}){
+function enrich(meta={}){
  for(const c of D){
   [c.ep,c.special]=meta[c.id]||[];
-  c.rar=rarity[c.id];
-  c.sk=[...new Set([api.cards[c.id].sk,c.skx,c.special].filter(Boolean))];
-  c.search=[c.n,c.sk,c.race,c.aff,c.desc,c.id].join(' ').replace(/\s/g,'').toLowerCase();
+  c.rar=gradeNames[api.gradeOf(c.id)]||'';
+  c.sk=[...new Set([api.cards[c.id].sk,c.skx,c.special,...(c.eq||[])].filter(Boolean))];
+  c.search=[c.n,c.sk,c.race,c.aff,c.desc,c.id,c.rar].join(' ').replace(/\s/g,'').toLowerCase();
  }
  populate();render()
 }
 enrich();
-Promise.all([fetch('./deck-meta.json?v=0102a').then(r=>r.json()),import('../../engine/data/rarity.js')]).then(([m,r])=>{const prev=fields.map(([,k])=>$(k).value);enrich(m,r.default);fields.forEach(([,k],i)=>$(k).value=prev[i]);render()}).catch(()=>msg('상세 데이터 로드 실패 · 다시 열어 주세요'));
+fetch('./deck-meta.json?v=0102a').then(r=>{if(!r.ok)throw Error('카드 메타데이터');return r.json()}).then(m=>{const prev=fields.map(([,k])=>$(k).value);enrich(m);if(inspected!==null)peek(inspected);fields.forEach(([,k],i)=>$(k).value=prev[i]);render()}).catch(()=>msg('상세 데이터 로드 실패 · 다시 열어 주세요'));
 
 </script></html>
+
