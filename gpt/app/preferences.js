@@ -181,11 +181,49 @@ function finish(){
  if(!active||musicStage==='result')return;
  pauseMusic();silence();enterMusicStage('result');
 }
+// Keep the settings dialog compact and show one image chooser at a time.
+const mediaPanels=['lobby','battle','portrait'];
+let expandedMedia=null;
+function setExpandedMedia(key){
+ expandedMedia=mediaPanels.includes(key)?key:null;
+ for(const k of mediaPanels){
+  const open=k===expandedMedia;
+  el(k+'-panel').hidden=!open;
+  el(k+'-toggle').setAttribute('aria-expanded',String(open));
+ }
+}
+for(const k of mediaPanels)el(k+'-toggle').onclick=()=>setExpandedMedia(expandedMedia===k?null:k);
+function setSummaryThumb(k,src){
+ const thumb=el(k+'-thumb');
+ thumb.hidden=!src;
+ if(src&&thumb.dataset.source!==src){thumb.dataset.source=src;thumb.src=src;}
+}
+function syncLobbySummary(){
+ const id=draft.lobbyScene==='random'?document.body?.dataset?.lobby:draft.lobbyScene;
+ const current=LOBBIES.find(t=>t.id===id)||LOBBIES[0];
+ el('lobby-value').textContent=draft.lobbyScene==='random'?'무작위':current.label;
+ setSummaryThumb('lobby',lobbyPoster(current));
+ el('lobby-live').hidden=draft.lobbyScene==='random'||!current.live;
+}
+function syncBattleSummary(){
+ el('battle-value').textContent=draft.scene==='random'?'무작위':draft.scene==='off'?'기본':sceneLabels[draft.scene];
+ setSummaryThumb('battle',scenes.includes(sample)?image(sample):null);
+}
+function syncPortraitSummary(){
+ el('portrait-value').textContent=draft.portrait==='random'?'무작위':draft.portrait==='off'?'끄기':'캐릭터 '+(Number(draft.portrait.slice(2))+1);
+ const selected=samplePortrait;
+ if(!portraits.includes(selected)){setSummaryThumb('portrait',null);return;}
+ const [x]=framing[Number(selected.slice(2))];
+ // Face and upper body in the small landscape summary; full crop in the chooser.
+ const thumb=el('portrait-thumb');
+ thumb.style.setProperty('--portrait-summary-x',-(7+x)/226*100+'%');
+ setSummaryThumb('portrait',portraitImage(selected));
+}
 function preview(){
  const color='rgba(3,10,23,'+((100-draft.light)*.003)+')';
  el('preview').style.backgroundImage=sample==='off'?'linear-gradient(120deg,#040818,#19427c)':'linear-gradient('+color+','+color+'),url("'+image(sample)+'")';
  for(const b of el('choices').children)b.setAttribute('aria-pressed',String(b.dataset.scene===draft.scene));
- el('light').disabled=sample==='off';
+ el('light').disabled=sample==='off';syncBattleSummary();
 }
 function updateTrack(){
  el('listen').disabled=draft.track==='off';
@@ -194,9 +232,11 @@ function updateTrack(){
 let draftSong;
 function syncLobbyChoices(){
  for(const b of el('lobby-choices').children)b.setAttribute('aria-pressed',String(b.dataset.lobbyScene===draft.lobbyScene));
+ syncLobbySummary();
 }
 function syncPortraitChoices(){
  for(const b of el('portrait-choices').children)b.setAttribute('aria-pressed',String(b.dataset.portrait===draft.portrait));
+ syncPortraitSummary();
 }
 function sync(){
  syncLobbyChoices();
@@ -210,9 +250,9 @@ function sync(){
  updateTrack();preview();
 }
 function open(){
- silence();draft={...saved};feedback('');el('saving').textContent='';sync();
+ silence();draft={...saved};feedback('');el('saving').textContent='';setExpandedMedia(null);sync();
  const archiveSettings=$('archive-settings');if(archiveSettings)archiveSettings.open=false;dialog.showModal();
- el('choices').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+ dialog.scrollTop=0;
 }
 function close(){
  silence();
@@ -277,7 +317,7 @@ for(const k of ['fx','music','light'])el(k).oninput=()=>{
  draft[k]=Number(el(k).value);$(k+'-val').textContent=draft[k]+'%';
  if(k==='light')preview();else if(k==='music')player.volume=draft.music/100;else for(const a of [fx,...voices,combatFallback,...combatCache.values()])a.volume=draft.fx/100;
 };
-el('reset').onclick=()=>{pauseMusic();silence();draft={...defaults};sync();feedback('')};
+el('reset').onclick=()=>{pauseMusic();silence();draft={...defaults};setExpandedMedia(null);sync();feedback('')};
 el('apply').onclick=()=>{
  const previousTrack=saved.track;
  saved=validated(draft);musicUnlocked=true;warmCombatAudio();void loadCardFx().then(warmCombatAudio);
