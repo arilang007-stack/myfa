@@ -42,6 +42,7 @@ function addColor(x, u) {
   const k = soulOf(x, u), at = x.d(u).at;
   if (COLORS.includes(at)) k.a[at] = (k.a[at] || 0) + 1;
   k.t += 1; setSoul(u, k); lvUp(x, u, 1);
+  if (!COLORS.includes(at)) u.upd = (u.upd || 0) - 1;   // 무속성 유닛은 레벨만 오르고 유지비는 그대로(원작)
 }
 // 지정한 ID의 유닛을 만들고 그 유닛을 돌려줌
 function spawn(x, id, where, stun = false) {

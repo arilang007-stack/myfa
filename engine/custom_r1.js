@@ -568,7 +568,7 @@ full('06900', {
 });
 full('06901', {
   atkSeal: x => { const n = Math.min(3, x.coinN(x.self, 'hp')); if (n) x.add([x.self], { hp: n }); },
-  selfDie: x => { for (const u of x.A.filter(u => u !== x.self && u.slot > x.self.slot && !u.acted && u.lv <= 2).slice(0, 2)) { const slot = u.slot, lv = u.lv, cost = costOfC(x, u.card), up = x.up(u); x.morphTo(u, 'U06501'); const n = x.me.field[slot]; if (n && n !== u) { Object.assign(n.base, { ap: 5, dp: 0, hp: 7 }); Object.assign(n.card, { lvOv: lv, lvPerm: true, costOv: cost }); n.lv = lv; n.upd = (n.upd || 0) + up - x.up(n); } } },   // 유지비도 원래 유닛 것(원작)
+  selfDie: x => { for (const u of x.A.filter(u => u !== x.self && u.slot > x.self.slot && !u.acted && u.lv <= 2).slice(0, 2)) { const slot = u.slot, lv = u.lv, cost = costOfC(x, u.card), up = x.up(u); x.morphTo(u, 'U03597'); const n = x.me.field[slot]; if (n && n !== u) { Object.assign(n.base, { ap: 5, dp: 0, hp: 7 }); Object.assign(n.card, { lvOv: lv, lvPerm: true, costOv: cost }); n.lv = lv; n.upd = (n.upd || 0) + up - x.up(n); } } },   // 유지비도 원래 유닛 것(원작)
   shadow: [x => {
     const i = firstHand(x, x.me); if (i < 0) return false;
     const k = Math.ceil(x.me.back.filter(L => x.card(L).n.includes('숲')).length / 2) || 1;
@@ -847,7 +847,14 @@ full('08565', {
   },
 });
 full('08602', {
-  atkSeal: x => { let n = 0; for (const u of units(x.foe)) if (!u.noDef && defSk(x, u)) { u.noDef = true; n++; } if (n) x.add([x.self], AH(n)); },
+  atkSeal: x => {   // 맞는 유닛의 방어기술 가운데 먼저 도는 것들은 이번 공격에는 나감(원작)
+    const o = x.other; let n = 0;
+    for (const u of units(x.foe)) { if (u.noDef || !defSk(x, u)) continue;
+      if (u === o) { if (/^U08(199|20[0-5])$/.test(u.card.id)) continue;   // 한 번 쓰면 사라지는 방어기술: 이미 쓴 것으로 셈
+        if (/(기선제압|켄드헬스다운|시공의단절|신념의관철|지옥의권세|프레셔|더블디펜스|유혹의목소리|끝없는단련|소울방어|개량종)$/.test(x.skill(u))) { n++; x.fx.last = () => { u.noDef = true; }; continue; } }
+      u.noDef = true; n++; }
+    if (n) x.add([x.self], AH(n));
+  },
   selfDie: x => { const n = units(x.foe).filter(u => u.noDef || !defSk(x, u)).length; if (n) x.add(x.A.filter(u => u !== x.self), { hp: n }); },
   shadow: [x => (x.A[0] ? x.add([x.A[0]], { ap: 1 }) : false), x => (x.A[0] ? x.add([x.A[0]], { ap: 4 }) : false)],
 });

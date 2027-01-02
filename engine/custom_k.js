@@ -40,18 +40,18 @@ const heads = u => (u?.flips || []).filter(Boolean).length;
 
 // ---------- 재생성(리바이브) ----------
 // 지금 능력치 변화를 핸드 카드로 옮김(영구는 계속, 그 턴 변화는 다시 올린 턴까지만)
-const carry = u => u.mods.filter(m => ['ap', 'dp', 'hp'].includes(m.s) && !['st', 'syn', 'aura'].includes(m.src) && m.until !== 'equip' && !(u.item && m.src === u.item.id))
-  .map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), perm: m.until === 'perm' }));
+const carry = (u, S) => u.mods.filter(m => ['ap', 'dp', 'hp'].includes(m.s) && !(['st', 'syn', 'aura'].includes(m.src) && !(m.src === 'st' && S?.midHit?.u === u && !S.mods0.has(m)))   /* 쓰러뜨린 공격이 건 상태의 수치는 따라감(원작) */ && m.until !== 'equip' && !(u.item && m.src === u.item.id))
+  .map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), perm: m.until === 'perm', ...(m.src === 'st' ? { fresh: true } : {}) }));
 const reborn = (x, cost, upd, temp) => {
   const u = x.self, c = u.card, G = x.me.grave, i = G.indexOf(c);
   if (i >= 0) G.splice(i, 1);
-  Object.assign(c, { costOv: cost, reviveUpd: upd, hm: carry(u).filter(m => temp || m.perm) });   // 그 턴만 바뀐 능력치는 빠짐(원작). 피닉스대학생만 그대로
+  Object.assign(c, { costOv: cost, reviveUpd: upd, hm: carry(u, x.S).filter(m => temp || m.perm || m.fresh) });   // 그 턴만 바뀐 능력치는 빠짐(원작). 피닉스대학생만 그대로
   if (temp && u.item) { const j = G.indexOf(u.item); if (j >= 0) G.splice(j, 1); c.gear = u.item.id; }
   x.setHandUp(c, Math.max(0, (x.card(c).up || 0) + upd)); x.addHand(x.me, c);
 };
 const revive = x => {
   const u = x.self;
-  if (x.why === 'status' || upkeep(x, u) < 1 || x.handEmpty(x.me) < 1) return false;
+  if (x.why === 'status' && x.S.midHit?.u !== u || upkeep(x, u) < 1 || x.handEmpty(x.me) < 1) return false;
   const k = soulOf(x, u), at = attr(x, u);
   if (COLORS.includes(at)) { k.a[at] = (k.a[at] || 0) + 1; k.t = Math.max(k.t, colored(k)); }
   reborn(x, k, (u.upd || 0) - 1);
@@ -289,7 +289,7 @@ export default {
   U06019: {
     on_destroy: x => {
       const u = x.self, k = soulOf(x, u);
-      if (x.why === 'status' || k.t - colored(k) < 1 || x.handEmpty(x.me) < 1) return;
+      if (x.why === 'status' && x.S.midHit?.u !== u || k.t - colored(k) < 1 || x.handEmpty(x.me) < 1) return;
       reborn(x, k, (u.upd || 0) + 1, true);
     },
     on_summon: revived,

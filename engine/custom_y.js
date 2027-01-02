@@ -262,7 +262,7 @@ P.U07427 = {
   on_kill: x => {
     const o = x.other; if (!o) return;
     const n = (x.d(o).sk || '일반공격').split('/').filter(s => s !== '일반공격').length;
-    for (const id of n > 1 ? ['U05796', 'U02553'] : n ? ['U02553'] : []) x.putAt(x.me, x.self.slot + 1, id);   // 자신 바로 뒤: 지령, 샌드페어리 차례
+    for (const id of n > 1 ? ['U05796', 'U02553'] : n ? ['U02553'] : []) x.putAt(x.me, x.self.slot + 1, id === 'U05796' ? { id, k: x.S.uid++, made: true, lvOv: 2, costOv: { a: { 대지: 1 }, t: 2 } } : id);   /* 샌드페어리는 ●○ 2레벨 */   // 자신 바로 뒤: 지령, 샌드페어리 차례
     coinPerm(x.self, 'ap', 1);
   },
   on_defend: x => { if (x.other && x.self.lv > x.other.lv) x.fx.reduce += x.self.lv - x.other.lv; },

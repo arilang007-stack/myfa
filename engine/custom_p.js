@@ -442,7 +442,7 @@ const P = {
   U08308: engraver(x => {
     const t = x.other; if (x.fx && t) { const o = x.fx.o ||= { mul: 1, div: 1 }; o.DP ??= x.raw(t, 'dp'); }
     const last = x.foe.field.filter(Boolean).at(-1);   // 적 필드 맨 뒤 카드가 기호 있던 유닛이면 맞는 유닛의 그 수치도 같은 값(AP는 -2)이 됨(원작)
-    const copyTo = (k, v) => { const d = v - x.raw(t, k); if (d) t.mods.push({ s: k, d, force: true, until: 'turn', src: 'U08308' }); };
+    const copyTo = (k, v) => { t.mods = t.mods.filter(m => m.s !== 'sym:' + k); t.sym = { ...t.sym, [k]: '▼' }; const d = v - x.raw(t, k); if (d) t.mods.push({ s: k, d, force: true, until: 'turn', src: 'U08308' }); };
     for (const u of x.B) {
       for (const k of STATS) {
         if (!['▲', '▼', '★'].includes(x.symOf(u, k))) continue;

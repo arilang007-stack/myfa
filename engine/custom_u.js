@@ -58,7 +58,7 @@ export default {
   U08029: { on_destroy: bloodBomb },
   U06372: { on_destroy: x => { const n = Math.min(15, x.me.lp + x.foe.lp + x.me.back.filter(c => x.card(c).at === '대지').length), L = x.B.filter(u => u !== x.killer); if (n > 0 && L.length) x.pool(L, n, 'DP→HP'); } },
   U06509: { on_destroy: x => { x.make('떠오르는섬', 'last', 1, true); } },
-  U06512: { on_destroy: x => { if (!x.me.hand.some(h => h && x.card(h).t === 'U')) return; x.discard(x.me, d => d.t === 'U'); const u = x.B.at(-1) || x.killer; if (u) x.kill([u]); for (let i = x.foe.hand.length - 1; i >= 0; i--) { const h = x.foe.hand[i]; if (h && x.card(h).t === 'U') { x.foe.hand[i] = null; x.foe.grave.push(h); break; } } } },
+  U06512: { on_destroy: x => { if (!x.me.hand.some(h => h && x.card(h).t === 'U')) return; x.discard(x.me, d => d.t === 'U'); const u = x.B.at(-1) || x.killer; if (u) x.kill(u === x.killer && x.B.at(-2) ? [u, x.B.at(-2)] : [u]);   /* 공격자가 맨 뒤면 그 앞 유닛까지(원작) */ for (let i = x.foe.hand.length - 1; i >= 0; i--) { const h = x.foe.hand[i]; if (h && x.card(h).t === 'U') { x.foe.hand[i] = null; x.foe.grave.push(h); break; } } } },
   U06773: { on_destroy: x => soulBlessing(x) },
   U07050: { on_summon: x => { const at = x.card(x.self.card).at, i = hc(x, x.me, d => d.t === 'U' && d.at === at && d.lv <= x.self.lv); if (i >= 0 && x.summonAt(x.me.hand[i].id, 'last')) x.me.hand[i] = null; } },
   U07108: { on_destroy: x => { const n = P => P.hand.filter(Boolean).length; if (n(x.me) !== n(x.foe)) toHandCard(x, x.foe, hc(x, x.foe, d => d.t !== 'L'), '고양이조각상', 'I', true); } },

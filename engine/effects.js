@@ -2430,6 +2430,7 @@ function originalSkill(S, H, me, foe, atk, phase, fx) {
   if (!foe || !S.effects) return false;
   const f = skillFn(S, me, atk); if (!f && (atk || !skillFn(S, me, atk, MID))) return false;
   if (!atk && (me.noDef || me.defOff === S.turn || me.noAbility)) return false;
+  if (phase === 'seal' && atk && f?.seal) unitCustom(S, H, me.skillCard || me.card.id, me.owner, x => f.seal(mkK(x, fx, atk)), { self: me, other: foe, fx, ap: H.stat(me, 'ap'), src: me.skillCard || me.card.id, sourceCard: me.card });   // 방어기술보다 먼저 도는 부분
   if (phase !== 'pre' || !f) return true;
   const id = me.skillCard || me.card.id;
   unitCustom(S, H, id, me.owner, x => { const k = mkK(x, fx, atk); f(k); if (atk) fx.res = k; else if (k.dp0 != null) fx.o.DP = k.dp0; }, { self: me, other: foe, fx, ap: H.stat(me, 'ap'), src: id, sourceCard: me.card });

@@ -3430,7 +3430,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('96 양측 낮은 레벨 유닛에 기술',[supported(r,'U'),z.gsk?.name,x.gsk?.name,y.gsk?.name],[true,'자폭공격','자폭공격',undefined]);
   const fx={ap0:new Map([[z,1]]),lost:new Map(),power:null,ignoreDp:false};
   runSkills(S,H,z,x,['on_attack'],'pre',fx);eq('96 공격 전 합산, 아직 살아 있음(12-25 원작: AP에 DP+HP를 더하고 상대 DP를 뺌)',[supported(a,'U'),supported(b,'U'),fx.res.t.hp,P.field[1]===z],[true,true,['-',12-stat(x,'dp')],true]);
-  fx.res.end();eq('96 공격 후 자신 파괴',P.field[1]===z,false);
+  fx.last();eq('96 공격 후 자신 파괴(01-02 원작: 상대의 파괴시 효과까지 끝난 뒤)',P.field[1]===z,false);
 }
 // 묶음 97: 그룹별 이름 수, 핸드 장착계열 수, 상태 중복 및 소속 방어.
 {

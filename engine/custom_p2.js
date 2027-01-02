@@ -272,7 +272,8 @@ M.U08380 = { on_attack: x => { if (x.ap < 1) return; const g = gr(x.self.card); 
 M.U08561 = { drop: ['on_attack', 'on_destroy'], on_attack: undefined, on_destroy: undefined,   // 예전 코드가 같이 돌아 두 번 발동하던 것을 막음
   atkSeal: x => { const i = x.me.grave.findLastIndex(c => gr(c) === 'event'); if (i < 0) return; x.me.grave.splice(i, 1); perm(x, [x.self], { ap: 1 }); },
  
-  selfDie: x => { const i = x.me.grave.findLastIndex(c => gr(c) === 'event' && c !== x.self.card); if (i < 0) return; const [c] = x.me.grave.splice(i, 1); if (!x.addHand(x.me, c)) { x.me.grave.push(c); return; }
+  selfDie: x => { const i = x.me.grave.findLastIndex(c => gr(c) === 'event' && c !== x.self.card); if (i < 0) return; const [c] = x.me.grave.splice(i, 1); if (!x.addHand(x.me, c)) x.me.grave.push(c);
+    /* 핸드가 가득 차도 무소울은 줄어듦(원작) */
     x.me.nextSoul.t -= Math.ceil((cd(x, c).lv || 0) / 2);   // 다음 턴 수입에서 빠짐
     } };
 M.U08661 = { drop: ['on_destroy'], selfDie: x => { const k = x.killer; if (!k || k.lv > x.self.lv) return; x.set([k], { ap: 0, dp: 0 }); x.status([k], '중급열사', 3); k.acted = true; x.toBack([k]); } };
@@ -284,7 +285,7 @@ M.U08395 = { drop: ['on_destroy'], atkHit: x => { x.grant([x.self], '기술파�
 for (let n = 8381; n <= 8386; n++) M['U0' + n] = M.U08380;
 // 마스터 계열: 공격 효과만(방어의 '속성별 특정 마법'은 글에 없고 섀도우쉬프트 항목도 없음)
 const fixDp = (o, v) => { o.mods.push({ s: 'dp', set: v, until: 'perm', post: !!o.flips }); };
-M.U08387 = { on_attack: x => { const o = x.other; if (!o) return; const d = x.st(o, 'dp'); fixDp(o, d === 0 ? -2 : -Math.abs(d)); } };
+M.U08387 = { drop: ['on_attack'] };   // 어둠의낙인은 skills_o.js
 M.U08388 = { on_attack: x => { const o = x.other; if (!o) return; x.add([o], { dp: -1 }); x.fx.bonus += Math.abs(x.self.lv - o.lv); } };
 M.U08389 = { on_attack: x => { x.fx.bonus += x.B.reduce((n, u) => n + Math.max(0, x.st(u, 'dp')), 0); } };
 M.U08390 = { on_attack: x => { const n = Math.ceil(x.A.length / 2); x.me.nextSoul.a.숲 = (x.me.nextSoul.a.숲 || 0) + n; x.me.nextSoul.t += n; } };
