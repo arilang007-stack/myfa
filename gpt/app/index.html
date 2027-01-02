@@ -11,14 +11,14 @@
 </script>
 <script type="module" src="./field-atmosphere.js?v=20270101-dark142"></script>
 <script type="module" src="./preferences.js?v=20270102-crystal-bgm"></script>
-<script type="module" src="./app.js?v=20270102-stat-sign-close" onerror="document.getElementById('load-status').textContent='게임 코드 불러오기 실패. 새로고침 후 다시 시도하세요.'"></script>
+<script type="module" src="./app.js?v=20270102-workshop1" onerror="document.getElementById('load-status').textContent='게임 코드 불러오기 실패. 새로고침 후 다시 시도하세요.'"></script>
 <link rel="stylesheet" href="./duel.css?v=20270102-stat-sign-close">
 </head>
 <body>
 <main class="shell">
 <header class="mast"><span class="mark" aria-hidden="true">◆</span><h1>카드 대전</h1><span class="edition">시험판</span></header>
 <section id="setup" class="panel setup">
-  <div class="setup-head"><h2>새 대전</h2><button id="media-open" type="button" hidden>배경 · 사운드 설정</button></div><p>덱과 상대를 선택하세요.</p>
+  <div class="setup-head"><h2>새 대전</h2><button type="button" id="edit-deck" disabled>덱 편집실</button><button id="media-open" type="button" hidden>배경 · 사운드 설정</button></div><p>덱과 상대를 선택하세요.</p>
   <form id="start-form">
     <label>내 덱<select id="deck" required disabled></select></label>
     <label>상대 덱<select id="opponent" required disabled></select></label>

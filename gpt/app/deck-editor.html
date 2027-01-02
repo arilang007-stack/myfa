@@ -1,0 +1,93 @@
+<!doctype html><html lang="ko"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>불의 서고 · 덱 편집실</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100f0a;color:#fff6e4;font:16px "Noto Sans CJK KR",sans-serif;--g:#efd296;--l:#a58b5259;--m:#b4bfb2}main{background:linear-gradient(#070f0c20,#09140f70),url(media/deck-table.webp) center/cover;width:1224px;height:924px;overflow:hidden;transform-origin:0 0;padding:0 34px 30px}body{overflow:hidden}header,section,.row,nav,footer{display:flex;align-items:center;gap:10px}header{height:106px;justify-content:space-between;position:relative;padding:0 10px}h1{font:700 36px 'Noto Serif CJK KR';text-shadow:0 2px 10px #000;color:#fff0c6;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}h1:before,h1:after{content:"── ◇";font:19px serif;color:#dcb570;margin:0 22px;vertical-align:middle}h1:after{content:"◇ ──"}button,select,input{font:inherit;border-radius:7px;background:#14241ff5;color:inherit;border:1px solid #ab935f80;height:44px;padding:0 15px;min-width:0}button,select{cursor:pointer}button:hover:not(:disabled),.on{background:#284c40;color:#ffe7ad;border-color:#dab87c}button:disabled{opacity:.4;cursor:default}.gold{background:linear-gradient(115deg,#f8dfa1,#c79a51);color:#2f200b;font-weight:800;border:1px solid #ffdf96;padding:0 26px}.grow{flex:1}section{align-items:stretch;height:792px;gap:18px}article,aside,dialog{background:linear-gradient(145deg,#192e27fa,#0a1715fa 78%);border:1px solid #ae9060;box-shadow:inset 0 0 0 4px #0d1715,inset 0 0 0 5px #af966537,0 8px 22px #0009;border-radius:15px;padding:21px;overflow:hidden}article{width:751px;display:flex;flex-direction:column;gap:13px}aside{width:387px;display:flex;flex-direction:column;padding:16px}h2{margin:0;font:700 23px "Noto Serif CJK KR";color:#ffe7b5}input{background:#081712bf}input::placeholder{color:#a2afa6}nav{gap:0;border-bottom:1px solid var(--l)}nav button{flex:1;background:none;border:0;color:#c5cec2;border-radius:0;height:43px}nav .on{color:#ffdf9d;border-bottom:2px solid #e9c17f;background:linear-gradient(transparent,#c6a05c21)}small{color:var(--m);font-size:14px}#grid{display:grid;grid-template-columns:repeat(4,1fr);overflow:auto;gap:18px 12px;padding:2px 4px 10px 0;flex:1;align-content:start}*{scrollbar-width:thin;scrollbar-color:#9a875b #101e1a}.tile{background:#101f1bf0;border:1px solid #99865b60;border-radius:9px;padding:7px;box-shadow:0 4px 9px #0005}.tile:hover{border-color:#eab870}.tile img{width:100%;display:block;border-radius:5px;cursor:zoom-in}.name{text-align:center;margin:5px 0;font-size:16px;font-weight:bold}.tile .row{justify-content:space-between;gap:3px}.step{height:32px;width:34px;padding:0;font-size:21px;color:var(--g);background:#253b32}.hero{background:linear-gradient(90deg,#1d1511 0%,#241b14dc 43%,#4b240020),url(../../assets/cards/U02911.webp) right 35%/68% auto no-repeat;border:1px solid #b1894d99;padding:15px;border-radius:9px;min-height:96px}.hero h2{margin-top:4px;color:#fff0c8;text-shadow:0 2px 4px black}.hero small{color:#ffc38e}#stats{padding:14px 4px}.metric{display:flex;align-items:baseline;justify-content:space-between}.metric b{font-size:22px;color:var(--g)}.bar{display:flex;height:6px;border-radius:4px;background:#ffffff15;overflow:hidden;margin:10px 0}.legend{display:flex;justify-content:space-between;font-size:15px}#list{overflow:auto;flex:1}.entry{display:flex;align-items:center;gap:8px;height:49px;border-bottom:1px solid #c0b08320;padding-right:6px}.art{width:50px;height:36px;background-size:140%;background-position:50% 33%;border-radius:5px}.entry b{font-size:15px;cursor:zoom-in}.entry strong{width:22px;text-align:center}.entry small{font-size:13px}.entry button{width:32px}footer{border-top:1px solid var(--l);padding:13px 4px 0;margin-top:10px;justify-content:space-between;color:#ead09b}#filters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px}label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:#c9d3c6}label select,label input{width:100%;color:white}.sub{grid-column:1/-1;border-bottom:1px solid var(--l);color:var(--g);font-weight:bold;padding:5px 0 9px}.range{display:flex;align-items:center;gap:5px}.range input{padding:0 9px}.check{flex-direction:row;align-items:center}.check input{width:19px;height:19px;accent-color:#d9b374}dialog{color:white;text-align:center;margin:auto;max-height:95vh;overflow:auto}dialog::backdrop{background:#030904c9}dialog img{max-height:49vh;max-width:70vw}#toast{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);background:#f4db9e;color:#251907;padding:10px 23px;border-radius:10px}#active{display:flex;gap:8px;align-items:center}#active button{font-size:14px;height:32px;padding:0 10px;color:var(--g)}[hidden]{display:none!important}
+
+#filters{overflow:auto;min-height:0}#title{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:315px;font-size:20px}#active{overflow:auto;flex:none}#active button{flex:none}.legend{font-size:13px;flex-wrap:wrap}.entry b,.name{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}.entry>*:not(b){flex-shrink:0}#grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile img{aspect-ratio:285/405}#zoom p{max-width:440px}#toast{z-index:5}#filters select{max-width:223px}#filters label{min-width:0}#tabs button{padding:0 6px}#stats{padding:10px 3px}
+</style>
+<main><header><button onclick="leave()">‹ 로비</button><button style="margin-right:auto" onclick="loadDeck()">덱 복원</button><h1>덱 편집실</h1><div class=row><button onclick="fresh()">＋ 새 덱</button><button class=gold onclick="saveDeck()">덱 저장</button></div></header>
+<section><article><div class=row><h2>카드 서고</h2><small id=count></small><input class=grow id=search placeholder="카드명 · 효과 · 능력 · 종족 · 소속" oninput="render()"><button id=toggle onclick="detail()">상세 검색</button></div>
+<nav id=tabs></nav>
+<div class=row><select id=attr onchange="render()"><option value="">모든 속성</option><option>불</option></select><select id=level onchange="render()"><option value="">전체 레벨</option></select><select id=sort onchange="render()"><option>기본 순서</option><option>낮은 덱포순</option><option>높은 덱포순</option><option>이름순</option></select><span class=grow></span><label class=check><input type=checkbox id=only onchange="render()">내 덱만</label><button onclick="resetAll()">초기화</button></div>
+<div id=active hidden></div><div id=grid></div><div id=filters hidden></div><footer id=apply hidden><button onclick="resetAll()">조건 초기화</button><button class=gold id=result onclick="detail()"></button></footer></article>
+<aside><div class=hero><small>내 덱　·　이름을 눌러 수정</small><h2 id=title contenteditable="plaintext-only" maxlength=20>피닉스스톰 덱</h2></div>
+<div class=row style="margin:12px 0 0"><small>덱포 규칙</small><span class=grow></span><button id=free onclick="mode(false)">무제한</button><button id=cap onclick="mode(true)">천포</button></div>
+<div id=stats></div><div class=row style="border-bottom:1px solid #92784a66;padding:0 4px 9px"><small class=grow id=kinds></small><small>덱포　　　편입 장수　</small></div><div id=list></div><footer id=status></footer></aside></section></main>
+<dialog id=zoom onclick="this.close()"></dialog><div hidden id=toast></div>
+<script>
+
+const api=window.frameElement.workshop,src=api.src;
+let no=String(src.no).startsWith('local-')?src.no:null;
+const qty=new Map(src.cards);
+const trigger={activated:'마법 사용',turn_start:'턴 시작',on_attack:'공격 시',on_defend:'방어 시',on_destroy:'파괴 시',on_summon:'소환 시',on_soul_cost:'소울 비용 지불 시',on_status_start:'상태 시작',on_status_end:'상태 종료',passive:'지속',on_discard:'소각 시'};
+const D=Object.entries(api.cards).map(([id,c])=>({...c,id,q:qty.get(id)||0,time:c.t==='M'?[...new Set((api.effects[id]||[]).map(a=>trigger[a[0]]).filter(Boolean))]:[],desc:api.textMap[id]||''}));
+D.sort((a,b)=>Number(b.q>0)-Number(a.q>0));
+const $=id=>document.getElementById(id),types={A:'전체',U:'유닛',M:'마법',L:'지형',I:'아이템',E:'인챈트'},colors={U:'#ef9c67',M:'#b9a2eb',L:'#8ac9ab',I:'#d5b889',E:'#89c9ef'},sum=f=>D.reduce((s,c)=>s+f(c),0),art=c=>'../../assets/cards/'+c.id+'.webp';
+let tab='A',limit=src.rule==="천포",openF=false,timer,backup;
+function fit(){let m=document.querySelector('main'),s=Math.min(innerWidth/1224,innerHeight/924);m.style.transform='scale('+s+')';m.style.marginLeft=(innerWidth-1224*s)/2+'px'}onresize=fit;fit()
+function msg(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,1900)}
+let shown=48,filtered=[],total=0,points=0;
+function leave(){if(JSON.stringify(snap())===JSON.stringify(backup)||confirm('저장하지 않은 변경을 버리고 로비로 돌아갈까요?'))api.close()}
+function snap(){return [D.map(c=>c.q),$('title').textContent,limit]}
+function saveDeck(){
+  if(total!==50||limit&&points>1000)return msg('50장과 덱포 제한을 확인하세요');
+  const name=$('title').textContent.trim().slice(0,32)||'새 덱';
+  const d={name,no:no||'local-'+crypto.randomUUID(),rule:limit?'천포':'무제한',cards:D.filter(c=>c.q).map(c=>[c.id,c.q])};
+  try{if(!api.save(d))return msg('카드별 편입 제한을 확인하세요');no=d.no;$('title').textContent=name;backup=snap();msg('저장 완료 · 로비의 내 덱으로 선택했습니다')}catch{msg('기기 저장 공간과 브라우저 설정을 확인하세요')}
+}
+function loadDeck(){D.forEach((c,i)=>c.q=backup[0][i]);$('title').textContent=backup[1];limit=backup[2];resetAll()}
+function fresh(){if(!confirm("새 덱을 만들까요? 저장하지 않은 편집 내용은 사라집니다."))return;no=null;D.forEach(c=>c.q=0);$('title').textContent='새 덱';limit=false;backup=snap();resetAll()}
+function mode(x){limit=x;render()}
+function detail(){openF=!openF;$('grid').hidden=openF;$('filters').hidden=$('apply').hidden=!openF;$('toggle').className=openF?'on':'';$('toggle').textContent=openF?'×　닫기':'상세 검색';render()}
+const fields=[['에피소드','ep'],['종족','race'],['소속','aff'],['능력','sk'],['희귀도','rar'],['랭크','rk'],['마법 발동 시점','time'],['발동 턴','tm'],['듀얼소울','dual']];
+D.forEach(c=>{const colors=Object.keys(c.cost?.a||{}).filter(k=>c.cost.a[k]>0).sort();c.dual=c.cost?(colors.length>1?['듀얼',colors.join(' + ')]:['단일']):[];})
+const opts=a=>a.map(x=>'<option>'+x+'</option>').join('');
+
+$('attr').innerHTML='<option value="">모든 속성</option>'+opts([...new Set(D.map(c=>c.at))]);
+$('level').innerHTML+=opts([...new Set(D.map(c=>c.lv).filter(x=>x!=null))].sort((a,b)=>a-b));
+function populate(){
+$('filters').innerHTML='<div class=sub>카드 정보</div>'+fields.map(([n,k],i)=>{let vals=[...new Set(D.flatMap(c=>c[k]).filter(Boolean))].sort(new Intl.Collator("ko",{numeric:true}).compare);if(k==='rk')vals=['N','C','B','A','S'];if(k==='tm')vals=['공격','방어','공방'];return (i===6?'<div class=sub>발동 조건과 소울</div>':'')+'<label>'+n+'<select id="'+k+'" onchange="render()"><option value="">'+(vals.length?'전체':'미연결')+'</option>'+opts(vals)+'</select></label>'}).join('')+'<div class=sub>수치 범위</div>'+['덱포','소울 비용','레벨'].map((n,i)=>'<label>'+n+'<div class=range><input id=min'+i+' type=number min=0 placeholder=최소 oninput="render()">–<input id=max'+i+' type=number min=0 placeholder=최대 oninput="render()"></div></label>').join('')+'<label class=check style="grid-column:1/-1"><input id=possible type=checkbox onchange="render()">추가 가능한 카드만 보기</label>';
+}
+function resetAll(){document.querySelectorAll('input,select').forEach(e=>{if(e.type==='checkbox')e.checked=false;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});tab='A';render()}
+function peek(i){let c=D[i];$('zoom').innerHTML='<img src="'+art(c)+'"><h2>'+c.n+'</h2><p>'+[types[c.t],c.race,c.aff,c.sk.join(" · "),c.tm,c.rk,c.ep&&'EP '+c.ep,c.rar&&'희귀도 '+c.rar,c.dp+' 덱포','최대 '+c.dl+'장'].filter(x=>x&&x!=='없음').join(' · ')+'</p><p id=desc></p><button>닫기</button>';$('desc').textContent=c.desc;$('zoom').showModal()}
+function add(i,n){let c=D[i];if(c.q+n<0||n>0&&!can(c))return;c.q+=n;render(true)}
+function can(c){return c.q<c.dl&&total<50&&(!limit||points+c.dp<=1000)}
+function render(keep=false){if(!keep){shown=48;$('grid').scrollTop=0}
+let q=total=sum(c=>c.q),p=points=sum(c=>c.dp*c.q),tags=fields.filter(([n,k])=>$(k).value).map(([n,k])=>[k,$(k).value]);for(let i=0;i<3;i++)for(let z of ['min','max'])if($(z+i).value)tags.push([z+i,['덱포','비용','레벨'][i]+(z==='min'?' ≥ ':' ≤ ')+$(z+i).value]);if($('possible').checked)tags.push(['possible','추가 가능']);
+$('active').hidden=openF||!tags.length;$('active').innerHTML=tags.slice(0,4).map(([k,n])=>'<button onclick="clearTag(\''+k+'\')">'+n+' ×</button>').join('')+(tags.length>4?'+'+(tags.length-4):'');
+$('tabs').innerHTML=Object.entries(types).map(([k,n])=>'<button class="'+(tab===k?'on':'')+'" onclick="tab=\''+k+'\';render()">'+n+'</button>').join('');
+const conditions=fields.filter(([,k])=>$(k).value).map(([,k])=>[k,$(k).value]),term=$('search').value.replace(/\s/g,'').toLowerCase();
+let a=D.filter(c=>(tab==='A'||tab===c.t)&&(!$('only').checked||c.q)&&(!$('attr').value||c.at===$('attr').value)&&(!$('level').value||c.lv==$('level').value)&&(!term||c.search.includes(term))&&conditions.every(([k,v])=>Array.isArray(c[k])?c[k].includes(v):c[k]===v)&&(!$('possible').checked||can(c))&&[c.dp,c.cost?.t,c.lv].every((v,i)=>(!$('min'+i).value||v!=null&&v>=+$('min'+i).value)&&(!$('max'+i).value||v!=null&&v<=+$('max'+i).value)));
+a.sort([(x,y)=>'UMLIE'.indexOf(x.t)-'UMLIE'.indexOf(y.t),(x,y)=>x.dp-y.dp,(x,y)=>y.dp-x.dp,(x,y)=>x.n.localeCompare(y.n,'ko')][$('sort').selectedIndex]);
+$('count').textContent=a.length+'종';$('result').textContent=a.length+'종 보기';
+function step(c,v){return '<button class=step '+((v>0?!can(c):!c.q)?'disabled':'')+' onclick="add('+D.indexOf(c)+','+v+')">'+(v>0?'＋':'−')+'</button>'}
+filtered=a;
+const grid=$('grid'),top=grid.scrollTop;
+const tiles=rows=>rows.map(c=>'<div class=tile><img onclick="peek('+D.indexOf(c)+')" src="'+art(c)+'"><div class=name>'+c.n+'</div><div class=row>'+step(c,-1)+'<small>'+c.q+' / '+c.dl+'장</small>'+step(c,1)+'</div></div>').join('');
+grid.innerHTML=tiles(a.slice(0,shown))||'<p style="grid-column:1/-1;text-align:center">조건에 맞는 카드가 없습니다.</p>';
+grid.scrollTop=top;
+grid.onscroll=()=>{if(shown<a.length&&grid.scrollTop+grid.clientHeight>=grid.scrollHeight-400){grid.insertAdjacentHTML('beforeend',tiles(a.slice(shown,shown+48)));shown+=48}};
+$('free').className=limit?'':'on';$('cap').className=limit?'on':'';
+let keys=['U','M','L','I','E'],counts=keys.map(k=>sum(c=>c.t===k?c.q:0));
+$('stats').innerHTML='<div class=metric><span><b>'+q+'</b> / 50장</span><span><b>'+p+'</b> '+(limit?'/ 1,000 ':'')+'덱포</span></div><div class=bar>'+keys.map((k,i)=>'<i style="background:'+colors[k]+';width:'+counts[i]*2+'%"></i>').join('')+'</div><div class=legend>'+keys.map((k,i)=>'<span style="color:'+colors[k]+'">◆ '+types[k]+' '+counts[i]+'</span>').join('')+'</div>';
+$('kinds').textContent='편입 카드 '+D.filter(c=>c.q).length+'종';
+$('list').innerHTML=keys.flatMap(k=>D.filter(c=>c.t===k&&c.q)).map(c=>'<div class=entry><div class=art style="background-image:url('+art(c)+')"></div><b class=grow onclick="peek('+D.indexOf(c)+')">'+c.n+'</b><small>'+c.dp+'</small>'+step(c,-1)+'<strong>'+c.q+'</strong>'+step(c,1)+'</div>').join('');
+$('status').innerHTML='<span>'+(limit&&p>1000?'덱포 초과':q===50?'✓　50장 편성 완료':(50-q)+'장 더 선택하세요')+'</span><small>'+(limit?'잔여 '+(1000-p)+'점':'덱포 무제한')+'</small>'
+}
+function clearTag(k){if(k==='possible')$(k).checked=false;else $(k).value='';render()}
+
+$('title').textContent=src.name;
+$('title').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
+backup=snap();
+function enrich(meta={},rarity={}){
+ for(const c of D){
+  [c.ep,c.special]=meta[c.id]||[];
+  c.rar=rarity[c.id];
+  c.sk=[...new Set([api.cards[c.id].sk,c.skx,c.special].filter(Boolean))];
+  c.search=[c.n,c.sk,c.race,c.aff,c.desc,c.id].join(' ').replace(/\s/g,'').toLowerCase();
+ }
+ populate();render()
+}
+enrich();
+Promise.all([fetch('./deck-meta.json?v=0102a').then(r=>r.json()),import('../../engine/data/rarity.js')]).then(([m,r])=>{const prev=fields.map(([,k])=>$(k).value);enrich(m,r.default);fields.forEach(([,k],i)=>$(k).value=prev[i]);render()}).catch(()=>msg('상세 데이터 로드 실패 · 다시 열어 주세요'));
+
+</script></html>
