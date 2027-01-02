@@ -27,9 +27,17 @@ const voices=Array.from({length:4},()=>new Audio()),combatFallback=new Audio(),c
 let combatVoice=null,combatSerial=0;
 let voiceCursor=0,lastSoftCue='',lastSoftAt=0;
 const drawTimers=new Set();
-function clearDrawSounds(){for(const timer of drawTimers)clearTimeout(timer);drawTimers.clear();}
+let nextDrawAt=0;
+function clearDrawSounds(){for(const timer of drawTimers)clearTimeout(timer);drawTimers.clear();nextDrawAt=0;}
 function queueDrawSounds(count){
- for(let i=0;i<count;i++){const timer=setTimeout(()=>{drawTimers.delete(timer);if(active)sound('dec',saved);},DRAW_CUE_START+i*DRAW_CUE_INTERVAL);drawTimers.add(timer);}
+ const now=performance.now(),start=Math.max(now+DRAW_CUE_START,nextDrawAt);
+ // Rapid actions can produce another draw before the previous animation has
+ // finished. Keep one audible cue per new card, in sequence.
+ for(let i=0;i<count;i++){
+  const timer=setTimeout(()=>{drawTimers.delete(timer);if(active)sound('dec',saved,false,true);},start-now+i*DRAW_CUE_INTERVAL);
+  drawTimers.add(timer);
+ }
+ nextDrawAt=start+count*DRAW_CUE_INTERVAL;
 }
 function stopCombat(){combatSerial++;combatVoice?.pause();combatVoice=null;}
 function silence(){clearDrawSounds();fx.pause();for(const a of voices)a.pause();stopCombat();lastSoftCue='';lastSoftAt=0;}
@@ -135,12 +143,12 @@ function play(name,volume,preview=false,loop=true){
  const n=++serial;
  player.play().catch(()=>{if(n===serial){pauseMusic();feedback('음악을 재생할 수 없습니다. 설정에서 다시 시도해 주세요.')}});
 }
-function sound(name,p,preview=false){
+function sound(name,p,preview=false,sequencedDraw=false){
  if(!name||!p.enable||!p.fx)return;
  // AI may place several cards within one animation frame. Do not stack the
  // same quiet placement cue; all important combat cues still play.
  const now=performance.now();
- if(!preview&&['flip','flip1','dec','cas','placement-equip','placement-terrain','bell','pop'].includes(name)){
+ if(!preview&&!sequencedDraw&&['flip','flip1','dec','cas','placement-equip','placement-terrain','bell','pop'].includes(name)){
   if(lastSoftCue===name&&now-lastSoftAt<100)return;
   lastSoftCue=name;lastSoftAt=now;
  }
