@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {LOBBIES,validLobbyPreference,lobbyPoster} from './lobby-scenes.js';
 import {frameSound,actionSound,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL} from './battle_audio.js';
 const read=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8');
 const html=read('index.html'),source=read('preferences.js').replace(/^import .*$/gm,'');
@@ -28,10 +29,10 @@ function init(raw,rand=.01){
   end(){this.paused=true;this.listeners.ended()}
  }
  class Image{set src(v){this.source=v;this.onload()}get src(){return this.source}}
- const sandbox={window,document:{getElementById:id=>nodes[id],createElement:()=>new El(),addEventListener:(k,f)=>handlers[k]=f},Option:class{constructor(title,id){this.value=id}},Audio,Image,localStorage:{getItem:()=>value,setItem:(k,v)=>value=v},Math:Object.assign(Object.create(Math),{random:()=>rand}),performance:{now:()=>now},loadCardFx:async()=>({}),frameSound,actionSound,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL,setTimeout:schedule,clearTimeout:id=>timers.delete(id)};
+ const sandbox={window,document:{getElementById:id=>nodes[id],createElement:()=>new El(),addEventListener:(k,f)=>handlers[k]=f},Option:class{constructor(title,id){this.value=id}},Audio,Image,localStorage:{getItem:()=>value,setItem:(k,v)=>value=v},Math:Object.assign(Object.create(Math),{random:()=>rand}),performance:{now:()=>now},loadCardFx:async()=>({}),frameSound,actionSound,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL,setTimeout:schedule,clearTimeout:id=>timers.delete(id),LOBBIES,validLobbyPreference,lobbyPoster};
  vm.runInNewContext(source,sandbox);
  const el=k=>nodes['media-'+k],click=k=>el(k).onclick();
- return {m:window.battleMedia,nodes,el,click,audio:sounds[0],sounds,flush,firstClick:()=>handlers.click({target:{closest:()=>null}}),saved:()=>JSON.parse(value)};
+ return {m:window.battleMedia,window,nodes,el,click,audio:sounds[0],sounds,flush,firstClick:()=>handlers.click({target:{closest:()=>null}}),saved:()=>JSON.parse(value)};
 }
 const lobby=['bgm-3rdLobby','bgm-NewLobby','bgm-lobby','bgm-NewLogin','bgm-tutorialquest','carol','carol2'];
 const battle=['bgm-3rdBattle','bgm-GamePlay1','bgm-GamePlay2','bgm-battle','bgm-login','bgm-ready','crystal_mana_charge'];
@@ -133,3 +134,70 @@ assert.equal(id(selectCrystal.audio),'crystal_mana_charge');selectCrystal.click(
 assert.equal(selectCrystal.saved().track,'crystal_mana_charge');assert.equal(id(selectCrystal.audio),'crystal_mana_charge');
 assert.ok(fs.statSync(new URL('./media/crystal_mana_charge.mp3',import.meta.url)).size>0);
 console.log('PASS: new battle-only BGM random pool, direct selection, preview, persistence, repeat and transition');
+
+const lobbyChoice=init({lobbyScene:'bad',scene:'aurora'});
+let applied=null;lobbyChoice.window.lobbyBackground={setPreference:value=>applied=value};
+lobbyChoice.m.open();
+const options=lobbyChoice.el('lobby-choices').children;
+assert.equal(options.length,23);assert.equal(options.filter(b=>b['aria-pressed']==='true')[0].dataset.lobbyScene,'random');
+options.find(b=>b.dataset.lobbyScene==='dark-wild').onclick();
+assert.equal(applied,null);lobbyChoice.click('apply');
+assert.equal(applied,'dark-wild');assert.equal(lobbyChoice.saved().lobbyScene,'dark-wild');assert.equal(lobbyChoice.saved().scene,'aurora');
+const lobbyRestored=init(lobbyChoice.saved());lobbyRestored.m.open();
+assert.equal(lobbyRestored.el('lobby-choices').children.find(b=>b['aria-pressed']==='true').dataset.lobbyScene,'dark-wild');
+lobbyRestored.click('reset');assert.equal(lobbyRestored.el('lobby-choices').children.find(b=>b['aria-pressed']==='true').dataset.lobbyScene,'random');
+console.log('PASS: lobby background choices, persistence, independence from battle background, reset');
+
+const portraits=init({portrait:'BG17',lobbyScene:'ice-wild',scene:'aurora'});
+portraits.m.open();
+const tiles=portraits.el('portrait-choices').children;
+assert.equal(tiles.length,26);
+assert.equal(tiles.filter(b=>b.children.length===2).length,24);
+for(let i=0;i<24;i++){
+ const b=tiles.find(b=>b.dataset.portrait==='BG'+i);
+ assert.equal(b.children[0].children[0].src,'../../assets/ui/BG'+i+'/000_800x600.webp');
+ assert.equal(b.children[0].style['--portrait-ratio'].split(' / ')[0],'226');
+ assert.ok(parseFloat(b.children[0].style['--portrait-x'])<0);
+ assert.ok(parseFloat(b.children[0].style['--portrait-y'])<0);
+}
+assert.equal(tiles.find(b=>b['aria-pressed']==='true').dataset.portrait,'BG17');
+tiles.find(b=>b.dataset.portrait==='BG23').onclick();
+assert.equal(tiles.find(b=>b['aria-pressed']==='true').dataset.portrait,'BG23');
+assert.equal(portraits.saved().portrait,'BG17','draft does not affect saved settings before apply');
+portraits.click('apply');
+assert.equal(portraits.saved().portrait,'BG23');
+assert.equal(portraits.saved().lobbyScene,'ice-wild');
+assert.equal(portraits.saved().scene,'aurora');
+const pRestored=init(portraits.saved());pRestored.m.open();
+assert.equal(pRestored.el('portrait-choices').children.find(b=>b['aria-pressed']==='true').dataset.portrait,'BG23');
+pRestored.el('portrait-choices').children[0].onclick();pRestored.click('apply');assert.equal(pRestored.saved().portrait,'off');
+console.log('PASS: 24 exact backfield image crops, off/random/fixed, draft, persistence and independent background settings');
+
+const compact=init({lobbyScene:'ice-wild',scene:'water',portrait:'BG17'});
+compact.m.open();
+const sections=['lobby','battle','portrait'];
+const openSections=()=>sections.filter(k=>!compact.el(k+'-panel').hidden);
+assert.deepEqual(openSections(),[]);
+assert.equal(compact.el('lobby-value').textContent,'빙하동굴');
+assert.match(compact.el('lobby-thumb').src,/ice-wild.webp$/);
+assert.equal(compact.el('battle-value').textContent,'물');
+assert.match(compact.el('battle-thumb').src,/field-water.webp$/);
+assert.equal(compact.el('portrait-value').textContent,'캐릭터 18');
+assert.match(compact.el('portrait-thumb').src,/BG17/);
+compact.click('lobby-toggle');assert.deepEqual(openSections(),['lobby']);
+compact.el('lobby-choices').children.find(b=>b.dataset.lobbyScene==='fire-realm').onclick();
+assert.equal(compact.el('lobby-value').textContent,'화산의 불꽃 성채');
+assert.match(compact.el('lobby-thumb').src,/fire-realm.webp$/);
+compact.click('battle-toggle');assert.deepEqual(openSections(),['battle']);
+compact.el('choices').children.find(b=>b.dataset.scene==='off').onclick();
+assert.equal(compact.el('battle-value').textContent,'기본');assert.equal(compact.el('battle-thumb').hidden,true);
+compact.click('portrait-toggle');assert.deepEqual(openSections(),['portrait']);
+compact.el('portrait-choices').children.find(b=>b.dataset.portrait==='BG23').onclick();
+assert.equal(compact.el('portrait-value').textContent,'캐릭터 24');
+assert.match(compact.el('portrait-thumb').src,/BG23/);
+compact.click('portrait-toggle');assert.deepEqual(openSections(),[]);
+compact.click('apply');assert.equal(compact.saved().lobbyScene,'fire-realm');assert.equal(compact.saved().scene,'off');assert.equal(compact.saved().portrait,'BG23');
+compact.m.open();assert.deepEqual(openSections(),[]);compact.click('portrait-toggle');compact.click('reset');assert.deepEqual(openSections(),[]);
+assert.equal(compact.el('lobby-value').textContent,'무작위');
+assert.match(read('lobby.css'),/max-aspect-ratio:3\/2[\s\S]*?padding-top:max\(26px,env\(safe-area-inset-top\)\)/);
+console.log('PASS: all settings initially collapsed; only one expands; selected image summaries update; save/reset; Fold landscape top clearance');

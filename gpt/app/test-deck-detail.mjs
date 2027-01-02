@@ -18,7 +18,8 @@ function node(id){
  if(!nodes.has(id))nodes.set(id,{id,style:{},value:'',textContent:'',selectedIndex:0,checked:false,hidden:false,open:false,scrollTop:0,innerHTML:'',listeners:{},addEventListener(k,f){this.listeners[k]=f},showModal(){this.open=true},close(){this.open=false;this.listeners.close?.()},getBoundingClientRect(){return {left:0,top:0,right:100,bottom:100}}});
  return nodes.get(id);
 }
-const api={cards,effects:{},textMap:{M00001:'마법 효과 설명',I00001:'아이템 효과 설명',E00001:'인챈트 효과 설명'},src:{no:'test',rule:'무제한',name:'테스트',cards:[]},close(){},save(){return true},gradeOf:id=>['U03335','U06501'].includes(id)?'event':'common',skillNames:id=>({attack:cards[id].sk,defense:'일반방어'}),noteLines:c=>cardNoteLines(cards[c.id],notes[c.id]),coinFormulas:unitCoinFormulas,effectLabel:(t,v)=>v};
+const cardWords={U03335:'검수 원문 <그대로> & 문자',U06501:null,M00001:'마법 원문',I00001:'아이템 원문',E00001:'인챈트 원문',L00001:'지형 원문'};
+const api={cards,cardWords,effects:{},textMap:{M00001:'마법 효과 설명',I00001:'아이템 효과 설명',E00001:'인챈트 효과 설명'},src:{no:'test',rule:'무제한',name:'테스트',cards:[]},close(){},save(){return true},gradeOf:id=>['U03335','U06501'].includes(id)?'event':'common',skillNames:id=>({attack:cards[id].sk,defense:'일반방어'}),noteLines:c=>cardNoteLines(cards[c.id],notes[c.id]),coinFormulas:unitCoinFormulas,effectLabel:(t,v)=>v};
 const context=vm.createContext({window:{frameElement:{workshop:api}},document:{getElementById:node,querySelector:()=>node('main'),querySelectorAll:()=>[]},innerWidth:1224,innerHeight:924,fetch:async()=>({ok:true,json:async()=>({U03335:[13,'장비'],U06501:[301,''],M00001:[101,''],I00001:[501,''],E00001:[602,''],L00001:[601,'']})}),setTimeout,clearTimeout});
 const run=s=>vm.runInContext(s,context);
 run(source);
@@ -27,6 +28,7 @@ run("peek(D.findIndex(c=>c.id==='U03335'))");
 const h=node('zoom').innerHTML;
 assert.match(h,/샤른토의기사/);assert.match(h,/금속 3 · 무소울 3/);assert.doesNotMatch(h,/유지비/);
 assert.match(h,/이벤트/);assert.match(h,/에피소드 13/);assert.match(h,/분투공격[\s\S]*AP\+2[\s\S]*부가설명[\s\S]*카드 문구/);
+assert.match(h,/검수 원문 &lt;그대로&gt; &amp; 문자/);
 assert.match(h,/\+3C1/);assert.match(h,/−C1/);assert.match(h,/\+C1/);
 assert.ok(h.indexOf('종족')<h.indexOf('소속')&&h.indexOf('소속')<h.indexOf('능력'));
 assert.equal(node('zoom').open,true);node('detail-plus').onclick();assert.equal(node('detail-count').textContent,1);assert.equal(node('detail-plus').disabled,true);assert.equal(node('zoom').open,true);
@@ -45,6 +47,8 @@ node('search').value='분투공격';run('render()');assert.equal(node('count').t
 for(const id of ['M00001','I00001','E00001','L00001','U06501']){
  run("peek(D.findIndex(c=>c.id==='"+id+"'))");
  assert.match(node('zoom').innerHTML,/카드 문구/);
+ if(cardWords[id])assert.ok(node('zoom').innerHTML.includes(cardWords[id]));
+ if(id==='U06501')assert.match(node('zoom').innerHTML,/원본 카드 문구 없음/);
  if(id==='L00001')assert.match(node('zoom').innerHTML,/LP 1/);
  if(id==='E00001')assert.match(node('zoom').innerHTML,/유지 턴/);
  if(id==='U06501'){assert.match(node('zoom').innerHTML,/물 2 · 숲 1 · 무소울 1/);assert.match(node('zoom').innerHTML,/부가설명 부가설명 부가설명/);}

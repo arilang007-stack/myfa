@@ -163,7 +163,7 @@ function cardNotesPanel(c){
  if(!blocks)blocks=notePart('효과','',[],'등록된 효과 설명 없음');
  blocks+=notePart('부가설명','',lines,'등록된 부가설명 없음');
  const flavor=api.cardWords?.[c.id];
- blocks+=notePart('카드 문구','',flavor?[String(flavor)]:[],'추후 등록 예정');
+ blocks+=notePart('카드 문구','',typeof flavor==='string'?[flavor]:[],flavor===null?'원본 카드 문구 없음':'원문 미등록');
  return '<div class=detail-notes>'+blocks+'</div>';
 }
 function detailQty(){
