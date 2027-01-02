@@ -147,3 +147,28 @@ const lobbyRestored=init(lobbyChoice.saved());lobbyRestored.m.open();
 assert.equal(lobbyRestored.el('lobby-choices').children.find(b=>b['aria-pressed']==='true').dataset.lobbyScene,'dark-wild');
 lobbyRestored.click('reset');assert.equal(lobbyRestored.el('lobby-choices').children.find(b=>b['aria-pressed']==='true').dataset.lobbyScene,'random');
 console.log('PASS: lobby background choices, persistence, independence from battle background, reset');
+
+const portraits=init({portrait:'BG17',lobbyScene:'ice-wild',scene:'aurora'});
+portraits.m.open();
+const tiles=portraits.el('portrait-choices').children;
+assert.equal(tiles.length,26);
+assert.equal(tiles.filter(b=>b.children.length===2).length,24);
+for(let i=0;i<24;i++){
+ const b=tiles.find(b=>b.dataset.portrait==='BG'+i);
+ assert.equal(b.children[0].children[0].src,'../../assets/ui/BG'+i+'/000_800x600.webp');
+ assert.equal(b.children[0].style['--portrait-ratio'].split(' / ')[0],'226');
+ assert.ok(parseFloat(b.children[0].style['--portrait-x'])<0);
+ assert.ok(parseFloat(b.children[0].style['--portrait-y'])<0);
+}
+assert.equal(tiles.find(b=>b['aria-pressed']==='true').dataset.portrait,'BG17');
+tiles.find(b=>b.dataset.portrait==='BG23').onclick();
+assert.equal(tiles.find(b=>b['aria-pressed']==='true').dataset.portrait,'BG23');
+assert.equal(portraits.saved().portrait,'BG17','draft does not affect saved settings before apply');
+portraits.click('apply');
+assert.equal(portraits.saved().portrait,'BG23');
+assert.equal(portraits.saved().lobbyScene,'ice-wild');
+assert.equal(portraits.saved().scene,'aurora');
+const pRestored=init(portraits.saved());pRestored.m.open();
+assert.equal(pRestored.el('portrait-choices').children.find(b=>b['aria-pressed']==='true').dataset.portrait,'BG23');
+pRestored.el('portrait-choices').children[0].onclick();pRestored.click('apply');assert.equal(pRestored.saved().portrait,'off');
+console.log('PASS: 24 exact backfield image crops, off/random/fixed, draft, persistence and independent background settings');

@@ -195,12 +195,15 @@ let draftSong;
 function syncLobbyChoices(){
  for(const b of el('lobby-choices').children)b.setAttribute('aria-pressed',String(b.dataset.lobbyScene===draft.lobbyScene));
 }
+function syncPortraitChoices(){
+ for(const b of el('portrait-choices').children)b.setAttribute('aria-pressed',String(b.dataset.portrait===draft.portrait));
+}
 function sync(){
  syncLobbyChoices();
  draftSong=active&&draft.track===saved.track?chosen:resolve(draft.track,musicKeys);
  sample=active&&draft.scene===saved.scene?scene:resolve(draft.scene,scenes);
  samplePortrait=active&&draft.portrait===saved.portrait?portrait:resolve(draft.portrait,portraits);
- el('portrait').value=draft.portrait;
+ el('portrait').value=draft.portrait;syncPortraitChoices();
  el('track').value=draft.track;el('enable').checked=draft.enable;
  el('test').disabled=!draft.enable;
  for(const k of ['fx','music','light']){el(k).value=draft[k];$(k+'-val').textContent=draft[k]+'%'}
@@ -245,8 +248,27 @@ for(const id of ['off','random',...scenes]){
  b.onclick=()=>{draft.scene=id;sample=resolve(id,scenes);preview()};
  el('choices').append(b);
 }
-for(const id of ['off','random',...portraits])el('portrait').append(new Option(id==='off'?'끄기':id==='random'?'대전마다 무작위':'캐릭터 '+(Number(id.slice(2))+1),id));
-el('portrait').onchange=()=>{draft.portrait=el('portrait').value;samplePortrait=resolve(draft.portrait,portraits);};
+for(const id of ['off','random',...portraits]){
+ const title=id==='off'?'끄기':id==='random'?'무작위':'캐릭터 '+(Number(id.slice(2))+1);
+ el('portrait').append(new Option(title,id));
+ const b=document.createElement('button');b.type='button';b.dataset.portrait=id;
+ b.setAttribute('aria-label','백필드 '+title);
+ if(portraits.includes(id)){
+  const n=Number(id.slice(2)),[x,end]=framing[n],h=end-66;
+  const crop=document.createElement('span');crop.className='portrait-choice-art';
+  crop.style.setProperty('--portrait-ratio','226 / '+h);
+  crop.style.setProperty('--portrait-x',-(7+x)/226*100+'%');
+  crop.style.setProperty('--portrait-y',-74/h*100+'%');
+  const pic=document.createElement('img');pic.alt='';pic.loading='lazy';pic.decoding='async';pic.src=portraitImage(id);
+  pic.onerror=()=>{b.disabled=true;pic.hidden=true;};
+  crop.append(pic);
+  const label=document.createElement('span');label.className='portrait-choice-name';label.textContent=title;
+  b.append(crop,label);
+ }else b.textContent=title;
+ b.onclick=()=>{el('portrait').value=id;el('portrait').onchange();};
+ el('portrait-choices').append(b);
+}
+el('portrait').onchange=()=>{draft.portrait=el('portrait').value;samplePortrait=resolve(draft.portrait,portraits);syncPortraitChoices();};
 el('track').onchange=()=>{pauseMusic();feedback('');draft.track=el('track').value;draftSong=resolve(draft.track,musicKeys);updateTrack()};
 el('listen').onclick=()=>{if(previewing)pauseMusic();else{feedback('');play(draftSong,draft.music,true)}};
 el('enable').onchange=()=>{draft.enable=el('enable').checked;el('test').disabled=!draft.enable;if(!draft.enable)silence()};
