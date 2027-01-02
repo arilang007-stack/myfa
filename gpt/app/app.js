@@ -1,5 +1,5 @@
 import {attachLobbyDeckPicker} from './lobby-deck-picker.js?v=20270102-lobby-ux';
-import { attachWorkshop, validDeck } from './deck-workshop.js?v=20270102-lobby-ux';
+import { attachWorkshop, validDeck } from './deck-workshop.js?v=20270102-original-wording';
 import {heroInfo,heroSnapshot,charged} from './hero_info.js?v=hero138';
 import { describeState, statePopupPosition } from './state_info.js?v=20270102-inspector';
 import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
@@ -44,7 +44,7 @@ const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};
 const who = p => p === 0 ? '나' : p === 1 ? '상대' : '';
 const phaseNames = {atk:'공격 준비',def:'방어 준비',enchant:'인챈트',battle:'전투',battleEnd:'전투 종료',soulCost:'소울코스트',over:'대전 종료'};
 let baseCards, baseEffects, abilities, cardNotes, decks, S, level, gameId = 0, busy = false, failed = false, myDeck, enemyDeck;
-let cardEffectText={};
+let cardEffectText={}, cardWords={};
 let cardPresentation='simple';
 try{if(localStorage.getItem('myfa.cardPresentation')==='original')cardPresentation='original';}catch{}
 let available = [], swapSource = null, cardSize = 'large', detailRef = null, detailKey = null;
@@ -211,14 +211,15 @@ function error(err) {
 }
 async function load() {
   try {
-    const [cards, effects, ab, ds, notes, textMap] = await Promise.all([
+    const [cards, effects, ab, ds, notes, textMap, words] = await Promise.all([
       ...['cards','effects','abilities','decks'].map(async n => {
         const r = await fetch(dataUrl(n)); if (!r.ok) throw Error(n + ': HTTP ' + r.status); return r.json();
       }),
       fetch(new URL('./card_notes.json?v=20270101-notes11',import.meta.url)).then(r=>{if(!r.ok)throw Error('부가설명: HTTP '+r.status);return r.json();}),
-      fetch(new URL('./card_effect_text.json?v=20261230-cardview93',import.meta.url)).then(r=>{if(!r.ok)throw Error('효과 설명: HTTP '+r.status);return r.json();}).catch(()=>({}))
+      fetch(new URL('./card_effect_text.json?v=20261230-cardview93',import.meta.url)).then(r=>{if(!r.ok)throw Error('효과 설명: HTTP '+r.status);return r.json();}).catch(()=>({})),
+      fetch(new URL('./card_words.json?v=20270102-verified',import.meta.url)).then(r=>{if(!r.ok)throw Error('카드 문구: HTTP '+r.status);return r.json();}).catch(()=>({}))
     ]);
-    baseCards = cards; baseEffects = effects; abilities = ab; cardNotes=notes; cardEffectText=textMap;
+    baseCards = cards; baseEffects = effects; abilities = ab; cardNotes=notes; cardEffectText=textMap; cardWords=words;
     decks = selectTestDecks(ds,cards);
     if (!decks.length) throw Error('사용 가능한 시험 덱이 없습니다.');
     for (const id of ['deck','opponent']) {
@@ -226,7 +227,7 @@ async function load() {
       $(id).disabled = false;
     }
     $('opponent').selectedIndex = Math.min(3, decks.length-1);
-    attachWorkshop({decks,cards,textMap,effects,gradeOf,skillNames:id=>publicSkillNames({cards,effects,turn:0},{kind:'U',card:{id}}),noteLines:c=>cardNoteLines(cards[c.id],notes[c.id]),coinFormulas:unitCoinFormulas,effectLabel:cardEffectLabel});
+    attachWorkshop({decks,cards,textMap,effects,gradeOf,skillNames:id=>publicSkillNames({cards,effects,turn:0},{kind:'U',card:{id}}),noteLines:c=>cardNoteLines(cards[c.id],notes[c.id]),coinFormulas:unitCoinFormulas,effectLabel:cardEffectLabel,cardWords});
     attachLobbyDeckPicker({decks,cards,asset,cardArtId});if($('lobby-records')?.open)showMatchHistory();
     void optionalSprites().then(m=>m?.warmSprites()).catch(()=>{});
     $('start').disabled = false; $('load-status').textContent = decks.length + '종의 시험 덱 · 천포 ' + decks.filter(d=>d.rule==='천포').length + ' · 노말 ' + decks.filter(d=>d.rule==='노말').length;
@@ -1099,6 +1100,10 @@ function openDetail(ref) {
     if(lines.length){
       put(box,mk('h3','detail-note-heading','부가설명'));
       for(const line of lines)put(box,mk('p',line.startsWith('▶ 상성효과')?'detail-note affinity-heading':'detail-note',line));
+    }
+    // Printed lore is independent of the effect and uses the original card ID.
+    if(Object.hasOwn(cardWords,c.id)){
+      put(box,mk('h3','detail-note-heading','카드 문구'),mk('p','detail-note card-original-wording',cardWords[c.id]??'원본 카드 문구 없음'));
     }
     if(u?.item)put(box,btn('장착 아이템: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
     // The image already contains printed costs, level and timing, and the
