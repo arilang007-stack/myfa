@@ -80,8 +80,8 @@ for(const side of [0,1]){
  for(const [event,cue,folder] of [
   ['summon','cas','assets/sound'],['fieldSwap','cas','assets/sound'],
   ['handSwap','cas','assets/sound'],['equip','placement-equip','media'],
-  ['terrain','placement-terrain','media'],['magicSet','cas','assets/sound'],
-  ['enchantSet','cas','assets/sound'],['burn','ct','assets/sound'],
+  ['terrain','placement-terrain','media'],['magicSet','placement-mana','media'],
+  ['enchantSet','placement-mana','media'],['burn','ct','assets/sound'],
   ['burnField','ct','assets/sound'],['burnTerrain','ct','assets/sound'],
   ['destroy','de','assets/sound'],['turn','turnstart','assets/sound']
  ]){
@@ -105,3 +105,15 @@ for(const kind of ['magic','enchant']){
  assert.equal(frameSound({...cast,hidden:false},null),'spellfire');
 }
 console.log('PASS: approved placement and action cues for both sides, overlapping replenishments');
+
+// Both hidden and public placements use the same neutral approved cue.
+// Actual casting still resolves the attribute-specific cue.
+for(const e of ['magicSet','enchantSet']){
+ assert.equal(actionSound([{e,p:1,hidden:true,id:'M00001'}],{'M00001':{at:'불'}},false,null),'placement-mana');
+ assert.equal(actionSound([{e,p:1,hidden:true,id:'M00001'}],{},true,null),null);
+ assert.equal(frameSound({kind:e},null),'placement-mana');
+}
+assert.equal(actionSound([{e:'magic',p:0,id:'M00001'}],{'M00001':{at:'불'}},false,null),'spellfire');
+assert.equal(actionSound([{e:'enchant',owner:0,id:'E00001'}],{'E00001':{at:'물'}},false,null),'spellwater');
+assert.ok(fs.statSync(new URL('./media/placement-mana.mp3',import.meta.url)).size>0);
+console.log('PASS: shared mana placement cue, replay separation and existing cast sounds');

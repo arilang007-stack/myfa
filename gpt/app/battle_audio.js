@@ -10,7 +10,7 @@ const cues=Object.freeze({
   'phase-battle':'battlestart',hit:'heavy_slash2',direct:'heavy_slash2',destroy:'de',
   summon:'cas',transform:'teleport',equip:'placement-equip',magicMade:'cas',magicMoved:'cas',
   shadow:'shadow',hero:'pop',status:'bell',statusGone:'bell',
-  terrain:'placement-terrain',magicSet:'cas',enchantSet:'cas',fieldSwap:swapCue,handSwap:swapCue,
+  terrain:'placement-terrain',magicSet:'placement-mana',enchantSet:'placement-mana',fieldSwap:swapCue,handSwap:swapCue,
   burn:'ct',burnField:'ct',burnTerrain:'ct',shuffle:'flip1',draw:'dec',
   itemGone:'de',terrainGone:'de',magicGone:'de',
   clashMove:'mov',button:'pop',

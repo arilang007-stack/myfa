@@ -1,5 +1,5 @@
 import {loadCardFx} from './card_fx.js?v=20270101-cardfx122';
-import {frameSound,actionSound,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL} from './battle_audio.js?v=20270102-placement-sfx';
+import {frameSound,actionSound,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL} from './battle_audio.js?v=20270102-mana-placement';
 // Optional presentation layer. No game state or replay RNG is consumed.
 const tracks = {
  'bgm-3rdBattle':'전투 3rd','bgm-GamePlay1':'대전 1','bgm-GamePlay2':'대전 2','bgm-battle':'전투',
@@ -107,7 +107,7 @@ document.addEventListener('click',e=>{
  musicUnlocked=true;
  if(musicStage==='lobby'&&!e.target?.closest?.('#start'))resumeStage();
 },{capture:true,once:true});
-const src=name=>['placement-equip','placement-terrain'].includes(name)?'./media/'+name+'.mp3':'../../assets/sound/'+name+'.mp3';
+const src=name=>['placement-equip','placement-terrain','placement-mana'].includes(name)?'./media/'+name+'.mp3':'../../assets/sound/'+name+'.mp3';
 const image=name=>'./media/field-'+name+'.webp';
 const portraitImage=name=>'../../assets/ui/'+name+'/000_800x600.webp';
 const portraitLayer=document.createElement('div');portraitLayer.className='battle-portrait';portraitLayer.hidden=true;
@@ -148,14 +148,14 @@ function sound(name,p,preview=false,sequencedDraw=false){
  // AI may place several cards within one animation frame. Do not stack the
  // same quiet placement cue; all important combat cues still play.
  const now=performance.now();
- if(!preview&&!sequencedDraw&&['flip','flip1','dec','cas','placement-equip','placement-terrain','bell','pop'].includes(name)){
+ if(!preview&&!sequencedDraw&&['flip','flip1','dec','cas','placement-equip','placement-terrain','placement-mana','bell','pop'].includes(name)){
   if(lastSoftCue===name&&now-lastSoftAt<100)return;
   lastSoftCue=name;lastSoftAt=now;
  }
  const voice=preview?fx:voices.find(a=>a.paused||a.ended)||voices[voiceCursor++%voices.length];
  voice.pause();voice.src=src(name);voice.volume=p.fx/100;
  voice.play().catch(()=>{
-  if(active&&!preview&&['placement-equip','placement-terrain'].includes(name)&&voice.src.endsWith('/'+name+'.mp3')){voice.src=src('cas');voice.play().catch(()=>{});}
+  if(active&&!preview&&['placement-equip','placement-terrain','placement-mana'].includes(name)&&voice.src.endsWith('/'+name+'.mp3')){voice.src=src('cas');voice.play().catch(()=>{});}
   else if(dialog.open)feedback('효과음을 재생할 수 없습니다.');
  });
 }
