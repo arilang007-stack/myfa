@@ -270,7 +270,7 @@ M.U08056 = { drop: ['on_destroy'], selfDie: x => { const n = x.graveN(x.foe, d =
   for (const u of born(x, () => x.summonAt('U03170', 'last', { card: nk(x, 'U03170'), stun: true }))) x.set([u], { ap: n, hp: n }); } };
 M.U08058 = { drop: ['on_destroy'], selfDie: x => { const t = x.B.filter(u => !u.item).sort((a, b) => b.lv - a.lv)[0]; if (t) x.equip(t, 'I00193', { card: { id: 'I00193', k: x.S.uid++, made: true, textOf: 'U08058' } }); } };
 M.U08380 = { on_attack: x => { if (x.ap < 1) return; const g = gr(x.self.card); x.fx.bonus += x.A.filter(u => u !== x.self && gr(u.card) !== g).length; },
-  on_defend: x => { const t = handUnits(x, x.me)[0]; if (!t) return; const e = x.B.find(u => (x.card(u.card).dp || 0) > (cd(x, t[0]).dp || 0)); if (e) x.setHand(x.me, t[1], nk(x, e.card.id)); } };
+  on_defend: x => { const f = () => { const t = handUnits(x, x.me)[0]; if (!t) return; const e = x.B.find(u => (x.card(u.card).dp || 0) > (cd(x, t[0]).dp || 0)); if (e) x.setHand(x.me, t[1], nk(x, e.card.id)); }; if (x.fx) (x.fx.tail ||= []).push(f); else f(); }   /* 공격 쪽의 '적 파괴시'까지 다 끝난 뒤(원작) */ };
 M.U08561 = { drop: ['on_attack', 'on_destroy'], on_attack: undefined, on_destroy: undefined,   // 예전 코드가 같이 돌아 두 번 발동하던 것을 막음
   atkSeal: x => { const i = x.me.grave.findLastIndex(c => gr(c) === 'event'); if (i < 0) return; x.me.grave.splice(i, 1); perm(x, [x.self], { ap: 1 }); },
  
