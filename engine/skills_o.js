@@ -484,7 +484,7 @@ MID['#18'] = die(k => born(k, 300007));
 MID['#19'] = die(k => { const u = k.A.find(u => u.slot > k.me.slot); if (u) u.acted = true; });
 DEF.서먼슬라임 = k => { k.fx.slime = k.A.length - 1; };
 MID.서먼슬라임 = k => { const n = Math.max(k.fx.slime || 0, k.A.length - 1); if (n <= 0 || room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.Q.field.filter(Boolean).length, k.x.idOf('슬라임', 'U')); if (u) { u.base = { ...u.base, ap: n, dp: n, hp: n }; u.lv = n; } };   // 수는 공격 전에 세고, 공격기술 계산 뒤에 나와서 그 공격의 광역 효과는 안 받음(원작)
-MID.코인플레어 = k => { const n = k.x.coins(k.me); for (const u of k.A) if (u !== k.me) hurt(k, u, Math.min(n, Math.max(0, k.x.raw(u, 'hp')))); };
+MID.코인플레어 = k => { const x = k.x, me = k.me; (k.fx.tail ||= []).push(() => { const n = x.coins(me); for (const u of x.S.players[me.owner].field.filter(u => u && u.kind !== 'M' && u !== me)) hurt(k, u, Math.min(n, Math.max(0, x.raw(u, 'hp')))); }); };   // 공격 쪽 효과가 다 끝난 뒤(새로 소환된 유닛도 맞음, 원작)
 MID.파워트렌스 = die(k => { const u = k.B.find(u => u !== k.foe && attr(k, u) === '금속' && bare(u) && free(u)); if (u) give(k, u, 200924); });
 MID['#371'] = die(k => { const u = k.B.find(u => u !== k.foe && bare(u) && free(u)); if (u) give(k, u, 201712); });
 MID.헌신방어 = die(k => { const u = k.B.find(u => u.slot > k.foe.slot && k.x.raw(u, 'hp') > 0); if (u) k.x.add([u], { ap: 1, dp: 1, hp: 1 }); });

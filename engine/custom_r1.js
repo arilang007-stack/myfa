@@ -867,7 +867,7 @@ full('08602', {
       u.noDef = true; n++; }
     if (n) x.add([x.self], AH(n));
   },
-  selfDie: x => { const n = units(x.foe).filter(u => u.noDef || !defSk(x, u)).length; if (n) x.add(x.A.filter(u => u !== x.self), { hp: n }); },
+  selfDie: x => { const n = units(x.foe).filter(u => (u.noDef || !defSk(x, u)) && !(u === x.killer && /^(U06280|U07336|U08206)$/.test(u.card.id))).length;   /* 이번 공격으로 방어기술까지 얻는 유닛은 빠짐(원작) */ if (n) x.add(x.A.filter(u => u !== x.self), { hp: n }); },
   shadow: [x => (x.A[0] ? x.add([x.A[0]], { ap: 1 }) : false), x => (x.A[0] ? x.add([x.A[0]], { ap: 4 }) : false)],
 });
 full('08608', {
