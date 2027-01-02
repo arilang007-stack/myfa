@@ -1,10 +1,11 @@
-import { attachWorkshop, validDeck } from './deck-workshop.js?v=20270102-special-filters';
+import {attachLobbyDeckPicker} from './lobby-deck-picker.js?v=20270102-lobby-ux';
+import { attachWorkshop, validDeck } from './deck-workshop.js?v=20270102-lobby-ux';
 import {heroInfo,heroSnapshot,charged} from './hero_info.js?v=hero138';
 import { describeState, statePopupPosition } from './state_info.js?v=20270102-inspector';
 import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
 import { describeShadows, shadowCostLabel, shadowAvailability } from './shadow_info.js?v=20261231-shadowinfo104';
 import { blendSouls } from './soul_art.js?v=20270101-detail124';
-import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
+import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20270102-local-history';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
 import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination, canPay, publicSoul, publicTerrainSoul } from '../../engine/game.js';
@@ -140,6 +141,38 @@ let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
 const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261231-status95'});
 archiveStatus(archive.state());
+function showMatchHistory(){
+  const list=$('records-list'),stats=$('records-stats');if(!list||!stats)return;
+  const rows=archive.history(),counts={win:0,loss:0,draw:0,interrupted:0};
+  for(const r of rows)counts[r.result]++;
+  stats.replaceChildren();
+  for(const [k,caption] of [['win','승리'],['loss','패배'],['draw','무승부'],['interrupted','중단']]){
+    const chip=mk('span','record-stat');chip.dataset.result=k;
+    put(chip,mk('strong','',counts[k]),mk('small','',caption));put(stats,chip);
+  }
+  list.replaceChildren();
+  const deckLabel=n=>(decks||[]).find(d=>String(d.no)===String(n))?.name||(!n?'미확인':'덱 '+n);
+  const outcomes={win:'승리',loss:'패배',draw:'무승부',interrupted:'중단'};
+  for(const r of rows){
+    const row=mk('article','record-row'),outcome=mk('span','record-outcome',outcomes[r.result]);outcome.dataset.result=r.result;
+    const body=mk('div','record-body'),date=Number.isFinite(Date.parse(r.endedAt))?new Date(r.endedAt).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'날짜 미확인';
+    const meta=[date,r.turn!=null?r.turn+'턴':null,(r.life?.length===2?'LIFE '+r.life.join(' : '):null),levels[r.level]].filter(Boolean).join(' · ');
+    put(body,mk('strong','','상대 · '+deckLabel(r.deckNumbers?.[1])),mk('span','record-mine','내 덱 · '+deckLabel(r.deckNumbers?.[0])),mk('small','record-meta',meta));
+    put(row,outcome,body);put(list,row);
+  }
+  if(!rows.length)put(list,mk('p','records-empty','아직 대전 기록이 없습니다. 대전을 마치면 여기에 결과가 표시됩니다.'));
+}
+$('records-open')?.addEventListener('click',()=>{
+  showMatchHistory();
+  void archive.restoreLast(async id=>{
+    const r=await fetch(new URL('../replays/'+encodeURIComponent(id)+'.json',import.meta.url),{credentials:'omit'});
+    return r.ok?r.json():null;
+  }).then(showMatchHistory);
+});
+$('records-settings')?.addEventListener('click',()=>{
+  $('lobby-records')?.close();window.battleMedia?.open();
+  const settings=$('archive-settings');if(settings){settings.open=true;settings.scrollIntoView?.({block:'start'});}
+});
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
 }
@@ -194,6 +227,7 @@ async function load() {
     }
     $('opponent').selectedIndex = Math.min(3, decks.length-1);
     attachWorkshop({decks,cards,textMap,effects,gradeOf,skillNames:id=>publicSkillNames({cards,effects,turn:0},{kind:'U',card:{id}}),noteLines:c=>cardNoteLines(cards[c.id],notes[c.id]),coinFormulas:unitCoinFormulas,effectLabel:cardEffectLabel});
+    attachLobbyDeckPicker({decks,cards,asset,cardArtId});if($('lobby-records')?.open)showMatchHistory();
     void optionalSprites().then(m=>m?.warmSprites()).catch(()=>{});
     $('start').disabled = false; $('load-status').textContent = decks.length + '종의 시험 덱 · 천포 ' + decks.filter(d=>d.rule==='천포').length + ' · 노말 ' + decks.filter(d=>d.rule==='노말').length;
   } catch (e) { $('load-status').textContent = '불러오기 실패. 새로고침 후 다시 시도하세요.'; error(e); }
@@ -1069,6 +1103,10 @@ function openDetail(ref) {
     if(u?.item)put(box,btn('장착 아이템: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
     // The image already contains printed costs, level and timing, and the
     // unit overlay contains current stats, statuses and kill count.
+    if(d.t==='L'&&ref.zone==='hand'&&ref.p===0){
+      const can=actionsFor(ref).some(action=>action.t==='terrain');
+      put(box,mk('p','terrain-placement-hint',can?'두 번 터치하거나 내 지형 영역으로 끌어 배치하세요. 아래 지형 배치 버튼도 사용할 수 있습니다.':'배치 조건을 충족하면 두 번 터치하거나 내 지형 영역으로 끌어 배치할 수 있습니다.'));
+    }
     if(box.childElementCount)put(info,box);
   } else if(ench){put(body,mk('div','back detail-back','◆'),mk('p','muted','비공개 인챈트 · '+(ref.i+1)+'번 칸'));}
   const a=$('detail-actions');a.replaceChildren();
@@ -2212,7 +2250,9 @@ function render(feedback={}) {
   const previousTurn=uxTurn;uxTurn=S.turn;
   if($('shadow-picker')?.open)closeShadowPicker();
   if($('enchant-picker')?.open)closeEnchantPicker();
-  available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?appActions(S):[];
+  const planning=!failed&&!busy&&S.phase!=='over'&&actor(S)===0;
+  root.dataset.planning=String(planning);
+  available=planning?appActions(S):[];
   if(S.phase==='over')closeBoardPanel();
   const over=S.phase==='over', mineRole=over?'over':role(S,0);
   const turnRole=mk('strong','turn-role '+mineRole,over?'대전 종료':mineRole==='atk'?'내 공격턴':'내 방어턴');

@@ -1,7 +1,7 @@
 // Diagnostic archive. The optional credential store is separate from replay records.
 const ROOT='https://api.github.com/repos/arilang007-stack/myfa/contents/gpt/replays/';
 export const replayDirectory='https://github.com/arilang007-stack/myfa/tree/chatgpt-engine/gpt/replays';
-const BRANCH='chatgpt-engine', PREFIX='myfa.replay.v1.', LAST=PREFIX+'last';
+const BRANCH='chatgpt-engine', PREFIX='myfa.replay.v1.', LAST=PREFIX+'last', HISTORY='myfa.matchSummary.v1', HISTORY_LIMIT=300;
 const encode=s=>{
   const bytes=new TextEncoder().encode(s);
   let binary='';
@@ -14,11 +14,35 @@ const stamp=(S)=>({turn:S.turn,phase:S.phase,winner:S.winner,players:S.players.m
   field:p.field.map(u=>u?{id:u.card?.id,kind:u.kind,lv:u.lv,acted:u.acted}:null),
   grave:p.grave.length
 }))});
+// Browser-local result summaries are not the diagnostic upload queue.
+export function matchSummary(r,uploaded=false){
+  if(r?.schema!==1||typeof r.id!=='string'||!['complete','abandoned','interrupted','error'].includes(r.status))return null;
+  const final=r.final||r.actions?.at(-1)?.after||r.initial;
+  const result=r.status==='complete'?(final?.winner===0?'win':final?.winner===1?'loss':'draw'):'interrupted';
+  return {id:r.id,createdAt:r.createdAt||'',endedAt:r.endedAt||r.createdAt||'',status:r.status,result,
+    deckNumbers:(r.deckNumbers||[]).slice(0,2).map(String),level:r.level||'',
+    turn:Number.isFinite(final?.turn)?final.turn:null,life:final?.players?.slice(0,2).map(p=>p.life)||[],
+    uploaded:!!uploaded};
+}
 export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>new Date(),makeId=()=>globalThis.crypto.randomUUID?.()||Array.from(globalThis.crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('-'),onChange=()=>{},credentialStore=null,revision='20261227-archive29'}={}){
   let token='',current=null,sending=false,last='',message='',storageError=false;
   let credentialStatus=credentialStore?'loading':'unsupported',generation=0,credentialQueue=Promise.resolve();
-  const records=new Map();
+  const records=new Map(),summaries=new Map();
+  let restoringLast=null;
   function safe(op){try{return op();}catch{storageError=true;return undefined;}}
+  function history(){return [...summaries.values()].sort((a,b)=>String(b.endedAt).localeCompare(String(a.endedAt))||b.id.localeCompare(a.id)).map(json);}
+  function remember(r,uploaded=false){
+    const v=matchSummary(r,uploaded);if(!v)return;
+    v.uploaded=v.uploaded||summaries.get(v.id)?.uploaded===true;
+    summaries.set(v.id,v);
+    const rows=history().slice(0,HISTORY_LIMIT);
+    summaries.clear();for(const row of rows)summaries.set(row.id,row);
+    safe(()=>storage.setItem(HISTORY,JSON.stringify(rows)));
+  }
+  safe(()=>{
+    const stored=JSON.parse(storage.getItem(HISTORY)||'[]');
+    if(Array.isArray(stored))for(const r of stored.slice(0,HISTORY_LIMIT)){if(r&&typeof r.id==='string'&&['win','loss','draw','interrupted'].includes(r.result))summaries.set(r.id,r);}
+  });
   safe(()=>{
     last=storage.getItem(LAST)||'';
     for(let i=0;i<storage.length;i++){
@@ -28,13 +52,21 @@ export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>
       if(r?.schema!==1||typeof r.id!=='string'||!Array.isArray(r.actions))continue;
       // A previous game left open across a refresh can still be diagnosed.
       if(r.status==='playing'){r.status='interrupted';r.endedAt=now().toISOString();storage.setItem(key,JSON.stringify(r));}
-      records.set(r.id,r);
+      records.set(r.id,r);remember(r);
     }
   });
   const state=()=>({connected:!!token,sending,pending:[...records.values()].filter(r=>r.status!=='playing').length,last,message,storageError,credentialStatus});
   function notify(){onChange(state());}
-  const write=r=>{records.set(r.id,r);safe(()=>storage.setItem(PREFIX+r.id,JSON.stringify(r)));notify();};
-  const remove=r=>{records.delete(r.id);safe(()=>storage.removeItem(PREFIX+r.id));last=r.id;safe(()=>storage.setItem(LAST,last));notify();};
+  const write=r=>{records.set(r.id,r);safe(()=>storage.setItem(PREFIX+r.id,JSON.stringify(r)));remember(r);notify();};
+  const remove=r=>{remember(r,true);records.delete(r.id);safe(()=>storage.removeItem(PREFIX+r.id));last=r.id;safe(()=>storage.setItem(LAST,last));notify();};
+  // Older releases retained only the ID of the most recently uploaded match.
+  // Restore that one known local ID, never enumerate or import other players.
+  async function restoreLast(load){
+    const id=last;if(!id||summaries.has(id)||!/^[a-zA-Z0-9-]+$/.test(id)||typeof load!=='function')return;
+    if(restoringLast)return restoringLast;
+    restoringLast=Promise.resolve().then(()=>load(id)).then(r=>{if(r?.id===id)remember(r,true);}).catch(()=>{}).finally(()=>{restoringLast=null;});
+    return restoringLast;
+  }
   function finish(status='abandoned',S=null){
     if(!current)return;
     current.status=status;current.endedAt=now().toISOString();
@@ -134,5 +166,5 @@ export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>
       if(g===generation){credentialStatus='restore-error';notify();}
     }
   })();
-  return {begin,record,finish,connect,disconnect,flush,state,ready};
+  return {begin,record,finish,connect,disconnect,flush,state,ready,history,restoreLast};
 }

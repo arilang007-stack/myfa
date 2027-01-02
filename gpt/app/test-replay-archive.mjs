@@ -66,3 +66,24 @@ S=fresh();a.begin(meta,S);mode='denied';ready(a,S);ready(a,S);await idle(a);pend
 mode='ok';a.connect(mockToken);await idle(a);pending(a,0);assert.equal(files.size,4);
 assert.ok([...files.values()].every(s=>!Buffer.from(s,'base64').toString().includes(mockToken)));
 console.log('PASS: completed, interrupted, offline retry, duplicate response loss, authorization retry, exact engine replay; token not persisted');
+
+// Completed summaries survive diagnostic upload, refresh and offline play.
+// Do not display any action, hand, credential, full deck or opponent secret.
+let history=a.history();
+assert.equal(history.length,4);
+assert.equal(history.filter(r=>r.status==='complete').length,3);
+assert.equal(history.filter(r=>r.result==='interrupted').length,1);
+assert.ok(history.every(r=>r.uploaded));
+assert.deepEqual(archive().history(),history);
+assert.ok(history.every(r=>!('actions' in r)&&!('final' in r)&&!('decks' in r)&&!('token' in r)));
+const noTokenStorage=new MemoryStorage();
+let local=createReplayArchive({storage:noTokenStorage,now:()=>new Date('2027-01-02T12:00:00Z'),makeId:()=>String(++next)});
+S=fresh();local.begin(meta,S);ready(local,S);ready(local,S);assert.equal(local.history().length,1);assert.equal(local.history()[0].uploaded,false);
+assert.deepEqual(createReplayArchive({storage:noTokenStorage}).history(),local.history());
+// The older release only remembered the latest successful upload ID.
+const legacy=new MemoryStorage();legacy.setItem('myfa.replay.v1.last',record.id);
+const migrated=createReplayArchive({storage:legacy});let requestsMade=0;
+await migrated.restoreLast(async id=>{requestsMade++;assert.equal(id,record.id);return record;});
+assert.equal(migrated.history().length,1);assert.equal(migrated.history()[0].uploaded,true);
+await migrated.restoreLast(async()=>{throw Error('already restored')});assert.equal(requestsMade,1);
+console.log('PASS: local results survive upload/refresh/offline, last old record migration; no token or private replay data in summaries');
