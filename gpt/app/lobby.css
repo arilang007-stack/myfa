@@ -118,3 +118,17 @@ body[data-lobby-theme] #lobby-art .glow{display:none}
 #media-dialog .archive-settings{margin:10px 16px 16px;scroll-margin:48px}
 #media-dialog .archive-settings summary{min-height:44px;align-content:center;color:#d5e3eb}
 #media-dialog .archive-settings input{background:#0e1a27;color:#f4f4f4;border:1px solid #657d96;min-height:42px;padding:9px;border-radius:5px}
+
+/* Approved full-frame animation: the poster remains visible while loading or
+   when autoplay/reduced motion prevents playback. No second effect layer. */
+#lobby-art .lobby-live-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:1;opacity:0}
+#lobby-art .lobby-live-video[data-ready=true]{opacity:1}
+body[data-lobby-live] #lobby-art .scene:before{z-index:2;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#lobby-art .lobby-live-video{display:none}}
+/* Same thumbnail picker treatment as the existing battle background choices. */
+#media-lobby-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:clamp(155px,28svh,300px);overflow:auto;padding:3px}
+#media-lobby-choices button{position:relative;overflow:hidden;min-height:46px;aspect-ratio:4/3;width:100%;padding:0;font-size:13px;border-radius:7px}
+#media-lobby-choices button[aria-pressed=true]{outline:2px solid var(--teal);outline-offset:0}
+#media-lobby-choices img{width:100%;height:100%;object-fit:cover;display:block}
+#media-lobby-choices span{position:absolute;bottom:0;left:0;right:0;background:#07121de8;padding:3px 4px;font-size:clamp(10px,1.1vw,12px);line-height:1.2;overflow-wrap:anywhere}
+#media-lobby-choices .lobby-live-badge{position:absolute;top:4px;left:4px;padding:2px 4px;background:#0c2c33e8;color:#b9ffe1;border-radius:3px;font-size:9px;font-weight:750}

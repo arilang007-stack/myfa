@@ -1,3 +1,4 @@
+import {LOBBIES,validLobbyPreference,lobbyPoster} from './lobby-scenes.js?v=20270103-live17';
 import {loadCardFx} from './card_fx.js?v=20270101-cardfx122';
 import {frameSound,actionSound,ownDrawCount,DRAW_CUE_START,DRAW_CUE_INTERVAL} from './battle_audio.js?v=20270102-mana-placement';
 // Optional presentation layer. No game state or replay RNG is consumed.
@@ -19,7 +20,7 @@ const sceneLabels={fire:'불',water:'물',forest:'숲',earth:'대지',metal:'금
 const scenes=Object.keys(sceneLabels);
 const framing=[[17,451,10],[5,452,12],[12,451,10],[1,428,20],[14,458,7],[7,450,15],[10,455,15],[11,452,12],[10,450,12],[12,452,10],[10,454,12],[8,465,5],[11,455,12],[12,488,-3],[12,463,6],[13,452,10],[10,456,8],[12,463,5],[13,445,12],[9,451,8],[12,456,12],[12,475,2],[12,433,18],[13,465,7]];
 
-const key='myfa.presentation.v1',defaults={playlistVersion:1,track:'random',scene:'random',portrait:'random',music:35,fx:45,enable:false,light:50};
+const key='myfa.presentation.v1',defaults={playlistVersion:1,track:'random',scene:'random',lobbyScene:'random',portrait:'random',music:35,fx:45,enable:false,light:50};
 const $=id=>document.getElementById(id),el=id=>$('media-'+id);
 const dialog=el('dialog'),board=$('battle'),player=new Audio(),fx=new Audio();
 // Separate preview, ordinary UI cues and one exclusive combat voice.
@@ -77,6 +78,7 @@ function validated(raw){
  const p={...defaults};
  if(raw?.track==='off'||raw?.track==='random'||raw?.playlistVersion===1&&musicKeys.includes(raw?.track))p.track=raw.track;
  if(['off','random',...scenes].includes(raw?.scene))p.scene=raw.scene;
+ if(validLobbyPreference(raw?.lobbyScene))p.lobbyScene=raw.lobbyScene;
  if(portraits.includes(raw?.scene))p.portrait=raw.scene; // migrate legacy background as portrait
  if(['off','random',...portraits].includes(raw?.portrait))p.portrait=raw.portrait;
  for(const k of ['fx','music','light'])if(Number.isInteger(raw?.[k]))p[k]=Math.max(0,Math.min(100,raw[k]));
@@ -190,7 +192,11 @@ function updateTrack(){
  el('now').textContent=tracks[draftSong]||'음악 꺼짐';
 }
 let draftSong;
+function syncLobbyChoices(){
+ for(const b of el('lobby-choices').children)b.setAttribute('aria-pressed',String(b.dataset.lobbyScene===draft.lobbyScene));
+}
 function sync(){
+ syncLobbyChoices();
  draftSong=active&&draft.track===saved.track?chosen:resolve(draft.track,musicKeys);
  sample=active&&draft.scene===saved.scene?scene:resolve(draft.scene,scenes);
  samplePortrait=active&&draft.portrait===saved.portrait?portrait:resolve(draft.portrait,portraits);
@@ -212,6 +218,19 @@ function close(){
 }
 for(const [id,title] of Object.entries({off:'BGM 전체 끄기',random:'대전마다 무작위',...Object.fromEntries(musicKeys.map(id=>[id,tracks[id]]))})){
  el('track').append(new Option(title,id));
+}
+for(const t of [{id:'random',label:'무작위'},...LOBBIES]){
+ const b=document.createElement('button');b.type='button';b.dataset.lobbyScene=t.id;
+ b.setAttribute('aria-label','로비 배경 '+t.label+(t.live?' · 라이브':''));
+ if(t.id==='random')b.textContent=t.label;
+ else{
+  const pic=document.createElement('img'),label=document.createElement('span');
+  pic.alt='';pic.loading='lazy';pic.src=lobbyPoster(t);label.textContent=t.label;
+  b.append(pic,label);
+  if(t.live){const badge=document.createElement('small');badge.className='lobby-live-badge';badge.textContent='LIVE';b.append(badge);}
+ }
+ b.onclick=()=>{draft.lobbyScene=t.id;syncLobbyChoices();};
+ el('lobby-choices').append(b);
 }
 for(const id of ['off','random',...scenes]){
  const b=document.createElement('button');b.type='button';b.dataset.scene=id;
@@ -242,6 +261,7 @@ el('apply').onclick=()=>{
  saved=validated(draft);musicUnlocked=true;warmCombatAudio();void loadCardFx().then(warmCombatAudio);
  if(active&&musicStage==='battle'&&previousTrack!==saved.track)chosen=draftSong;
  scene=sample;portrait=samplePortrait;paint();
+ window.lobbyBackground?.setPreference(saved.lobbyScene);
  try{localStorage.setItem(key,JSON.stringify(saved))}catch{
   el('saving').textContent='기기 저장이 차단되어 이번 실행에만 적용됩니다.';
   resumeStage();return;
