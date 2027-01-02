@@ -316,7 +316,7 @@ export default {
   U06642: { on_destroy: x => {
     if (!x.me.back.some(c => x.card(c).n === '불지옥의계곡')) return;
     x.swapLand(x.me, '불지옥의계곡', '용암동굴입구', 1);
-    const u = spawn(x, x.idOf('헬피닉스', 'U'), 'empty');
+    const u = spawn(x, x.idOf('헬피닉스', 'U'), 'last');
     if (u) x.status([u], '열사', 2);
   } },
   U06685: { on_kill: x => { if (x.other && x.card(x.other.card).sk && specialUnit(x, x.other)) x.morphTo(x.self, x.idOf('평화의비둘기', 'U')); } },

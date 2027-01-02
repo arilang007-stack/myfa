@@ -38,7 +38,7 @@ ATK.용맹공격 = k => { const a = k.lv > k.LV ? 0 : 1; if (a + k.ap > 0) k.hit
 ATK.공포공격 = k => { const a = k.lv < k.LV ? 0 : 1; if (a + k.ap > 0) k.hit(k.n(a)); };
 ATK.재생능력 = k => { k.self({ hp: ['+', 1] }); if (k.ap > 0) k.hit(k.n()); };
 ATK.광분공격 = k => { const a = k.hp - 1; k.self({ ap: ['+', a], hp: ['=', 1] }); if (a + k.ap > 0) k.hit(k.n(a)); };
-ATK.조롱공격 = k => { if (k.ap < 1) return; const n = Math.max(0, k.n()); if (n < k.HP) { k.t.ap = ['+', (k.safe ? k.HP : k.HP - n) - 1]; if (!k.safe) k.t.hp = ['=', 1]; } else { if (k.safe) k.t.ap = ['+', k.HP - 1]; k.hit(n); } };
+ATK.조롱공격 = k => { if (k.ap < 1) return; k.fx.taunt = true; const n = Math.max(0, k.n()); if (n < k.HP) { k.t.ap = ['+', (k.safe ? k.HP : (/마크드레인|신념의관철/.test(k.x.skill(k.foe)) && k.fx.hp0?.get(k.foe) || k.HP) - n) - 1]; if (!k.safe) k.t.hp = ['=', 1]; } else { if (k.safe) k.t.ap = ['+', k.HP - 1]; k.hit(n); } };
 ATK.연속공격 = k => { if (k.ap < 1) return; k.self({ ap: ['-', 1] }); const a = k.ap * 2 - 2; if (a > 0) k.hit(k.n(0, a)); };
 ATK.매료공격 = k => { const n = k.n(); if (k.ap > 0 && n > 0) k.hit(n); else k.t.ap = ['=', 0]; };
 ATK.자폭공격 = k => { const a = k.hp + k.dp; if (a + k.ap > 0) k.hit(k.n(a)); k.fx.last = () => { if (k.x.live(k.me)) k.x.vanish([k.me]); }; };   // 상대의 '자신 파괴시'까지 끝난 뒤에 사라짐(원작)
@@ -214,7 +214,7 @@ ATK.오픈스테이지 = k => {
   const s = k.Q.hand.filter(h => h && k.x.hd(h).t === 'U').length + fieldNo(k, k.P) + fieldNo(k, k.Q) + backNo(k, k.Q);
   put(k, [104710, 106252, 105335, 105688, 106085][s % 5]);
 };
-ATK.강한방어이용 = k => { if (k.ap < 1) return; k.t.dp = ['=', 0]; k.hit(k.base(0, k.ap + k.DP)); };
+ATK.강한방어이용 = k => { if (k.ap < 1) return; k.x.set([k.foe], { dp: 0 }); k.hit(k.base(0, k.ap + k.DP)); };
 ATK.하울링 = always(k => { const f = c => k.x.kind(c) === '야수'; k.x.add(k.A.filter(u => u !== k.me && f(u)), { ap: 1, hp: 1 }); for (const h of k.P.hand) if (h && k.x.hd(h).t === 'U' && [...(k.x.hd(h).eq || [])].sort().join() === '야수') gainHand(h, { ap: 1, hp: 1 }); });
 ATK.인피닛슬래시 = k => { if (k.ap < 1) return; k.self({ ap: ['-', 1] }); const a = k.ap * 2 - 2, n = a > 0 ? k.n(0, a) : 0; if (a > 0) k.hit(n); if (n >= k.HP) { const u = k.B.find(u => u.slot > k.foe.slot); if (u) k.x.dmg([u], 3, 'DP→HP'); } };
 // ---------- 12-25 저녁 대조 ----------
@@ -276,15 +276,16 @@ ATK.미스틱더스트 = always(k => {
   k.self({ ap: ['+', 1], hp: ['+', 1] }); const u = mate(k, free); if (u) k.x.add([u], { ap: 2, hp: 2 });
 });
 // 공격받은 유닛은 DP가 두 번 깎임(원작)
-ATK.태양의일격 = k => { if (k.ap < 1) return; const d = ['★', '▲'].includes(k.sym('dp')) ? 0 : 1; if (d) k.x.add([k.foe], { dp: -2 }); k.x.add(k.B.filter(u => u !== k.foe), { dp: -1 }); for (const h of k.Q.hand) if (h && k.x.hd(h).t === 'U') gainHand(h, { dp: -1 }); k.hit(k.n() + d); };
+ATK.태양의일격 = k => { if (k.ap < 1) return; const d = ['★', '▲'].includes(k.sym('dp')) ? 0 : 1; if (d) { k.x.add([k.foe], { dp: -1 }); if (k.alive(k.n() + 1)) k.t.dp = ['-', 1]; } k.x.add(k.B.filter(u => u !== k.foe), { dp: -1 }); for (const h of k.Q.hand) if (h && k.x.hd(h).t === 'U') gainHand(h, { dp: -1 }); k.hit(k.n() + d); };
 ATK.야생의해방 = always(k => { const u = k.B.filter(u => u !== k.foe).at(-1) || k.foe; if (u) k.x.status([u], '와일드니스', Infinity); });
-ATK.랜덤어택 = k => { if (k.ap < 1) return; k.hit(k.n()); const q = k.fx.n0[k.Q.i], p = k.fx.n0[k.P.i], v = q.f + q.b + p.h + p.g + fieldNo(k, k.P) + fieldNo(k, k.Q); const e = ['장비', '마법', '야수'][v % 3]; k.me.eqOv = [e]; if (k.x.kind(k.foe) === e) k.x.status([k.foe], '스턴', 2); };   // 자신의 능력도 그것으로 바뀜
+ATK.랜덤어택 = k => { if (k.ap < 1) return; k.hit(k.n()); const q = k.fx.n0[k.Q.i], p = k.fx.n0[k.P.i], v = q.f + q.b + p.h + p.g + fieldNo(k, k.P) + fieldNo(k, k.Q); const e = ['장비', '마법', '야수'][v % 3]; k.me.eqOv = [e]; if (k.x.kind(k.foe) === e) { k.x.status([k.foe], '스턴', 2); k.x.S.oblit = k.foe; } };   // 자신의 능력도 그것으로 바뀜
 ATK.대지의신념 = onWin(k => {
   const H = k.Q.hand; if (H.filter(c => c?.id === 'L00025').length < 2) { const i = H.findIndex(c => c && c.id !== 'L00025'); if (i >= 0) { k.Q.grave.push(H[i]); H[i] = { id: 'L00025', k: k.x.S.uid++, made: true }; } }
   const a = H.filter(c => c && k.x.card(c).t === 'L').length + 1; k.self({ ap: ['+', a], hp: ['+', a] });
 });
 ATK.전투경험 = onWin(k => colorUp(k, k.me));
-ATK.용술사의권능 = k => { const u = nx(k, free); if (u) u.acted = true; const d = k.o.div; if (k.o.mul) k.o.div = 1; k.hit(k.n(k.fx.cut || 0)); k.o.div = d; };   // 데미지 감소를 무시(원작)
+ATK.마그마플레어 = k => { if (k.ap < 1) return; const n = k.n(); if (n > 0) { k.t.dp = ['-', 2]; k.hit(n + 2); } };   // 추가 2도 한꺼번에 들어가는 데미지(원작)
+ATK.용술사의권능 = k => { const u = nx(k, free), had = new Set(k.Q.field); if (u) u.acted = true; if (!u) k.fx.last = () => { const v = k.Q.field.find(v => v && v.kind === 'U' && !had.has(v)); if (v) v.acted = true; }; k.hit(k.ap + Math.max(0, (k.fx.bonus || 0) + (k.fx.cut || 0)) - k.DP); };   // 데미지 감소를 모두 무시. 방어기술로 막 나온 유닛도 행동불능(원작)
 ATK.본질의힘 = k => { const d = Math.abs(k.DP); k.x.grant([k.foe], '일반공격'); k.hit(k.n() + d); k.fx.noCounter = true; };
 ATK.켄드드레인 = k => { if (k.ap < 1) return; const a = [...k.P.hand, ...k.Q.hand].filter(c => c && k.x.card(c).t === 'L').length; k.self({ ap: ['+', a], hp: ['+', a] }); k.hit(k.n(0, k.x.raw(k.me, 'ap'))); };
 ATK.U08312 = k => { if (k.ap >= 4) {   /* 감전·낙뢰는 바로 발동 */ const u = k.A.find(u => u.slot > k.me.slot && free(u)), e = k.B.at(-1); if (u) k.x.status([u], '낙뢰', 1); if (e === k.foe) { k.x.statusQuiet(e, '감전', 0); k.x.grant([e], '일반공격'); } else if (e) k.x.bestow([e], '감전', 1, null);   /* 맞고 있는 상대에게 걸린 감전은 그 자리에서 발동하지 않음(원작) */ } if (k.ap > 0) k.hit(k.n()); };
@@ -347,7 +348,7 @@ const permOf = (u, s) => (u.base?.[s] ?? 0) + (u.mods || []).reduce((n, m) => n 
 DEF.생명흡수 = k => { if (k.lv < k.LV) k.x.addT([k.foe], { hp: 1 }, 'permanent'); };
 MID.생명흡수 = k => { if (permOf(k.me, 'hp') - (k.me.dmg || 0) > 1) k.x.drain(k.me, 'hp'); if (k.lv < k.LV && k.fx.res?.t.hp?.[0] === '=') k.fx.res.t.hp = ['=', k.fx.res.t.hp[1] - 1]; };   // 공격기술이 HP를 숫자로 정하면 그 숫자가 됨(영구 +1은 다음 턴부터 보임)
 // 데미지 직전에 늘어나는 내 능력치: 공격기술이 그 능력치를 어떤 값으로 '정하는' 중이면 그 값에 더함(원작)
-const onTop = (k, m) => { const t = k.fx.res?.t, add = {}; for (const s in m) if (t?.[s]?.[0] === '=') t[s] = ['=', t[s][1] + m[s]]; else add[s] = m[s]; if (Object.keys(add).length) k.x.add([k.foe], add); };
+const onTop = (k, m) => { k.fx.top = true; if (k.fx.taunt) m = { ...m, ap: 0 }; const t = k.fx.res?.t, add = {}; for (const s in m) if (t?.[s]?.[0] === '=') t[s] = ['=', t[s][1] + m[s]]; else add[s] = m[s]; if (Object.keys(add).length) k.x.add([k.foe], add); };
 const own = k => k.B.filter(u => u !== k.foe), die = f => Object.assign(k => { if (k.dead) f(k); }, { die: true });
 const equipAs = (k, u, id, d) => k.x.afterAttack(() => { if (!k.x.live(u)) return; const S = ['ap', 'dp', 'hp'], a = S.map(s => k.x.raw(u, s)); k.x.equip(u, id); const m = {}; S.forEach((s, i) => { const v = a[i] + d[i] - k.x.raw(u, s); if (v) m[s] = v; }); for (const q in m) if (m[q] < 0 && ['▲', '★'].includes(k.x.symOf(u, q))) { u.mods.push({ s: q, d: m[q], until: 'turn', force: true }); delete m[q]; } if (Object.keys(m).length) k.x.add([u], m); });   // ▲·★ 수치도 낮춤(원작)
 const born = (k, n, end) => put(k, n, end ? k.Q.field.filter(Boolean).length : k.foe.slot + 1, k.Q);
@@ -482,7 +483,7 @@ MID['#17'] = die(k => { const G = k.Q.grave, n = G.filter(c => k.x.card(c).t ===
 MID['#18'] = die(k => born(k, 300007));
 MID['#19'] = die(k => { const u = k.A.find(u => u.slot > k.me.slot); if (u) u.acted = true; });
 DEF.서먼슬라임 = k => { k.fx.slime = k.A.length - 1; };
-MID.서먼슬라임 = k => { const n = k.fx.slime || 0; if (n <= 0 || room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.Q.field.filter(Boolean).length, k.x.idOf('슬라임', 'U')); if (u) { u.base = { ...u.base, ap: n, dp: n, hp: n }; u.lv = n; } };   // 수는 공격 전에 세고, 공격기술 계산 뒤에 나와서 그 공격의 광역 효과는 안 받음(원작)
+MID.서먼슬라임 = k => { const n = Math.max(k.fx.slime || 0, k.A.length - 1); if (n <= 0 || room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.Q.field.filter(Boolean).length, k.x.idOf('슬라임', 'U')); if (u) { u.base = { ...u.base, ap: n, dp: n, hp: n }; u.lv = n; } };   // 수는 공격 전에 세고, 공격기술 계산 뒤에 나와서 그 공격의 광역 효과는 안 받음(원작)
 MID.코인플레어 = k => { const n = k.x.coins(k.me); for (const u of k.A) if (u !== k.me) hurt(k, u, Math.min(n, Math.max(0, k.x.raw(u, 'hp')))); };
 MID.파워트렌스 = die(k => { const u = k.B.find(u => u !== k.foe && attr(k, u) === '금속' && bare(u) && free(u)); if (u) give(k, u, 200924); });
 MID['#371'] = die(k => { const u = k.B.find(u => u !== k.foe && bare(u) && free(u)); if (u) give(k, u, 201712); });
@@ -562,7 +563,7 @@ DEF.U06637 = k => { const u = k.foe; if (u.heroDef) return; u.heroDef = true; k.
 SAME('06499', '환상제어');
 // 무기·야수·마법제압: 이미 0보다 낮은 수치는 그대로, AP 0은 상대의 격노(맞고 AP 상승)보다 나중
 const subdue = E => k => { if (k.ap < 1) return; const n = k.n(); if (!k.eq(k.foe, E)) return void k.hit(n); if (k.AP > 0) k.t.ap = ['=', 0]; if (k.DP > 0) k.t.dp = ['=', 0]; if (n < k.HP) k.t.hp = ['=', 1]; else k.hit(n);
-  const t = k.foe; k.x.afterAttack(() => { if (k.x.live(t) && k.x.raw(t, 'ap') > 0) k.x.set([t], { ap: 0 }); }); };
+  const t = k.foe; k.x.afterAttack(() => { if (!k.fx.top && k.x.live(t) && k.x.raw(t, 'ap') > 0) k.x.set([t], { ap: 0 }); }); };
 ATK.무기제압 = subdue('장비'); ATK.야수제압 = subdue('야수'); ATK.주문제압 = subdue('마법');
 ATK.심판 = always(k => { const u = nx(k, free), n = k.foe.kills || 0; if (u && n) k.x.add([u], { ap: -n, dp: -n, hp: -n }); });   // 맨 앞에서부터 행동 가능한 유닛
 MID.워킹우드 = die(k => { if (born(k, 100052)) k.x.dropLands(k.Q, () => true, 1); });   // 자리가 없어 못 나오면 지형도 그대로(원작)

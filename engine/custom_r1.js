@@ -691,7 +691,7 @@ full('07708', {
 full('07709', {
   skipSyn: undefined,
   atkSeal: x => { const o = tgt(x); if (o && x.raw(x.self, 'ap') <= 0) x.kill([o]); },
-  defPre: x => { if (x.other && x.raw(x.other, 'ap') >= 5) x.addT([x.self], AH(1), 'permanent'); },
+  defPre: x => { if (x.other && x.raw(x.other, 'ap') >= 5) { const old = new Set(x.self.mods); x.add([x.self], AH(1)); for (const m of x.self.mods) if (!old.has(m)) m.until = 'perm'; } },
   shadow: [x => delayed(x, x.self, '계승의식', 2, 'U07709')],
   statuses: { 계승의식: { end: x => { const u = born(x, '코론', 'empty'); if (u) x.status([u], '응축', 1); } } },
 });

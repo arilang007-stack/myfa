@@ -990,7 +990,8 @@ function strike0(S, P, s, Q, t, kind) {
       // 효과도 이 유닛들을 고를 수 있어서, 첫 유닛·다음 유닛에게 주는 효과는 이미 쓰러진 유닛에게 헛나감. 카드는 아직 소각장에 없음
       const TP = S.players[t.owner], F = TP.field, hold = []; if (F.every((u, i) => !u || u === field0[i])) field0.forEach((u, i) => { if (!u || u === t || !u.dead || F[i] || u.kind !== 'U') return;
         const g = TP.grave.lastIndexOf(u.card), it = u.item ? TP.grave.lastIndexOf(u.item) : -1; if (g < 0) return; if (it >= 0) TP.grave.splice(it, 1); TP.grave.splice(TP.grave.lastIndexOf(u.card), 1); u.dead = false; F[i] = u; hold.push([u, i, g, it >= 0 ? u.item : null]); });
-      f(); for (const [u, i, g, item] of hold) { const at = F.indexOf(u); if (at < 0) { if (!F[i] || F[i].card === u.card) continue; TP.grave.push(u.card); continue; } F[at] = null; u.dead = true; TP.grave.splice(Math.min(g, TP.grave.length), 0, u.card); if (item) TP.grave.push(item); }
+      const own = t.slot; if (t.dead && F[own] && F[own] !== t && !field0.includes(F[own])) t.slot = Math.max(-1, ...F.map((u, i) => (u && field0.indexOf(u) >= 0 && field0.indexOf(u) < own ? i : -1)));   // 쓰러진 자리에 다른 유닛이 이미 나왔으면, 그 앞에 끼워 넣음(원작)
+      f(); t.slot = own; for (const [u, i, g, item] of hold) { const at = F.indexOf(u); if (at < 0) { if (!F[i] || F[i].card === u.card) continue; TP.grave.push(u.card); continue; } F[at] = null; u.dead = true; TP.grave.splice(Math.min(g, TP.grave.length), 0, u.card); if (item) TP.grave.push(item); }
       if (n && S.noKill !== t) s.kills++; } delete s.counted; };   // 이번 킬은 '자신 파괴시'가 끝난 뒤에 세어짐(원작)
   const equipment = attackEquipment(H), attackH = equipment.H;
   if (t.card.id === 'U06794' && !t.noAbility && !t.sealed && !t.st?.some(v => v.name === '망각')) s.sealed = s.sealed || 'turn';   // 균형의수호자: 어떤 공격특기(기술파괴 포함)보다 먼저 일반공격으로
@@ -999,7 +1000,7 @@ function strike0(S, P, s, Q, t, kind) {
   fx.dn0 = S.effects && publicSkillNames(S, t)?.defense;
   let mute = null;   // 상대 기술을 없애는 공격(원작): 본질의힘·기술무력화는 방어기술을 처음부터, 오블리비언·기계신의평정은 데미지 계산 뒤에 도는 방어기술만 막음
   if (S.effects && alive(S, t)) { const an = publicSkillNames(S, s)?.attack;
-    if (an === '본질의힘' || an === '기술무력화' && stat(s, 'ap') > 0 || (S.oblit || an === '사형선고' && stat(s, 'ap') > 0 || s.card.id === 'U08338' && an === '암흑' && stat(s, 'ap') > 0 || an === '선물전달' && stat(s, 'ap') > 0 && !t.item && stat(s, 'ap') - stat(t, 'dp') < stat(t, 'hp') || an === '뇌광검기' && stat(s, 'ap') >= 4 && Q.field.filter(Boolean).at(-1) === t || an === '기계신의평정' || an === '냉철한전략' || an === '전략선택' && P.hand.some(h => h && S.cards[h.id].t === 'U') || an === '어스푸쉬' && stat(s, 'ap') > 0 && Q.field.filter(Boolean).length < 5) && /^(방어자세|천상의지휘|근원의지혜|슬픈자의영광|신비의영단|힘의원천)$/.test(publicSkillNames(S, t)?.defense || '')) mute = t; else if (an === '웨폰세일' && stat(s, 'ap') > 0 && /^(방어자세|천상의지휘|근원의지혜|슬픈자의영광|신비의영단|힘의원천|격노|강한격노|전략예측|기술흡수|기술제거|리플렉션아머|리플렉션실드|데스메모리|네이밍디펜스|증오확산|코인플레어|서먼슬라임|블러드퓨리)$/.test(publicSkillNames(S, t)?.defense || '')) mute = t; else if (an === '어스푸쉬' && stat(s, 'ap') > 0 && Q.field.filter(Boolean).length < 5 && /^(코인플레어|리플렉션아머|기술흡수)$/.test(publicSkillNames(S, t)?.defense || '')) mute = t; }
+    if (an === '본질의힘' || an === '기술무력화' && stat(s, 'ap') > 0 || (S.oblit || an === '사형선고' && stat(s, 'ap') > 0 || s.card.id === 'U08338' && an === '암흑' && stat(s, 'ap') > 0 || an === '선물전달' && stat(s, 'ap') > 0 && !t.item && stat(s, 'ap') - stat(t, 'dp') < stat(t, 'hp') || an === '뇌광검기' && stat(s, 'ap') >= 4 && Q.field.filter(Boolean).at(-1) === t || an === '기계신의평정' || an === '냉철한전략' || an === '전략선택' && P.hand.some(h => h && S.cards[h.id].t === 'U')) && /^(방어자세|천상의지휘|근원의지혜|슬픈자의영광|신비의영단|힘의원천)$/.test(publicSkillNames(S, t)?.defense || '')) mute = t; else if (an === '웨폰세일' && stat(s, 'ap') > 0 && /^(방어자세|천상의지휘|근원의지혜|슬픈자의영광|신비의영단|힘의원천|격노|강한격노|전략예측|기술흡수|기술제거|리플렉션아머|리플렉션실드|데스메모리|네이밍디펜스|증오확산|코인플레어|서먼슬라임|블러드퓨리)$/.test(publicSkillNames(S, t)?.defense || '')) mute = t; else if (an === '어스푸쉬' && stat(s, 'ap') > 0 && Q.field.filter(Boolean).length < 5 && /^(방어자세|천상의지휘|근원의지혜|슬픈자의영광|힘의원천|코인플레어|리플렉션아머|기술흡수|데스메모리)$/.test(publicSkillNames(S, t)?.defense || '')) mute = t; }
   if (mute) S.oblit = t;
   if (S.effects && skillName(S, t, false) === '켄드헬스다운' && stat(s, 'hp') > 0) { fx.hpLag = 1; if (stat(t, 'hp') > 1) fx.defLag = stat(t, 'hp'); }   // 방어기술이 깎은 HP 1은 공격기술의 계산에는 안 들어감(원작)
   const late = lateSeal(S, t); let was;   // 기술제거·전략예측: 공격 쪽 기술이 다 발동한 뒤, 데미지가 들어가기 직전에 걸림(원작 0x4ca530·0x4cff82)
@@ -1028,6 +1029,7 @@ function strike0(S, P, s, Q, t, kind) {
     const h0 = stat(t, 'hp'), e0 = K?.t.hp, safe = hpProt(t), lost = safe ? 0 : e0 && e0[0] === '=' ? Math.max(0, h0 - e0[1]) : Math.min(hp, Math.max(0, h0));
     const fatal = !safe && (e0 && e0[0] === '=' ? e0[1] <= 0 : hp > 0 && hp >= h0); S.midHit = { u: t, dead: fatal, fx };
     fx.s0 = { u: s, mods: new Set(s.mods), st: new Set(s.st || []) };
+    if (fatal && skillName(S, s, true) === '기억조작') S.oblit = t;   // 쓰러지면서 기술도 지워짐(원작)
     const M = S.oblit === t ? null : midSkill(S, attackH, t, s, fx, { lost, dead: fatal });   // 방어기술: 데미지가 들어가기 직전
     const mBefore = new Set(t.mods);
     if (K) { for (const k of ['ap', 'dp', 'hp']) { const r = K.t[k]; if (!r || k === 'hp' && r[0] === '-') continue; if (r[0] === '=') K.x.set([t], { [k]: k === 'hp' && fx.defLag && r[1] > 0 ? r[1] + 1 : r[1] }); else K.x.add([t], { [k]: r[0] === '-' ? -r[1] : r[1] }); } }

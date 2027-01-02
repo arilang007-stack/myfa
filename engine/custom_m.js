@@ -317,8 +317,8 @@ export default {
     on_attack: x => {
       const o = x.other; if (!atk(x)) return;
       if (['석화', '매료', '순화', '기술간파', '환상봉인', '환상제어'].some(s => x.skill(o).startsWith(s))) x.kill([o]);
-      if (x.live(o)) x.add([o], { ap: -2 });
     },
+    atkHit: x => { const o = x.other; if (atk(x) && o && x.live(o) && x.st(o, 'hp') > 0) x.add([o], { ap: -2 }); },   // 쓰러뜨리지 못했을 때만, 데미지 뒤에(원작)
     on_destroy: x => {
       const n = { 암흑: '견야차', 불: '아그니', 물: '북해빙병', 숲: '팬더', 금속: '보라매', 대지: '몽식맥', 빛: '선학' }[x.d(x.self).at]; if (!n) return;
       const u = spawn(x, n, 'last'); if (u) u.lv = 2;

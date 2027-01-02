@@ -41,7 +41,7 @@ const heads = u => (u?.flips || []).filter(Boolean).length;
 // ---------- 재생성(리바이브) ----------
 // 지금 능력치 변화를 핸드 카드로 옮김(영구는 계속, 그 턴 변화는 다시 올린 턴까지만)
 const carry = (u, S) => u.mods.filter(m => ['ap', 'dp', 'hp'].includes(m.s) && !(['st', 'syn', 'aura'].includes(m.src) && !(m.src === 'st' && S?.midHit?.u === u && !S.mods0.has(m)))   /* 쓰러뜨린 공격이 건 상태의 수치는 따라감(원작) */ && m.until !== 'equip' && !(u.item && m.src === u.item.id))
-  .map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), perm: m.until === 'perm', ...(m.src === 'st' ? { fresh: true } : {}) }));
+  .map(m => ({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), perm: m.until === 'perm', ...(m.src === 'st' || S?.midHit?.u === u && S.mods0 && !S.mods0.has(m) && !m.late ? { fresh: true } : {}) }));
 const reborn = (x, cost, upd, temp) => {
   const u = x.self, c = u.card, G = x.me.grave, i = G.indexOf(c);
   if (i >= 0) G.splice(i, 1);

@@ -381,7 +381,7 @@ export default {
     on_attack: x => {
       if (!gate(x)) return;
       const u = x.B.filter(u => x.live(u)).reduce((m, u) => !m || u.lv > m.lv ? u : m, null);
-      if (u) x.equip(u, idBy(x, '초콜릿', 'I'));
+      if (u) x.equipNow(u, idBy(x, '초콜릿', 'I'));
     },
     on_destroy: x => {
       const slot = x.foe.ench.findIndex(s => s.length); if (slot < 0) return;
