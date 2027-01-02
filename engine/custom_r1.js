@@ -725,7 +725,15 @@ const wisdom = x => {
     const same = t.card.id === x.self.card.id; x.cloneOn(t, x.self); const n = x.me.field[slot]; x.self.mods = all; if (!n || n === t && !same) return;   // 자신을 상태·아이템까지 복사(원작)
     const diff = Object.fromEntries(STATS.filter(k => x.raw(n, k) !== stats[k]).map(k => [k, stats[k]])); if (Object.keys(diff).length) x.set([n], diff); plainPerm(x, x.self); if (x.self.gsk) { x.self.gsk.add = true; x.self.gsk.solo = false; } plainPerm(x, n); if (n.gsk) n.gsk.solo = true;   // 방어기술은 처음 유닛에 그대로 남음(원작)
   };
-MID.근원의지혜 = k => wisdom(k.x);   // 공격기술 계산이 끝난 뒤의 자신을 복사(원작)
+MID.근원의지혜 = k => {
+  const x = k.x, me = x.self, F0 = x.me.field.slice(), st0 = new Set(me.st || []), m0 = new Set(me.mods), dd = me.dpDmg; if (/^관통공격/.test(x.skill(x.other) || '')) me.dpDmg = 0;
+  wisdom(x); me.dpDmg = dd;
+  const n = x.me.field.find((u, i) => u && u !== F0[i] && u.card.id === me.card.id) || x.me.field.find(u => u && u !== me && u.card.id === me.card.id); if (!n) return;
+  (k.fx.tail ||= []).push(() => {   // 공격이 끝나며 붙은 상태도 새로 생긴 쪽에 함께 붙음(원작)
+    const add = (me.st || []).filter(s => !st0.has(s) && !(n.st || []).some(t => t.name === s.name)); if (!add.length || !x.live(n)) return;
+    n.st = [...(n.st || []), ...add.map(s => ({ ...s }))]; for (const m of me.mods) if (!m0.has(m) && m.src === 'st') n.mods.push({ ...m });
+  });
+};   // 공격기술 계산이 끝난 뒤의 자신을 복사(원작)
 full('07980', {
   shadow: [despair, doubt], skills: doubtSk,
   defPre: x => { x.me.nextSoul.t += 1; },

@@ -1041,7 +1041,7 @@ function strike0(S, P, s, Q, t, kind) {
     if (K?.end) K.end();
     runSkills(S, attackH, s, t, AT, 'post', fx);
     if (late && S.oblit !== t && !(stat(t, 'hp') <= 0 && skillName(S, s, true) === '기억조작')) { was = { sealed: s.sealed, gsk: s.gsk }; for (const f of ['seal', 'pre']) runSkills(S, H, t, s, DT, f, fx); fx.lateOn = s.sealed; fx.lateG = !s.sealed && s.gsk?.name === '일반공격' ? s.gsk : null; }
-    if (alive(S, t) && S.oblit !== t) runSkills(S, H, t, s, DT, 'post', fx);
+    if (alive(S, t) && S.oblit !== t && !(K?.t.ap?.[0] === '=' && K.t.ap[1] > 0 && publicSkillNames(S, t)?.defense === '격노')) runSkills(S, H, t, s, DT, 'post', fx);   /* AP를 정해진 값으로 바꾸는 공격이면 격노로 오른 AP는 남지 않음(원작) */
   }
   let gone = !alive(S, t);
   if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter', s); gone = true; }

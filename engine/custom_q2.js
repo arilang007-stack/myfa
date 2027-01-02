@@ -255,7 +255,7 @@ const seal = parity => ({
   },
   selfDie: x => {
     const t = x.killer, i = x.foe.hand.findIndex(c => !c); if (!t || i < 0 || !x.live(t) || t.lv > x.self.lv + 2) return;
-    x.foe.field[t.slot] = null; if (t.item) x.foe.grave.push(t.item); x.setHand(x.foe, i, { id: t.card.id, k: t.card.k });
+    x.toHand([t]); x.noTemp(t.card);   // 영구히 오른 능력치는 가지고 돌아감(원작)
   },
 });
 reg('06988', seal(0)); reg('07628', seal(1));
