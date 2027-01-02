@@ -34,10 +34,10 @@ function init(raw,rand=.01){
  return {m:window.battleMedia,nodes,el,click,audio:sounds[0],sounds,flush,firstClick:()=>handlers.click({target:{closest:()=>null}}),saved:()=>JSON.parse(value)};
 }
 const lobby=['bgm-3rdLobby','bgm-NewLobby','bgm-lobby','bgm-NewLogin','bgm-tutorialquest','carol','carol2'];
-const battle=['bgm-3rdBattle','bgm-GamePlay1','bgm-GamePlay2','bgm-battle','bgm-login','bgm-ready'];
+const battle=['bgm-3rdBattle','bgm-GamePlay1','bgm-GamePlay2','bgm-battle','bgm-login','bgm-ready','crystal_mana_charge'];
 const id=a=>a.src.split('/').at(-1).replace('.mp3','');
-for(let i=0;i<84;i++){
- const x=init({track:'random'},(i+.25)/84);
+for(let i=0;i<98;i++){
+ const x=init({track:'random'},(i+.25)/98);
  assert.equal(x.audio.paused,true);
  x.firstClick();assert.ok(lobby.includes(id(x.audio)));assert.equal(x.audio.loop,true);
  x.m.start();assert.ok(battle.includes(id(x.audio)));
@@ -50,7 +50,7 @@ for(let i=0;i<84;i++){
 }
 const x=init({track:'bgm-NewLogin',scene:'bad',fx:250});x.m.start();
 assert.ok(battle.includes(id(x.audio)));
-x.m.open();assert.equal(x.el('track').children.length,8);assert.equal(x.el('fx').value,100);
+x.m.open();assert.equal(x.el('track').children.length,9);assert.equal(x.el('fx').value,100);
 x.el('choices').children[11].onclick();x.el('portrait').value='BG23';x.el('portrait').onchange();
 x.el('track').value='bgm-GamePlay1';x.el('track').onchange();x.click('listen');assert.equal(id(x.audio),'bgm-GamePlay1');
 x.el('music').value='25';x.el('music').oninput();assert.equal(x.audio.volume,.25);
@@ -73,7 +73,7 @@ draw.m.action([{e:'draw',p:0,n:3},{e:'draw',p:1,n:4}],{},true);
 assert.equal(drawPlays(),0);draw.flush();assert.equal(drawPlays(),3,'one cue per visible card even after replay');
 draw.m.action([{e:'draw',p:0,n:2}],{},false);draw.m.stop();draw.flush();assert.equal(drawPlays(),3,'no stale cues after exiting');
 assert.equal(ownDrawCount([{e:'draw',p:0,n:0},{e:'draw',p:1,n:3}]),0);
-console.log('PASS: 84 playlist samples, stage separation, result one-shot, settings, volume, fixed track, migration, muted mode, deck reservation, and result wiring');
+console.log('PASS: 98 playlist samples, stage separation, result one-shot, settings, volume, fixed track, migration, muted mode, deck reservation, and result wiring');
 
 // Confirm actual event-to-audio wiring, rather than stubbing actionSound.
 for(const side of [0,1]){
@@ -117,3 +117,19 @@ assert.equal(actionSound([{e:'magic',p:0,id:'M00001'}],{'M00001':{at:'불'}},fal
 assert.equal(actionSound([{e:'enchant',owner:0,id:'E00001'}],{'E00001':{at:'물'}},false,null),'spellwater');
 assert.ok(fs.statSync(new URL('./media/placement-mana.mp3',import.meta.url)).size>0);
 console.log('PASS: shared mana placement cue, replay separation and existing cast sounds');
+
+const crystal=init({track:'crystal_mana_charge',playlistVersion:1});crystal.firstClick();
+assert.ok(lobby.includes(id(crystal.audio)));
+crystal.m.start();
+assert.equal(id(crystal.audio),'crystal_mana_charge');
+assert.ok(crystal.audio.src.endsWith('/media/crystal_mana_charge.mp3'));
+assert.equal(crystal.audio.loop,true);
+crystal.m.finish();assert.equal(id(crystal.audio),'bgm-result');
+crystal.m.stop();assert.ok(lobby.includes(id(crystal.audio)));
+const selectCrystal=init({track:'random'});selectCrystal.m.start();selectCrystal.m.open();
+assert.equal(selectCrystal.el('track').children.length,9);
+selectCrystal.el('track').value='crystal_mana_charge';selectCrystal.el('track').onchange();selectCrystal.click('listen');
+assert.equal(id(selectCrystal.audio),'crystal_mana_charge');selectCrystal.click('apply');
+assert.equal(selectCrystal.saved().track,'crystal_mana_charge');assert.equal(id(selectCrystal.audio),'crystal_mana_charge');
+assert.ok(fs.statSync(new URL('./media/crystal_mana_charge.mp3',import.meta.url)).size>0);
+console.log('PASS: new battle-only BGM random pool, direct selection, preview, persistence, repeat and transition');
