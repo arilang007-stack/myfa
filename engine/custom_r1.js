@@ -415,12 +415,15 @@ const hasDef = (x, u) => (u.gsk || x.d(u).sk !== '일반공격') && (defRows(x, 
 // 복사공격: 데미지를 준 뒤 상대 카드로 교체. 아이템은 유지, 상태는 다음 소울코스트부터
 const copy = atk1((x, o) => {
   if (!o || !x.live(x.self)) return;
+  const z = x.fx.s0?.u === x.self ? x.fx.s0 : null, mine = z && !x.skill(o).includes('생명흡수') ? x.self.mods.filter(m => !z.mods.has(m) && m.d < 0 && m.src !== 'st') : [], got = z ? (x.self.st || []).filter(s => !z.st.has(s)) : [];   // 상대 방어기술이 건 것은 바뀐 뒤에도 남음(원작)
   const u = x.self, item = o.item, st = (o.st || []).map(s => ({ ...s })), slot = u.slot;
   x.morphTo(u, o.card.id);
   const n = x.me.field[slot]; if (!n || n === u) return;
   if (item && n.item) x.breakItem(n);                          // 상대에게 아이템이 있으면 자기 것은 버리고 바꿔 낌(원작)
   if (item) x.equip(n, item.id, { card: { ...item, k: x.S.uid++, made: true }, ...(item.plus && { plus: item.plus }) });
+  if (o.noDef) n.noDef = true;   // 이미 써서 없어진 방어기술은 못 가져옴(원작)
   if (st.length) n.st = st;                                   // 상태는 다음 소울코스트부터
+  n.mods.push(...mine.map(m => ({ ...m }))); if (got.length) n.st = [...(n.st || []), ...got];
 });
 full('03225', { atkHit: copy });
 full('08522', { atkHit: copy, selfDie: x => { const t = x.A.find(u => u !== x.self && u.slot > x.self.slot); if (t) x.add([t], all(1)); } });

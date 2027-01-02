@@ -1,3 +1,5 @@
+import { AFTER_DEF } from './effects.js';
+import { CUSTOM } from './custom.js';
 import { ATK } from './skills_o.js';
 import { cardNum, atkSk, defSk } from './custom_o2.js';
 import { stN } from './stn.js';
@@ -165,7 +167,7 @@ const useCard = (x, id) => { const u = x.self; u.skillBack ||= { gsk: u.gsk ? { 
 M.U03334 = { drop: ['on_attack'], atkSeal: x => { const o = x.other; if (x.ap < 1 || !o) return;
   if (x.skill(o).split('/')[0] === '기술봉쇄') { borrow(x, '기술봉쇄'); if (o.sealed !== 'perm') o.sealed = 'turn'; return; }
   if (!atkSk(x, o)) { x.self.gsk = { name: '일반공격', rows: [], atk: true, left: 1, src: null, used: true }; return; }
-  const own = !o.gsk && !o.xsk?.length && !(o.item && !o.item.noSkill); if (own) useCard(x, o.skillCard || o.card.id); else borrow(x, x.skill(o).split('/')[0]); } };
+  const own = !o.gsk && !o.xsk?.length && !(o.item && !o.item.noSkill); if (own) { const id = o.skillCard || o.card.id; useCard(x, id); if (!AFTER_DEF.has(id) && id !== 'U06793' && !ATK[id] && !ATK[x.skill(o).split('/')[0]]) CUSTOM[id]?.atkSeal?.(x); } else borrow(x, x.skill(o).split('/')[0]); } };
 M.U03387 = M.U05636 = { drop: ['on_attack'], atkSeal: x => { if (x.ap < 1) return; const h = handUnits(x, x.me)[0]?.[0], L = h ? String(cd(x, h).sk || '').split('/') : []; const hs = h && (h.skillCard || h.id), an = L[0]; if (an === '기술봉쇄' && x.other) { borrow(x, an); if (x.other.sealed !== 'perm') x.other.sealed = 'turn'; return; } if (h && !h.gsk && atkSk(x, { card: h, skillCard: h.skillCard }) && !['잠재공격', '일반공격'].includes(an)) { useCard(x, hs); return; } let got = ''; for (const s of L) if (!['잠재공격', '일반공격'].includes(s) && borrow(x, s)) { got = s; break; } x.self.gsk = { name: got || '일반공격', rows: [], atk: true, left: 1, src: null, used: true }; } };   // 핸드 첫 유닛의 공격기술로 바뀜(없으면 일반)
 // 공격 기술 번호 → 이름(원작 번호 2~109)
 const SKNO = ["", "", "방어무시", "치명공격", "관통공격", "약화공격", "석화공격", "흡혈공격", "돌진공격", "야수조련", "노화공격", "혼란공격", "용맹공격", "재생능력", "광분공격", "조롱공격", "연속공격", "공포공격", "매료공격", "자폭공격", "기술봉쇄", "주문봉쇄", "무기봉쇄", "은폐공격", "공격복제", "", "솔생성", "", "방패파괴", "방어변환", "킬트랜스", "저주공격", "방어이용", "장거리공격", "공체력화", "공방어화", "스컬라이징", "이블피어싱", "아이스브레스", "네추럴힐링", "모랄라이징", "스톤드로잉", "드래곤테이밍", "치료능력", "희생공격", "솔버스트", "쉐이킹", "서먼라이팅", "#48", "시체파기", "소울회수", "돌파공격", "", "", "순화능력", "관통무시", "야수제압", "강한공포", "강한치명", "아이템파괴", "", "시체폭발", "리크리에이트", "어스푸쉬", "행운훔치기", "네추럴서먼", "킬스매쉬", "솔블래스트", "강철화", "물구나무", "어택브레스", "디펜브레스", "기술간파", "서먼레전드", "#74", "#75", "무기제압", "주문제압", "매직인크리스", "중급중독공격", "컨슘", "소울트렌스", "#82", "일격필살", "분기공격", "타임어택", "정의의심판", "눈덩이던지기", "서먼매직", "멀티어택", "방어흡수", "투혼능력", "적토마소환", "패황의발호", "수집능력", "제압공격", "화염공격", "코인적중", "용의권능", "서먼아이템", "어둠의부름", "나락의화염", "분노의폭풍", "자연의경고", "대지의역사", "무적의철갑", "쥬엘샷", "공격이용", "연합공격", "은사의가르침"];

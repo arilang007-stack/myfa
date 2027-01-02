@@ -2426,6 +2426,8 @@ function skillFn(S, u, atk, T = atk ? ATK : DEF) {
       !(g && (g.both || g.atk)) && !xSide(u, true) && CUSTOM[u.item.id]?.on_kill) return karmaItemAttack;
   return !granted && !u.sealed && T[id] || T[name] || null;
 }
+// 봉쇄가 아닌 공격 효과는 데미지를 줄이는 방어기술보다 뒤에(원작): 비교로 확인한 카드
+export const AFTER_DEF = new Set('U06515 U06686 U07377 U08673 U07565 U08342 U08454 U08486 U08506 U08561 U08602 U08608 U08672'.split(' '));
 function originalSkill(S, H, me, foe, atk, phase, fx) {
   if (!foe || !S.effects) return false;
   const f = skillFn(S, me, atk); if (!f && (atk || !skillFn(S, me, atk, MID))) return false;
@@ -2481,7 +2483,7 @@ function runSkills0(S, H, me, foe, triggers, phase, fx) {
   const cc = CUSTOM[sid];
   if (cc?.drop) { const own = S.effects[sid] || []; rows = rows.filter(r => !(cc.drop.includes(r[0]) && own.includes(r))); }
   for (const [key, on, at, side] of [['atkSeal', 'on_attack', 'seal', 'atk'], ['atkHit', 'on_attack', 'post', 'atk'], ['atkKill', 'on_kill', null, 'atk'], ['selfDie', 'on_destroy', null, 'def'], ['defPre', 'on_defend', 'pre', 'def'], ['defHit', 'on_damaged', 'post', 'def']]) {
-    if (!cc?.[key] || !triggers.includes(on) || phase !== at || !ownSkill(S, me, side)) continue;
+    if (!cc?.[key] || !triggers.includes(on) || phase !== (key === 'atkSeal' && AFTER_DEF.has(sid) ? 'pre' : at) || !ownSkill(S, me, side) || key === 'atkSeal' && me.card.id === 'U03334' && /^U08(486|672)$/.test(sid)) continue;
     unitCustom(S, H, sid, me.owner, cc[key], { self: me, killer: on === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: sid, sourceCard: me.card });
   }
   const g = me.gsk;                                               // 직접 코드로 부여받은 기술(x.grantOwn)

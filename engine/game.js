@@ -984,7 +984,7 @@ function strike0(S, P, s, Q, t, kind) {
                lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), hp0: new Map([[s, stat(s, 'hp')], [t, stat(t, 'hp')]]), foeSlot: t.slot, striker: s, slots: { atk: s.slot, def: t.slot } };
   const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
   S.mods0 = new Set(t.mods);
-  S.oblit = S.effects && stat(s, 'ap') > 0 && /^(오블리비언|기억소멸)$/.test(skillName(S, s, true) || '') ? t : null;
+  S.oblit = S.effects && stat(s, 'ap') > 0 && (/^오블리비언$/.test(skillName(S, s, true) || '') || skillName(S, s, true) === '기억소멸' && !/^(기술흡수|리플렉션아머|강한격노|힘의원천|영웅적위업|슬픈자의영광|근원의지혜|신념의관철|천상의지휘)$/.test(publicSkillNames(S, t)?.defense || '')) ? t : null;
   const LD0 = S.laterDeath, LD = S.laterDeath = { u: t }, field0 = S.players[t.owner].field.slice(), lastSkill = () => { S.laterDeath = LD0; const f = LD?.run; if (f) { LD.run = null; if (t.dead && t.card.id !== 'U05043') t.mods = t.mods.filter(m => !m.late);   /* 핸드로 돌아가는 기술은 그 전 수치를 가져감(원작) */ const n = s.counted; if (n) s.kills--;
       // 같은 공격에 쓰러진 다른 유닛도 이때까지는 자리를 차지함(원작): 빈자리 수와 끼워 넣는 칸을 셀 때만
       const F = S.players[t.owner].field, hold = []; if (F.every((u, i) => !u || u === field0[i])) field0.forEach((u, i) => { if (u && u !== t && u.dead && !F[i]) hold.push(F[i] = { kind: 'hold', dead: true, card: u.card, owner: u.owner, slot: i, lv: u.lv, mods: [], base: {} }); });
@@ -1025,6 +1025,7 @@ function strike0(S, P, s, Q, t, kind) {
     if (t.st?.some(x => x.name === '아이컨택')) hp *= 2;         // 아이컨택: 받는 HP 데미지 두 배
     const h0 = stat(t, 'hp'), e0 = K?.t.hp, safe = hpProt(t), lost = safe ? 0 : e0 && e0[0] === '=' ? Math.max(0, h0 - e0[1]) : Math.min(hp, Math.max(0, h0));
     const fatal = !safe && (e0 && e0[0] === '=' ? e0[1] <= 0 : hp > 0 && hp >= h0); S.midHit = { u: t, dead: fatal, fx };
+    fx.s0 = { u: s, mods: new Set(s.mods), st: new Set(s.st || []) };
     const M = S.oblit === t ? null : midSkill(S, attackH, t, s, fx, { lost, dead: fatal });   // 방어기술: 데미지가 들어가기 직전
     const mBefore = new Set(t.mods);
     if (K) { for (const k of ['ap', 'dp', 'hp']) { const r = K.t[k]; if (!r || k === 'hp' && r[0] === '-') continue; if (r[0] === '=') K.x.set([t], { [k]: k === 'hp' && fx.defLag && r[1] > 0 ? r[1] + 1 : r[1] }); else K.x.add([t], { [k]: r[0] === '-' ? -r[1] : r[1] }); } }

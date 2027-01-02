@@ -217,7 +217,7 @@ P.U07041 = {
     const d = x.card(h), lv = h.lvOv ?? d.lv ?? 0; if (lv < 1) return;
     const T = lv <= 2 ? { 암흑: '스컬다이노', 불: '마그마드래곤', 물: '판타즈믹켈피', 숲: '레전드비스트', 금속: '메탈브레이커', 대지: '가루다', 빛: '선더유니콘', 무: '소울비스트' }
       : { 암흑: '타무흐라트', 불: '크롬크루아흐', 물: '흐레스벨그', 숲: '아르케이어스', 금속: '다이에나', 대지: '도스마누스', 빛: '엘리자벳골드', 무: '황혼의관찰자' };
-    const id = x.idOf(T[d.at] || T.무, 'U'); if (id) { const c = x.cardAt(id, lv); const k0 = h.costOv || d.cost || { a: {}, t: lv }; c.costOv = { a: { ...k0.a }, t: k0.t }; x.setHandUp(c, Math.max(0, k0.t - Object.values(k0.a || {}).reduce((a, b) => a + b, 0))); x.me.grave.push(h); x.setHand(x.me, 0, c); }   // 비용(색·무소울)은 원래 카드 것 그대로(원작)
+    const id = x.idOf(T[d.at] || T.무, 'U'); if (id) { const c = x.cardAt(id, lv); const k0 = h.costOv || d.cost || { a: {}, t: lv }; c.costOv = { a: { ...k0.a }, t: k0.t }; x.setHandUp(c, d.t === 'U' ? x.hd(h).up ?? d.up ?? 0 : Math.max(0, k0.t - Object.values(k0.a || {}).reduce((a, b) => a + b, 0)));   /* 유닛이면 그 유닛의 유지비 */ x.me.grave.push(h); x.setHand(x.me, 0, c); }   // 비용(색·무소울)은 원래 카드 것 그대로(원작)
   },
 };
 P.U07345 = { on_kill: x => { const id = x.idOf('펌프킹', 'U'); if (id && x.me.hand[0] && x.other && x.other.lv <= x.self.lv) x.setHand(x.me, 0, x.cardAt(id, 1)); } };
