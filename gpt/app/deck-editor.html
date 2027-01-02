@@ -57,6 +57,11 @@
  #zoom .detail-quantity-label{margin-right:0}
  #zoom .detail-close{flex:1}
 }
+/* Approved minor alignment: preserve workshop green/gold theme and geometry.
+   Title, card text, quantity steppers and zoom controls keep their own sizes. */
+header button,article>.row button,article>.row select,aside>.row button,nav button{font-size:15px;font-weight:650}
+aside>.row button{font-size:14px}
+header .gold{font-weight:800}
 </style>
 <main><header><button onclick="leave()">‹ 로비</button><button style="margin-right:auto" onclick="loadDeck()">덱 복원</button><h1>덱 편집실</h1><div class=row><button onclick="fresh()">＋ 새 덱</button><button class=gold onclick="saveDeck()">덱 저장</button></div></header>
 <section><article><div class=row><h2>카드 서고</h2><small id=count></small><input class=grow id=search placeholder="카드명 · 효과 · 능력 · 종족 · 소속" oninput="render()"><button id=toggle onclick="detail()">상세 검색</button></div>

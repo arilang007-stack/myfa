@@ -17,5 +17,19 @@ assert.match(circle,/width:88%;aspect-ratio:1/);
 assert.match(corners,/var\(--corner\) top left/);
 assert.match(app,/P\.hand\.forEach\(\(c,j\)=>put\(h,cardTile\(\{p:i,zone:'hand',i:j\},c\)\)\)/);
 assert.match(app,/p\.dataset\.zone=ref\.zone;p\.dataset\.index=ref\.i;p\.dataset\.player=ref\.p;/);
-assert.match(html,/duel\.css\?v=20270101-hand142/);
+assert.match(html,/duel\.css\?v=20270103-brass-rim/);
 console.log('PASS: B hand backdrop confined to row 4, empty-only static noninteractive ornaments, drag highlighting excluded, card geometry untouched (CSS/DOM contract)');
+
+// Playable-card readiness must not paint over the printed card name or stats.
+const common=fs.readFileSync(new URL('./style.css',import.meta.url),'utf8');
+const readiness=[...common.matchAll(/#battle[^{}]*\.card\.can-act:not\(\.drop-valid\)[^{}]*\{([^{}]*)\}/g),...css.matchAll(/#battle[^{}]*\.card\.can-act:not\(\.drop-valid\)[^{}]*\{([^{}]*)\}/g)];
+assert.ok(readiness.length>=8);
+for(const [rule,body] of readiness){
+ assert.match(rule,/:not\(\.drop-hover\):not\(\.swap-selected\)/);
+ assert.doesNotMatch(body,/inset\s+0/,'no inner highlight over card text');
+ assert.doesNotMatch(body,/(?:^|;)\s*(?:padding|margin|width|height|border-width)\s*:/,'no geometry change');
+ if(rule.includes('::after'))assert.match(body,/content:none;box-shadow:none/);
+ else assert.match(body,/box-shadow:0 0 0 1px #80ddc8,0 0 4px #39dbb45c/);
+}
+assert.match(common,/data-planning=true\]:not\(\[data-replaying\]\) #mine \.hand \.card:not\(\.empty\):not\(\.can-act\)[^{]*\{filter:brightness\(\.85\)/);
+console.log('PASS: subtle external mint rim, no inset or altered card geometry; drag, replay and unplayable states preserved');

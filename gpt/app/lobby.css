@@ -146,3 +146,13 @@ body[data-lobby-live] #lobby-art .scene:before{z-index:2;pointer-events:none}
   padding-right:max(6px,env(safe-area-inset-right));
  }
 }
+
+/* Match the existing battle/workshop's thin brass outline without changing
+   the per-background accent, title, artwork or selected difficulty tint. */
+.shell:has(#setup:not([hidden])) #lobby-nav button{border-color:var(--ui-brass-edge);font-size:clamp(13px,1.25vw,15px)}
+.shell:has(#setup:not([hidden])) #setup:not([hidden]){border-color:var(--ui-brass-edge)}
+body[data-lobby=c] .shell:has(#setup:not([hidden])) #setup:not([hidden]){border-color:var(--ui-brass-edge)}
+#setup:not([hidden]) :is(.deck-picker-trigger,select,#start){border-color:var(--ui-brass-edge)}
+#setup:not([hidden]) .lobby-difficulties button:not([aria-pressed=true]){border-color:var(--ui-brass-edge)}
+#deck-picker[open],#lobby-records[open]{border-color:var(--ui-brass-edge)}
+#deck-picker :is(.deck-picker-option,.deck-filter):not([aria-pressed=true]),#deck-picker-search{border-color:var(--ui-brass-divider)}
