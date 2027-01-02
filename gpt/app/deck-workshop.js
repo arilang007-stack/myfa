@@ -43,7 +43,7 @@ export function attachWorkshop({decks,cards,textMap,effects,gradeOf,skillNames,n
       localStorage.setItem(key,JSON.stringify([...rows,d]));
       register(d);el('deck').value=d.no;return true;
     }};
-    frame.src='./deck-editor.html?v=20270102-filters3';
+    frame.src='./deck-editor.html?v=20270102-special-filters';
     document.body.append(frame);
   };
 }

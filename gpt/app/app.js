@@ -1,4 +1,4 @@
-import { attachWorkshop, validDeck } from './deck-workshop.js?v=20270102-filters3';
+import { attachWorkshop, validDeck } from './deck-workshop.js?v=20270102-special-filters';
 import {heroInfo,heroSnapshot,charged} from './hero_info.js?v=hero138';
 import { describeState, statePopupPosition } from './state_info.js?v=20270102-inspector';
 import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
