@@ -2,7 +2,7 @@ import sys,json,glob,hashlib,os
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageOps,ImageEnhance
 root=Path("repo/gpt/app/card_original_text")
-target=("unreadable_review","unsegmented_review","missing_delimiter_review")
+target=("unreadable_review","unsegmented_review","missing_delimiter_review","ocr_review")
 data={}
 for p in sorted(root.glob("batch_*.json")):
  for cid,r in json.loads(p.read_text()).items():
