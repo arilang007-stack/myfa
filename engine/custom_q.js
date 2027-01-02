@@ -376,7 +376,7 @@ P.U08394 = {
 };
 reg('08403 08404 08405 08406 08407 08408 08409', {
   on_attack: x => { if (x.ap < 1 || !x.other) return; for (const k of ['ap', 'dp', 'hp']) if (['★', '▲', '▼'].includes(symNow(x.other, k))) setSym(x, x.other, k, '▼'); },
-  on_defend: x => { if (!x.other) return; const n = ['ap', 'dp', 'hp'].filter(k => symNow(x.other, k)).length; if (n) x.addT([x.self], { ap: n, hp: n }, 'permanent'); },
+  on_defend: x => { if (!x.other) return; const n = ['ap', 'dp', 'hp'].filter(k => symNow(x.other, k)).length; if (n) { const old = new Set(x.self.mods); x.add([x.self], { ap: n, hp: n }); for (const m of x.self.mods) if (!old.has(m)) m.until = 'perm'; } },
   shadow: [x => { const u = x.B[0]; if (u) { u.mods.push({ s: 'symrm:dp', syms: ['★', '▲', '▼'], until: 'perm' }); setSym(x, u, 'dp', '★', 0); } }],
 });
 P.U08417 = {

@@ -325,7 +325,7 @@ full('08564 08672', {
   atkSeal: x => { x.fx.noCounter = true; const o = x.other || x.B[0]; if (!o) return; const n = Math.min(...units(x.foe).map(u => x.st(u, 'ap'))); x.addT([o], { ap: n - x.st(o, 'ap') }, 'permanent'); },
   selfDie: x => {
     const n = hcards(x.foe).length, L = units(x.foe); if (!L.length) return;
-    const hi = L.reduce((a, b) => (b.lv > a.lv ? b : a)), lo = L.reduce((a, b) => (b.lv < a.lv ? b : a)), T = [...new Set([hi, lo])];
+    const hi = L.reduce((a, b) => (b.lv >= a.lv ? b : a)), lo = L.reduce((a, b) => (b.lv < a.lv ? b : a)), T = [...new Set([hi, lo])];
     if (n) { x.add(T, all(-n)); x.slay(T); }
     if (T.some(u => x.live(u))) { const i = x.foe.hand.findIndex(Boolean); if (i >= 0) { x.foe.grave.push(x.foe.hand[i]); x.foe.hand[i] = null; } }
   },
@@ -720,8 +720,9 @@ const doubtSk = { 의문공격: { on_attack_seal: x => { if (freeHand(x.me) >= 0
 full('07976', { shadow: [despair, doubt], skills: doubtSk });
 const wisdom = x => {
     const t = x.A.find(u => u !== x.self && !u.acted); if (!t) return;   // 자신 뒤가 아니라 맨 앞에서부터 행동가능한 첫 유닛
+    const all = x.self.mods, M0 = x.S.mods0; if (M0 && x.S.midHit?.u === x.self && /^(관통공격|노화공격)(\/|$)/.test(x.skill(x.other) || '')) x.self.mods = all.filter(m => M0.has(m) || m.src === 'st');   // 관통공격·노화공격이 바꾼 수치는 복사되지 않음(원작)
     const stats = Object.fromEntries(STATS.map(k => [k, x.raw(x.self, k)])), slot = t.slot;
-    const same = t.card.id === x.self.card.id; x.cloneOn(t, x.self); const n = x.me.field[slot]; if (!n || n === t && !same) return;   // 자신을 상태·아이템까지 복사(원작)
+    const same = t.card.id === x.self.card.id; x.cloneOn(t, x.self); const n = x.me.field[slot]; x.self.mods = all; if (!n || n === t && !same) return;   // 자신을 상태·아이템까지 복사(원작)
     const diff = Object.fromEntries(STATS.filter(k => x.raw(n, k) !== stats[k]).map(k => [k, stats[k]])); if (Object.keys(diff).length) x.set([n], diff); plainPerm(x, x.self); if (x.self.gsk) { x.self.gsk.add = true; x.self.gsk.solo = false; } plainPerm(x, n); if (n.gsk) n.gsk.solo = true;   // 방어기술은 처음 유닛에 그대로 남음(원작)
   };
 MID.근원의지혜 = k => wisdom(k.x);   // 공격기술 계산이 끝난 뒤의 자신을 복사(원작)
