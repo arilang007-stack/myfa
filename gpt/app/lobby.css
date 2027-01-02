@@ -1,0 +1,58 @@
+/* Lobby styling is isolated from the battle and deck workshop. */
+#lobby-art,#lobby-nav,#lobby-foot,.lobby-difficulties{display:none}
+body:has(#setup:not([hidden])){--lobby-accent:#f0d298;--lobby-line:#a48b5d;--lobby-start:#e8ca89;--lobby-panel:#142234;--lobby-muted:#bec8d7;--lobby-light:#a3ddff}
+body[data-lobby=c]:has(#setup:not([hidden])){--lobby-accent:#ded0ff;--lobby-line:#8288af;--lobby-start:#bcaff5;--lobby-panel:#151d35;--lobby-muted:#c0c9df;--lobby-light:#d6b6ff}
+body:has(#setup:not([hidden])) #lobby-art{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:#080e19}
+body:has(#setup:not([hidden])){isolation:isolate;background:#080e19}
+#lobby-art .scene{position:absolute;top:50%;left:50%;width:max(100vw,133.333svh);height:max(75vw,100svh);transform:translate(-50%,-50%);background:url(media/lobby-a.webp) center/100% 100% no-repeat}
+body[data-lobby=c] #lobby-art .scene{background-image:url(media/lobby-c.webp)}
+#lobby-art .scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060d1820 28%,#060d1833 47%,#060d18c0 78%,#060d18ea)}
+body[data-lobby=c] #lobby-art .scene:before{background:linear-gradient(90deg,#080c19ef,#0a1020cc 33%,#0a102044 52%,transparent 80%)}
+#lobby-art:after{content:"";position:absolute;inset:0;background:linear-gradient(#060b15c0,transparent 18%,transparent 78%,#050810c0)}
+#lobby-art .glow{position:absolute;left:28%;top:38%;width:23%;height:47%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,var(--lobby-light),transparent 67%);mix-blend-mode:screen;opacity:.11;animation:lobby-glow 7s ease-in-out infinite}
+body[data-lobby=c] #lobby-art .glow{left:78%;top:39%;width:14%;height:28%}
+@keyframes lobby-glow{0%,100%{opacity:.07;scale:.94}50%{opacity:.20;scale:1.07}}
+#lobby-art i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:100%;background:#eaf5ff;box-shadow:0 0 9px 3px var(--lobby-light);opacity:0;animation:lobby-mote var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes lobby-mote{0%{transform:translate(0,20px);opacity:0}24%{opacity:.65}80%{opacity:.35}100%{transform:translate(var(--drift),-65px);opacity:0}}
+body:has(#setup[hidden]) #lobby-art *,body:has(#setup[hidden]) #lobby-art .glow{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#lobby-art i,#lobby-art .glow{animation:none}#lobby-art .glow{opacity:.10}}
+.shell:has(#setup:not([hidden])){width:100%;max-width:none;min-height:100svh;display:flex;flex-direction:column;gap:0;padding:0 max(4vw,env(safe-area-inset-right)) 0 max(4vw,env(safe-area-inset-left));position:relative}
+.shell:has(#setup:not([hidden])) .mast{display:flex;min-height:clamp(62px,10svh,100px);padding:env(safe-area-inset-top) 0 0;border-bottom:1px solid color-mix(in srgb,var(--lobby-line) 55%,transparent);gap:12px}
+.shell:has(#setup:not([hidden])) .mast h1{font-family:Georgia,"Noto Serif KR",serif;font-weight:800;color:var(--lobby-accent);font-size:clamp(22px,3vw,34px);white-space:nowrap}
+.shell:has(#setup:not([hidden])) .mast .mark{color:var(--lobby-accent);font-size:30px;text-shadow:0 0 15px var(--lobby-accent)}
+.shell:has(#setup:not([hidden])) .edition{display:none}
+.shell:has(#setup:not([hidden])) #lobby-nav{display:flex;gap:9px;margin-left:auto;align-items:center}
+#lobby-nav button{background:#111b2be3;border:1px solid var(--lobby-line);font-weight:650;border-radius:7px;padding:9px 16px;white-space:nowrap;color:#f4f1ea}
+#lobby-nav button:hover{background:#29374d}
+.shell:has(#setup:not([hidden])) #setup{max-width:none;width:clamp(320px,37vw,490px);margin:auto 1% auto auto;padding:clamp(20px,2.6vw,34px);background:linear-gradient(130deg,color-mix(in srgb,var(--lobby-panel) 96%,transparent),#0c1522eb);border:1px solid var(--lobby-line);border-radius:13px;box-shadow:0 12px 38px #0008;position:relative}
+body[data-lobby=c] .shell #setup:not([hidden]){margin-left:1%;margin-right:auto;width:clamp(320px,39vw,500px);background:linear-gradient(120deg,#0c1224ef,#151b31ac);border-color:#8880b566}
+#setup:not([hidden]) .setup-head{border-bottom:1px solid color-mix(in srgb,var(--lobby-line) 70%,transparent);padding-bottom:clamp(10px,2svh,22px);margin-bottom:clamp(13px,2.7svh,28px)}
+#setup .setup-head h2{color:#fff7ee;font-size:clamp(25px,3.1vw,37px);font-weight:750}
+#setup:not([hidden]) #start-form{gap:clamp(15px,3svh,32px);display:grid}
+#setup:not([hidden]) #start-form label{gap:10px;font-size:clamp(14px,1.45vw,17px);color:var(--lobby-muted);font-weight:650}
+#setup:not([hidden]) select{border:1px solid var(--lobby-line);background:#152137;color:#f8f6f3;font-size:clamp(16px,1.7vw,20px);min-height:clamp(50px,8svh,76px);padding:12px;border-radius:8px;width:100%;max-width:100%;font-weight:650;text-overflow:ellipsis}
+#setup:not([hidden]) #difficulty{position:absolute;width:1px;height:1px;min-height:0;opacity:0;pointer-events:none;clip-path:inset(50%)}
+#setup:not([hidden]) .lobby-difficulties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lobby-difficulties button{height:clamp(44px,5.7svh,56px);min-width:0;background:#111d2f;border:1px solid color-mix(in srgb,var(--lobby-line) 70%,transparent);color:var(--lobby-muted);font-size:clamp(14px,1.6vw,17px);border-radius:7px}
+.lobby-difficulties button[aria-pressed=true]{border-color:var(--lobby-accent);background:color-mix(in srgb,var(--lobby-line) 38%,#111a2b);color:var(--lobby-accent);font-weight:bold}
+#setup:not([hidden]) #start{border:1px solid var(--lobby-accent);color:#171a22;background:linear-gradient(110deg,var(--lobby-accent),var(--lobby-start));font-size:clamp(20px,2vw,25px);height:clamp(54px,7svh,70px);box-shadow:0 6px 22px #0004;border-radius:8px}
+#setup:not([hidden]) #start:hover:not(:disabled){filter:brightness(1.12)}
+#setup:not([hidden]) #load-status{color:var(--lobby-muted);font-size:12px;margin:12px 0 0;line-height:1.45}
+.shell:has(#setup:not([hidden])) #lobby-foot{display:flex;justify-content:space-between;color:#bdc9d9;font-size:13px;padding:12px 0 max(12px,env(safe-area-inset-bottom));align-items:center;min-height:44px}
+#lobby-records{width:min(92vw,580px);max-height:86svh;overflow:auto;padding:20px;border:1px solid #8d9ab0;background:#142032;color:#f4f5f9}
+#lobby-records .archive-settings{margin:12px 0 0}
+#lobby-records .archive-note{line-height:1.6}
+@media(max-width:680px) and (orientation:portrait){
+ .shell:has(#setup:not([hidden])){padding:0 13px}
+ .shell:has(#setup:not([hidden])) .mast{flex-wrap:wrap;gap:5px;padding-top:max(8px,env(safe-area-inset-top));min-height:auto;padding-bottom:10px}
+ .shell:has(#setup:not([hidden])) #lobby-nav{width:100%;margin:0;gap:7px}#lobby-nav button{flex:1;padding:6px;font-size:13px}
+ .shell:has(#setup:not([hidden])) #setup,body[data-lobby=c] .shell #setup:not([hidden]){width:min(100%,480px);margin:auto;padding:20px}
+ #lobby-art .scene{left:68%}body[data-lobby=c] #lobby-art .scene{left:32%}
+ #setup:not([hidden]) #start-form{gap:15px}#setup:not([hidden]) select{min-height:54px}
+}
+@media(max-height:520px) and (orientation:landscape){.shell:has(#setup:not([hidden])) .mast{min-height:52px}.shell:has(#setup:not([hidden])) #setup{padding:12px 16px;margin-top:10px;margin-bottom:8px;width:44vw;min-width:290px}body[data-lobby=c] .shell #setup:not([hidden]){width:44vw}#setup:not([hidden]) .setup-head{margin-bottom:8px;padding-bottom:4px}#setup:not([hidden]) #start-form{gap:8px}#setup:not([hidden]) #start-form label{gap:4px}#setup:not([hidden]) select{min-height:42px;padding:6px}.shell:has(#setup:not([hidden])) #lobby-foot{padding-top:4px;min-height:24px}.shell:has(#setup:not([hidden])) #lobby-nav button{padding:6px 10px}}
+#setup .lobby-level{display:grid;gap:10px;position:relative}
+/* Match the approved left-handed citadel layout with the same specificity as A. */
+body[data-lobby=c] .shell:has(#setup:not([hidden])) #setup:not([hidden]){margin-left:1%;margin-right:auto;width:clamp(320px,39vw,500px)}
+@media(max-width:680px) and (orientation:portrait){body[data-lobby=c] .shell:has(#setup:not([hidden])) #setup:not([hidden]){margin:auto;width:min(100%,480px)}}
+@media(max-height:520px) and (orientation:landscape){body[data-lobby=c] .shell:has(#setup:not([hidden])) #setup:not([hidden]){width:44vw}}

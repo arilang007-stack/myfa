@@ -1,3 +1,4 @@
+import { attachWorkshop, validDeck } from './deck-workshop.js?v=0102a';
 import {heroInfo,heroSnapshot,charged} from './hero_info.js?v=hero138';
 import { describeState, statePopupPosition } from './state_info.js?v=20270102-inspector';
 import { statusIconOf } from './status_icons.js?v=20270101-stateicon';
@@ -192,6 +193,7 @@ async function load() {
       $(id).disabled = false;
     }
     $('opponent').selectedIndex = Math.min(3, decks.length-1);
+    attachWorkshop({decks,cards,textMap,effects});
     void optionalSprites().then(m=>m?.warmSprites()).catch(()=>{});
     $('start').disabled = false; $('load-status').textContent = decks.length + '종의 시험 덱 · 천포 ' + decks.filter(d=>d.rule==='천포').length + ' · 노말 ' + decks.filter(d=>d.rule==='노말').length;
   } catch (e) { $('load-status').textContent = '불러오기 실패. 새로고침 후 다시 시도하세요.'; error(e); }
@@ -200,6 +202,7 @@ function start() {
   try {
     gameId++; failed = busy = false; $('error').hidden = true;
     myDeck = decks.find(d => String(d.no) === $('deck').value); enemyDeck = decks.find(d => String(d.no) === $('opponent').value);
+    for (const d of [myDeck,enemyDeck]) if (!d || (String(d.no).startsWith('local-') && !validDeck(d,baseCards))) throw Error('덱 편성을 확인하세요.');
     level = $('difficulty').value;
     const expand = d => d.cards.flatMap(([id,n]) => Array(n).fill(id));
     const deckIds=[expand(myDeck),expand(enemyDeck)],seed=crypto.getRandomValues(new Uint32Array(1))[0]||1;

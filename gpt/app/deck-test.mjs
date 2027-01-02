@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {validDeck} from './deck-workshop.js';
+const db=Object.fromEntries(Array.from({length:13},(_,i)=>['U'+i,{dl:4,dp:20}]));
+const d={rule:'천포',cards:Object.keys(db).map((id,i)=>[id,i===12?2:4])};
+const check=x=>assert.equal(validDeck(d,db),x);
+check(true);db.U0.dp++;check(false);d.rule='무제한';check(true);
+d.cards[12][1]=1;check(false);d.cards[12][1]=3;check(false);
+d.cards[12][1]=2;db.U0.dl=3;check(false);db.U0.dl=4;
+d.cards[12][0]='U0';check(false);d.cards[12][0]='unknown';check(false);
+console.log('deck checks passed');
