@@ -1,0 +1,10 @@
+{
+  // Cloudflare에 올리는 설정. 비밀번호는 여기에 적지 않고 Cloudflare 화면에서 SITE_PASSWORD로 넣음
+  "name": "myfa",
+  "main": "site/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": true }
+}
