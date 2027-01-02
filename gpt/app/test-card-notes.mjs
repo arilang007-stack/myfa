@@ -44,3 +44,14 @@ assert.match(cardNoteLines(cards.I00994,notes.I00994).join('\n'),/LP 추가 기�
 assert.equal(stripHistoricalNotices('▶ 버그 종족 유닛의 AP+1.'),'▶ 버그 종족 유닛의 AP+1.');
 assert.deepEqual(cardNoteLines({},['※ 홈페이지 이미지 오류가 이후 갱신될 예정입니다.','','']),[]);
 console.log('PASS 10,780 card-note records, growth/item/affinity formatting and no invented empty notes');
+
+const oldTerrain=Object.entries(notes).filter(([id,entry])=>cards[id]?.t==='L'&&entry[0]?.includes('더블클릭'));
+assert.equal(oldTerrain.length,116);
+for(const [id,entry] of oldTerrain){
+ const text=cardNoteLines(cards[id],entry).join('\n');
+ assert.doesNotMatch(text,/더블클릭|아이디 밑/);
+ assert.match(text,/두 번 터치하거나 내 지형 영역으로 끌어 배치/);
+ assert.match(text,/화면 상단의 내 정보/);
+ assert.ok(entry[0].includes('더블클릭'),'original note untouched');
+}
+console.log('PASS: all 116 legacy terrain tutorial notes use current touch and HUD instructions');

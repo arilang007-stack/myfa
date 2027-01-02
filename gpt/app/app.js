@@ -12,7 +12,7 @@ import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrain
 import { shadowsOf, shadowCost, shadowOpen, skillLabels as publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
-import { cardNoteLines } from './card_notes.js?v=20270102-skillname';
+import { cardNoteLines } from './card_notes.js?v=20270102-terrain-help';
 import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270102-detail-meta';
 import { detailMetadata, unitCoinFormulas } from './detail_metadata.js?v=20270102-unit-ability';
 import { renderNativeNonUnit, renderNativeUnitSurface } from './native_card_frame.js?v=20270102-combat-balance';
@@ -1105,7 +1105,8 @@ function openDetail(ref) {
     // unit overlay contains current stats, statuses and kill count.
     if(d.t==='L'&&ref.zone==='hand'&&ref.p===0){
       const can=actionsFor(ref).some(action=>action.t==='terrain');
-      put(box,mk('p','terrain-placement-hint',can?'두 번 터치하거나 내 지형 영역으로 끌어 배치하세요. 아래 지형 배치 버튼도 사용할 수 있습니다.':'배치 조건을 충족하면 두 번 터치하거나 내 지형 영역으로 끌어 배치할 수 있습니다.'));
+      const hasTutorial=lines.some(line=>line.includes('두 번 터치하거나 내 지형 영역으로 끌어 배치'));
+      put(box,mk('p','terrain-placement-hint',hasTutorial?(can?'지금 배치할 수 있습니다. 아래 지형 배치 버튼도 사용할 수 있습니다.':'현재 배치 조건을 충족하지 못했습니다.'):(can?'두 번 터치하거나 내 지형 영역으로 끌어 배치하세요. 아래 지형 배치 버튼도 사용할 수 있습니다.':'배치 조건을 충족하면 두 번 터치하거나 내 지형 영역으로 끌어 배치할 수 있습니다.')));
     }
     if(box.childElementCount)put(info,box);
   } else if(ench){put(body,mk('div','back detail-back','◆'),mk('p','muted','비공개 인챈트 · '+(ref.i+1)+'번 칸'));}
